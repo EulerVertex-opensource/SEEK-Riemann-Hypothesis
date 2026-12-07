@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+% Preamble: grh_preamble.tex.
+\input{grh_preamble}
+
+\title{The Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions\\\large A natural-language account of the grh-lean formalization}
+\author{}
+\date{7 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+  \raisebox{0.32cm}{\small Translated by}\hspace{0.6em}%
+  \includegraphics[height=0.85cm]{figures/eulervertex-lockup.png}
+\end{center}
+
+\begin{abstract}
+This document gives a natural-language account of Levent Alpöge's proof, with Claude, of the Riemann hypothesis and Dirichlet GRH, following \texttt{grh-lean}, produced at Anthropic with Claude. Quadratic-twist zero density and Landau's lemma give a one-sided criterion for Dirichlet nonvanishing: to exclude zeros $s$ with real part greater than $1/2$ (with $s=1$ excluded for principal characters), it suffices that, for every positive multiple $M$ of $18480$, every prime $p$ congruent to $M/2-1$ modulo $M$, and every real $\varepsilon$ with $0<\varepsilon<1/100$, a centered weighted prime-power remainder satisfies $R_{p,M}(x)\le x^{8\varepsilon-1/2}$ for all sufficiently large real $x$. After $m\ge\sqrt{x}$ theta lifts, local divisibility and a spanning argument bound the squared covolume of the untwisted lifts of a family of rows from above. The product formula, applied to height bounds for a squared volume ratio and its reciprocal, gives a lower bound for the sum of the logarithm of that covolume bound and twice the finite-place index bound. Comparing the two estimates cancels the common main height and bounds the total remainder. Applying this bound at a second scale chosen by a window lemma gives the bound on $R_{p,M}(x)$; the factor $x^{-1/2}$ comes from $1/m\le x^{-1/2}$. This draft is unrefereed; the Lean development remains the authoritative proof.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+
+% research-assistant:sections:start
+\input{sections/introduction}
+\input{sections/from_the_covolume_of_the_lifts_to_the}
+\input{sections/admissible_data_places_and_scales}
+\input{sections/how_local_valuations_give_short_forms}
+\input{sections/spanning_the_good_row_space}
+\input{sections/product_formula_and_long_forms}
+\input{sections/a_single_theta_lift_and_twisted_volumes}
+\input{sections/twisting_congruences_and_the}
+\input{sections/local_control_of_the_discrete_series}
+\input{sections/supplementary}
+\input{sections/proof_overview}
+\input{sections/worked_walkthrough}
+\input{sections/core_notation_guide}
+\input{sections/notation}
+\input{sections/reviewed_statements_and_definitions}
+\input{sections/reviewed_statements_supplement}
+\input{sections/deeper_dependencies}
+\input{sections/lean_declaration_index}
+\input{sections/references}
+% research-assistant:sections:end
+\end{document}

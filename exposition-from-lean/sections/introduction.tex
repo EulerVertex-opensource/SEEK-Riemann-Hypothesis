@@ -1,0 +1,329 @@
+\part{The argument}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+This document gives a natural-language account of the proof of the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions by Levent Alpöge, with Claude~\cite{alpoge_remark_2026}. 
+
+\textbf{Conventions.} Throughout, $\mathbb N=\{0,1,2,\ldots\}$ includes $0$, $\mathbb Z$ is the ring of integers, and $\mathbb Q,\mathbb R,\mathbb C$ are the rational, real, and complex fields. For $s\in\mathbb C$, $\Re s$ and $\Im s$ denote its real and imaginary parts, and $\log$ denotes the natural logarithm on positive real arguments. A Dirichlet character $\chi$ modulo a positive integer $q$ is a homomorphism from the unit group $(\mathbb Z/q\mathbb Z)^\times$ to $\mathbb C^\times$, viewed as a function on $\mathbb Z$ through reduction modulo $q$ and extended by $0$ to integers not coprime to $q$; it is \emph{principal} if it equals $1$ on all integers coprime to $q$. Congruence modulo $q$ is written $a\equiv b\pmod q$. We write $\zeta(s)$ for the Riemann zeta function and $L(\chi,s)$ for the Dirichlet $L$-function of $\chi$, the meromorphic continuation of $\sum_{n\ge1}\chi(n)n^{-s}$ from $\Re s>1$.
+
+The main results, whose proofs conclude in Section~1.7 of Chapter~1, are the following three statements.
+
+\input{sections/main_results}
+
+\subsection*{The proof in outline}
+
+The proof bounds the squared covolume of a family of untwisted lifts, the determinant of its Gram matrix. It compares an upper bound on that determinant with a lower bound on the sum of the logarithm of the upper bound and twice a finite-place index bound. On the logarithmic scale, both estimates involve the same main height $H$, built from jet sizes and weighted prime sums (Definition~\ref{grh:main:3:283eebb0b611}). The upper exponent per row also contains $-mR$, where $m$ is the number of lifts and $R$ is the total prime-sum remainder (Definition~\ref{grh:main:3:24806d5bac2c}). Comparing the estimates bounds $mR$ from above and leads to the one-sided prime-power estimate needed for nonvanishing.
+
+Although Theorem~\ref{grh:main:1:b395d12f1383} is the headline statement, the deduction runs in reverse. Nonvanishing of Dirichlet $L$-functions for $\Re s>1/2$ (Theorem~\ref{grh:main:1:2257fd56cc55}, excluding $s=1$ for principal characters) implies Dirichlet GRH inside the critical strip (Corollary~\ref{grh:main:1:bbe8fe05e39d}) and the Riemann hypothesis for zeros of $\zeta(s)$ away from $1$ and the negative even integers (Theorem~\ref{grh:main:1:b395d12f1383}). The critical-strip deduction uses Dirichlet zero reflection (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}), and the whole-plane deduction uses the zeta identities (Lemma~\ref{grh:main:1:fe378017973b}). Inducing a character $\chi$ modulo $q$ to modulus $M=18480q$ multiplies $L(\chi,s)$ by the factors $1-\chi(\ell)\ell^{-s}$ for primes $\ell$ that divide $M$ and are coprime to $q$ (proof of Lemma~\ref{grh:appendix:grh_new_grh}). Each factor is nonzero on $\Re s>0$ because $|\chi(\ell)\ell^{-s}|\le\ell^{-\Re s}<1$ there. Thus lifting preserves the zeros in $\Re s>1/2$, with $s=1$ excluded for principal characters. This reduces Theorem~\ref{grh:main:1:2257fd56cc55} to an eventual one-sided bound (Proposition~\ref{grh:main:1:9135b7d5f6cd}) for every positive multiple $M$ of $18480$, every prime $p\equiv M/2-1\pmod M$, and every real $\varepsilon\in(0,1/100)$, with $R_{p,M}$ the prime-sum remainder of Definition~\ref{grh:main:1:d486c5e4c511} evaluated at a real cutoff $x$:
+\begin{grhdisplay}
+R_{p,M}(x) \le x^{8\varepsilon - 1/2}
+\qquad (x\text{ sufficiently large}),
+\end{grhdisplay}
+where $R_{p,M}(x)$ centers a weighted sum over prime powers $\nu\le x$ in the class $\nu\equiv 1\pmod M$, with quadratic factor $2$ for odd powers of primes inert in the imaginary quadratic field $K=\mathbb Q(\sqrt{-p})$, $1$ for powers of the ramified prime $p$, and $0$ for all other prime powers.
+
+Why is an upper bound alone enough to exclude zeros? Suppose a Dirichlet $L$-function modulo $M$ has a zero $\rho$ with $1/2<\beta=1/2+8\varepsilon<\Re\rho<1$. An unconditional zero-density estimate, together with the divergence of the prime harmonic sum weighted by $\log p$ in the chosen progression, supplies a single prime $p\equiv M/2-1\pmod M$ such that the $L$-functions of \emph{all} characters modulo $M$, after twisting by the quadratic character modulo $p$, stay nonzero throughout $\{\Re s\ge\beta,\ |\Im s|\le|\Im\rho|\}$ (Lemma~\ref{grh:appendix:grh_exists_entire_l_quad_twist_ne_zero}). Consequently, by the residue formula (Lemma~\ref{grh:appendix:grh_is_polar_prime_error}), $\rho$ produces an uncancelled pole in the shifted Laplace transform of $v\mapsto R_{p,M}(e^v)$, using the kernel $e^{(1-s)v}$ for $v\ge0$, while every residue of that transform on the real interval $(\beta,1)$ is nonnegative. If $R_{p,M}(x)\le x^{\beta-1}$ held eventually, the tail $e^{(\beta-1)v}-R_{p,M}(e^v)$ would be nonnegative for all sufficiently large $v$. Landau's lemma (proved in Appendix~A, Step~4b of the proof of Lemma~\ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le}) and the real-axis residue sign would then force the abscissa of convergence of the tail's transform with the same kernel to be at most $\beta$, making the shifted transform of $v\mapsto R_{p,M}(e^v)$ holomorphic on $\Re s>\beta$ and contradicting the pole at $\rho$ (Lemma~\ref{grh:main:1:ae12d0c36fa5}).
+
+To bound $R_{p,M}$, we use unitary automorphic forms attached to a cyclotomic CM extension $E$ of $K=\mathbb Q(\sqrt{-p})$. In a $d$-dimensional space of such forms, we find $n$ independent forms, called rows, with $n\ge (1-4/b^2)d$ for a large auxiliary scale $b$. We compare two estimates for their squared covolume after $m\ge\sqrt{x}$ successive theta lifts.
+
+For the upper estimate, Chapter~3 chooses a common positive rational rescaling of the projected Poincaré maps (Section~3.5). The local divisibility argument uses the small nonsplit prime case and the Fourier estimate at a distinguished split level prime (Lemmas~\ref{grh:main:3:64bb305d1254} and~\ref{grh:main:3:ade8f064587a}). Write $\mathcal B$ for the error budget, set $L_0=\mathcal B\log b$, and put $h_{\mathrm{cov}}=H-mR+L_0$ for the upper-bound exponent per row. Theorem~A supplies short integral generators and bounds the finite-place index of row families drawn from the rescaled images of integral columns (Lemma~\ref{grh:main:1:4603e0c07d44}). Theorem~B uses a second-moment argument to find a few translates whose images span a subspace of large dimension (Lemma~\ref{grh:main:1:35f2bb383fbc}). Together they give $n$ independent rows whose untwisted lifts have squared covolume at most $\exp(nh_{\mathrm{cov}})$ at every field automorphism $\sigma\in\operatorname{Aut}(\mathbb C)$, applied coordinatewise to the lifted values. The same rows have index at most $\delta\le 5d\log(1+b^2)\mathcal B$ (Corollary~\ref{grh:main:1:d6fa711673d1}). Index at most $\delta$ means that for each prime $\ell$, a single bound controls the determinant loss in making the twisted lifts integral by recombining the rows. This bound works at every $\ell$-adic place and for every $m$-fold twist whose level norm is coprime to $\ell$. Every finite sum of the prime-wise bounds is at most $\delta$ (Definition~\ref{grh:main:1:1b9301672132}). The remainder $R$ sums centered prime-power sums over the infinite places of $E$ whose class modulo $M$ is $1$.
+
+For the lower estimate, compare the untwisted row volume with the volumes for a fit family of $m$-fold twists (Definition~\ref{grh:main:1:0620b1ccdc19}). The twists are indexed by primes $\ell$ and field isomorphisms $\mathbb C\simeq\overline{\mathbb Q}_\ell$, where $\overline{\mathbb Q}_\ell$ is an algebraic closure of the $\ell$-adic field $\mathbb Q_\ell$. The lift volumes of the full row space are nonzero for the trivial twist and for every twist in the fit family (Lemma~\ref{grh:main:1:b626f7d95405}). The squared twisted-to-untwisted volume ratio and its reciprocal therefore multiply to the constant family $1$. Combining the two height bounds and applying the product formula to this constant family (Lemma~\ref{grh:main:5:5703923238fe}) gives Theorem~C (Lemma~\ref{grh:main:1:2c23ab402db2}). Take any linearly independent family of $n\ge(1-4/b^2)d$ rows with index at most $\delta$, and let $V$ be any real number. If its untwisted lifts have squared covolume at most $\exp(V)$ at every $\sigma$, then $d(H-3L_0)\le V+2\delta$. Theorem~C, a statement about arbitrary row families, contains no term in $R$; $R$ enters the comparison through $V=nh_{\mathrm{cov}}$. Accounting for the $d-n$ missing rows and dividing by $d$ cancels $H$ and yields the \emph{main inequality} $mR\le(\log b)^2\mathcal B=fa(\log b)^5$ (Proposition~\ref{grh:main:1:65d07715ddf2}), with $f$ infinite places of $E$ and rounded weight scale $a$.
+
+The exponent $1/2$ comes directly from $m\ge\sqrt{x}$. Write $\varphi$ for Euler's totient function. Of the $f=\varphi(M)q_{\mathrm{top}}$ infinite places of $E$ (Lemma~\ref{grh:appendix:grh_card_infinite_place_e}), exactly $q_{\mathrm{top}}$ lie in the class $1\pmod M$. These are the \emph{top places}. The nominal weight is $a/x$ on a set of $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b$ \emph{thick places} of class $-1\pmod M$, and $a/x_1$ elsewhere, with $x_1>x$. The two-scale identity expresses $R_{p,M}(x)$ as $R/(a q_{\mathrm{thick}})$ plus the correction $R_{p,M}(x_1)-(q_{\mathrm{top}}/q_{\mathrm{thick}})R_{p,1}(x_1)$, where $R_{p,1}$ is the remainder with modulus $1$ (Lemma~\ref{grh:appendix:grh_remainder_eq}). Construct admissible data with $\log b=x^\varepsilon$ and $m\ge\sqrt{x}$ (Theorem~\ref{grh:main:2:090005bd5914}). The window lemma chooses a new admissible $x_1$ for which the correction is at most $x^{-10^6}$ (Lemma~\ref{grh:main:1:d623f6212a34}). Recomputing the weights and $R$ at the new scale and applying the main inequality then gives
+\begin{grhdisplay}
+R_{p,M}(x)
+\le \frac{fa(\log b)^5}{m\,a\,q_{\mathrm{thick}}}+x^{-10^6}
+= \frac{\varphi(M)q_{\mathrm{top}}}{q_{\mathrm{thick}}}\,\frac{(\log b)^5}{m}+x^{-10^6}
+\le \varphi(M)\,x^{6\varepsilon-1/2}+x^{-10^6},
+\end{grhdisplay}
+which is at most $x^{8\varepsilon-1/2}$ for all sufficiently large $x$ (Proposition~\ref{grh:main:1:9135b7d5f6cd}). The subsections below detail the analytic reduction, the covolume comparison, and the five steps that connect them. Chapters~1--5 give the endgame, the admissible data, and the short-form, spanning, and product-formula arguments. The chapter map identifies where the remaining inputs are proved.
+
+\subsection*{The analytic reduction}
+
+Let $\Lambda$ be the von Mangoldt function, $\varphi$ Euler's totient function, and $\chi_p(\nu)=(\nu/p)$ the value at $\nu$ of the quadratic character modulo a prime $p$ (Definition~\ref{grh:appendix:grh_chi_k_2}). For a Dirichlet character $\chi$ modulo $M\ge 1$, write $\chi^{(p)}$ for the product of the separate lifts to modulus $Mp$ of $\chi$ and $\chi_p$, and let $\widetilde L(\chi,s)$ be the entire regularization of $L(\chi,s)$ (equal to $L(\chi,s)$ when $\chi$ is nonprincipal, and the entire continuation of $(s-1)L(\chi,s)$ when $\chi$ is principal). The indicator $\mathbf 1_C$ is $1$ when the condition $C$ holds and $0$ otherwise. For real $y>0$, Definition~\ref{grh:main:1:d486c5e4c511} gives the prime-sum remainder $R_{p,M}(y)$ in terms of the averaged logarithmic-derivative difference $A_{p,M}$ as follows
+\begin{grhdisplay}
+R_{p,M}(y)=
+\sum_{1\le\nu\le y}\mathbf 1_{\nu\equiv1\bmod M}
+ \Lambda(\nu)(1-\chi_p(\nu))\left(\frac{1}{\nu}-\frac{1}{y}\right)
+-\frac{\log y}{\varphi(M)}-\Re A_{p,M}(1),
+\end{grhdisplay}
+where, for every $s\in\mathbb C$, $A_{p,M}(s)$ is given by the following formula with each quotient set to $0$ whenever its denominator vanishes
+\begin{grhdisplay}
+A_{p,M}(s)=\frac{1}{\varphi(M)}
+ \left(\sum_{\chi\bmod M}
+ \left[\frac{\widetilde L'(\chi^{(p)},s)}{\widetilde L(\chi^{(p)},s)}
+       -\frac{\widetilde L'(\chi,s)}{\widetilde L(\chi,s)}\right]-1\right).
+\end{grhdisplay}
+Averaging $\chi(\nu)$ over all characters $\chi$ modulo $M$ isolates $\nu\equiv 1\pmod M$ by finite abelian character orthogonality~\cite[{Ch.~VI, \S1, no.~1.2, Corollary to Prop.~4, p.~63}]{serre_course_arithmetic}. For $p\equiv 3\pmod 4$, quadratic reciprocity with its supplementary laws and the quadratic-field splitting criterion identify $\chi_p(\ell)=-1$ with inertness of a prime $\ell$ in $K=\mathbb Q(\sqrt{-p})$~\cite[{Ch.~5, \S2, Thm.~1, p.~53; Ch.~13, \S1, Props.~13.1.2--13.1.4, pp.~189--191}]{ireland_classical_introduction}. Thus the quadratic factor $1-\chi_p(\nu)$ gives weight $2$ to odd powers of inert primes, weight $1$ to powers of the ramified prime $p$, and weight $0$ to even powers of inert primes and to split prime powers. If $p\equiv 7\pmod 8$ and $\gcd(p,M)=1$, every $\chi^{(p)}$ is nonprincipal (Lemma~\ref{grh:appendix:grh_quad_twist_ne_one}). Under these hypotheses and for $\Re s>1$, Step~4 of the proof of Lemma~\ref{grh:appendix:grh_is_polar_prime_error} averages the logarithmic-derivative identities of Lemma~\ref{grh:appendix:grh_l_series_has_sum_mul_von_mangoldt}. It obtains the Dirichlet series $A_{p,M}(s)+s/(\varphi(M)(s-1))$ for the weighted coefficients. Steps~6--9 show that in the Laplace transform of the remainder the logarithmic centering term cancels the contribution of $s/(\varphi(M)(s-1))$, and that the constant centering term makes the remaining singularity at $s=1$ removable.
+
+To deduce Theorems~\ref{grh:main:1:2257fd56cc55} and~\ref{grh:main:1:b395d12f1383} and Corollary~\ref{grh:main:1:bbe8fe05e39d} from Proposition~\ref{grh:main:1:9135b7d5f6cd} without circularity, take a character $\chi$ modulo $q\ge 1$ and a putative zero $\rho$ with $\Re\rho>1/2$ ($\rho\ne 1$ if $\chi$ is principal). Unconditional nonvanishing gives $\Re\rho<1$ (Lemma~\ref{grh:appendix:grh_entire_l_ne_zero}). Let $\chi_M$ be the character induced by $\chi$ modulo $M=18480q$. The change-of-modulus formula multiplies $L(\chi,s)$ by finitely many Euler factors (proof of Lemma~\ref{grh:appendix:grh_new_grh}). These factors are nonzero on $\Re s>0$ by the \grhKB{assets/grh_prod_euler_factor_ne_zero}{finite Euler-factor lemma} in Appendix~\ref{app:deeper:2}. Thus $\widetilde L(\chi_M,\rho)=0$. In the rest of the argument write $\chi$ for this character modulo $M$. Set $\varepsilon=(\min(\Re\rho,1)-1/2)/51\in(0,1/100)$ and $\beta=1/2+8\varepsilon<\Re\rho$. Since $16\mid 18480\mid M$, the residue class $M/2-1\pmod M$ satisfies $(M/2-1)^2\equiv 1\pmod M$ and $8\mid M/2$, so every prime $p\equiv M/2-1\pmod M$ obeys $\gcd(p,M)=1$ and $p\equiv 7\pmod 8$.
+
+Lemma~\ref{grh:appendix:grh_exists_entire_l_quad_twist_ne_zero} combines the unconditional \grhKB{assets/grh_zero_density_quad_twist}{quadratic-twist zero-density bound} listed in Appendix~\ref{app:deeper:1} with the divergence of $\sum_{p\equiv M/2-1\bmod M}(\log p)/p$ used in Step~3 of its proof. It yields one prime $p$ in this class such that, for every character $\xi$ modulo $M$, $\widetilde L(\xi^{(p)},s)\ne 0$ on $\{\Re s\ge\beta,\ |\Im s|\le|\Im\rho|\}$.
+
+On $\Re s>2$, Abel summation and the centering terms identify the Laplace transform $\Phi(s)=\int_0^\infty R_{p,M}(e^v)e^{(1-s)v}\,dv$ with $(A_{p,M}(s)/s-\Re A_{p,M}(1))/(s-1)$ (Steps~5 and~6 of the proof of Lemma~\ref{grh:appendix:grh_is_polar_prime_error}). The quotient away from $s=0,1$ and the zeros of the regularized $L$-functions determines the meromorphic continuation of $\Phi$ to $\mathbb C$. Steps~7--9 show that $(s-1)\Phi(s)$ is analytic on $\Re s\ge 1$ and vanishes at $s=1$, so the singularity at $s=1$ is removable. For $\Re s>0$, Step~10 gives the residue $r(s)=\lim_{z\to s,\,z\ne s}(z-s)\Phi(z)$, taken on a punctured neighborhood and zero at regular points, as
+\begin{grhdisplay}
+r(s)=\frac{\sum_{\xi\bmod M}\bigl(n_\xi(s)-n'_\xi(s)\bigr)}{\varphi(M)\,s(1-s)}
+\qquad (s\ne 1,\ r(1)=0),
+\end{grhdisplay}
+where $n_\xi(s)=\operatorname{ord}_s\widetilde L(\xi,\cdot)$ and $n'_\xi(s)=\operatorname{ord}_s\widetilde L(\xi^{(p)},\cdot)$, with $\operatorname{ord}_s$ denoting the order of vanishing at $s$. By choice of $p$, $n'_\xi$ vanishes on $(\beta,1)$ and at $\rho$, so $r(\sigma)\ge 0$ for real $\sigma\in(\beta,1)$ (and $r(\sigma)=0$ for $\sigma\ge 1$), while $n_\chi(\rho)\ge 1$ makes $r(\rho)\ne 0$.
+
+Suppose the bound in Proposition~\ref{grh:main:1:9135b7d5f6cd} holds. Choose a real $v_0\ge0$ such that $R_{p,M}(e^v)\le e^{(\beta-1)v}$ for every $v\ge v_0$. The tail $G(v)=e^{(\beta-1)v}-R_{p,M}(e^v)$ is nonnegative there. In this argument we reuse the letter $H$ for the Laplace transform of $G$ on $[v_0,\infty)$. On $\Re s>2$ we have $H(s)=\int_{v_0}^\infty G(v)e^{(1-s)v}\,dv=e^{(\beta-s)v_0}/(s-\beta)+\int_0^{v_0}R_{p,M}(e^v)e^{(1-s)v}\,dv-\Phi(s)$. The last expression gives the meromorphic continuation of $H$. Were the abscissa of convergence $\sigma_c>\beta$, Landau's lemma (proved in Appendix~A, Step~4b of the proof of Lemma~\ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le}) would forbid analytic continuation across $\sigma_c$, forcing $r(\sigma_c)>0$ and hence $\Re H(z)\to-\infty$ as real $z$ decreases to $\sigma_c$, contradicting $H(z)\ge 0$ for real $z>\sigma_c$. Thus $\sigma_c\le\beta$, forcing $r(\rho)=0$ and giving a contradiction (Lemma~\ref{grh:main:1:ae12d0c36fa5}).
+
+This proves Theorem~\ref{grh:main:1:2257fd56cc55}. Functional-equation zero symmetry (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}) gives Corollary~\ref{grh:main:1:bbe8fe05e39d} because both possible Gamma factors are nonzero in the open critical strip (Lemma~\ref{grh:main:1:fe378017973b}, item~3). The zeta identities in the same lemma complete the proof of Theorem~\ref{grh:main:1:b395d12f1383}.
+
+The factor $18480=2^4\cdot3\cdot5\cdot7\cdot11$ in the base modulus $N_0=M$ also governs the CM field. Here $s\ge1$ denotes a natural-number tower stage. With $\log_3$ the base-three logarithm and $\lfloor\cdot\rfloor$ the floor function, set $A_s=3^{\lfloor\log_3 s\rfloor+5}$ and $N_1(s)=N_0 A_s 2^s$ (Definition~\ref{grh:main:2:79bf0972bc10}). Then $E=E_s=K(\zeta_{N_1(s)})$, where $\zeta_{N_1(s)}$ is a primitive $N_1(s)$-th root of unity. The parameter conditions $18480\mid N_0\mid 2(p+1)$ and $N_0\nmid p+1$ (Definition~\ref{grh:main:2:903dc5354af4}) give $p\equiv 7\pmod 8$. Every prime dividing $N_1(s)$, including $2,3,5,7,11$, splits in $K=\mathbb Q(i\sqrt{p})$ (Proposition~\ref{grh:main:2:4c019244e542}). Hence any nonsplit prime is at least $13$ (Corollary~\ref{grh:main:2:e880dc96477c}). Also, $5040\mid N_1(s)$ supplies the primitive root of order $5040$ that makes $E$ stably unramified (Definition~\ref{grh:appendix:grh_stably_unram}), one of the auxiliary Weil-data hypotheses in Chapter~7.
+
+Use a chosen $K$-embedding $E\hookrightarrow\mathbb C$ to identify the group of infinite places of $E$ with $(\mathbb Z/N_1(s)\mathbb Z)^\times$ (Definition~\ref{grh:main:2:30cbd540f994}); in this arithmetic discussion $\Phi$ denotes that group of places (distinct from the Laplace transform $\Phi$ above). For a divisor $q$ of $N_1(s)$, write $[\tau]_q$ for reduction of a place $\tau$ modulo $q$. For an integer $\nu$, let $\iota_s(\nu)$ be the place corresponding to the residue class of $\nu$ modulo $N_1(s)$ if $\gcd(\nu,N_1(s))=1$, and the identity place otherwise. The top places $\mathrm{Tops}=\{\tau\in\Phi:[\tau]_{N_0}=1\}$ (Definition~\ref{grh:main:2:52c63e52ad03}) have cardinality $q_{\mathrm{top}}=A_s2^s$, the tower degree (Lemma~\ref{grh:appendix:grh_card_place_class_eq}). An admissible datum $D$ specifies a finite set $\mathcal T\subseteq\Phi$ of thick infinite places (Definition~\ref{grh:main:2:cec3a9b89b2e}); each place $\sigma\in\mathcal T$ satisfies $[\sigma]_{N_0}=-1$ (here $\sigma$ denotes a place of $E$, distinct from the real variable $\sigma$ above). Write $q_{\mathrm{thick}}=|\mathcal T|$. The large-scale construction chooses $\mathcal T$ using Behrend's lemma (Lemma~\ref{grh:main:2:bf914704d13b}).
+
+Let $x<x_1<b$ be the real scales of $D$ (Definition~\ref{grh:main:2:cec3a9b89b2e}), and let $a$ be the least nonnegative multiple of $N_1(s)$ at least $xb$ (Definition~\ref{grh:main:2:b3a038ed6e1a}). The nominal weight $w^{\mathrm{nom}}(\sigma)$ is $a/x$ on $\mathcal T$ and $a/x_1$ elsewhere (Definition~\ref{grh:main:2:2a7502c7156b}). The proof of the remainder formula counts exactly $q_{\mathrm{thick}}$ top places $\tau$ with $\iota_s(-\nu)\tau\in\mathcal T$ when $\nu\equiv 1\pmod M$, and none otherwise. Subtract the common main term $A_{\mathrm{main}}$ (Definition~\ref{grh:main:3:24806d5bac2c}) from each weighted prime-power sum $\operatorname{prime\,sum}_D(a,\tau)$, written $S(a,\tau)$ in Definition~\ref{grh:main:2:9da2878e233d}. Summing over $\tau\in\mathrm{Tops}$ yields the exact two-scale identity (Lemma~\ref{grh:appendix:grh_remainder_eq})
+\begin{grhdisplay}
+R = a\bigl[q_{\mathrm{thick}}\bigl(R_{p,M}(x)-R_{p,M}(x_1)\bigr) + q_{\mathrm{top}}R_{p,1}(x_1)\bigr],
+\end{grhdisplay}
+combining the modulus-$M$ difference at $x$ and $x_1$ with the modulus-$1$ remainder $R_{p,1}(x_1)$ (which retains the weight $1-\chi_p$). Starting from admissible data with $\log b=x^\varepsilon$ and $\log x_1=x^{\varepsilon/6}\ge t^2$ for $t=10^6\log x$ (Theorem~\ref{grh:main:2:090005bd5914}), the scale inequalities in Definition~\ref{grh:main:2:cec3a9b89b2e} leave room to replace $\log x_1$ by any $u\in[t,t^2]$ without altering $a,f,m,\mathrm{Tops},\mathcal T$, or $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}\in[0,\log b]\subseteq[0,e^t]$.
+
+Set $E_1(v)=R_{p,M}(e^v)$ and $E_2(v)=R_{p,1}(e^v)$ for real $v$. Returning $s$ to a complex variable and writing $\Phi_1,\Phi_2$ for shifted Laplace transforms (distinct from the place group $\Phi$ above), set $\Phi_j(s)=\int_0^\infty E_j(v)e^{(1-s)v}\,dv$ on $\Re s>2$ for $j=1,2$. Both functions $E_j$ are Borel measurable, and each satisfies $|E_j(v)|\le C_j e^v$ for $v\ge0$ with a constant $C_j$. Each transform has a meromorphic continuation with at most simple poles in $\Re s>0$, and $(s-1)\Phi_j(s)$ is analytic on $\Re s\ge1$ (Lemma~\ref{grh:appendix:grh_is_polar_prime_error}). The polar window theorem (Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le}, packaged as Lemma~\ref{grh:main:1:d623f6212a34}) provides $u\in[t,t^2]$ with $R_{p,M}(e^u)-c_{\mathrm{win}}R_{p,1}(e^u)\le e^{-t}=x^{-10^6}$.
+
+\subsection*{The arithmetic comparison and five-step skeleton}
+
+Fix admissible data $D$ as in Definition~\ref{grh:main:2:cec3a9b89b2e}, with scales $x,x_1,b$ and lift count $m\ge\sqrt{x}$. Write $f$ for the number of infinite places of $E$ and $a$ for the rounded weight scale (Definitions~\ref{grh:main:2:52c63e52ad03} and~\ref{grh:main:2:b3a038ed6e1a}). The row and column Hermitian spaces have ranks $r$ (Definition~\ref{grh:main:2:cec3a9b89b2e}) and $k=r+1-m$ (Definition~\ref{grh:main:2:9bfad140ffaa}), respectively; here $r$ denotes the Hermitian rank (reusing the letter from the residue function $r(s)$ above), distinct from the dimension $d$ of the good row space below. We use the budget $\mathcal B=fa(\log b)^3$ (Definition~\ref{grh:main:2:882f9a383666}) and write $L_0=\mathcal B\log b$.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \emph{Columns}. The column space $\mathcal C_D$ consists of algebraic automorphic forms on the definite Hermitian space indexed by $X_0$ that are fixed by the stage-zero column level. Its complex dimension is $d_V$ (Definition~\ref{grh:appendix:grh_column}). The ramified column space $V^{\mathrm{ram}}$ is the image of the ramifying operator (Definition~\ref{grh:main:4:8ab1de399a34}). The subset $\mathcal C_{\mathrm{ram},\mathrm{int}}$ consists of the ramified columns integral at the identity translate for every rational prime $\ell$ and every $\ell$-adic place as defined in the index bound below (Definition~\ref{grh:main:1:aad6de3b1657}).
+\item \emph{Rows}: principal-level algebraic forms on the target Hermitian space $Y_0$ projected by the central idempotent $e_0$ into the $d$-dimensional \emph{good row space} $\mathcal R_D$ (Definition~\ref{grh:main:4:84cd3a807d2d}).
+\item \emph{Projected Poincaré maps}. Let $g_0,g_1$ be the two split level primes of $D$ (Definition~\ref{grh:main:2:cec3a9b89b2e}). The translation group $\mathsf G$ is the product of general linear groups over the residue fields at the selected places above these primes. Here $s$ denotes a translation element of $\mathsf G$. Each $s\in\mathsf G$ gives a map $P_s^{\mathrm{proj}}\colon V^{\mathrm{ram}}\to\mathcal R_D$ (Definition~\ref{grh:main:1:97f039f05615}).
+\item \emph{Theta lifts and squared covolume}. Let $\vartheta$ be an $m$-fold twist of $D$ (Definition~\ref{grh:main:6:67f7a2f1f5dd}). The map $\Theta_\vartheta$ sends a row in $\mathcal R_D$ through $m$ normalized theta lifts to a form on the final-stage Hermitian space $Y_m$ (Definition~\ref{grh:main:3:02fe0b360eb3}). Here $\sigma\in\operatorname{Aut}(\mathbb C)$ again denotes a field automorphism. For a finite row family $(y_i)$, apply $\sigma$ coordinatewise to the values of each untwisted lift $\Theta_1 y_i$, where $1$ denotes the trivial twist. For each Gram entry, sum the pointwise Weyl inner products of the transformed values over the double cosets for the standard rational unitary subgroup on the left and the untwisted final level on the right. Weight each term by the reciprocal of the order of that double coset's automorphism group, as in Definition~\ref{grh:main:3:5e7b90bfef1c}. The squared covolume is the absolute value of its determinant (Definition~\ref{grh:main:1:0c945b0fe1d2}).
+\item \emph{Index bound}. A finite row family has index at most $\delta$ if one function $e\colon\mathbb N\to\mathbb R$ serves all primes, places, and twists and satisfies $\sum_{\ell\in U}e(\ell)\le\delta$ for every finite $U\subseteq\mathbb N$. For each prime $\ell$, let an $\ell$-adic place mean a unital embedding $j\colon\mathbb C\to\mathbb C_\ell$ into the completed algebraic closure $\mathbb C_\ell$ of $\mathbb Q_\ell$ (Definition~\ref{grh:main:3:b20829a0f694}). For each such place and every $m$-fold twist of level norm coprime to $\ell$, the requirement is a recombination matrix with entries in $\{z\in\mathbb C:|j(z)|_\ell\le 1\}$, using the absolute value on $\mathbb C_\ell$ normalized by $|\ell|_\ell=\ell^{-1}$. Its determinant has $\ell$-adic norm at least $\exp(-e(\ell))$, and the twisted lifts of the recombined rows are integral at that place. The level norm is the product of residue-field sizes at the twist places (Definitions~\ref{grh:main:1:b67ddeaad8c8} and~\ref{grh:main:1:1b9301672132}).
+\end{itemize}
+\noindent Chebyshev's prime bound offers an analogy: for an integer $N\ge1$, the divisibility and size of $\binom{2N}{N}$ bound the sum of $\log\ell$ over primes $N<\ell\le2N$~\cite[{Ch.~2, \S4, Prop.~2.4.3 and proof, pp.~23--24}]{ireland_classical_introduction}. Here the covolume and index estimates constrain the total remainder $R$. The second-scale argument then transfers that bound to $R_{p,M}(x)$.
+
+The upper covolume bound combines two theorems proved in Chapters~3 and~4:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Theorem~A} (\emph{short forms}; Lemma~\ref{grh:main:1:4603e0c07d44} / Lemma~\ref{grh:main:3:4603e0c07d44}): There exists a positive rational scaling factor $q\in\mathbb Q_{>0}$ (reusing the letter $q$) such that, setting $B_s=qP_s^{\mathrm{proj}}$ and $h_{\mathrm{cov}}=H-mR+L_0$, where $H$ again denotes the main height (Definition~\ref{grh:main:3:283eebb0b611}), the columns $\phi\in\mathcal C_{\mathrm{ram},\mathrm{int}}$ with squared level-form norm $\|\Theta_1 B_s\phi\|_\sigma^2\le\exp(h_{\mathrm{cov}})$ (Definition~\ref{grh:main:3:5e7b90bfef1c}) for all $s\in\mathsf G$ and $\sigma\in\operatorname{Aut}(\mathbb C)$ span $V^{\mathrm{ram}}$, and for every finite $T\subseteq\mathsf G$ any finite row family from $\bigcup_{s\in T}B_s(\mathcal C_{\mathrm{ram},\mathrm{int}})$ has index at most $|T|d_V\mathcal B$.
+\item \textbf{Theorem~B} (\emph{enough forms}; Lemma~\ref{grh:main:1:35f2bb383fbc} / Proposition~\ref{grh:main:4:4efc58b8af75}): Both $d_V,d>0$, and there exists $T\subseteq\mathsf G$ with $|T|d_V\le 5d\log(1+b^2)$ such that $\sum_{s\in T}\operatorname{im}P_s^{\mathrm{proj}}$ has dimension at least $(1-4/b^2)d$. Chapter~8 (Theorem~\ref{grh:main:8:90feb6adae2e}) supplies the \emph{local archimedean input to Theorem~B} by constructing discrete-series Bessel systems for Chapter~4's spread estimate.
+\end{itemize}
+\noindent Because $q>0$, picking a basis of that subspace from images $B_s\phi$ ($s\in T$, $\phi$ short integral) yields $n$ linearly independent rows with $(1-4/b^2)d\le n\le d$, index at most $\delta=|T|d_V\mathcal B\le 5d\log(1+b^2)\mathcal B$, and, by Hadamard's inequality (Lemma~\ref{grh:appendix:grh_covolume_sq_le}; cf.~\cite{horn_matrix_analysis}), squared covolume at most $\exp(nh_{\mathrm{cov}})$ at every $\sigma\in\operatorname{Aut}(\mathbb C)$ (Corollary~\ref{grh:main:1:d6fa711673d1}).
+
+The lower bound uses an $m$-fold twist $\vartheta_{\ell,\iota}$ for each prime $\ell$ and field isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$. The family is \emph{fit} if its levels are coprime to the indexing primes and, at each lift stage, both determinantal denominator bounds (Definition~\ref{grh:main:1:839d50155ec9}) hold with shared prime-indexed exponents whose finite sums are at most the congruence budget $B_0=\mathcal B/(mk)$ (Definition~\ref{grh:main:6:4232f9fdbb3d}). For each stage, ramified pair, and sign, the family of reciprocal partial $L$-value norm ratios also has height at most $x^{999}$ in the sense of Definition~\ref{grh:main:5:0bb27ea201bd} (Definition~\ref{grh:main:1:0620b1ccdc19}). Write $L=\log b$.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Theorem~C} (\emph{long forms}; Lemma~\ref{grh:main:1:2c23ab402db2} / Theorem~\ref{grh:main:5:2c23ab402db2}): Every linearly independent family of $n\ge(1-4/b^2)d$ rows with index at most $\delta$ and squared covolume at most $\exp(V)$ at every $\sigma\in\operatorname{Aut}(\mathbb C)$ satisfies $d(H-3L_0)\le V+2\delta$.
+\end{itemize}
+\noindent Theorem~C contains no term in $R$; $R$ enters the comparison through $V=nh_{\mathrm{cov}}$. Writing $nh_{\mathrm{cov}}=dh_{\mathrm{cov}}+(d-n)(-h_{\mathrm{cov}})$ and combining $0\le d-n\le 4d/b^2$ with $|H|+m|R|\le b^2x^{99}$ (Lemma~\ref{grh:appendix:grh_abs_main_height_add_remainder_le}, so $-h_{\mathrm{cov}}\le b^2x^{99}$) yields
+\begin{grhdisplay}
+d(H-3L_0)\le dh_{\mathrm{cov}}+(d-n)(-h_{\mathrm{cov}})+2\delta
+\le d\bigl(H-mR+L_0+4x^{99}+10\log(1+b^2)\mathcal B\bigr).
+\end{grhdisplay}
+Dividing by $d>0$ cancels $H$, and the scale inequalities absorb the right-hand terms into the \emph{main inequality} (Proposition~\ref{grh:main:1:65d07715ddf2}):
+\begin{grhdisplay}
+mR\le 4L_0+4x^{99}+10\log(1+b^2)\mathcal B\le(\log b)^2\mathcal B=fa(\log b)^5.
+\end{grhdisplay}
+
+Chapter~3 uses the seesaw identity (Lemma~\ref{grh:main:3:f0cce45198f0}) to compute lifted Poincaré series using a weighted chain of lifts on the column side. The height per row satisfies $h_0\le H-mR+\mathcal B$ (Lemma~\ref{grh:main:3:f67d922d5196}). The chain norm adds local gain terms, and the local divisibility lemma controls the corresponding integral submodules (Lemma~\ref{grh:main:3:64bb305d1254}).
+
+Fix a prime $\ell$ and an $\ell$-adic place, and write $\lceil\cdot\rceil$ for the ceiling function. Write $g_\ell$ for the local gain and $\operatorname{err}_D(\ell)$ for the allowed local loss (Definition~\ref{grh:main:3:e5eccee3182e}). The gain vanishes outside the set $\mathcal P_{\mathrm{ns}}$ of nonsplit primes below $\lceil x_1\rceil$ (Definition~\ref{grh:main:3:c60fa6075ca3}). Set $\beta_\ell=\lceil g_\ell-\operatorname{err}_D(\ell)\rceil$. The ceiling gives $\beta_\ell<g_\ell-\operatorname{err}_D(\ell)+1$, so the local divisibility lemma supplies a single submodule of $\mathcal C_D$ with bounded determinantal index relative to the columns integral at the identity translate at the chosen place. For every ordinary twist of level norm coprime to $\ell$ and every good translation datum for it (Definitions~\ref{grh:appendix:grh_data_twist} and~\ref{grh:appendix:grh_is_good_datum}), scaling the weighted theta chain by $\ell^{-\beta_\ell}$ makes the lifts of the ramified columns in this submodule integral at the identity translate at the chosen place.
+
+We reuse the letter $N$ for the distinguished split level prime (Definition~\ref{grh:appendix:grh_data_n_2}). The common scaling $q=\prod_{\ell\in\mathcal P_{\mathrm{ns}}\cup\{N\}}\ell^{-\beta_\ell}$ gives the same integrality since its $\ell$-adic norm equals that of $\ell^{-\beta_\ell}$ at each prime $\ell$ (Lemma~\ref{grh:main:3:24fd765b470e}). In the archimedean squared-norm bound, the ceiling inequality $-\beta_\ell+g_\ell\le\operatorname{err}_D(\ell)$ and the global logarithmic loss bound (Lemma~\ref{grh:main:3:f8f8e88fa166}) give $2\log q+2\sum_{\ell\in\mathcal P_{\mathrm{ns}}\cup\{N\}}g_\ell\log\ell\le 2\mathcal B$. The remaining losses fit within $L_0$, and the local submodule estimates give the row-family index bound (Sections~3.5--3.6).
+
+For a fit family of twists and rows satisfying Theorem~C's hypotheses, Chapter~5 completes the rows to a basis and proves a height bound of $V+2\delta+db$ for the twisted-to-untwisted ratio family $Z_{\vartheta_{\ell,\iota}}/Z_1$ (Lemma~\ref{grh:main:5:7acf3e79fc93}). Here $V$ bounds the logarithm of the squared covolume of the untwisted lifts uniformly over the automorphisms. The quantity $Z_\vartheta$ is the Gram determinant of the lifts of a Petersson-orthonormal basis of the full row space, with the target pairing taken at the identity automorphism (Definition~\ref{grh:appendix:grh_data_u1d537}). Its factorization into single-stage volumes and a scalar is given in Lemma~\ref{grh:main:1:b626f7d95405}.
+
+For the same fit family, Chapter~6 gives each reciprocal single-stage ratio family height bound $dk(LB_0-\operatorname{dir\,cost})$ (Lemma~\ref{grh:main:6:57619639d252}). The quantity $\operatorname{dir\,cost}$ is the cost of one direction (Definition~\ref{grh:main:2:882f9a383666}). Adding the single-stage bounds via the height bound for a finite product (Lemma~\ref{grh:main:5:543b63edd237}) gives height bound $d(L_0-H)$ for the product over the stages, where $H=mk\,\operatorname{dir\,cost}$. Squaring and accounting for the scalar in the factorization gives height bound $2d(2L_0-H)$ for $Z_1^2/Z_{\vartheta_{\ell,\iota}}^2$ (Lemma~\ref{grh:main:5:3f43bc69c21a}).
+
+The squared forward ratio times this reciprocal is the constant family $1$, which inherits the height bound $2(V+2\delta+db)+2d(2L_0-H)$ from the height rules for squares, products, and monotonicity (Lemmas~\ref{grh:main:5:e40e380307e2}, \ref{grh:main:5:2294ae5264c1}, and~\ref{grh:main:5:1d367c9e9c6c}); by the product formula (Lemma~\ref{grh:main:5:5703923238fe}), this bound is nonnegative. Since $b\le L_0$ on admissible data (Lemma~\ref{grh:main:5:1f46df4610eb}), rearranging gives Theorem~C. Chapter~7 constructs the fit family used in these bounds (Theorem~\ref{grh:main:7:5e8002213af7}).
+
+Chapter~1 carries out the top-level deduction in five steps:
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item[\textbf{(S1)}] \emph{Upper covolume family} (Theorems~A and~B $\to$ Corollary~\ref{grh:main:1:d6fa711673d1}): For every admissible datum $D$, Lemma~\ref{grh:main:1:4603e0c07d44} (Ch.~3) and Lemma~\ref{grh:main:1:35f2bb383fbc} (Ch.~4) yield a family $y=(y_1,\ldots,y_n)$ of $n$ independent rows with $(1-4/b^2)d\le n\le d$, finite-place index at most $\delta\le 5d\log(1+b^2)\mathcal B$ (written $\operatorname{index\,le}(y,\delta)$, Definition~\ref{grh:main:1:1b9301672132}), and squared covolume $\operatorname{covol}_\sigma(\Theta_1\circ y)\le\exp(nh_{\mathrm{cov}})$ after untwisted lifting (Definition~\ref{grh:main:1:0c945b0fe1d2}) for all $\sigma\in\operatorname{Aut}(\mathbb C)$.
+\item[\textbf{(S2)}] \emph{Covolume comparison} (\textbf{(S1)} + Theorem~C $\to$ Proposition~\ref{grh:main:1:65d07715ddf2}): Applying Lemma~\ref{grh:main:1:2c23ab402db2} (Ch.~5, via Lemma~\ref{grh:main:1:5e8002213af7}/Ch.~7, Lemma~\ref{grh:main:1:b626f7d95405}/App.~A, and Lemma~\ref{grh:main:1:737e5440c4fb}/Chs.~5--6) at $V=nh_{\mathrm{cov}}$ cancels $H$ and yields $mR\le 4L_0+4x^{99}+10\log(1+b^2)\mathcal B\le(\log b)^2\mathcal B=fa(\log b)^5$.
+\item[\textbf{(S3)}] \emph{Admissible data at large scale} (Theorem~\ref{grh:main:2:090005bd5914}): For each positive integer $M$ divisible by $18480$, each prime $p\equiv M/2-1\pmod M$, and each real $\varepsilon$ with $0<\varepsilon<1/100$, every sufficiently large real $x$ admits a datum $D$ for $P=(M,p)$ with $\log b=x^\varepsilon$, initial $\log x_1=x^{\varepsilon/6}\ge(10^6\log x)^2$, $m\ge\sqrt{x}$, and $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b$.
+\item[\textbf{(S4)}] \emph{Second-scale window} (\textbf{(S2)} + \textbf{(S3)} + Lemma~\ref{grh:main:1:d623f6212a34} $\to$ Proposition~\ref{grh:main:1:9135b7d5f6cd}): With $t=10^6\log x$ and $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}\in[0,e^t]$, Lemma~\ref{grh:main:1:d623f6212a34} chooses $u\in[t,t^2]$ with $R_{p,M}(e^u)-c_{\mathrm{win}}R_{p,1}(e^u)\le x^{-10^6}$; resetting $x_1=e^u$ preserves all admissibility constraints and keeps $a,f,m,q_{\mathrm{top}},q_{\mathrm{thick}}$ fixed, so recomputing the weights and $R$ at the new $x_1$ and applying Lemma~\ref{grh:appendix:grh_remainder_eq} and \textbf{(S2)} to that datum give $R_{p,M}(x)\le\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}\le x^{8\varepsilon-1/2}$ eventually.
+\item[\textbf{(S5)}] \emph{Analytic closure} (Proposition~\ref{grh:main:1:9135b7d5f6cd} + Lemma~\ref{grh:main:1:ae12d0c36fa5} $\to$ Theorems~\ref{grh:main:1:2257fd56cc55},~\ref{grh:main:1:b395d12f1383} and Corollary~\ref{grh:main:1:bbe8fe05e39d}): Lifting $\chi\bmod q$ to $M=18480q$ and choosing $\varepsilon=(\min(\Re\rho,1)-1/2)/51$ excludes any zero $\rho$ with $\Re\rho>1/2$ ($\rho\ne 1$ if $\chi$ is principal) by Lemma~\ref{grh:main:1:ae12d0c36fa5}; zero reflection (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}) and zeta identities (Lemma~\ref{grh:main:1:fe378017973b}) then complete Corollary~\ref{grh:main:1:bbe8fe05e39d} and Theorem~\ref{grh:main:1:b395d12f1383}.
+\end{enumerate}
+
+\subsection*{Map of the chapters and where the depth lies}
+
+Figure~\ref{fig:grh-proof-architecture} displays the main line of the argument across the eight chapters of Part~I, and Table~\ref{tab:grh-main-closure} records how the main theorems follow from the five structural inputs proved in Chapters~2--8, the analytic and factorization lemmas in Appendix~A, and the classical zeta identities stated in Lemma~\ref{grh:main:1:fe378017973b}. Section~\ref{sec:completion-main-theorems} at the end of Chapter~8 gathers the closure of all five inputs.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  node distance=6mm,
+  chbox/.style={
+    draw=blue!45!black!70, fill=blue!3!white, rounded corners=2pt,
+    line width=0.6pt, align=center, inner xsep=4pt, inner ysep=5pt
+  },
+  boundbox/.style={
+    draw=teal!55!black!80, fill=teal!5!white, rounded corners=2pt,
+    line width=0.65pt, align=center, inner xsep=4pt, inner ysep=5pt
+  },
+  endbox/.style={
+    draw=blue!55!black!85, fill=blue!7!white, rounded corners=2.5pt,
+    line width=0.75pt, align=center, inner xsep=5pt, inner ysep=5pt
+  },
+  mainbox/.style={
+    draw=blue!65!black, fill=blue!11!white, rounded corners=3pt,
+    line width=0.95pt, align=center, inner xsep=6pt, inner ysep=6pt
+  },
+  dep/.style={->, line width=0.7pt, draw=black!70}
+]
+
+% Row 1: Deep local and twisting engines
+\node[chbox, text width=3.5cm, anchor=north] (ch8) at (5.3, 7.6) {%
+  \textbf{Chapter~8}\\
+  Discrete series \& Bessel systems\\
+  {\scriptsize (Thm.~\ref{grh:main:8:90feb6adae2e})}};
+
+\node[chbox, text width=3.3cm, anchor=north] (ch6) at (9.4, 7.6) {%
+  \textbf{Chapter~6}\\
+  Single theta lift \& exchange\\
+  {\scriptsize (Lem.~\ref{grh:main:6:57619639d252})}};
+
+\node[chbox, text width=3.1cm, anchor=north] (ch7) at (13.1, 7.6) {%
+  \textbf{Chapter~7}\\
+  Fit family of twists\\
+  {\scriptsize (Thm.~\ref{grh:main:7:5e8002213af7})}};
+
+% Row 2: Core construction chapters
+\node[chbox, text width=3.3cm, anchor=north] (ch3) at (1.7, 5.4) {%
+  \textbf{Chapter~3}\\
+  Local valuations \& short forms\\
+  {\scriptsize (Thm.~A: Lem.~\ref{grh:main:3:4603e0c07d44})}};
+
+\node[chbox, text width=3.5cm, anchor=north] (ch4) at (5.6, 5.4) {%
+  \textbf{Chapter~4}\\
+  Spanning good row space\\
+  {\scriptsize (Thm.~B: Prop.~\ref{grh:main:4:4efc58b8af75})}};
+
+\node[chbox, text width=6.4cm, anchor=north] (ch5) at (11.25, 5.4) {%
+  \textbf{Chapter~5}\\
+  Product formula \& volume-ratio heights\\
+  {\scriptsize (Thm.~C: Thm.~\ref{grh:main:5:2c23ab402db2}, Lems.~\ref{grh:main:5:7acf3e79fc93},~\ref{grh:main:5:3f43bc69c21a})}};
+
+% Row 3: Admissible data + Upper/Lower covolume bounds
+\node[chbox, text width=3.3cm, anchor=north] (ch2) at (1.7, 3.05) {%
+  \textbf{Chapter~2}\\
+  Admissible data at large scale\\
+  {\scriptsize (Thm.~\ref{grh:main:2:090005bd5914})}};
+
+\node[boundbox, text width=4.3cm, anchor=north] (ub) at (6.0, 3.05) {%
+  \textbf{Upper Bound on Covolume}\\
+  Short independent rows\\
+  {\scriptsize (Cor.~\ref{grh:main:1:d6fa711673d1})}};
+
+\node[boundbox, text width=5.0cm, anchor=north] (lb) at (11.6, 3.05) {%
+  \textbf{Lower Bound with Index Term}\\
+  $d(H-3L_0)\le V+2\delta$\\
+  {\scriptsize (Thm.~C: Lem.~\ref{grh:main:1:2c23ab402db2} = Thm.~\ref{grh:main:5:2c23ab402db2})}};
+
+% Row 4: Chapter 1 Endgame
+\node[endbox, text width=13.0cm] (ch1) at (7.3, 0.0) {%
+  \textbf{Chapter~1: Covolume Comparison, Second-Scale Window \& Analytic Criterion}\\
+  \scriptsize Main inequality (Prop.~\ref{grh:main:1:65d07715ddf2}) $\xrightarrow{\text{window (Lem.~\ref{grh:main:1:d623f6212a34})}}$ Eventual bound \mbox{$R_{p,M}(x)\le x^{8\varepsilon-1/2}$} (Prop.~\ref{grh:main:1:9135b7d5f6cd})\\
+  + Criterion (Lem.~\ref{grh:main:1:ae12d0c36fa5} / App.~A)};
+
+% Row 5: Main Theorems
+\node[mainbox, text width=13.0cm] (main) at (7.3, -2.0) {%
+  \textbf{Main Theorems (GRH \& RH)}\\
+  \scriptsize Dirichlet nonvanishing to the right of the critical line, with the principal pole excluded (Thm.~\ref{grh:main:1:2257fd56cc55})\\
+  $\Longrightarrow$ Dirichlet GRH (Cor.~\ref{grh:main:1:bbe8fe05e39d}) \& Riemann Hypothesis (Thm.~\ref{grh:main:1:b395d12f1383})};
+
+% Dependency arrows (strictly top-down, zero crossings)
+\draw[dep] (ch8.south) -- (ch4.north);
+\draw[dep] (ch6.south) -- (ch6.south |- ch5.north);
+\draw[dep] (ch7.south) -- (ch7.south |- ch5.north);
+\draw[dep] (ch3.south) -- ++(0,-0.3) -| ([xshift=-1.6cm]ub.north);
+\draw[dep] (ch4.south) -- (ch4.south |- ub.north);
+\draw[dep] (ch5.south) -- (ch5.south |- lb.north);
+\draw[dep] (ch2.south) -- (ch2.south |- ch1.north);
+\draw[dep] (ub.south)  -- (ub.south |- ch1.north);
+\draw[dep] (lb.south)  -- (lb.south |- ch1.north);
+\draw[dep] (ch1.south) -- (main.north);
+\end{tikzpicture}
+\caption{Main line of the argument in Part~I; auxiliary uses of results across chapters are not drawn. The definitions of arithmetic parameters and admissible data in Chapter~2 (Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}) are shared throughout Chapters~1 and~3--8, while the existence theorem at large scale (Theorem~\ref{grh:main:2:090005bd5914}) feeds directly into the second-scale step of Chapter~1. In the Chapter~1 box, $R_{p,M}(x)$ is the weighted nonsplit prime-sum remainder (Definition~\ref{grh:main:1:d486c5e4c511}; see also the Core notation guide in Part~II). The displayed bound holds for positive multiples $M$ of $18480$, primes $p\equiv M/2-1\pmod M$, and real exponents $\varepsilon\in(0,1/100)$, for all sufficiently large real $x$ (Proposition~\ref{grh:main:1:9135b7d5f6cd}).}
+\label{fig:grh-proof-architecture}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+\toprule
+\textbf{Input invoked in Chapter~1} & \textbf{Chapter~1 reference} & \textbf{Where proved (and upstream support)} \\
+\midrule
+1. Admissible data at large scale &
+  Used in Prop.~\ref{grh:main:1:9135b7d5f6cd} &
+  \textbf{Chapter~2}: Theorem~\ref{grh:main:2:090005bd5914} (using Lemmas~\ref{grh:main:2:bf914704d13b} and~\ref{grh:main:2:97a4865db7f0}, and prime window Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}). \\
+\addlinespace[4pt]
+2. Short integral generators and index bound &
+  Lemma~\ref{grh:main:1:4603e0c07d44} (feeds Cor.~\ref{grh:main:1:d6fa711673d1}) &
+  \textbf{Chapter~3}: Lemma~\ref{grh:main:3:4603e0c07d44} (via seesaw Lemma~\ref{grh:main:3:f0cce45198f0} and local divisibility Lemma~\ref{grh:main:3:64bb305d1254}). \\
+\addlinespace[4pt]
+3. Spanning by few projected Poincaré translates &
+  Lemma~\ref{grh:main:1:35f2bb383fbc} (feeds Cor.~\ref{grh:main:1:d6fa711673d1}) &
+  \textbf{Chapter~4}: Proposition~\ref{grh:main:4:4efc58b8af75} (via spread Lemma~\ref{grh:main:4:d4f45b77171d}), relying on \textbf{Chapter~8}: Theorem~\ref{grh:main:8:90feb6adae2e} (built on Gaussian shape Theorem~\ref{grh:main:8:b150d0766d24} and two-factor Laplace Theorem~\ref{grh:main:8:638525b3c5b0}). \\
+\addlinespace[4pt]
+4. Volume-ratio height bounds and covolume lower bound &
+  Lemma~\ref{grh:main:1:2c23ab402db2} (feeds Prop.~\ref{grh:main:1:65d07715ddf2}), using Lemma~\ref{grh:main:1:737e5440c4fb} &
+  \textbf{Chapter~5}: Theorem~\ref{grh:main:5:2c23ab402db2} and Lemmas~\ref{grh:main:5:7acf3e79fc93},~\ref{grh:main:5:3f43bc69c21a}, relying on \textbf{Chapter~6}: Lemma~\ref{grh:main:6:57619639d252} (via comparison forms built with exchange Theorem~\ref{grh:main:6:6bca5f6736c2} and matching Theorem~\ref{grh:main:6:fc865a1a08a3}) and row-volume factorization Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume} (Lemma~\ref{grh:main:1:b626f7d95405}). \\
+\addlinespace[4pt]
+5. Existence of a fit family of $m$-fold twists &
+  Lemma~\ref{grh:main:1:5e8002213af7} (feeds Lem.~\ref{grh:main:1:2c23ab402db2}) &
+  \textbf{Chapter~7}: Theorem~\ref{grh:main:7:5e8002213af7} (via the one-twist Lemma~\ref{grh:main:7:43094ef55f24}, proved in Appendix~A, single-prime denominator bound Theorem~\ref{grh:main:7:46c1ad3c8cd3} and budget Lemma~\ref{grh:main:7:e3034287756b}). \\
+\midrule
+Analytic nonvanishing, window, and reflection bridge &
+  Lemmas~\ref{grh:main:1:d623f6212a34},~\ref{grh:main:1:ae12d0c36fa5}; Prop.~\ref{grh:main:1:9135b7d5f6cd}; Thm.~\ref{grh:main:1:2257fd56cc55}, Cor.~\ref{grh:main:1:bbe8fe05e39d}, Thm.~\ref{grh:main:1:b395d12f1383} &
+  \textbf{Appendix~A}: Lemma~\ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le} (nonvanishing criterion), Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le} \& Lemma~\ref{grh:appendix:grh_is_polar_prime_error} (second-scale window), Lemma~\ref{grh:appendix:grh_remainder_eq} (remainder identity), and Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero} (zero reflection); \textbf{Chapter~1}: Lemma~\ref{grh:main:1:fe378017973b} (zeta identities). \\
+\bottomrule
+\end{tabular}
+\caption{Main Theorem Closure Table. Chapter~1 reduces the main theorems---nonvanishing for $\operatorname{Re}(s)>1/2$, with the principal pole excluded (Theorem~\ref{grh:main:1:2257fd56cc55}), Dirichlet GRH in the open critical strip for all characters of positive modulus, including primitive ones (Corollary~\ref{grh:main:1:bbe8fe05e39d}), and the Riemann hypothesis (Theorem~\ref{grh:main:1:b395d12f1383})---to the five inputs in rows~1--5, the Appendix~A analytic bridge, and the zeta identities listed in the last row. Section~\ref{sec:completion-main-theorems} at the end of Chapter~8 collects how the proof is completed. In row~5, $m$ is the lift count of an admissible datum (Chapter~2, Definition~\ref{grh:main:2:cec3a9b89b2e}), and $m$-fold twists are defined in Chapter~1 (Definition~\ref{grh:main:1:b67ddeaad8c8}; see also the Core notation guide in Part~II).}
+\label{tab:grh-main-closure}
+\end{table}
+
+For an admissible datum (Definition~\ref{grh:main:2:cec3a9b89b2e}), the scales satisfy $x<x_1<b$ and the logarithmic bounds $10^{12}c\le\log\log b$, $100\log\log b\le\log x$, $10^6\log x\le\log x_1$, $10^6\log x_1\le\log b$, and $6\log\log x_1\le\log\log b$, where $c$ depends only on the arithmetic parameters (Definition~\ref{grh:main:2:b08674f32529}). The same data satisfy $\sqrt{x}\le m\le 2\sqrt{x}$ for the lift count, $x^5\le r\le 3x^5$ for the row rank, and $g_0,g_1\in[b^{10},b^{11}]$ for the level primes. The chapters proceed as follows:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Chapter~1 (routine top-level assembly):} Assembles \textbf{(S1)}--\textbf{(S5)} from the five structural inputs and Appendix~A.
+\item \textbf{Chapter~2 (explicit data construction):} Realizes every large scale $x$ (Theorem~\ref{grh:main:2:090005bd5914}) using prime windows in progressions (Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}), a class-group pigeonhole step (Lemma~\ref{grh:main:2:97a4865db7f0}) that makes the cross-product of chosen prime ideals principal, yielding an algebraic integer $\pi_G\in\mathcal O_K$ (the ring of integers of $K$, with the overbar denoting complex conjugation) satisfying $\pi_G\overline{\pi_G}=g_0g_1$ (Lemma~\ref{grh:appendix:grh_abs_norm_span_eq_mul_star}, with the two prime-ideal norms computed in the proof of Theorem~\ref{grh:main:2:090005bd5914}), and a Behrend-type construction of thick places $\mathcal T$ with a three-term avoidance condition on their classes modulo $2^{s+1}$ (Lemma~\ref{grh:main:2:bf914704d13b}), where $s$ is the tower stage.
+\item \textbf{Chapters~3, 4, and~8 (deep upper-bound core):} Chapter~3 turns local $\ell$-adic theta-chain valuations into short generators (Lemma~\ref{grh:main:3:4603e0c07d44}); Chapter~4 obtains spread (Lemma~\ref{grh:main:4:d4f45b77171d}) from a second-moment argument using the one-sided iterated Poisson bound (Lemma~\ref{grh:main:4:6af28c260938}) and then applies a finite selection lemma (Lemma~\ref{grh:main:4:6a66d83f68a2}) to span almost all of $\mathcal R_D$ (Proposition~\ref{grh:main:4:4efc58b8af75}); and Chapter~8 builds the discrete-series Bessel systems via Gaussian minor decay (Theorem~\ref{grh:main:8:b150d0766d24}) and a two-factor Laplace lower bound (Theorem~\ref{grh:main:8:638525b3c5b0}), closing Part~I in Section~\ref{sec:completion-main-theorems}.
+\item \textbf{Chapters~5--7 (deep lower-bound core):} Chapter~5 uses the product formula to show that a height bound for the constant family $1$ is nonnegative (Lemma~\ref{grh:main:5:5703923238fe}). It also completes the row family to a basis to bound the height of the twisted-to-untwisted volume ratio (Lemma~\ref{grh:main:5:7acf3e79fc93}). Chapter~6 bounds the heights of reciprocal single-stage volume ratios via complementary-rank exchange and kernel matching (Lemma~\ref{grh:main:6:57619639d252}). Chapter~7 constructs fit families via simultaneous twisting, Ribet-element/Selmer denominator control, and prime-budget sums (Theorem~\ref{grh:main:7:5e8002213af7}).
+\item \textbf{Appendices~A and~B (analytic bridge and upstream dependencies):} Appendix~A collects $747$ supporting statements and definitions in twelve subject groups, including fourteen entries with additional proofs for Part~I (\ref{grh:appendix:grh_exists_is_marked}--\ref{grh:appendix:grh_exists_is_bessel_function}); Appendix~B catalogs $1,095$ deeper upstream dependencies, notably the unconditional quadratic-twist zero-density estimate in Subsection~\ref{app:deeper:1}.
+\end{itemize}
+
+% grh-reader-routing:begin
+The document has three layers. Part~I (Chapters~1--8) contains the main proof. Part~II opens with the Reader's companion---the \hyperref[sec:proof-overview]{Overview of the proof}, the \hyperref[sec:worked-walkthrough]{Worked walkthrough}, and the Core notation guide (including its chapter-by-chapter notation directory)---followed by the exhaustive Notation table, Appendix~A ($747$ statements and definitions, ending with fourteen entries containing additional proofs for Part~I), Appendix~B ($1,095$ deeper dependencies), the declaration index, and the bibliography. Each chapter of Part~I opens with a guide box framing the question it answers, what it proves, and its place in the global proof. Table~\ref{tab:grh-reader-routing} gives entry points into these layers by background; the \hyperref[sec:proof-overview]{Overview of the proof} adds four component-based reading routes.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Reader background} & \textbf{Recommended entry points} & \textbf{May defer or skip} \\
+\midrule
+Analytic number theory &
+  \hyperref[sec:proof-overview]{Overview of the proof} (Part~II), Chapter~1 (Sections~1.1 and~1.5--1.7), Chapter~2 (Theorem~\ref{grh:main:2:090005bd5914}), and the Appendix~A analytic bridge (Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le}, Lemmas~\ref{grh:appendix:grh_is_polar_prime_error}, \ref{grh:appendix:grh_remainder_eq}, \ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le}, and~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}). &
+  Chapters~3--8 on a first pass (treat via Table~\ref{tab:grh-main-closure}). \\
+\addlinespace[4pt]
+Automorphic forms \& theta lifts &
+  Overview and Core notation guide (Part~II), Chapter~3 (Sections~3.2--3.6), Chapter~5 (Sections~5.2--5.6), and Chapter~6 (Sections~6.2--6.7). &
+  Restated definitions in Sections~3.1, 5.1, and~6.1 once the notation is familiar. \\
+\addlinespace[4pt]
+Representation theory \& harmonic analysis &
+  Overview (Part~II), Chapter~4 (Sections~4.1--4.6), Chapter~8 (Theorems~\ref{grh:main:8:b150d0766d24} and~\ref{grh:main:8:90feb6adae2e}), and Chapter~7 (Sections~7.3--7.7) for Galois-cohomology and Selmer denominator bounds. &
+  Restated definitions in Sections~7.1--7.2; analytic endgame in Chapter~1. \\
+\addlinespace[4pt]
+Single-chapter verification / refereeing &
+  Target chapter's opening guide box and end-of-chapter dependency diagram, then follow the cross-reference links into Part~II (Core notation guide, Appendix~A, and the declaration-link footers). &
+  Unrelated chapters; deeper dependencies are indexed in Appendix~B and the Proof Atlas. \\
+\bottomrule
+\end{tabular}
+\caption{Reader-routing guide across the layers of the document (the Reader's companion opens Part~II). The component-level dependency closure of the main theorems is summarized in Figure~\ref{fig:grh-proof-architecture} and Table~\ref{tab:grh-main-closure}.}
+\label{tab:grh-reader-routing}
+\end{table}
+% grh-reader-routing:end
+
+\subsection*{About this account and acknowledgements}
+
+The proof presented here is due to Levent Alpöge, with Claude~\cite{alpoge_remark_2026}. The version we follow is the compact Lean~4 development \href{https://github.com/lsernau/grh-lean}{grh-lean}~\cite{grhlean}, produced at Anthropic with Claude and built on \href{https://lean-lang.org/}{Lean} and \href{https://github.com/leanprover-community/mathlib4}{Mathlib}. That development states and proves, in Lean with Mathlib, the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions. We do not give a new proof. We render the formal proof as mathematics that a reader can follow without reading Lean, and we keep a link from every statement to the Lean declaration it translates (indexed in the Lean declaration index at the end of Part~II).
+
+This is a working draft and has not been refereed; no mathematician has yet read it in full. The Lean development is the authoritative proof: this text is a guide to it, and any disagreement between the two is an error in this text. The text was produced from the Lean source and checked by AI sessions using SEEK-MATH (\url{https://github.com/EulerVertex-opensource/SEEK}); the README of the companion repository describes how it was produced and checked. The natural-language statements and proofs of the deeper dependencies beyond Appendix~A are omitted from this PDF to keep its length manageable; they are in the knowledge base of the companion repository, which the offline interactive Proof Atlas lets one browse. We welcome corrections and comments, and we are responsible for any errors in the translation.
+
+We also pay tribute to everyone who has worked on the Riemann hypothesis since Riemann stated it in 1859, and to everyone who has given their effort to this question. This work rests on what generations of them built.

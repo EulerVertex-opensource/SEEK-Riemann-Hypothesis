@@ -1,0 +1,2260 @@
+\section{Deeper dependencies}
+
+Lean has checked the following 1,095 declarations. Their natural-language statements and proofs are omitted from this PDF to keep its length manageable; the nodes of the dependency closure are in the knowledge base of the companion repository and can be browsed in the offline interactive Proof Atlas. For navigation, the declarations are grouped below into the eleven subject areas matching Appendix~A (Subsections~B.1--B.11), ordered by their source modules in \texttt{grh-compact} while preserving their original relative order within each group.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{.30\linewidth}r>{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+\toprule
+\textbf{Subsection} & \textbf{Subject} & \textbf{Declarations} & \textbf{Source modules} \\
+\midrule
+\ref{app:deeper:1} & Analytic number theory & 4 & \texttt{Lib/Analytic} \\
+\ref{app:deeper:2} & Algebraic and linear-algebraic foundations & 163 & \texttt{Lib/Cohomology}, \texttt{Lib/General} \\
+\ref{app:deeper:3} & Adeles and local groups & 218 & \texttt{Lib/Adelic}, \texttt{Lib/GLn}, \texttt{Lib/LocalGL} \\
+\ref{app:deeper:4} & Class field theory and Galois representations & 99 & \texttt{Lib/CM}, \texttt{Lib/ClassField}, \texttt{Lib/Cyclotomic}, \ldots \\
+\ref{app:deeper:5} & Weil representations and theta lifts & 226 & \texttt{Lib/SiegelWeil}, \texttt{Lib/Weil}, \texttt{New/Seesaw} \\
+\ref{app:deeper:6} & Admissible data, columns, and short forms & 73 & \texttt{New/Columns}, \texttt{New/Curve}, \texttt{New/Data} \\
+\ref{app:deeper:7} & Rows, traces, and spanning & 62 & \texttt{New/Forms}, \texttt{New/Rows}, \texttt{New/Trace} \\
+\ref{app:deeper:8} & Heights, exchange, and long forms & 66 & \texttt{New/Exchange}, \texttt{New/Heights} \\
+\ref{app:deeper:9} & Selmer conditions and congruences & 48 & \texttt{New/Selmer} \\
+\ref{app:deeper:10} & Discrete series and filling & 134 & \texttt{Lib/DiscreteSeries}, \texttt{New/DiscreteSeries}, \texttt{New/Filling}, \ldots \\
+\ref{app:deeper:11} & Endgame and the Generalized Riemann Hypothesis & 2 & \texttt{New/Endgame} \\
+\midrule
+ & \textbf{Total} & \textbf{1,095} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Analytic number theory}\label{app:deeper:1}
+
+\noindent\textit{4 declarations from \texttt{Lib/Analytic}.}\par\smallskip
+
+\noindent \grhKB{assets/grh_analytic_at_entire_l}{\texttt{analytic\allowbreak{}At\_\allowbreak{}entire\allowbreak{}L}}\par
+
+\noindent \grhKB{assets/grh_summable_taylor_of_removable}{\texttt{summable\_\allowbreak{}taylor\_\allowbreak{}of\_\allowbreak{}removable}}\par
+
+\noindent \grhKB{assets/grh_eventually_mul_norm_deriv_entire_l_lt}{\texttt{eventually\_\allowbreak{}mul\_\allowbreak{}norm\_\allowbreak{}deriv\_\allowbreak{}entire\allowbreak{}L\_\allowbreak{}lt}}\par
+
+\noindent \grhKB{assets/grh_zero_density_quad_twist}{\texttt{zero\_\allowbreak{}density\_\allowbreak{}quad\allowbreak{}Twist}}\par
+
+\subsection{Algebraic and linear-algebraic foundations}\label{app:deeper:2}
+
+\noindent\textit{163 declarations from \texttt{Lib/Cohomology}, \texttt{Lib/General}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_etale_h}{\texttt{H}}\par
+
+\noindent \grhKB{definitions/grh_dvr}{\texttt{DVR}}\par
+
+\noindent \grhKB{definitions/grh_quot_span}{\texttt{Quot\allowbreak{}Span}}\par
+
+\noindent \grhKB{definitions/grh_obeying}{\texttt{obeying}}\par
+
+\noindent \grhKB{definitions/grh_diagram_weight}{\texttt{diagram\allowbreak{}Weight}}\par
+
+\noindent \grhKB{definitions/grh_matrix_poly}{\texttt{Matrix\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_fock_pairing}{\texttt{fock\allowbreak{}Pairing}}\par
+
+\noindent \grhKB{definitions/grh_minor_2}{\texttt{minor}}\par
+
+\noindent \grhKB{definitions/grh_nabla_2}{\texttt{nabla}}\par
+
+\noindent \grhKB{definitions/grh_tableau_poly}{\texttt{tableau\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_rank_at}{\texttt{rank\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_weyl_index}{\texttt{Weyl\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_nabla_basis}{\texttt{nabla\allowbreak{}Basis}}\par
+
+\noindent \grhKB{definitions/grh_highest_poly}{\texttt{highest\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_hook_number}{\texttt{hook\allowbreak{}Number}}\par
+
+\noindent \grhKB{definitions/grh_perm_array}{\texttt{perm\allowbreak{}Array}}\par
+
+\noindent \grhKB{definitions/grh_nabla_combination}{\texttt{Poly\allowbreak{}Rep.\allowbreak{}nabla\allowbreak{}Combination}}\par
+
+\noindent \grhKB{definitions/grh_weyl_kernel}{\texttt{weyl\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{definitions/grh_weyl_gram}{\texttt{weyl\allowbreak{}Gram}}\par
+
+\noindent \grhKB{definitions/grh_weyl_eval}{\texttt{weyl\allowbreak{}Eval}}\par
+
+\noindent \grhKB{definitions/grh_subgroup_is_open}{\texttt{Subgroup.\allowbreak{}Is\allowbreak{}Open}}\par
+
+\noindent \grhKB{definitions/grh_fin_mean}{\texttt{fin\allowbreak{}Mean}}\par
+
+\noindent \grhKB{definitions/grh_class_inner}{\texttt{class\allowbreak{}Inner}}\par
+
+\noindent \grhKB{definitions/grh_group_alg_elem}{\texttt{group\allowbreak{}Alg\allowbreak{}Elem}}\par
+
+\noindent \grhKB{definitions/grh_is_class_function}{\texttt{Is\allowbreak{}Class\allowbreak{}Function}}\par
+
+\noindent \grhKB{definitions/grh_sign_matrix}{\texttt{sign\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_congruence_gl}{\texttt{congruence\allowbreak{}GL}}\par
+
+\noindent \grhKB{definitions/grh_u_of}{\texttt{U.\allowbreak{}of}}\par
+
+\noindent \grhKB{definitions/grh_u_map}{\texttt{U.\allowbreak{}map}}\par
+
+\noindent \grhKB{definitions/grh_u_conj}{\texttt{U.\allowbreak{}conj}}\par
+
+\noindent \grhKB{definitions/grh_heisenberg_rep}{\texttt{Heisenberg.\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_is_int_matrix}{\texttt{Is\allowbreak{}Int\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_submodule_index}{\texttt{submodule\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_is_star_stable}{\texttt{Is\allowbreak{}Star\allowbreak{}Stable}}\par
+
+\noindent \grhKB{definitions/grh_is_adelic}{\texttt{Is\allowbreak{}Adelic}}\par
+
+\noindent \grhKB{definitions/grh_preimage_lattice}{\texttt{preimage\allowbreak{}Lattice}}\par
+
+\noindent \grhKB{definitions/grh_inv_transpose_gl}{\texttt{inv\allowbreak{}Transpose\allowbreak{}GL}}\par
+
+\noindent \grhKB{definitions/grh_lift_integral_fn}{\texttt{lift\allowbreak{}Integral\allowbreak{}Fn}}\par
+
+\noindent \grhKB{definitions/grh_is_trace_nondeg}{\texttt{Is\allowbreak{}Trace\allowbreak{}Nondeg}}\par
+
+\noindent \grhKB{definitions/grh_g_of_mat}{\texttt{G.\allowbreak{}of\allowbreak{}Mat}}\par
+
+\noindent \grhKB{definitions/grh_shape_2}{\texttt{Shape}}\par
+
+\noindent \grhKB{definitions/grh_kronecker_pi}{\texttt{kronecker\allowbreak{}Pi}}\par
+
+\noindent \grhKB{definitions/grh_split_index}{\texttt{Split\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_middle_index}{\texttt{Shape.\allowbreak{}Middle\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_bessel_index}{\texttt{Shape.\allowbreak{}Bessel\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_data_n}{\texttt{Shape.\allowbreak{}n}}\par
+
+\noindent \grhKB{definitions/grh_chart_z}{\texttt{Shape.\allowbreak{}z}}\par
+
+\noindent \grhKB{definitions/grh_shape_r}{\texttt{Shape.\allowbreak{}r}}\par
+
+\noindent \grhKB{definitions/grh_middle_gram}{\texttt{Shape.\allowbreak{}middle\allowbreak{}Gram}}\par
+
+\noindent \grhKB{definitions/grh_coord_proj}{\texttt{coord\allowbreak{}Proj}}\par
+
+\noindent \grhKB{definitions/grh_matrix_is_accretive}{\texttt{Matrix.\allowbreak{}Is\allowbreak{}Accretive}}\par
+
+\noindent \grhKB{definitions/grh_real_heis}{\texttt{real\allowbreak{}Heis}}\par
+
+\noindent \grhKB{definitions/grh_real_vac}{\texttt{real\allowbreak{}Vac}}\par
+
+\noindent \grhKB{definitions/grh_hol_coord}{\texttt{hol\allowbreak{}Coord}}\par
+
+\noindent \grhKB{definitions/grh_raise_op}{\texttt{raise\allowbreak{}Op}}\par
+
+\noindent \grhKB{definitions/grh_lower_op}{\texttt{lower\allowbreak{}Op}}\par
+
+\noindent \grhKB{definitions/grh_heis_deriv}{\texttt{heis\allowbreak{}Deriv}}\par
+
+\noindent \grhKB{definitions/grh_double_cosets}{\texttt{Double\allowbreak{}Cosets}}\par
+
+\noindent \grhKB{definitions/grh_class_sum}{\texttt{class\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_is_partner}{\texttt{Is\allowbreak{}Partner}}\par
+
+\noindent \grhKB{definitions/grh_place_2}{\texttt{Place}}\par
+
+\noindent \grhKB{definitions/grh_has_cutoff}{\texttt{Has\allowbreak{}Cutoff}}\par
+
+\noindent \grhKB{definitions/grh_quad_field_c0}{\texttt{Quad\allowbreak{}Field.\allowbreak{}c\textsubscript{0}}}\par
+
+\noindent \grhKB{definitions/grh_coeff_ring}{\texttt{Coeff\allowbreak{}Ring}}\par
+
+\noindent \grhKB{definitions/grh_splitting_char}{\texttt{Splitting\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_semilocal_field}{\texttt{Semilocal\allowbreak{}Field}}\par
+
+\noindent \grhKB{assets/grh_nat_coprime_norm_nat_cast_eq_one}{\texttt{Nat.\allowbreak{}Coprime.\allowbreak{}norm\_\allowbreak{}nat\allowbreak{}Cast\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_rel_length_add_length_inf}{\texttt{rel\allowbreak{}Length\_\allowbreak{}add\_\allowbreak{}length\_\allowbreak{}inf}}\par
+
+\noindent \grhKB{assets/grh_nsmul_quot_eq_zero}{\texttt{nsmul\_\allowbreak{}quot\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_rel_length_mono}{\texttt{rel\allowbreak{}Length\_\allowbreak{}mono}}\par
+
+\noindent \grhKB{assets/grh_length_mono}{\texttt{length\_\allowbreak{}mono}}\par
+
+\noindent \grhKB{assets/grh_length_le_of_detecting_points}{\texttt{length\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}detecting\_\allowbreak{}points}}\par
+
+\noindent \grhKB{assets/grh_is_int_matrix_det_mem}{\texttt{Is\allowbreak{}Int\allowbreak{}Matrix.\allowbreak{}det\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_is_split_of_q_prime}{\texttt{is\allowbreak{}Split\_\allowbreak{}of\_\allowbreak{}q\_\allowbreak{}prime}}\par
+
+\noindent \grhKB{assets/grh_exists_preimage_lattice_eq_col_lattice}{\texttt{exists\_\allowbreak{}preimage\allowbreak{}Lattice\_\allowbreak{}eq\_\allowbreak{}col\allowbreak{}Lattice}}\par
+
+\noindent \grhKB{assets/grh_rep_apply_apply}{\texttt{rep\_\allowbreak{}apply\_\allowbreak{}apply}}\par
+
+\noindent \grhKB{assets/grh_pi_tensor_elem_mul_eq_zero}{\texttt{pi\allowbreak{}Tensor\allowbreak{}Elem\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_is_central_proj_map}{\texttt{Is\allowbreak{}Central\allowbreak{}Proj.\allowbreak{}map}}\par
+
+\noindent \grhKB{assets/grh_is_central_proj_sum_norm_conv_le}{\texttt{Is\allowbreak{}Central\allowbreak{}Proj.\allowbreak{}sum\_\allowbreak{}norm\_\allowbreak{}conv\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_continuous_of_is_open_ker}{\texttt{Continuous.\allowbreak{}of\_\allowbreak{}is\allowbreak{}Open\_\allowbreak{}ker}}\par
+
+\noindent \grhKB{assets/grh_reindex_equiv}{\texttt{reindex\_\allowbreak{}equiv}}\par
+
+\noindent \grhKB{assets/grh_has_compact_support_integrable}{\texttt{Has\allowbreak{}Compact\allowbreak{}Support.\allowbreak{}integrable}}\par
+
+\noindent \grhKB{assets/grh_mul_incl_matrix}{\texttt{mul\_\allowbreak{}incl\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{assets/grh_sign_matrix_mul_self}{\texttt{sign\allowbreak{}Matrix\_\allowbreak{}mul\_\allowbreak{}self}}\par
+
+\noindent \grhKB{assets/grh_mem_int_gl}{\texttt{mem\_\allowbreak{}int\allowbreak{}GL}}\par
+
+\noindent \grhKB{assets/grh_int_gl_map_eq_one}{\texttt{int\allowbreak{}GL.\allowbreak{}map\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_map_conj_transpose_mul_mul}{\texttt{map\_\allowbreak{}conj\allowbreak{}Transpose\_\allowbreak{}mul\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_gram_mul_of_gram_eq}{\texttt{gram\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}gram\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_gram_inv_of_gram_eq}{\texttt{gram\_\allowbreak{}inv\_\allowbreak{}of\_\allowbreak{}gram\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_mem_u}{\texttt{mem\_\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_u_form_mul_inv_eq}{\texttt{U.\allowbreak{}form\_\allowbreak{}mul\_\allowbreak{}inv\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_u_inv_val_eq_conj_transpose}{\texttt{U.\allowbreak{}inv\_\allowbreak{}val\_\allowbreak{}eq\_\allowbreak{}conj\allowbreak{}Transpose}}\par
+
+\noindent \grhKB{assets/grh_u_mem_range_map}{\texttt{U.\allowbreak{}mem\_\allowbreak{}range\_\allowbreak{}map}}\par
+
+\noindent \grhKB{assets/grh_u_continuous_map}{\texttt{U.\allowbreak{}continuous\_\allowbreak{}map}}\par
+
+\noindent \grhKB{assets/grh_u_one_mem_unitary_group}{\texttt{U\_\allowbreak{}one\_\allowbreak{}mem\_\allowbreak{}unitary\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_is_char_of_mem_virtual_chars}{\texttt{is\allowbreak{}Char\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}virtual\allowbreak{}Chars}}\par
+
+\noindent \grhKB{assets/grh_irreducible_criteria_of_is_class_function}{\texttt{irreducible\_\allowbreak{}criteria\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Class\allowbreak{}Function}}\par
+
+\noindent \grhKB{assets/grh_is_int_matrix_one}{\texttt{Is\allowbreak{}Int\allowbreak{}Matrix.\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_mem_range_parabolic_iff}{\texttt{mem\_\allowbreak{}range\allowbreak{}Parabolic\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_mem_bessel_u}{\texttt{mem\_\allowbreak{}bessel\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_exists_auerbach}{\texttt{exists\_\allowbreak{}auerbach}}\par
+
+\noindent \grhKB{assets/grh_det_eq_prod_diag_of_block_triangular}{\texttt{det\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}diag\_\allowbreak{}of\_\allowbreak{}block\allowbreak{}Triangular}}\par
+
+\noindent \grhKB{assets/grh_line_bundle_is_frame_inv}{\texttt{Is\allowbreak{}Borel\allowbreak{}Matrix.\allowbreak{}inv}}\par
+
+\noindent \grhKB{assets/grh_is_borel_matrix_inv_apply_diag}{\texttt{Is\allowbreak{}Borel\allowbreak{}Matrix.\allowbreak{}inv\_\allowbreak{}apply\_\allowbreak{}diag}}\par
+
+\noindent \grhKB{assets/grh_fischer_det_inequality}{\texttt{fischer\_\allowbreak{}det\_\allowbreak{}inequality}}\par
+
+\noindent \grhKB{assets/grh_hadamard_det_inequality}{\texttt{hadamard\_\allowbreak{}det\_\allowbreak{}inequality}}\par
+
+\noindent \grhKB{assets/grh_mem_block_diag_alg_iff_commute}{\texttt{mem\_\allowbreak{}block\allowbreak{}Diag\allowbreak{}Alg\_\allowbreak{}iff\_\allowbreak{}commute}}\par
+
+\noindent \grhKB{assets/grh_block_diag_part_eq}{\texttt{block\allowbreak{}Diag\allowbreak{}Part\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_u_inv_mat}{\texttt{U.\allowbreak{}inv\_\allowbreak{}mat}}\par
+
+\noindent \grhKB{assets/grh_mem_max_compact_u}{\texttt{mem\_\allowbreak{}max\allowbreak{}Compact\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_block_diag_alg_inv_mem}{\texttt{block\allowbreak{}Diag\allowbreak{}Alg.\allowbreak{}inv\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_kronecker_pi_mul}{\texttt{kronecker\allowbreak{}Pi\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_kronecker_pi_one}{\texttt{kronecker\allowbreak{}Pi\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_incl_matrix_mul_vec_lin_injective}{\texttt{incl\allowbreak{}Matrix\_\allowbreak{}mul\allowbreak{}Vec\allowbreak{}Lin\_\allowbreak{}injective}}\par
+
+\noindent \grhKB{assets/grh_norm_trace_mul_le}{\texttt{norm\_\allowbreak{}trace\_\allowbreak{}mul\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_frobenius_norm_mul_of_unitary}{\texttt{frobenius\_\allowbreak{}norm\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}unitary}}\par
+
+\noindent \grhKB{assets/grh_norm_smul_le_of_le_one}{\texttt{norm\_\allowbreak{}smul\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}le\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_inv_one_add_bounds}{\texttt{inv\_\allowbreak{}one\_\allowbreak{}add\_\allowbreak{}bounds}}\par
+
+\noindent \grhKB{assets/grh_is_star_projection_coord_proj}{\texttt{is\allowbreak{}Star\allowbreak{}Projection\_\allowbreak{}coord\allowbreak{}Proj}}\par
+
+\noindent \grhKB{assets/grh_norm_entry_mask_le}{\texttt{norm\_\allowbreak{}entry\allowbreak{}Mask\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_is_accretive_of_norm_sub_one_lt}{\texttt{is\allowbreak{}Accretive\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}lt}}\par
+
+\noindent \grhKB{assets/grh_norm_det_sq_le_of_pos_semidef}{\texttt{norm\_\allowbreak{}det\_\allowbreak{}sq\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}pos\allowbreak{}Semidef}}\par
+
+\noindent \grhKB{assets/grh_principal_minor_eq_det}{\texttt{principal\allowbreak{}Minor\_\allowbreak{}eq\_\allowbreak{}det}}\par
+
+\noindent \grhKB{assets/grh_principal_minor_of_forall_not}{\texttt{principal\allowbreak{}Minor\_\allowbreak{}of\_\allowbreak{}forall\_\allowbreak{}not}}\par
+
+\noindent \grhKB{assets/grh_principal_minor_mul}{\texttt{principal\allowbreak{}Minor\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_flensted_jensen_shift_eq_conj}{\texttt{flensted\allowbreak{}Jensen\_\allowbreak{}shift\_\allowbreak{}eq\_\allowbreak{}conj}}\par
+
+\noindent \grhKB{assets/grh_charpoly_smul_coeff}{\texttt{charpoly\_\allowbreak{}smul\_\allowbreak{}coeff}}\par
+
+\noindent \grhKB{assets/grh_mem_level_space}{\texttt{mem\_\allowbreak{}level\allowbreak{}Space}}\par
+
+\noindent \grhKB{assets/grh_map_mem_level_space_of_commute}{\texttt{map\_\allowbreak{}mem\_\allowbreak{}level\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}commute}}\par
+
+\noindent \grhKB{assets/grh_exists_eq_map_mul_rep_mul}{\texttt{exists\_\allowbreak{}eq\_\allowbreak{}map\_\allowbreak{}mul\_\allowbreak{}rep\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_det_one_add_eq_exp_trace_log_one_add}{\texttt{det\_\allowbreak{}one\_\allowbreak{}add\_\allowbreak{}eq\_\allowbreak{}exp\_\allowbreak{}trace\_\allowbreak{}log\allowbreak{}One\allowbreak{}Add}}\par
+
+\noindent \grhKB{assets/grh_is_primitive_matrix_first_cols}{\texttt{is\allowbreak{}Primitive\allowbreak{}Matrix\_\allowbreak{}first\allowbreak{}Cols}}\par
+
+\noindent \grhKB{assets/grh_norm_mul_vec_le}{\texttt{norm\_\allowbreak{}mul\allowbreak{}Vec\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_aeval_semiconj}{\texttt{aeval\_\allowbreak{}semiconj}}\par
+
+\noindent \grhKB{assets/grh_sylvester_law_of_inertia}{\texttt{sylvester\_\allowbreak{}law\_\allowbreak{}of\_\allowbreak{}inertia}}\par
+
+\noindent \grhKB{assets/grh_map_restrict_haar_eq}{\texttt{map\_\allowbreak{}restrict\_\allowbreak{}haar\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_map_smul_eq_inv_distrib_haar_char_smul}{\texttt{map\_\allowbreak{}smul\_\allowbreak{}eq\_\allowbreak{}inv\_\allowbreak{}distrib\allowbreak{}Haar\allowbreak{}Char\_\allowbreak{}smul}}\par
+
+\noindent \grhKB{assets/grh_gen_index_pos}{\texttt{gen\allowbreak{}Index\_\allowbreak{}pos}}\par
+
+\noindent \grhKB{assets/grh_gen_index_algebra_map}{\texttt{gen\allowbreak{}Index\_\allowbreak{}algebra\allowbreak{}Map}}\par
+
+\noindent \grhKB{assets/grh_distrib_haar_char_gl_eq_det}{\texttt{distrib\allowbreak{}Haar\allowbreak{}Char\_\allowbreak{}GL\_\allowbreak{}eq\_\allowbreak{}det}}\par
+
+\noindent \grhKB{assets/grh_submodule_index_col_lattice_div}{\texttt{submodule\allowbreak{}Index\_\allowbreak{}col\allowbreak{}Lattice\_\allowbreak{}div}}\par
+
+\noindent \grhKB{assets/grh_set_integral_char}{\texttt{set\allowbreak{}Integral\_\allowbreak{}char}}\par
+
+\noindent \grhKB{assets/grh_mem_o_loc_prod}{\texttt{mem\_\allowbreak{}O\_\allowbreak{}loc\allowbreak{}Prod}}\par
+
+\noindent \grhKB{assets/grh_quad_field_abs_norm_eq_norm_sq}{\texttt{Quad\allowbreak{}Field.\allowbreak{}abs\_\allowbreak{}norm\_\allowbreak{}eq\_\allowbreak{}norm\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_quad_field_c0_mul_one_sub}{\texttt{Quad\allowbreak{}Field.\allowbreak{}c\textsubscript{0}\_\allowbreak{}mul\_\allowbreak{}one\_\allowbreak{}sub}}\par
+
+\noindent \grhKB{assets/grh_different_eq_span_and_adjoin_c0}{\texttt{Quad\allowbreak{}Field.\allowbreak{}different\_\allowbreak{}eq\_\allowbreak{}span\_\allowbreak{}and\_\allowbreak{}adjoin\_\allowbreak{}c\textsubscript{0}}}\par
+
+\noindent \grhKB{assets/grh_fin_place_char_p_quotient}{\texttt{Fin\allowbreak{}Place.\allowbreak{}char\allowbreak{}P\_\allowbreak{}quotient}}\par
+
+\noindent \grhKB{assets/grh_fin_place_exists_q_eq_pow}{\texttt{Fin\allowbreak{}Place.\allowbreak{}exists\_\allowbreak{}q\_\allowbreak{}eq\_\allowbreak{}pow}}\par
+
+\noindent \grhKB{assets/grh_quad_field_map_sqrt_neg_d_int_sq}{\texttt{Quad\allowbreak{}Field.\allowbreak{}map\_\allowbreak{}sqrt\allowbreak{}Neg\allowbreak{}DInt\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_quad_field_chi_k_two}{\texttt{Quad\allowbreak{}Field.\allowbreak{}chi\allowbreak{}K\_\allowbreak{}two}}\par
+
+\noindent \grhKB{assets/grh_eq_map_c0_pow_iff}{\texttt{Quad\allowbreak{}Field.\allowbreak{}eq\_\allowbreak{}map\_\allowbreak{}c\textsubscript{0}\_\allowbreak{}pow\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_chi_k_cases}{\texttt{chi\allowbreak{}K\_\allowbreak{}cases}}\par
+
+\noindent \grhKB{assets/grh_two_pow_dvd_or_of_pow_eq_one}{\texttt{two\_\allowbreak{}pow\_\allowbreak{}dvd\_\allowbreak{}or\_\allowbreak{}of\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_coeff_ring_norm_le_one}{\texttt{Coeff\allowbreak{}Ring.\allowbreak{}norm\_\allowbreak{}le\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_coeff_ring_exists_mem_of_mem_adjoin}{\texttt{Coeff\allowbreak{}Ring.\allowbreak{}exists\_\allowbreak{}mem\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}adjoin}}\par
+
+\noindent \grhKB{assets/grh_coeff_ring_eventually_mem}{\texttt{Coeff\allowbreak{}Ring.\allowbreak{}eventually\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_ell_val_le_add_iff}{\texttt{ell\allowbreak{}Val\_\allowbreak{}le\_\allowbreak{}add\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_ell_val_mul_le}{\texttt{ell\allowbreak{}Val\_\allowbreak{}mul\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_ell_val_nat_cast}{\texttt{ell\allowbreak{}Val\_\allowbreak{}nat\allowbreak{}Cast}}\par
+
+\noindent \grhKB{assets/grh_coeff_ring_norm_length_add_val}{\texttt{Coeff\allowbreak{}Ring.\allowbreak{}norm\allowbreak{}Length\_\allowbreak{}add\allowbreak{}Val}}\par
+
+\noindent \grhKB{assets/grh_coeff_ring_eventually_primitive_root}{\texttt{Coeff\allowbreak{}Ring.\allowbreak{}eventually\_\allowbreak{}primitive\allowbreak{}Root}}\par
+
+\noindent \grhKB{assets/grh_prod_euler_factor_ne_zero}{\texttt{prod\_\allowbreak{}euler\_\allowbreak{}factor\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_is_integral_unit_iff_is_unit}{\texttt{is\allowbreak{}Integral\allowbreak{}Unit\_\allowbreak{}iff\_\allowbreak{}is\allowbreak{}Unit}}\par
+
+\subsection{Adeles and local groups}\label{app:deeper:3}
+
+\noindent\textit{218 declarations from \texttt{Lib/Adelic}, \texttt{Lib/GLn}, \texttt{Lib/LocalGL}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_place_embedding}{\texttt{Place\allowbreak{}Embedding}}\par
+
+\noindent \grhKB{definitions/grh_psi_f}{\texttt{{\leanunicode ψ}f}}\par
+
+\noindent \grhKB{definitions/grh_a}{\texttt{{\leanunicode 𝔸}}}\par
+
+\noindent \grhKB{definitions/grh_to_adele_2}{\texttt{to\allowbreak{}Adele}}\par
+
+\noindent \grhKB{definitions/grh_loc_field}{\texttt{Loc\allowbreak{}Field}}\par
+
+\noindent \grhKB{definitions/grh_res_field}{\texttt{Res\allowbreak{}Field}}\par
+
+\noindent \grhKB{definitions/grh_uniformizer_2}{\texttt{uniformizer}}\par
+
+\noindent \grhKB{definitions/grh_eval_at}{\texttt{eval\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_letter_minor}{\texttt{letter\allowbreak{}Minor}}\par
+
+\noindent \grhKB{definitions/grh_trivial_hecke}{\texttt{trivial\allowbreak{}Hecke}}\par
+
+\noindent \grhKB{definitions/grh_set_conj_closure}{\texttt{Set.\allowbreak{}conj\allowbreak{}Closure}}\par
+
+\noindent \grhKB{definitions/grh_space_x_fin}{\texttt{Space.\allowbreak{}x\allowbreak{}Fin}}\par
+
+\noindent \grhKB{definitions/grh_hecke_eigenvalues}{\texttt{Isotypic.\allowbreak{}hecke\allowbreak{}Eigenvalues}}\par
+
+\noindent \grhKB{definitions/grh_emb_val_ring}{\texttt{emb\allowbreak{}Val\allowbreak{}Ring}}\par
+
+\noindent \grhKB{definitions/grh_real_conv}{\texttt{real\allowbreak{}Conv}}\par
+
+\noindent \grhKB{definitions/grh_is_conj_apart}{\texttt{Is\allowbreak{}Conj\allowbreak{}Apart}}\par
+
+\noindent \grhKB{definitions/grh_eval_inf}{\texttt{eval\allowbreak{}Inf}}\par
+
+\noindent \grhKB{definitions/grh_gf}{\texttt{Gf}}\par
+
+\noindent \grhKB{definitions/grh_std_form_2}{\texttt{std\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_at_split}{\texttt{at\allowbreak{}Split}}\par
+
+\noindent \grhKB{definitions/grh_supported_on}{\texttt{Gf.\allowbreak{}supported\allowbreak{}On}}\par
+
+\noindent \grhKB{definitions/grh_vec_at_point}{\texttt{Space.\allowbreak{}vec\allowbreak{}At\allowbreak{}Point}}\par
+
+\noindent \grhKB{definitions/grh_arch_coords}{\texttt{Space.\allowbreak{}arch\allowbreak{}Coords}}\par
+
+\noindent \grhKB{definitions/grh_col_span}{\texttt{col\allowbreak{}Span}}\par
+
+\noindent \grhKB{definitions/grh_u_sum}{\texttt{U.\allowbreak{}sum}}\par
+
+\noindent \grhKB{definitions/grh_space_reindex}{\texttt{U.\allowbreak{}reindex}}\par
+
+\noindent \grhKB{definitions/grh_norm_neg_one}{\texttt{Weil.\allowbreak{}norm\allowbreak{}Neg\allowbreak{}One}}\par
+
+\noindent \grhKB{definitions/grh_mixed_cartan}{\texttt{mixed\allowbreak{}Cartan}}\par
+
+\noindent \grhKB{definitions/grh_decr_position}{\texttt{decr\allowbreak{}Position}}\par
+
+\noindent \grhKB{definitions/grh_hc_parameter}{\texttt{hc\allowbreak{}Parameter}}\par
+
+\noindent \grhKB{definitions/grh_weyl_rep}{\texttt{weyl\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_gauge_le}{\texttt{Gauge\allowbreak{}Le}}\par
+
+\noindent \grhKB{definitions/grh_letter_poly}{\texttt{letter\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_mixed_cartan_embedding}{\texttt{Poly\allowbreak{}Rep.\allowbreak{}Mixed\allowbreak{}Cartan\allowbreak{}Embedding}}\par
+
+\noindent \grhKB{definitions/grh_gram_form}{\texttt{gram\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_short_basis_const}{\texttt{Space.\allowbreak{}short\allowbreak{}Basis\allowbreak{}Const}}\par
+
+\noindent \grhKB{definitions/grh_g_sum}{\texttt{G.\allowbreak{}sum}}\par
+
+\noindent \grhKB{definitions/grh_space_neg}{\texttt{G.\allowbreak{}neg}}\par
+
+\noindent \grhKB{definitions/grh_signed_space}{\texttt{signed\allowbreak{}Space}}\par
+
+\noindent \grhKB{definitions/grh_reduce_gl}{\texttt{reduce\allowbreak{}GL}}\par
+
+\noindent \grhKB{definitions/grh_kf_map}{\texttt{Kf.\allowbreak{}map}}\par
+
+\noindent \grhKB{definitions/grh_level_of_reduction}{\texttt{level\allowbreak{}Of.\allowbreak{}reduction}}\par
+
+\noindent \grhKB{definitions/grh_g}{\texttt{G}}\par
+
+\noindent \grhKB{definitions/grh_conj_weyl_matrix}{\texttt{conj\allowbreak{}Weyl\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_to_unitary}{\texttt{G.\allowbreak{}to\allowbreak{}Unitary}}\par
+
+\noindent \grhKB{definitions/grh_space_reindex}{\texttt{G.\allowbreak{}reindex}}\par
+
+\noindent \grhKB{definitions/grh_space_is_rapid}{\texttt{Space.\allowbreak{}Is\allowbreak{}Rapid}}\par
+
+\noindent \grhKB{definitions/grh_to_rat_coords}{\texttt{Space.\allowbreak{}to\allowbreak{}Rat\allowbreak{}Coords}}\par
+
+\noindent \grhKB{definitions/grh_rat_embed}{\texttt{Space.\allowbreak{}rat\allowbreak{}Embed}}\par
+
+\noindent \grhKB{definitions/grh_emb_fin}{\texttt{Space.\allowbreak{}emb\allowbreak{}Fin}}\par
+
+\noindent \grhKB{definitions/grh_space_gamma}{\texttt{Space.\allowbreak{}{\leanunicode Γ}}}\par
+
+\noindent \grhKB{definitions/grh_space_petersson}{\texttt{Space.\allowbreak{}petersson}}\par
+
+\noindent \grhKB{definitions/grh_space_form}{\texttt{Space.\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_space_gamma_f}{\texttt{Space.\allowbreak{}{\leanunicode Γ}f}}\par
+
+\noindent \grhKB{definitions/grh_weight_rep}{\texttt{Space.\allowbreak{}weight\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_component_on}{\texttt{Gf.\allowbreak{}component\allowbreak{}On}}\par
+
+\noindent \grhKB{definitions/grh_simple_root_sum}{\texttt{simple\allowbreak{}Root\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_jump_lattice_forms}{\texttt{Space.\allowbreak{}forms}}\par
+
+\noindent \grhKB{definitions/grh_space_form_translation}{\texttt{Space.\allowbreak{}form\allowbreak{}Translation}}\par
+
+\noindent \grhKB{definitions/grh_fin_right_rep}{\texttt{fin\allowbreak{}Right\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_rapid_functions}{\texttt{Space.\allowbreak{}rapid\allowbreak{}Functions}}\par
+
+\noindent \grhKB{definitions/grh_alg_form}{\texttt{Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_alg_form_rep}{\texttt{alg\allowbreak{}Form\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_delta_form}{\texttt{delta\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_level_form}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_hecke_gl}{\texttt{hecke\allowbreak{}GL}}\par
+
+\noindent \grhKB{definitions/grh_std_class_sum}{\texttt{std\allowbreak{}Class\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_pairing_matrix}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}pairing\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_adele_of_local}{\texttt{adele\allowbreak{}Of\allowbreak{}Local}}\par
+
+\noindent \grhKB{definitions/grh_faithful_char}{\texttt{faithful\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_char_name}{\texttt{char\allowbreak{}Name}}\par
+
+\noindent \grhKB{definitions/grh_is_label}{\texttt{Is\allowbreak{}Label}}\par
+
+\noindent \grhKB{definitions/grh_scale_roots_equiv}{\texttt{scale\allowbreak{}Roots\allowbreak{}Equiv}}\par
+
+\noindent \grhKB{definitions/grh_label_char}{\texttt{label\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_geometric_term}{\texttt{Space.\allowbreak{}geometric\allowbreak{}Term}}\par
+
+\noindent \grhKB{definitions/grh_has_sign_type}{\texttt{Has\allowbreak{}Sign\allowbreak{}Type}}\par
+
+\noindent \grhKB{definitions/grh_frame_class}{\texttt{frame\allowbreak{}Class}}\par
+
+\noindent \grhKB{definitions/grh_to_alg_form}{\texttt{Space.\allowbreak{}to\allowbreak{}Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_abs_norm_eq_prod_norm_sq}{\texttt{abs\_\allowbreak{}norm\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}norm\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_residue_eq_iff_valuation_sub_lt_one}{\texttt{residue\_\allowbreak{}eq\_\allowbreak{}iff\_\allowbreak{}valuation\_\allowbreak{}sub\_\allowbreak{}lt\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_coe_mem_ohat}{\texttt{coe\_\allowbreak{}mem\_\allowbreak{}{\leanunicode Ô}}}\par
+
+\noindent \grhKB{assets/grh_v_uniformizer_inv_mul_le_one_iff}{\texttt{v\_\allowbreak{}uniformizer\_\allowbreak{}inv\_\allowbreak{}mul\_\allowbreak{}le\_\allowbreak{}one\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_norm_loc_field_eq_q_zpow}{\texttt{norm\_\allowbreak{}loc\allowbreak{}Field\_\allowbreak{}eq\_\allowbreak{}q\_\allowbreak{}zpow}}\par
+
+\noindent \grhKB{assets/grh_fin_place_q_bounds}{\texttt{Fin\allowbreak{}Place.\allowbreak{}q\_\allowbreak{}bounds}}\par
+
+\noindent \grhKB{assets/grh_v_inv}{\texttt{v\_\allowbreak{}inv}}\par
+
+\noindent \grhKB{assets/grh_star_mem_ohat}{\texttt{star\_\allowbreak{}mem\_\allowbreak{}{\leanunicode Ô}}}\par
+
+\noindent \grhKB{assets/grh_card_res_field}{\texttt{card\_\allowbreak{}Res\allowbreak{}Field}}\par
+
+\noindent \grhKB{assets/grh_finite_nat_cast_mem}{\texttt{finite\_\allowbreak{}nat\allowbreak{}Cast\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_tendsto_place_comap_cofinite}{\texttt{tendsto\_\allowbreak{}place\_\allowbreak{}comap\_\allowbreak{}cofinite}}\par
+
+\noindent \grhKB{assets/grh_coe_star_ring_of_integers}{\texttt{coe\_\allowbreak{}star\_\allowbreak{}ring\allowbreak{}Of\allowbreak{}Integers}}\par
+
+\noindent \grhKB{assets/grh_map_star_cm}{\texttt{map\_\allowbreak{}star\_\allowbreak{}CM}}\par
+
+\noindent \grhKB{assets/grh_continuous_adele_of_local}{\texttt{continuous\_\allowbreak{}adele\allowbreak{}Of\allowbreak{}Local}}\par
+
+\noindent \grhKB{assets/grh_adele_of_local_eval_places}{\texttt{adele\allowbreak{}Of\allowbreak{}Local\_\allowbreak{}eval\allowbreak{}Places}}\par
+
+\noindent \grhKB{assets/grh_is_open_integral_off}{\texttt{is\allowbreak{}Open\_\allowbreak{}integral\allowbreak{}Off}}\par
+
+\noindent \grhKB{assets/grh_adele_of_local_mem_integral_off}{\texttt{adele\allowbreak{}Of\allowbreak{}Local\_\allowbreak{}mem\_\allowbreak{}integral\allowbreak{}Off}}\par
+
+\noindent \grhKB{assets/grh_adele_of_local_eval_places_mul}{\texttt{adele\allowbreak{}Of\allowbreak{}Local\_\allowbreak{}eval\allowbreak{}Places\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_denom_index_ne_zero}{\texttt{denom\allowbreak{}Index\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_adele_of_local_star}{\texttt{adele\allowbreak{}Of\allowbreak{}Local\_\allowbreak{}star}}\par
+
+\noindent \grhKB{assets/grh_integral_place_volume_set_of_mul_mem}{\texttt{Integral\allowbreak{}Place.\allowbreak{}volume\_\allowbreak{}set\allowbreak{}Of\_\allowbreak{}mul\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_mem_int_gl_ohat}{\texttt{mem\_\allowbreak{}int\allowbreak{}GL\_\allowbreak{}{\leanunicode Ô}}}\par
+
+\noindent \grhKB{assets/grh_gf_mem_supported_on}{\texttt{Gf.\allowbreak{}mem\_\allowbreak{}supported\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_gf_supported_on_mono}{\texttt{Gf.\allowbreak{}supported\allowbreak{}On\_\allowbreak{}mono}}\par
+
+\noindent \grhKB{assets/grh_gf_commute_supported_on_trivial_on}{\texttt{Gf.\allowbreak{}commute\_\allowbreak{}supported\allowbreak{}On\_\allowbreak{}trivial\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_gf_component_on_mem_kf}{\texttt{Gf.\allowbreak{}component\allowbreak{}On\_\allowbreak{}mem\_\allowbreak{}Kf}}\par
+
+\noindent \grhKB{assets/grh_at_split_mem_supported_on}{\texttt{at\allowbreak{}Split\_\allowbreak{}mem\_\allowbreak{}supported\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_coe_emb_fin}{\texttt{Space.\allowbreak{}coe\_\allowbreak{}emb\allowbreak{}Fin}}\par
+
+\noindent \grhKB{assets/grh_std_space_emb_fin}{\texttt{std\allowbreak{}Space\_\allowbreak{}emb\allowbreak{}Fin}}\par
+
+\noindent \grhKB{assets/grh_rat_embed_injective}{\texttt{Space.\allowbreak{}rat\allowbreak{}Embed\_\allowbreak{}injective}}\par
+
+\noindent \grhKB{assets/grh_of_alg_form_to_alg_form}{\texttt{Space.\allowbreak{}of\allowbreak{}Alg\allowbreak{}Form\_\allowbreak{}to\allowbreak{}Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_to_alg_form_form_rep}{\texttt{Space.\allowbreak{}to\allowbreak{}Alg\allowbreak{}Form\_\allowbreak{}form\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_isotypic_mem_iff_eventually}{\texttt{Isotypic.\allowbreak{}mem\_\allowbreak{}iff\_\allowbreak{}eventually}}\par
+
+\noindent \grhKB{assets/grh_level_space_smooth_form_rep_apply}{\texttt{level\allowbreak{}Space\_\allowbreak{}smooth\allowbreak{}Form\allowbreak{}Rep\_\allowbreak{}apply}}\par
+
+\noindent \grhKB{assets/grh_inner_eq_petersson}{\texttt{Space.\allowbreak{}inner\_\allowbreak{}eq\_\allowbreak{}petersson}}\par
+
+\noindent \grhKB{assets/grh_space_mem_level_space_form_rep_iff}{\texttt{Space.\allowbreak{}mem\_\allowbreak{}level\allowbreak{}Space\_\allowbreak{}form\allowbreak{}Rep\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_hc_parameter_eq_of_steps}{\texttt{hc\allowbreak{}Parameter\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}steps}}\par
+
+\noindent \grhKB{assets/grh_class_sum_delta_form}{\texttt{class\allowbreak{}Sum\_\allowbreak{}delta\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_class_integral_eq_class_sum}{\texttt{class\allowbreak{}Integral\_\allowbreak{}eq\_\allowbreak{}class\allowbreak{}Sum}}\par
+
+\noindent \grhKB{assets/grh_class_sum_one_pos}{\texttt{class\allowbreak{}Sum\_\allowbreak{}one\_\allowbreak{}pos}}\par
+
+\noindent \grhKB{assets/grh_level_space_anti}{\texttt{level\allowbreak{}Space\_\allowbreak{}anti}}\par
+
+\noindent \grhKB{assets/grh_frame_image_mul_of_mem_agree_with_one_on}{\texttt{frame\allowbreak{}Image\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}agree\allowbreak{}With\allowbreak{}One\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_simple_root_sum_eq_zero_of_mem_bessel_h}{\texttt{simple\allowbreak{}Root\allowbreak{}Sum\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}H}}\par
+
+\noindent \grhKB{assets/grh_is_cutoff_integral_orbit_measure}{\texttt{Is\allowbreak{}Cutoff.\allowbreak{}integral\_\allowbreak{}orbit\allowbreak{}Measure}}\par
+
+\noindent \grhKB{assets/grh_integral_quot_measure_tsum}{\texttt{integral\_\allowbreak{}quot\allowbreak{}Measure\_\allowbreak{}tsum}}\par
+
+\noindent \grhKB{assets/grh_space_eq_zero_of_vec_at_point_fst}{\texttt{Space.\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}vec\allowbreak{}At\allowbreak{}Point\_\allowbreak{}fst}}\par
+
+\noindent \grhKB{assets/grh_inf_le_first_minimum_sum}{\texttt{inf\_\allowbreak{}le\_\allowbreak{}first\allowbreak{}Minimum\_\allowbreak{}sum}}\par
+
+\noindent \grhKB{assets/grh_kf_reduce_at_eq_one_of_at_place}{\texttt{Kf.\allowbreak{}reduce\allowbreak{}At\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}at\allowbreak{}Place}}\par
+
+\noindent \grhKB{assets/grh_inner_at_eq_std_class_sum}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}inner\allowbreak{}At\_\allowbreak{}eq\_\allowbreak{}std\allowbreak{}Class\allowbreak{}Sum}}\par
+
+\noindent \grhKB{assets/grh_mem_level_of}{\texttt{mem\_\allowbreak{}level\allowbreak{}Of}}\par
+
+\noindent \grhKB{assets/grh_inf_trivial_on_le_level_of}{\texttt{inf\_\allowbreak{}trivial\allowbreak{}On\_\allowbreak{}le\_\allowbreak{}level\allowbreak{}Of}}\par
+
+\noindent \grhKB{assets/grh_max_compact_at_le_level_of}{\texttt{max\allowbreak{}Compact\allowbreak{}At\_\allowbreak{}le\_\allowbreak{}level\allowbreak{}Of}}\par
+
+\noindent \grhKB{assets/grh_principal_level_le_level_of}{\texttt{principal\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}level\allowbreak{}Of}}\par
+
+\noindent \grhKB{assets/grh_card_ohat_quot_span}{\texttt{card\_\allowbreak{}Ohat\_\allowbreak{}quot\_\allowbreak{}span}}\par
+
+\noindent \grhKB{assets/grh_rel_index_principal_level_le}{\texttt{rel\allowbreak{}Index\_\allowbreak{}principal\allowbreak{}Level\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_std_form_vec_at_point}{\texttt{Space.\allowbreak{}std\allowbreak{}Form\_\allowbreak{}vec\allowbreak{}At\allowbreak{}Point}}\par
+
+\noindent \grhKB{assets/grh_form_eq_zero_of_norm_mul_lt_one}{\texttt{Space.\allowbreak{}form\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}mul\_\allowbreak{}lt\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_space_mem_move_gamma}{\texttt{Space.\allowbreak{}mem\_\allowbreak{}move\_\allowbreak{}{\leanunicode Γ}}}\par
+
+\noindent \grhKB{assets/grh_gf_ext}{\texttt{Gf.\allowbreak{}ext}}\par
+
+\noindent \grhKB{assets/grh_reduce_family_at_split}{\texttt{reduce\allowbreak{}Family\_\allowbreak{}at\allowbreak{}Split}}\par
+
+\noindent \grhKB{assets/grh_apply_inr_of_mem_bessel_u}{\texttt{apply\_\allowbreak{}inr\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_gram_mk_adelic_gl}{\texttt{gram\_\allowbreak{}mk\allowbreak{}Adelic\allowbreak{}GL}}\par
+
+\noindent \grhKB{assets/grh_star_norm_neg_one_mul_self}{\texttt{star\_\allowbreak{}norm\allowbreak{}Neg\allowbreak{}One\_\allowbreak{}mul\_\allowbreak{}self}}\par
+
+\noindent \grhKB{assets/grh_smul_class_sum_mem}{\texttt{smul\_\allowbreak{}class\allowbreak{}Sum\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_class_sum_le_card_mul_sq}{\texttt{class\allowbreak{}Sum\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}mul\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_diagram_weight_apply}{\texttt{diagram\allowbreak{}Weight\_\allowbreak{}apply}}\par
+
+\noindent \grhKB{assets/grh_star_highest_vector}{\texttt{star\_\allowbreak{}highest\allowbreak{}Vector}}\par
+
+\noindent \grhKB{assets/grh_gram_form_apply}{\texttt{gram\allowbreak{}Form\_\allowbreak{}apply}}\par
+
+\noindent \grhKB{assets/grh_weyl_gram_pos_def}{\texttt{weyl\allowbreak{}Gram\_\allowbreak{}pos\allowbreak{}Def}}\par
+
+\noindent \grhKB{assets/grh_pos_semidef_pairing_matrix}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}pos\allowbreak{}Semidef\_\allowbreak{}pairing\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{assets/grh_weyl_norm_sq_nonneg}{\texttt{weyl\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}nonneg}}\par
+
+\noindent \grhKB{assets/grh_coe_weyl_norm_sq}{\texttt{Poly\allowbreak{}Rep.\allowbreak{}coe\_\allowbreak{}weyl\allowbreak{}Norm\allowbreak{}Sq}}\par
+
+\noindent \grhKB{assets/grh_sqrt_weyl_norm_sq_sum_le}{\texttt{sqrt\_\allowbreak{}weyl\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}sum\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_conj_gram_form}{\texttt{conj\_\allowbreak{}gram\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_hook_number_le}{\texttt{hook\allowbreak{}Number\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_continuous_psi_f}{\texttt{continuous\_\allowbreak{}{\leanunicode ψ}f}}\par
+
+\noindent \grhKB{assets/grh_is_of_fin_order_psi_f}{\texttt{is\allowbreak{}Of\allowbreak{}Fin\allowbreak{}Order\_\allowbreak{}{\leanunicode ψ}f}}\par
+
+\noindent \grhKB{assets/grh_sum_le_of_fourier}{\texttt{Is\allowbreak{}Dual\allowbreak{}Family.\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}fourier}}\par
+
+\noindent \grhKB{assets/grh_adele_extension_mem_int_gl}{\texttt{adele\allowbreak{}Extension\_\allowbreak{}mem\_\allowbreak{}int\allowbreak{}GL}}\par
+
+\noindent \grhKB{assets/grh_is_open_int_gl}{\texttt{is\allowbreak{}Open\_\allowbreak{}int\allowbreak{}GL}}\par
+
+\noindent \grhKB{assets/grh_is_open_principal_level}{\texttt{is\allowbreak{}Open\_\allowbreak{}principal\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_exists_mul_mem_integral_above}{\texttt{exists\_\allowbreak{}mul\_\allowbreak{}mem\_\allowbreak{}integral\allowbreak{}Above}}\par
+
+\noindent \grhKB{assets/grh_exists_to_bessel_h_eq}{\texttt{exists\_\allowbreak{}to\allowbreak{}Bessel\allowbreak{}H\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_mem_gamma_iff_range}{\texttt{Space.\allowbreak{}mem\_\allowbreak{}{\leanunicode Γ}\_\allowbreak{}iff\_\allowbreak{}range}}\par
+
+\noindent \grhKB{assets/grh_is_compact_kf}{\texttt{is\allowbreak{}Compact\_\allowbreak{}Kf}}\par
+
+\noindent \grhKB{assets/grh_rel_index_ne_zero_of_is_level}{\texttt{rel\allowbreak{}Index\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_measure_real_pos_of_is_level}{\texttt{measure\allowbreak{}Real\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_exists_kernel_form}{\texttt{Space.\allowbreak{}exists\_\allowbreak{}kernel\_\allowbreak{}form}}\par
+
+\noindent \grhKB{assets/grh_g_ext_mat}{\texttt{G.\allowbreak{}ext\_\allowbreak{}mat}}\par
+
+\noindent \grhKB{assets/grh_span_nabla_basis}{\texttt{span\_\allowbreak{}nabla\allowbreak{}Basis}}\par
+
+\noindent \grhKB{assets/grh_weyl_gram_mul_fock_pairing}{\texttt{weyl\allowbreak{}Gram\_\allowbreak{}mul\_\allowbreak{}fock\allowbreak{}Pairing}}\par
+
+\noindent \grhKB{assets/grh_weyl_rep_map}{\texttt{weyl\allowbreak{}Rep\_\allowbreak{}map}}\par
+
+\noindent \grhKB{assets/grh_weyl_rep_entry_mem}{\texttt{weyl\allowbreak{}Rep\_\allowbreak{}entry\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_star_of_alg_form}{\texttt{Space.\allowbreak{}star\_\allowbreak{}of\allowbreak{}Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_weyl_gauge_emb_fin}{\texttt{weyl\allowbreak{}Gauge\_\allowbreak{}emb\allowbreak{}Fin}}\par
+
+\noindent \grhKB{assets/grh_gram_form_map_weight_rep}{\texttt{gram\allowbreak{}Form\_\allowbreak{}map\_\allowbreak{}weight\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_weyl_norm_sq_delta_form_le}{\texttt{weyl\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}delta\allowbreak{}Form\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_bessel_s_le_normalizer_bessel_u}{\texttt{bessel\allowbreak{}S\_\allowbreak{}le\_\allowbreak{}normalizer\_\allowbreak{}bessel\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_is_cusp_kernel_type_kernel}{\texttt{is\allowbreak{}Cusp\allowbreak{}Kernel\_\allowbreak{}type\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{assets/grh_is_automorphic_alg_form_coeff}{\texttt{Space.\allowbreak{}is\allowbreak{}Automorphic\_\allowbreak{}alg\allowbreak{}Form\allowbreak{}Coeff}}\par
+
+\noindent \grhKB{assets/grh_integral_mul_eq_class_integral}{\texttt{Space.\allowbreak{}integral\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}class\allowbreak{}Integral}}\par
+
+\noindent \grhKB{assets/grh_weyl_gauge_delta_form_le}{\texttt{weyl\allowbreak{}Gauge\_\allowbreak{}delta\allowbreak{}Form\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_gram_form_mem_emb_val_ring}{\texttt{gram\allowbreak{}Form\_\allowbreak{}mem\_\allowbreak{}emb\allowbreak{}Val\allowbreak{}Ring}}\par
+
+\noindent \grhKB{assets/grh_exists_dual_pairing_of_is_hc_param}{\texttt{exists\_\allowbreak{}dual\_\allowbreak{}pairing\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}HCParam}}\par
+
+\noindent \grhKB{assets/grh_is_form_of_alg_form}{\texttt{Space.\allowbreak{}is\allowbreak{}Form\_\allowbreak{}of\allowbreak{}Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_exists_orthonormal_ud4}{\texttt{exists\_\allowbreak{}orthonormal\_\allowbreak{}{\leanunicode Ô}}}\par
+
+\noindent \grhKB{assets/grh_locally_integrable_sqrt_inv_norm}{\texttt{locally\allowbreak{}Integrable\_\allowbreak{}sqrt\_\allowbreak{}inv\_\allowbreak{}norm}}\par
+
+\noindent \grhKB{assets/grh_gen_index_eq_inv_prod_norm}{\texttt{gen\allowbreak{}Index\_\allowbreak{}eq\_\allowbreak{}inv\_\allowbreak{}prod\_\allowbreak{}norm}}\par
+
+\noindent \grhKB{assets/grh_sqrt_gen_index_le_prod_norm}{\texttt{sqrt\_\allowbreak{}gen\allowbreak{}Index\_\allowbreak{}le\_\allowbreak{}prod\_\allowbreak{}norm}}\par
+
+\noindent \grhKB{assets/grh_mem_ohat_iff}{\texttt{mem\_\allowbreak{}{\leanunicode Ô}\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_loc_prod_o_eq_map_eval_places}{\texttt{loc\allowbreak{}Prod\_\allowbreak{}O\_\allowbreak{}eq\_\allowbreak{}map\_\allowbreak{}eval\allowbreak{}Places}}\par
+
+\noindent \grhKB{assets/grh_sub_adele_of_local_mem_iff}{\texttt{sub\_\allowbreak{}adele\allowbreak{}Of\allowbreak{}Local\_\allowbreak{}mem\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_ideal_zeta_loc_prod_le}{\texttt{ideal\allowbreak{}Zeta\_\allowbreak{}loc\allowbreak{}Prod\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_map_eval_places_restrict_volume}{\texttt{map\_\allowbreak{}eval\allowbreak{}Places\_\allowbreak{}restrict\_\allowbreak{}volume}}\par
+
+\noindent \grhKB{assets/grh_char_name_pow_eq_one}{\texttt{char\allowbreak{}Name\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_exists_pow_card_pow_eq_of_root}{\texttt{exists\_\allowbreak{}pow\_\allowbreak{}card\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}root}}\par
+
+\noindent \grhKB{assets/grh_is_label_scale_roots}{\texttt{Is\allowbreak{}Label.\allowbreak{}scale\allowbreak{}Roots}}\par
+
+\noindent \grhKB{assets/grh_frobenius_conj_pow_inj_on}{\texttt{frobenius\_\allowbreak{}conj\_\allowbreak{}pow\_\allowbreak{}inj\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_is_cuspidal_green_tau}{\texttt{is\allowbreak{}Cuspidal\_\allowbreak{}green\allowbreak{}Tau}}\par
+
+\noindent \grhKB{assets/grh_label_char_mul_det}{\texttt{label\allowbreak{}Char\_\allowbreak{}mul\_\allowbreak{}det}}\par
+
+\noindent \grhKB{assets/grh_label_char_x_sub_c}{\texttt{label\allowbreak{}Char\_\allowbreak{}X\_\allowbreak{}sub\_\allowbreak{}C}}\par
+
+\noindent \grhKB{assets/grh_label_idem_orthogonal}{\texttt{label\allowbreak{}Idem\_\allowbreak{}orthogonal}}\par
+
+\noindent \grhKB{assets/grh_is_central_proj_tuple_idem}{\texttt{is\allowbreak{}Central\allowbreak{}Proj\_\allowbreak{}tuple\allowbreak{}Idem}}\par
+
+\noindent \grhKB{assets/grh_is_central_proj_sum_tuple_idem}{\texttt{is\allowbreak{}Central\allowbreak{}Proj\_\allowbreak{}sum\_\allowbreak{}tuple\allowbreak{}Idem}}\par
+
+\noindent \grhKB{assets/grh_eval_gl_det_char}{\texttt{eval\allowbreak{}GL\_\allowbreak{}det\allowbreak{}Char}}\par
+
+\noindent \grhKB{assets/grh_forms_of_level_le_level_space}{\texttt{Base\allowbreak{}Level.\allowbreak{}forms\allowbreak{}Of\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}level\allowbreak{}Space}}\par
+
+\noindent \grhKB{assets/grh_roots_eq_map_numbered_roots}{\texttt{roots\_\allowbreak{}eq\_\allowbreak{}map\_\allowbreak{}numbered\allowbreak{}Roots}}\par
+
+\noindent \grhKB{assets/grh_eval_interpolate_univ_node}{\texttt{eval\_\allowbreak{}interpolate\_\allowbreak{}univ\_\allowbreak{}node}}\par
+
+\noindent \grhKB{assets/grh_exists_eigenbasis_diag_form}{\texttt{exists\_\allowbreak{}eigenbasis\_\allowbreak{}diag\_\allowbreak{}form}}\par
+
+\noindent \grhKB{assets/grh_frame_class_eq_iff}{\texttt{frame\allowbreak{}Class\_\allowbreak{}eq\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_exists_eq_move}{\texttt{Space.\allowbreak{}exists\_\allowbreak{}eq\_\allowbreak{}move}}\par
+
+\noindent \grhKB{assets/grh_exists_has_sign_type_mul_iff}{\texttt{exists\_\allowbreak{}has\allowbreak{}Sign\allowbreak{}Type\_\allowbreak{}mul\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_space_mem_u_one_iff_gram_eq}{\texttt{Space.\allowbreak{}mem\_\allowbreak{}U\_\allowbreak{}one\_\allowbreak{}iff\_\allowbreak{}gram\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_orbital_integral_unfold}{\texttt{Space.\allowbreak{}orbital\allowbreak{}Integral\_\allowbreak{}unfold}}\par
+
+\noindent \grhKB{assets/grh_elliptic_of_integral_ne_zero}{\texttt{Space.\allowbreak{}elliptic\_\allowbreak{}of\_\allowbreak{}integral\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_is_root_string_of_norm}{\texttt{is\allowbreak{}Root\_\allowbreak{}string\_\allowbreak{}of\_\allowbreak{}norm}}\par
+
+\noindent \grhKB{assets/grh_exists_isotypic_of_is_spherical_off}{\texttt{exists\_\allowbreak{}isotypic\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Spherical\allowbreak{}Off}}\par
+
+\noindent \grhKB{assets/grh_alg_form_rep_eq_self_of_mem}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}alg\allowbreak{}Form\allowbreak{}Rep\_\allowbreak{}eq\_\allowbreak{}self\_\allowbreak{}of\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_mem_spherical_at}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}mem\_\allowbreak{}spherical\allowbreak{}At}}\par
+
+\noindent \grhKB{assets/grh_is_spherical_with_to_alg_form_iff}{\texttt{is\allowbreak{}Spherical\allowbreak{}With\_\allowbreak{}to\allowbreak{}Alg\allowbreak{}Form\_\allowbreak{}iff}}\par
+
+\subsection{Class field theory and Galois representations}\label{app:deeper:4}
+
+\noindent\textit{99 declarations from \texttt{Lib/CM}, \texttt{Lib/ClassField}, \texttt{Lib/Cyclotomic}, \texttt{Lib/GaloisRep}, \texttt{Lib/PadicHodge}, \texttt{Lib/Shimura}, \texttt{New/GaloisRep}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_char_rep}{\texttt{char\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_aut_char}{\texttt{Aut\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_paired_det_prod}{\texttt{paired\allowbreak{}Det\allowbreak{}Prod}}\par
+
+\noindent \grhKB{definitions/grh_tame_generator}{\texttt{Is\allowbreak{}Place\allowbreak{}Over.\allowbreak{}tame\allowbreak{}Generator}}\par
+
+\noindent \grhKB{definitions/grh_embedded_number_field}{\texttt{Embedded\allowbreak{}Number\allowbreak{}Field}}\par
+
+\noindent \grhKB{definitions/grh_is_pro_galois}{\texttt{Is\allowbreak{}Pro\allowbreak{}Galois}}\par
+
+\noindent \grhKB{definitions/grh_decomp_group}{\texttt{decomp\allowbreak{}Group}}\par
+
+\noindent \grhKB{definitions/grh_cyc_char_in}{\texttt{cyc\allowbreak{}Char\allowbreak{}In}}\par
+
+\noindent \grhKB{definitions/grh_fixed_field_of}{\texttt{fixed\allowbreak{}Field\allowbreak{}Of}}\par
+
+\noindent \grhKB{definitions/grh_cyc_char_mod}{\texttt{cyc\allowbreak{}Char\allowbreak{}Mod}}\par
+
+\noindent \grhKB{definitions/grh_cyclo_gal_group}{\texttt{cyclo\allowbreak{}Gal\allowbreak{}Group}}\par
+
+\noindent \grhKB{definitions/grh_conj_gal_2}{\texttt{conj\allowbreak{}Gal}}\par
+
+\noindent \grhKB{definitions/grh_id_or_conj_inv}{\texttt{id\allowbreak{}Or\allowbreak{}Conj\allowbreak{}Inv}}\par
+
+\noindent \grhKB{definitions/grh_twist_rep}{\texttt{twist\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_tate_twist}{\texttt{tate\allowbreak{}Twist}}\par
+
+\noindent \grhKB{definitions/grh_sha_local_set}{\texttt{sha\allowbreak{}Local\allowbreak{}Set}}\par
+
+\noindent \grhKB{definitions/grh_complex_to_cp}{\texttt{complex\allowbreak{}To\allowbreak{}Cp}}\par
+
+\noindent \grhKB{definitions/grh_adele_extension}{\texttt{adele\allowbreak{}Extension}}\par
+
+\noindent \grhKB{definitions/grh_weight_embedding}{\texttt{weight\allowbreak{}Embedding}}\par
+
+\noindent \grhKB{definitions/grh_cyc_pow_dirichlet}{\texttt{cyc\allowbreak{}Pow\allowbreak{}Dirichlet}}\par
+
+\noindent \grhKB{definitions/grh_twist_by_char}{\texttt{twist\allowbreak{}By\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_block_diagonal_alg_hom}{\texttt{block\allowbreak{}Diagonal\allowbreak{}Alg\allowbreak{}Hom}}\par
+
+\noindent \grhKB{definitions/grh_is_labelled_at_2}{\texttt{Is\allowbreak{}Labelled\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_component_2}{\texttt{component}}\par
+
+\noindent \grhKB{definitions/grh_selmer_module}{\texttt{selmer\allowbreak{}Module}}\par
+
+\noindent \grhKB{definitions/grh_has_weight_to_algebraic}{\texttt{Is\allowbreak{}Hecke\allowbreak{}Of\allowbreak{}Type.\allowbreak{}to\allowbreak{}Algebraic}}\par
+
+\noindent \grhKB{definitions/grh_has_weight_to_algebraic}{\texttt{Aut\allowbreak{}Char.\allowbreak{}Has\allowbreak{}Weight.\allowbreak{}to\allowbreak{}Algebraic}}\par
+
+\noindent \grhKB{definitions/grh_is_from_u1}{\texttt{Is\allowbreak{}From\allowbreak{}U1}}\par
+
+\noindent \grhKB{definitions/grh_decomp_rep}{\texttt{decomp\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_units_map_non_unital}{\texttt{units\allowbreak{}Map\allowbreak{}Non\allowbreak{}Unital}}\par
+
+\noindent \grhKB{definitions/grh_at_unif}{\texttt{Hecke\allowbreak{}Char.\allowbreak{}at\allowbreak{}Unif}}\par
+
+\noindent \grhKB{definitions/grh_split_tame_char_chi}{\texttt{Split\allowbreak{}Tame\allowbreak{}Char.\allowbreak{}{\leanunicode χ}}}\par
+
+\noindent \grhKB{definitions/grh_hecke_coeff}{\texttt{hecke\allowbreak{}Coeff}}\par
+
+\noindent \grhKB{definitions/grh_is_crystalline}{\texttt{Is\allowbreak{}Crystalline}}\par
+
+\noindent \grhKB{definitions/grh_is_pot_crys}{\texttt{Is\allowbreak{}Pot\allowbreak{}Crys}}\par
+
+\noindent \grhKB{definitions/grh_is_killed_by}{\texttt{Is\allowbreak{}Killed\allowbreak{}By}}\par
+
+\noindent \grhKB{definitions/grh_padic_place_embedding}{\texttt{Padic\allowbreak{}Place\allowbreak{}Embedding}}\par
+
+\noindent \grhKB{definitions/grh_jumps_rel_at}{\texttt{Jumps\allowbreak{}Rel\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_has_jumps_at}{\texttt{Has\allowbreak{}Jumps\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_is_weil_pair}{\texttt{Is\allowbreak{}Weil\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_crystalline_chi}{\texttt{{\leanunicode χ}}}\par
+
+\noindent \grhKB{definitions/grh_numbered_roots}{\texttt{numbered\allowbreak{}Roots}}\par
+
+\noindent \grhKB{definitions/grh_to_fin_gl}{\texttt{to\allowbreak{}Fin\allowbreak{}GL}}\par
+
+\noindent \grhKB{definitions/grh_local_datum}{\texttt{local\allowbreak{}Datum}}\par
+
+\noindent \grhKB{definitions/grh_theta_integral}{\texttt{theta\allowbreak{}Integral}}\par
+
+\noindent \grhKB{definitions/grh_char_of_tame_part}{\texttt{Modulus.\allowbreak{}char\allowbreak{}Of\allowbreak{}Tame\allowbreak{}Part}}\par
+
+\noindent \grhKB{assets/grh_tendsto_most_frobenii_at}{\texttt{tendsto\_\allowbreak{}most\allowbreak{}Frobenii\allowbreak{}At}}\par
+
+\noindent \grhKB{assets/grh_cocycle_apply_inv}{\texttt{cocycle\_\allowbreak{}apply\_\allowbreak{}inv}}\par
+
+\noindent \grhKB{assets/grh_alg_hecke_char_continuous_avatar}{\texttt{Alg\allowbreak{}Hecke\allowbreak{}Char.\allowbreak{}continuous\_\allowbreak{}avatar}}\par
+
+\noindent \grhKB{assets/grh_prod_places_le_iff}{\texttt{prod\_\allowbreak{}places\_\allowbreak{}le\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_space_char_rank_twist}{\texttt{space\allowbreak{}Char\_\allowbreak{}rank\allowbreak{}Twist}}\par
+
+\noindent \grhKB{assets/grh_char_unramified_at}{\texttt{Aut\allowbreak{}Char.\allowbreak{}Has\allowbreak{}Weight.\allowbreak{}char\allowbreak{}Unramified\allowbreak{}At}}\par
+
+\noindent \grhKB{assets/grh_frequently_prime_q}{\texttt{frequently\_\allowbreak{}prime\_\allowbreak{}q}}\par
+
+\noindent \grhKB{assets/grh_char_unramified_at_apply_loc_idele_eq_zpow}{\texttt{Char\allowbreak{}Unramified\allowbreak{}At.\allowbreak{}apply\_\allowbreak{}loc\allowbreak{}Idele\_\allowbreak{}eq\_\allowbreak{}zpow}}\par
+
+\noindent \grhKB{assets/grh_cyc_char_mod_eq_of_is_primitive_root}{\texttt{cyc\allowbreak{}Char\allowbreak{}Mod\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Primitive\allowbreak{}Root}}\par
+
+\noindent \grhKB{assets/grh_cyc_char_mod_of_mem_inertia_group}{\texttt{cyc\allowbreak{}Char\allowbreak{}Mod\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}inertia\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_cyc_char_mod_prime_pow_eq}{\texttt{cyc\allowbreak{}Char\allowbreak{}Mod\_\allowbreak{}prime\_\allowbreak{}pow\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_cyc_char_of_mem_inertia_group}{\texttt{cyc\allowbreak{}Char\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}inertia\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_sah}{\texttt{sah}}\par
+
+\noindent \grhKB{assets/grh_conj_mem_decomp_group_smul}{\texttt{conj\_\allowbreak{}mem\_\allowbreak{}decomp\allowbreak{}Group\_\allowbreak{}smul}}\par
+
+\noindent \grhKB{assets/grh_is_place_over_valuation_nat_cast_lt_one_iff}{\texttt{Is\allowbreak{}Place\allowbreak{}Over.\allowbreak{}valuation\_\allowbreak{}nat\allowbreak{}Cast\_\allowbreak{}lt\_\allowbreak{}one\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_is_place_over_valuation_nat_cast_eq_one_iff}{\texttt{Is\allowbreak{}Place\allowbreak{}Over.\allowbreak{}valuation\_\allowbreak{}nat\allowbreak{}Cast\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_fin_place_is_place_over_place_over}{\texttt{Fin\allowbreak{}Place.\allowbreak{}is\allowbreak{}Place\allowbreak{}Over\_\allowbreak{}place\allowbreak{}Over}}\par
+
+\noindent \grhKB{assets/grh_is_closed_embedding_galois_restrict}{\texttt{is\allowbreak{}Closed\allowbreak{}Embedding\_\allowbreak{}galois\_\allowbreak{}restrict}}\par
+
+\noindent \grhKB{assets/grh_cyc_char_mod_surjective}{\texttt{cyc\allowbreak{}Char\allowbreak{}Mod\_\allowbreak{}surjective}}\par
+
+\noindent \grhKB{assets/grh_is_complex_conj_cm_conj}{\texttt{is\allowbreak{}Complex\allowbreak{}Conj\_\allowbreak{}cm\allowbreak{}Conj}}\par
+
+\noindent \grhKB{assets/grh_det_aeval_neg_eq_prod_roots}{\texttt{det\_\allowbreak{}aeval\_\allowbreak{}neg\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}roots}}\par
+
+\noindent \grhKB{assets/grh_trace_pow_eq_sum_roots}{\texttt{trace\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}roots}}\par
+
+\noindent \grhKB{assets/grh_exists_val_coeff_le_val_eval}{\texttt{exists\_\allowbreak{}val\_\allowbreak{}coeff\_\allowbreak{}le\_\allowbreak{}val\_\allowbreak{}eval}}\par
+
+\noindent \grhKB{assets/grh_valuation_comap_int_qp_bar_lt_one}{\texttt{valuation\_\allowbreak{}comap\_\allowbreak{}int\allowbreak{}Qp\allowbreak{}Bar\_\allowbreak{}lt\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_mem_selmer_module_iff}{\texttt{mem\_\allowbreak{}selmer\allowbreak{}Module\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_apply_det_eq_char_of_tame_part}{\texttt{Aut\allowbreak{}Char.\allowbreak{}Has\allowbreak{}Weight.\allowbreak{}apply\_\allowbreak{}det\_\allowbreak{}eq\_\allowbreak{}char\allowbreak{}Of\allowbreak{}Tame\allowbreak{}Part}}\par
+
+\noindent \grhKB{assets/grh_is_unitary_local_form_rep}{\texttt{is\allowbreak{}Unitary\_\allowbreak{}local\allowbreak{}Form\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_is_root_of_is_root_charpoly}{\texttt{is\allowbreak{}Root\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Root\_\allowbreak{}charpoly}}\par
+
+\noindent \grhKB{assets/grh_char_unramified_at_to_algebraic}{\texttt{Aut\allowbreak{}Char.\allowbreak{}Has\allowbreak{}Weight.\allowbreak{}char\allowbreak{}Unramified\allowbreak{}At\_\allowbreak{}to\allowbreak{}Algebraic}}\par
+
+\noindent \grhKB{assets/grh_exists_is_stickelberger_bound}{\texttt{exists\_\allowbreak{}is\allowbreak{}Stickelberger\allowbreak{}Bound}}\par
+
+\noindent \grhKB{assets/grh_is_integral_unit_iff_v_eq_one}{\texttt{is\allowbreak{}Integral\allowbreak{}Unit\_\allowbreak{}iff\_\allowbreak{}v\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_has_parahoric_type_has_product_label}{\texttt{Has\allowbreak{}Parahoric\allowbreak{}Type.\allowbreak{}has\allowbreak{}Product\allowbreak{}Label}}\par
+
+\noindent \grhKB{assets/grh_padic_place_embedding_is_weil_pair_zero_iff}{\texttt{Padic\allowbreak{}Place\allowbreak{}Embedding.\allowbreak{}is\allowbreak{}Weil\allowbreak{}Pair\_\allowbreak{}zero\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_is_crystalline_is_pot_crys}{\texttt{Is\allowbreak{}Crystalline.\allowbreak{}is\allowbreak{}Pot\allowbreak{}Crys}}\par
+
+\noindent \grhKB{assets/grh_exists_local_artin_eq}{\texttt{Is\allowbreak{}Place\allowbreak{}Over.\allowbreak{}exists\_\allowbreak{}local\allowbreak{}Artin\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_exists_detecting_points_hom}{\texttt{exists\_\allowbreak{}detecting\_\allowbreak{}points\_\allowbreak{}hom}}\par
+
+\noindent \grhKB{assets/grh_avatar_local_artin}{\texttt{Alg\allowbreak{}Hecke\allowbreak{}Char.\allowbreak{}avatar\_\allowbreak{}local\allowbreak{}Artin}}\par
+
+\noindent \grhKB{assets/grh_finite_unramified_cocycles}{\texttt{selmer\allowbreak{}Z1.\allowbreak{}finite\_\allowbreak{}unramified\_\allowbreak{}cocycles}}\par
+
+\noindent \grhKB{assets/grh_exists_inertia_cyc_char_eq}{\texttt{exists\_\allowbreak{}inertia\_\allowbreak{}cyc\allowbreak{}Char\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_nsmul_component_eq_zero}{\texttt{nsmul\_\allowbreak{}component\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_exists_detecting_points_component}{\texttt{exists\_\allowbreak{}detecting\_\allowbreak{}points\_\allowbreak{}component}}\par
+
+\noindent \grhKB{assets/grh_exists_detecting_points_cocycles}{\texttt{exists\_\allowbreak{}detecting\_\allowbreak{}points\_\allowbreak{}cocycles}}\par
+
+\noindent \grhKB{assets/grh_has_jumps_of_cyclotomic_gp_zpow}{\texttt{has\allowbreak{}Jumps\_\allowbreak{}of\_\allowbreak{}cyclotomic\allowbreak{}Gp\_\allowbreak{}zpow}}\par
+
+\noindent \grhKB{assets/grh_is_pot_crys_of_unramified_char}{\texttt{is\allowbreak{}Pot\allowbreak{}Crys\_\allowbreak{}of\_\allowbreak{}unramified\_\allowbreak{}char}}\par
+
+\noindent \grhKB{assets/grh_is_crystalline_linear_frob_eq_one}{\texttt{Is\allowbreak{}Crystalline.\allowbreak{}linear\allowbreak{}Frob\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_class_aut_eq_bot}{\texttt{class\allowbreak{}Aut\_\allowbreak{}eq\_\allowbreak{}bot}}\par
+
+\noindent \grhKB{assets/grh_mem_principal_level_iff}{\texttt{Modulus.\allowbreak{}mem\_\allowbreak{}principal\allowbreak{}Level\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_has_hecke_poly_at_iff}{\texttt{has\allowbreak{}Hecke\allowbreak{}Poly\allowbreak{}At\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_le_span_is_spherical_off}{\texttt{le\_\allowbreak{}span\_\allowbreak{}is\allowbreak{}Spherical\allowbreak{}Off}}\par
+
+\noindent \grhKB{assets/grh_has_hecke_poly_at_iff_local_form_rep}{\texttt{has\allowbreak{}Hecke\allowbreak{}Poly\allowbreak{}At\_\allowbreak{}iff\_\allowbreak{}local\allowbreak{}Form\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_spherical_compat_std}{\texttt{spherical\allowbreak{}Compat\_\allowbreak{}std}}\par
+
+\noindent \grhKB{assets/grh_is_eigenform_of_has_hecke_poly_at}{\texttt{Data.\allowbreak{}is\allowbreak{}Eigenform\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Hecke\allowbreak{}Poly\allowbreak{}At}}\par
+
+\noindent \grhKB{assets/grh_occurring_labels_subsingleton}{\texttt{Data.\allowbreak{}occurring\allowbreak{}Labels\_\allowbreak{}subsingleton}}\par
+
+\subsection{Weil representations and theta lifts}\label{app:deeper:5}
+
+\noindent\textit{226 declarations from \texttt{Lib/SiegelWeil}, \texttt{Lib/Weil}, \texttt{New/Seesaw}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_coset_rep}{\texttt{coset\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_l_value_prod}{\texttt{l\allowbreak{}Value\allowbreak{}Prod}}\par
+
+\noindent \grhKB{definitions/grh_kernel_2}{\texttt{Kernel}}\par
+
+\noindent \grhKB{definitions/grh_boxes}{\texttt{boxes}}\par
+
+\noindent \grhKB{definitions/grh_std_lattice_2}{\texttt{std\allowbreak{}Lattice}}\par
+
+\noindent \grhKB{definitions/grh_model_submodule}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}model\allowbreak{}Submodule}}\par
+
+\noindent \grhKB{definitions/grh_u1d4ae}{\texttt{{\leanunicode 𝒮}}}\par
+
+\noindent \grhKB{definitions/grh_fin_vec_2}{\texttt{fin\allowbreak{}Vec}}\par
+
+\noindent \grhKB{definitions/grh_heis_rep}{\texttt{Space.\allowbreak{}heis\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_fin_heis_op}{\texttt{Space.\allowbreak{}fin\allowbreak{}Heis\allowbreak{}Op}}\par
+
+\noindent \grhKB{definitions/grh_heis_fin_part}{\texttt{Space.\allowbreak{}heis\allowbreak{}Fin\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_hom_signs}{\texttt{hom\allowbreak{}Signs}}\par
+
+\noindent \grhKB{definitions/grh_mat_to_vec}{\texttt{mat\allowbreak{}To\allowbreak{}Vec}}\par
+
+\noindent \grhKB{definitions/grh_vec_to_mat}{\texttt{vec\allowbreak{}To\allowbreak{}Mat}}\par
+
+\noindent \grhKB{definitions/grh_coset_term}{\texttt{coset\allowbreak{}Term}}\par
+
+\noindent \grhKB{definitions/grh_space_hom}{\texttt{Space.\allowbreak{}hom}}\par
+
+\noindent \grhKB{definitions/grh_upsilon_u1}{\texttt{Weil\allowbreak{}Data.\allowbreak{}upsilon\allowbreak{}U1}}\par
+
+\noindent \grhKB{definitions/grh_space_char}{\texttt{Aut\allowbreak{}Char.\allowbreak{}space\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_rank_twist}{\texttt{rank\allowbreak{}Twist}}\par
+
+\noindent \grhKB{definitions/grh_pair_weil}{\texttt{pair\allowbreak{}Weil}}\par
+
+\noindent \grhKB{definitions/grh_pair_weil_finite}{\texttt{pair\allowbreak{}Weil\allowbreak{}Finite}}\par
+
+\noindent \grhKB{definitions/grh_flip_space}{\texttt{flip\allowbreak{}Space}}\par
+
+\noindent \grhKB{definitions/grh_pair_theta_ker}{\texttt{pair\allowbreak{}Theta\allowbreak{}Ker}}\par
+
+\noindent \grhKB{definitions/grh_flip_sum}{\texttt{flip\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_triple_weil}{\texttt{triple\allowbreak{}Weil}}\par
+
+\noindent \grhKB{definitions/grh_rename_rows_cols}{\texttt{rename\allowbreak{}Rows\allowbreak{}Cols}}\par
+
+\noindent \grhKB{definitions/grh_fock_space}{\texttt{fock\allowbreak{}Space}}\par
+
+\noindent \grhKB{definitions/grh_vac_vector}{\texttt{vac\allowbreak{}Vector}}\par
+
+\noindent \grhKB{definitions/grh_real_inner}{\texttt{real\allowbreak{}Inner}}\par
+
+\noindent \grhKB{definitions/grh_pi_tensor_2}{\texttt{pi\allowbreak{}Tensor}}\par
+
+\noindent \grhKB{definitions/grh_real_action}{\texttt{real\allowbreak{}Action}}\par
+
+\noindent \grhKB{definitions/grh_real_weil}{\texttt{real\allowbreak{}Weil}}\par
+
+\noindent \grhKB{definitions/grh_weighted_norm}{\texttt{weighted\allowbreak{}Norm}}\par
+
+\noindent \grhKB{definitions/grh_pair_hom_inf}{\texttt{pair\allowbreak{}Hom\allowbreak{}Inf}}\par
+
+\noindent \grhKB{definitions/grh_comp_up_to}{\texttt{comp\allowbreak{}Up\allowbreak{}To}}\par
+
+\noindent \grhKB{definitions/grh_std_col_datum}{\texttt{std\allowbreak{}Col\allowbreak{}Datum}}\par
+
+\noindent \grhKB{definitions/grh_std_row_datum}{\texttt{std\allowbreak{}Row\allowbreak{}Datum}}\par
+
+\noindent \grhKB{definitions/grh_staircase_weight}{\texttt{staircase\allowbreak{}Weight}}\par
+
+\noindent \grhKB{definitions/grh_box_indicator}{\texttt{box\allowbreak{}Indicator}}\par
+
+\noindent \grhKB{definitions/grh_is_schwartz_bruhat_2}{\texttt{Is\allowbreak{}Schwartz\allowbreak{}Bruhat}}\par
+
+\noindent \grhKB{definitions/grh_real_signs}{\texttt{real\allowbreak{}Signs}}\par
+
+\noindent \grhKB{definitions/grh_pair_fock}{\texttt{Pair\allowbreak{}Fock}}\par
+
+\noindent \grhKB{definitions/grh_adelic_sum}{\texttt{adelic\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_space_theta}{\texttt{Space.\allowbreak{}{\leanunicode θ}}}\par
+
+\noindent \grhKB{definitions/grh_theta_kernel_2}{\texttt{theta\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{definitions/grh_theta_large}{\texttt{theta\allowbreak{}Large}}\par
+
+\noindent \grhKB{definitions/grh_hyp_signs}{\texttt{hyp\allowbreak{}Signs}}\par
+
+\noindent \grhKB{definitions/grh_hyp_space}{\texttt{hyp\allowbreak{}Space}}\par
+
+\noindent \grhKB{definitions/grh_is_ortho_integral}{\texttt{Is\allowbreak{}Ortho\allowbreak{}Integral}}\par
+
+\noindent \grhKB{definitions/grh_modulus_res_ring}{\texttt{Modulus.\allowbreak{}Res\allowbreak{}Ring}}\par
+
+\noindent \grhKB{definitions/grh_trace_char}{\texttt{trace\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_star_coord_equiv}{\texttt{Std.\allowbreak{}star\allowbreak{}Coord\allowbreak{}Equiv}}\par
+
+\noindent \grhKB{definitions/grh_flip_coords}{\texttt{flip\allowbreak{}Coords}}\par
+
+\noindent \grhKB{definitions/grh_arrow_tensor}{\texttt{arrow\allowbreak{}Tensor}}\par
+
+\noindent \grhKB{definitions/grh_mod_datum}{\texttt{mod\allowbreak{}Datum}}\par
+
+\noindent \grhKB{definitions/grh_splitting}{\texttt{Space.\allowbreak{}Splitting}}\par
+
+\noindent \grhKB{definitions/grh_real_slice}{\texttt{real\allowbreak{}Slice}}\par
+
+\noindent \grhKB{definitions/grh_remove_planes}{\texttt{remove\allowbreak{}Planes}}\par
+
+\noindent \grhKB{definitions/grh_hom_at_point}{\texttt{Space.\allowbreak{}hom\allowbreak{}At\allowbreak{}Point}}\par
+
+\noindent \grhKB{definitions/grh_graded_gram}{\texttt{graded\allowbreak{}Gram}}\par
+
+\noindent \grhKB{definitions/grh_rat_coord_matrix}{\texttt{Space.\allowbreak{}rat\allowbreak{}Coord\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_grade_of}{\texttt{Grading.\allowbreak{}grade\allowbreak{}Of}}\par
+
+\noindent \grhKB{definitions/grh_bessel_group}{\texttt{Grading.\allowbreak{}bessel\allowbreak{}Group}}\par
+
+\noindent \grhKB{definitions/grh_string_map}{\texttt{Grading.\allowbreak{}string\allowbreak{}Map}}\par
+
+\noindent \grhKB{definitions/grh_space_form_adjoint}{\texttt{Space.\allowbreak{}form\allowbreak{}Adjoint}}\par
+
+\noindent \grhKB{definitions/grh_bessel_fin}{\texttt{Grading.\allowbreak{}bessel\allowbreak{}Fin}}\par
+
+\noindent \grhKB{definitions/grh_unfold_step}{\texttt{Grading.\allowbreak{}unfold\allowbreak{}Step}}\par
+
+\noindent \grhKB{definitions/grh_max_compact_at}{\texttt{max\allowbreak{}Compact\allowbreak{}At}}\par
+
+\noindent \grhKB{definitions/grh_jumps}{\texttt{jumps}}\par
+
+\noindent \grhKB{definitions/grh_hecke_poly_op}{\texttt{hecke\allowbreak{}Poly\allowbreak{}Op}}\par
+
+\noindent \grhKB{definitions/grh_level_rep}{\texttt{level\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_zero_term_fin}{\texttt{zero\allowbreak{}Term\allowbreak{}Fin}}\par
+
+\noindent \grhKB{definitions/grh_grade_zero_part}{\texttt{Grade\allowbreak{}Zero\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_stacked_t}{\texttt{stacked\allowbreak{}T}}\par
+
+\noindent \grhKB{definitions/grh_stacked_t_fin}{\texttt{stacked\allowbreak{}TFin}}\par
+
+\noindent \grhKB{definitions/grh_arrow_pair_splitting}{\texttt{Arrow\allowbreak{}Pair.\allowbreak{}splitting}}\par
+
+\noindent \grhKB{definitions/grh_middle_pair}{\texttt{middle\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_last_pair}{\texttt{last\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_is_chosen}{\texttt{Data.\allowbreak{}Is\allowbreak{}Chosen}}\par
+
+\noindent \grhKB{definitions/grh_data_omega}{\texttt{Data.\allowbreak{}{\leanunicode ω}}}\par
+
+\noindent \grhKB{definitions/grh_data_pair}{\texttt{Data.\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_row_parameter}{\texttt{Data.\allowbreak{}row\allowbreak{}Parameter}}\par
+
+\noindent \grhKB{definitions/grh_data_pi}{\texttt{Data.\allowbreak{}{\leanunicode π}}}\par
+
+\noindent \grhKB{definitions/grh_data_tame_char}{\texttt{Data.\allowbreak{}Tame\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_lift_char}{\texttt{Data.\allowbreak{}lift\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_lift_tame_part}{\texttt{Data.\allowbreak{}lift\allowbreak{}Tame\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_block_index}{\texttt{Block\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_first_block}{\texttt{Block\allowbreak{}Index.\allowbreak{}first\allowbreak{}Block}}\par
+
+\noindent \grhKB{definitions/grh_init_index}{\texttt{Data.\allowbreak{}Init\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_data_x}{\texttt{Data.\allowbreak{}X}}\par
+
+\noindent \grhKB{definitions/grh_data_shape}{\texttt{Data.\allowbreak{}shape}}\par
+
+\noindent \grhKB{definitions/grh_basis_number}{\texttt{Data.\allowbreak{}basis\allowbreak{}Number}}\par
+
+\noindent \grhKB{definitions/grh_data_chosen}{\texttt{Data.\allowbreak{}chosen}}\par
+
+\noindent \grhKB{definitions/grh_cover_multiplicity}{\texttt{cover\allowbreak{}Multiplicity}}\par
+
+\noindent \grhKB{definitions/grh_is_admissible_coeffs}{\texttt{Is\allowbreak{}Admissible\allowbreak{}Coeffs}}\par
+
+\noindent \grhKB{definitions/grh_weighted_translations}{\texttt{weighted\allowbreak{}Translations}}\par
+
+\noindent \grhKB{definitions/grh_translations}{\texttt{translations}}\par
+
+\noindent \grhKB{definitions/grh_chain_2}{\texttt{chain}}\par
+
+\noindent \grhKB{definitions/grh_is_jointly_invariant}{\texttt{Is\allowbreak{}Jointly\allowbreak{}Invariant}}\par
+
+\noindent \grhKB{definitions/grh_translate_sum}{\texttt{translate\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_proj_on_fin_part}{\texttt{Space.\allowbreak{}proj\allowbreak{}On\allowbreak{}Fin\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_last_level_char}{\texttt{Data.\allowbreak{}last\allowbreak{}Level\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_form_y}{\texttt{Data.\allowbreak{}Form\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_datum_y}{\texttt{Data.\allowbreak{}datum\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_data_lift_y}{\texttt{Data.\allowbreak{}lift\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_translated_upsilon}{\texttt{Data.\allowbreak{}translated\allowbreak{}Upsilon}}\par
+
+\noindent \grhKB{definitions/grh_grid_space}{\texttt{Data.\allowbreak{}grid\allowbreak{}Space}}\par
+
+\noindent \grhKB{definitions/grh_grid_level_forms}{\texttt{Data.\allowbreak{}grid\allowbreak{}Level\allowbreak{}Forms}}\par
+
+\noindent \grhKB{assets/grh_ideal_zeta_int_adeles_pow_le}{\texttt{ideal\allowbreak{}Zeta\_\allowbreak{}int\allowbreak{}Adeles\_\allowbreak{}pow\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_integral_alg_form_coeff_block_emb}{\texttt{integral\_\allowbreak{}alg\allowbreak{}Form\allowbreak{}Coeff\_\allowbreak{}block\allowbreak{}Emb}}\par
+
+\noindent \grhKB{assets/grh_fin_multiplier_inv}{\texttt{fin\allowbreak{}Multiplier\_\allowbreak{}inv}}\par
+
+\noindent \grhKB{assets/grh_fin_multiplier_eq_one_of_mem}{\texttt{fin\allowbreak{}Multiplier\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}mem}}\par
+
+\noindent \grhKB{assets/grh_vac_elem_mem_finite_part}{\texttt{Space.\allowbreak{}vac\allowbreak{}Elem\_\allowbreak{}mem\_\allowbreak{}finite\allowbreak{}Part}}\par
+
+\noindent \grhKB{assets/grh_conj_model_inner}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}conj\_\allowbreak{}model\allowbreak{}Inner}}\par
+
+\noindent \grhKB{assets/grh_heisenberg_is_vacuum_eq_zero_of_model_inner_self}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}model\allowbreak{}Inner\_\allowbreak{}self}}\par
+
+\noindent \grhKB{assets/grh_map_eq_integral}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}map\_\allowbreak{}eq\_\allowbreak{}integral}}\par
+
+\noindent \grhKB{assets/grh_proj_on_vac_elem}{\texttt{Space.\allowbreak{}proj\allowbreak{}On\_\allowbreak{}vac\allowbreak{}Elem}}\par
+
+\noindent \grhKB{assets/grh_model_inner_weil_rep}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}model\allowbreak{}Inner\_\allowbreak{}weil\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_lift_mul_right}{\texttt{lift\_\allowbreak{}mul\_\allowbreak{}right}}\par
+
+\noindent \grhKB{assets/grh_fixes_left_lift}{\texttt{Theta\allowbreak{}Kernel.\allowbreak{}fixes\allowbreak{}Left\_\allowbreak{}lift}}\par
+
+\noindent \grhKB{assets/grh_pair_weil_integrated}{\texttt{pair\allowbreak{}Weil\_\allowbreak{}integrated}}\par
+
+\noindent \grhKB{assets/grh_pair_weil_integrated_right}{\texttt{pair\allowbreak{}Weil\_\allowbreak{}integrated\_\allowbreak{}right}}\par
+
+\noindent \grhKB{assets/grh_pair_weil_integrated_all}{\texttt{pair\allowbreak{}Weil\_\allowbreak{}integrated\_\allowbreak{}all}}\par
+
+\noindent \grhKB{assets/grh_on_hom_eq}{\texttt{G.\allowbreak{}on\allowbreak{}Hom\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_on_hom_fin}{\texttt{G.\allowbreak{}on\allowbreak{}Hom\_\allowbreak{}fin}}\par
+
+\noindent \grhKB{assets/grh_pair_weil_hom_heis_op}{\texttt{pair\allowbreak{}Weil\_\allowbreak{}hom\allowbreak{}Heis\allowbreak{}Op}}\par
+
+\noindent \grhKB{assets/grh_arrow_product_vac_elem}{\texttt{arrow\allowbreak{}Product\_\allowbreak{}vac\allowbreak{}Elem}}\par
+
+\noindent \grhKB{assets/grh_arrow_tensor_map_lift_weil_fin}{\texttt{arrow\allowbreak{}Tensor\_\allowbreak{}map\_\allowbreak{}lift\allowbreak{}Weil\allowbreak{}Fin}}\par
+
+\noindent \grhKB{assets/grh_poly_vector_injective}{\texttt{poly\allowbreak{}Vector\_\allowbreak{}injective}}\par
+
+\noindent \grhKB{assets/grh_measure_preserving_equiv}{\texttt{Heisenberg.\allowbreak{}Is\allowbreak{}Vacuum.\allowbreak{}measure\allowbreak{}Preserving\_\allowbreak{}equiv}}\par
+
+\noindent \grhKB{assets/grh_pi_tensor_poly_vector}{\texttt{pi\allowbreak{}Tensor\_\allowbreak{}poly\allowbreak{}Vector}}\par
+
+\noindent \grhKB{assets/grh_real_weil_pi_tensor}{\texttt{real\allowbreak{}Weil\_\allowbreak{}pi\allowbreak{}Tensor}}\par
+
+\noindent \grhKB{assets/grh_weighted_norm_smul}{\texttt{weighted\allowbreak{}Norm\_\allowbreak{}smul}}\par
+
+\noindent \grhKB{assets/grh_weighted_norm_real_heis_op_le}{\texttt{weighted\allowbreak{}Norm\_\allowbreak{}real\allowbreak{}Heis\allowbreak{}Op\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_is_rapid_datum_integral}{\texttt{is\allowbreak{}Rapid\allowbreak{}Datum\_\allowbreak{}integral}}\par
+
+\noindent \grhKB{assets/grh_lintegral_weighted_norm_smul_le}{\texttt{lintegral\_\allowbreak{}weighted\allowbreak{}Norm\_\allowbreak{}smul\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_weighted_norm_real_weil_le}{\texttt{weighted\allowbreak{}Norm\_\allowbreak{}real\allowbreak{}Weil\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_is_rapid_datum_slice}{\texttt{Mixed\allowbreak{}Model.\allowbreak{}is\allowbreak{}Rapid\allowbreak{}Datum\_\allowbreak{}slice}}\par
+
+\noindent \grhKB{assets/grh_is_unitary_rep_det_twist}{\texttt{is\allowbreak{}Unitary\allowbreak{}Rep\_\allowbreak{}det\allowbreak{}Twist}}\par
+
+\noindent \grhKB{assets/grh_oscillator_pair_det_twist}{\texttt{oscillator\allowbreak{}Pair\_\allowbreak{}det\allowbreak{}Twist}}\par
+
+\noindent \grhKB{assets/grh_real_pair_weil_poly_vector}{\texttt{real\allowbreak{}Pair\allowbreak{}Weil\_\allowbreak{}poly\allowbreak{}Vector}}\par
+
+\noindent \grhKB{assets/grh_lin_subst_letter_minor}{\texttt{lin\allowbreak{}Subst\_\allowbreak{}letter\allowbreak{}Minor}}\par
+
+\noindent \grhKB{assets/grh_real_inner_real_pair_weil_eq_hol_minors_pi}{\texttt{real\allowbreak{}Inner\_\allowbreak{}real\allowbreak{}Pair\allowbreak{}Weil\_\allowbreak{}eq\_\allowbreak{}hol\allowbreak{}Minors\allowbreak{}Pi}}\par
+
+\noindent \grhKB{assets/grh_real_pair_weil_mem_span_paired_det_prod}{\texttt{real\allowbreak{}Pair\allowbreak{}Weil\_\allowbreak{}mem\_\allowbreak{}span\_\allowbreak{}paired\allowbreak{}Det\allowbreak{}Prod}}\par
+
+\noindent \grhKB{assets/grh_exists_sum_smul_add_char_trace_eq}{\texttt{exists\_\allowbreak{}sum\_\allowbreak{}smul\_\allowbreak{}add\allowbreak{}Char\_\allowbreak{}trace\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_lift_pure}{\texttt{Tensor\allowbreak{}Chain.\allowbreak{}lift\_\allowbreak{}pure}}\par
+
+\noindent \grhKB{assets/grh_tensor_chain_pure_smul}{\texttt{Tensor\allowbreak{}Chain.\allowbreak{}pure\_\allowbreak{}smul}}\par
+
+\noindent \grhKB{assets/grh_lift_in_pairs_pure}{\texttt{Tensor\allowbreak{}Chain.\allowbreak{}lift\allowbreak{}In\allowbreak{}Pairs\_\allowbreak{}pure}}\par
+
+\noindent \grhKB{assets/grh_hom_heis_op_arrow_product}{\texttt{hom\allowbreak{}Heis\allowbreak{}Op\_\allowbreak{}arrow\allowbreak{}Product}}\par
+
+\noindent \grhKB{assets/grh_tame_local_char_norm_eq_one}{\texttt{Tame\allowbreak{}Local\allowbreak{}Char.\allowbreak{}norm\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_is_partner_std_row_datum_std_col_datum}{\texttt{is\allowbreak{}Partner\_\allowbreak{}std\allowbreak{}Row\allowbreak{}Datum\_\allowbreak{}std\allowbreak{}Col\allowbreak{}Datum}}\par
+
+\noindent \grhKB{assets/grh_std_col_datum_mem_schwartz_bruhat}{\texttt{std\allowbreak{}Col\allowbreak{}Datum\_\allowbreak{}mem\_\allowbreak{}schwartz\allowbreak{}Bruhat}}\par
+
+\noindent \grhKB{assets/grh_prod_letter_minor_mem_holomorphic_data}{\texttt{prod\_\allowbreak{}letter\allowbreak{}Minor\_\allowbreak{}mem\_\allowbreak{}holomorphic\allowbreak{}Data}}\par
+
+\noindent \grhKB{assets/grh_staircase_harmonic_highest}{\texttt{staircase\_\allowbreak{}harmonic\_\allowbreak{}highest}}\par
+
+\noindent \grhKB{assets/grh_is_theta_lift_theta_kernel}{\texttt{is\allowbreak{}Theta\allowbreak{}Lift\_\allowbreak{}theta\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{assets/grh_omega_integrated}{\texttt{Space.\allowbreak{}omega\_\allowbreak{}integrated}}\par
+
+\noindent \grhKB{assets/grh_modulus_reduction_algebra_map}{\texttt{Modulus.\allowbreak{}reduction\_\allowbreak{}algebra\allowbreak{}Map}}\par
+
+\noindent \grhKB{assets/grh_generator_spec}{\texttt{Modulus.\allowbreak{}generator\_\allowbreak{}spec}}\par
+
+\noindent \grhKB{assets/grh_modulus_reduction_eq_zero_iff}{\texttt{Modulus.\allowbreak{}reduction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_modulus_reduction_idem_mul}{\texttt{Modulus.\allowbreak{}reduction\_\allowbreak{}idem\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_modulus_apply_reduction_eq_of_algebra_map}{\texttt{Modulus.\allowbreak{}apply\_\allowbreak{}reduction\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}algebra\allowbreak{}Map}}\par
+
+\noindent \grhKB{assets/grh_fin_heis_op_arrow_product}{\texttt{fin\allowbreak{}Heis\allowbreak{}Op\_\allowbreak{}arrow\allowbreak{}Product}}\par
+
+\noindent \grhKB{assets/grh_std_map_integrated}{\texttt{Std.\allowbreak{}map\_\allowbreak{}integrated}}\par
+
+\noindent \grhKB{assets/grh_map_name}{\texttt{Std.\allowbreak{}map\_\allowbreak{}name}}\par
+
+\noindent \grhKB{assets/grh_smul_name}{\texttt{Space.\allowbreak{}smul\_\allowbreak{}name}}\par
+
+\noindent \grhKB{assets/grh_proj_on_name_vac_elem}{\texttt{Space.\allowbreak{}proj\allowbreak{}On\_\allowbreak{}name\_\allowbreak{}vac\allowbreak{}Elem}}\par
+
+\noindent \grhKB{assets/grh_mod_kernel_sum_right}{\texttt{mod\allowbreak{}Kernel\_\allowbreak{}sum\_\allowbreak{}right}}\par
+
+\noindent \grhKB{assets/grh_pair_weil_mod_datum_kf}{\texttt{pair\allowbreak{}Weil\_\allowbreak{}mod\allowbreak{}Datum\_\allowbreak{}Kf}}\par
+
+\noindent \grhKB{assets/grh_mod_kernel_mul_kf_left}{\texttt{mod\allowbreak{}Kernel\_\allowbreak{}mul\_\allowbreak{}Kf\_\allowbreak{}left}}\par
+
+\noindent \grhKB{assets/grh_is_sharp_mod_datum}{\texttt{is\allowbreak{}Sharp\_\allowbreak{}mod\allowbreak{}Datum}}\par
+
+\noindent \grhKB{assets/grh_exists_pair_theta_flip}{\texttt{exists\_\allowbreak{}pair\allowbreak{}Theta\_\allowbreak{}flip}}\par
+
+\noindent \grhKB{assets/grh_arrow_product_twisted_pair_weil}{\texttt{arrow\allowbreak{}Product\_\allowbreak{}twisted\allowbreak{}Pair\allowbreak{}Weil}}\par
+
+\noindent \grhKB{assets/grh_left_inverse_arrow_tensor}{\texttt{left\allowbreak{}Inverse\_\allowbreak{}arrow\allowbreak{}Tensor}}\par
+
+\noindent \grhKB{assets/grh_rat_coord_matrix_incl_x}{\texttt{Grading.\allowbreak{}rat\allowbreak{}Coord\allowbreak{}Matrix\_\allowbreak{}incl\allowbreak{}X}}\par
+
+\noindent \grhKB{assets/grh_grading_incl_x_mem_bessel_group}{\texttt{Grading.\allowbreak{}incl\allowbreak{}X\_\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_mem_bessel_group_iff}{\texttt{Grading.\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}Group\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_rat_coord_matrix_eq}{\texttt{Space.\allowbreak{}rat\allowbreak{}Coord\allowbreak{}Matrix\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_incl_x_inr}{\texttt{Grading.\allowbreak{}incl\allowbreak{}X\_\allowbreak{}inr}}\par
+
+\noindent \grhKB{assets/grh_snd_mem_bessel_fin}{\texttt{Grading.\allowbreak{}snd\_\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}Fin}}\par
+
+\noindent \grhKB{assets/grh_integral_bessel_group_unfold}{\texttt{Grading.\allowbreak{}integral\_\allowbreak{}bessel\allowbreak{}Group\_\allowbreak{}unfold}}\par
+
+\noindent \grhKB{assets/grh_fin_place_q_eq_sqrt_sq}{\texttt{Fin\allowbreak{}Place.\allowbreak{}q\_\allowbreak{}eq\_\allowbreak{}sqrt\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_level_space_le_spherical_at}{\texttt{level\allowbreak{}Space\_\allowbreak{}le\_\allowbreak{}spherical\allowbreak{}At}}\par
+
+\noindent \grhKB{assets/grh_map_hecke_split}{\texttt{map\_\allowbreak{}hecke\allowbreak{}Split}}\par
+
+\noindent \grhKB{assets/grh_is_spherical_with_trivial_hecke}{\texttt{is\allowbreak{}Spherical\allowbreak{}With\_\allowbreak{}trivial\allowbreak{}Hecke}}\par
+
+\noindent \grhKB{assets/grh_hecke_transfer_of_equivariant}{\texttt{hecke\_\allowbreak{}transfer\_\allowbreak{}of\_\allowbreak{}equivariant}}\par
+
+\noindent \grhKB{assets/grh_real_conv_eq_zero_of_lift_eq_zero}{\texttt{real\allowbreak{}Conv\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}lift\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_hecke_split_comm}{\texttt{hecke\allowbreak{}Split\_\allowbreak{}comm}}\par
+
+\noindent \grhKB{assets/grh_is_unitary_le_span_hecke_eigenvectors}{\texttt{Is\allowbreak{}Unitary.\allowbreak{}le\_\allowbreak{}span\_\allowbreak{}hecke\_\allowbreak{}eigenvectors}}\par
+
+\noindent \grhKB{assets/grh_lift_residue_mem_supported_on}{\texttt{lift\allowbreak{}Residue\_\allowbreak{}mem\_\allowbreak{}supported\allowbreak{}On}}\par
+
+\noindent \grhKB{assets/grh_apply_lift_residue_eq}{\texttt{apply\_\allowbreak{}lift\allowbreak{}Residue\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_map_hecke_poly_op}{\texttt{map\_\allowbreak{}hecke\allowbreak{}Poly\allowbreak{}Op}}\par
+
+\noindent \grhKB{assets/grh_is_spherical_with_form_lift}{\texttt{is\allowbreak{}Spherical\allowbreak{}With\_\allowbreak{}form\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_bind}{\texttt{Is\allowbreak{}Admissible\allowbreak{}Comb.\allowbreak{}bind}}\par
+
+\noindent \grhKB{assets/grh_star_mem_weighted_translations}{\texttt{star\_\allowbreak{}mem\_\allowbreak{}weighted\allowbreak{}Translations}}\par
+
+\noindent \grhKB{assets/grh_integral_theta_eq_lift2}{\texttt{integral\_\allowbreak{}theta\_\allowbreak{}eq\_\allowbreak{}lift\textsubscript{2}}}\par
+
+\noindent \grhKB{assets/grh_zero_term_fin_spec}{\texttt{zero\allowbreak{}Term\allowbreak{}Fin\_\allowbreak{}spec}}\par
+
+\noindent \grhKB{assets/grh_incl_x_mul_string_map_mul_incl_x_inv}{\texttt{incl\allowbreak{}X\_\allowbreak{}mul\_\allowbreak{}string\allowbreak{}Map\_\allowbreak{}mul\_\allowbreak{}incl\allowbreak{}X\_\allowbreak{}inv}}\par
+
+\noindent \grhKB{assets/grh_arrow_tensor_fin_eval}{\texttt{Arrow\allowbreak{}Pair.\allowbreak{}arrow\allowbreak{}Tensor\_\allowbreak{}fin\allowbreak{}Eval}}\par
+
+\noindent \grhKB{assets/grh_zero_term_splitting_triple_weil}{\texttt{Arrow\allowbreak{}Pair.\allowbreak{}zero\allowbreak{}Term\_\allowbreak{}splitting\_\allowbreak{}triple\allowbreak{}Weil}}\par
+
+\noindent \grhKB{assets/grh_integral_const_term_at_t_mul}{\texttt{Arrow\allowbreak{}Pair.\allowbreak{}integral\_\allowbreak{}const\allowbreak{}Term\allowbreak{}At\allowbreak{}T\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_level_y_le_chosen_level}{\texttt{Data.\allowbreak{}level\allowbreak{}Y\_\allowbreak{}le\_\allowbreak{}chosen\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_pi_g_bar_ne_zero}{\texttt{Data.\allowbreak{}pi\allowbreak{}GBar\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_q_eq_g}{\texttt{Data.\allowbreak{}q\_\allowbreak{}eq\_\allowbreak{}g}}\par
+
+\noindent \grhKB{assets/grh_omega_zpow_mul_pow_eq_one}{\texttt{Data.\allowbreak{}omega\_\allowbreak{}zpow\_\allowbreak{}mul\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_proj_on_fin_part_pair_translates}{\texttt{Data.\allowbreak{}proj\allowbreak{}On\allowbreak{}Fin\allowbreak{}Part\_\allowbreak{}pair\allowbreak{}Translates}}\par
+
+\noindent \grhKB{assets/grh_is_admissible_comb_reduced_vacuum}{\texttt{Data.\allowbreak{}is\allowbreak{}Admissible\allowbreak{}Comb\_\allowbreak{}reduced\allowbreak{}Vacuum}}\par
+
+\noindent \grhKB{assets/grh_mu0_has_weight}{\texttt{Data.\allowbreak{}mu\textsubscript{0}\_\allowbreak{}has\allowbreak{}Weight}}\par
+
+\noindent \grhKB{assets/grh_theta_kernel_y_omega_upsilon_y}{\texttt{Data.\allowbreak{}theta\allowbreak{}Kernel\allowbreak{}Y\_\allowbreak{}omega\_\allowbreak{}upsilon\allowbreak{}Y}}\par
+
+\noindent \grhKB{assets/grh_is_arrow_datum_y}{\texttt{Data.\allowbreak{}is\allowbreak{}Arrow\_\allowbreak{}datum\allowbreak{}Y}}\par
+
+\noindent \grhKB{assets/grh_cover_multiplicity_smul}{\texttt{cover\allowbreak{}Multiplicity\_\allowbreak{}smul}}\par
+
+\noindent \grhKB{assets/grh_exists_integral_eq_sum_over_cut}{\texttt{Grading.\allowbreak{}exists\_\allowbreak{}integral\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}over\_\allowbreak{}cut}}\par
+
+\noindent \grhKB{assets/grh_div_mem_integral_away}{\texttt{div\_\allowbreak{}mem\_\allowbreak{}integral\allowbreak{}Away}}\par
+
+\noindent \grhKB{assets/grh_local_level_le_integral_above_of_coprime}{\texttt{local\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}integral\allowbreak{}Above\_\allowbreak{}of\_\allowbreak{}coprime}}\par
+
+\noindent \grhKB{assets/grh_norm_fin_multiplier_eq_one}{\texttt{Parameters.\allowbreak{}norm\_\allowbreak{}fin\allowbreak{}Multiplier\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_weyl_norm_sq_restrict_to_y_le}{\texttt{Data.\allowbreak{}weyl\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}restrict\allowbreak{}To\allowbreak{}Y\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_is_admissible_comb_weil_vac_elem}{\texttt{is\allowbreak{}Admissible\allowbreak{}Comb\_\allowbreak{}weil\_\allowbreak{}vac\allowbreak{}Elem}}\par
+
+\noindent \grhKB{assets/grh_exists_index_dvd_fourier_op_pow}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}index\allowbreak{}Dvd\_\allowbreak{}fourier\allowbreak{}Op\_\allowbreak{}pow}}\par
+
+\noindent \grhKB{assets/grh_abs_norm_pi_g_bar}{\texttt{Data.\allowbreak{}abs\allowbreak{}Norm\_\allowbreak{}pi\allowbreak{}GBar}}\par
+
+\noindent \grhKB{assets/grh_chosen_level_inf_trivial_on_le}{\texttt{Data.\allowbreak{}chosen\allowbreak{}Level\_\allowbreak{}inf\_\allowbreak{}trivial\allowbreak{}On\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_unfold_stage_update}{\texttt{Data.\allowbreak{}unfold\allowbreak{}Stage\_\allowbreak{}update}}\par
+
+\noindent \grhKB{assets/grh_alg_form_rep_iota}{\texttt{Data.\allowbreak{}alg\allowbreak{}Form\allowbreak{}Rep\_\allowbreak{}iota}}\par
+
+\noindent \grhKB{assets/grh_iota_principal_rep}{\texttt{Data.\allowbreak{}iota\_\allowbreak{}principal\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_is_admissible_eval_pair_eval_y}{\texttt{Data.\allowbreak{}is\allowbreak{}Admissible\allowbreak{}Eval\_\allowbreak{}pair\allowbreak{}Eval\allowbreak{}Y}}\par
+
+\noindent \grhKB{assets/grh_filling_fits}{\texttt{Data.\allowbreak{}filling\_\allowbreak{}fits}}\par
+
+\noindent \grhKB{assets/grh_exists_stage_cut}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}stage\_\allowbreak{}cut}}\par
+
+\noindent \grhKB{assets/grh_is_generic_unfold_stage}{\texttt{Data.\allowbreak{}is\allowbreak{}Generic\_\allowbreak{}unfold\allowbreak{}Stage}}\par
+
+\subsection{Admissible data, columns, and short forms}\label{app:deeper:6}
+
+\noindent\textit{73 declarations from \texttt{New/Columns}, \texttt{New/Curve}, \texttt{New/Data}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_central_gen}{\texttt{Data.\allowbreak{}central\allowbreak{}Gen}}\par
+
+\noindent \grhKB{definitions/grh_pi_places}{\texttt{Data.\allowbreak{}pi\allowbreak{}Places}}\par
+
+\noindent \grhKB{definitions/grh_data_phi}{\texttt{Data.\allowbreak{}{\leanunicode Φ}}}\par
+
+\noindent \grhKB{definitions/grh_data_n1}{\texttt{Data.\allowbreak{}N\textsubscript{1}}}\par
+
+\noindent \grhKB{definitions/grh_data_f}{\texttt{Data.\allowbreak{}f}}\par
+
+\noindent \grhKB{definitions/grh_data_root_disc}{\texttt{Data.\allowbreak{}root\allowbreak{}Disc}}\par
+
+\noindent \grhKB{definitions/grh_round_up}{\texttt{Data.\allowbreak{}round\allowbreak{}Up}}\par
+
+\noindent \grhKB{definitions/grh_data_h}{\texttt{Data.\allowbreak{}h}}\par
+
+\noindent \grhKB{definitions/grh_reduced_half_gap}{\texttt{Data.\allowbreak{}reduced\allowbreak{}Half\allowbreak{}Gap}}\par
+
+\noindent \grhKB{definitions/grh_data_loss}{\texttt{Data.\allowbreak{}loss}}\par
+
+\noindent \grhKB{definitions/grh_data_b1}{\texttt{Data.\allowbreak{}b\textsubscript{1}}}\par
+
+\noindent \grhKB{definitions/grh_data_b2}{\texttt{Data.\allowbreak{}b\textsubscript{2}}}\par
+
+\noindent \grhKB{definitions/grh_data_place_of_int}{\texttt{Data.\allowbreak{}place\allowbreak{}Of\allowbreak{}Int}}\par
+
+\noindent \grhKB{definitions/grh_pos_rank}{\texttt{Data.\allowbreak{}pos\allowbreak{}Rank}}\par
+
+\noindent \grhKB{definitions/grh_data_kappa}{\texttt{Data.\allowbreak{}{\leanunicode κ}}}\par
+
+\noindent \grhKB{definitions/grh_last_entry}{\texttt{Data.\allowbreak{}last\allowbreak{}Entry}}\par
+
+\noindent \grhKB{definitions/grh_columns_y}{\texttt{Data.\allowbreak{}columns\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_nominal_weight}{\texttt{Data.\allowbreak{}nominal\allowbreak{}Weight}}\par
+
+\noindent \grhKB{definitions/grh_local_ask}{\texttt{Data.\allowbreak{}local\allowbreak{}Ask}}\par
+
+\noindent \grhKB{definitions/grh_forced_part}{\texttt{Data.\allowbreak{}forced\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_jet_size}{\texttt{Data.\allowbreak{}jet\allowbreak{}Size}}\par
+
+\noindent \grhKB{definitions/grh_parameters_k}{\texttt{Parameters.\allowbreak{}K}}\par
+
+\noindent \grhKB{definitions/grh_parameters_m_omega}{\texttt{Parameters.\allowbreak{}M{\leanunicode ω}}}\par
+
+\noindent \grhKB{definitions/grh_big_omega}{\texttt{Parameters.\allowbreak{}big\allowbreak{}Omega}}\par
+
+\noindent \grhKB{definitions/grh_place_mul_equiv}{\texttt{Parameters.\allowbreak{}place\allowbreak{}Mul\allowbreak{}Equiv}}\par
+
+\noindent \grhKB{definitions/grh_has_log_bound}{\texttt{Data.\allowbreak{}Has\allowbreak{}Log\allowbreak{}Bound}}\par
+
+\noindent \grhKB{definitions/grh_has_log_upper}{\texttt{Data.\allowbreak{}Has\allowbreak{}Log\allowbreak{}Upper}}\par
+
+\noindent \grhKB{definitions/grh_data_prime_sum}{\texttt{Data.\allowbreak{}prime\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_chosen_equiv}{\texttt{Data.\allowbreak{}chosen\allowbreak{}Equiv}}\par
+
+\noindent \grhKB{definitions/grh_last_index_equiv}{\texttt{Data.\allowbreak{}last\allowbreak{}Index\allowbreak{}Equiv}}\par
+
+\noindent \grhKB{definitions/grh_branching}{\texttt{Data.\allowbreak{}branching}}\par
+
+\noindent \grhKB{definitions/grh_restrict_to_y}{\texttt{Data.\allowbreak{}restrict\allowbreak{}To\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_central_rep}{\texttt{Data.\allowbreak{}central\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_pair_translates}{\texttt{Data.\allowbreak{}pair\allowbreak{}Translates}}\par
+
+\noindent \grhKB{assets/grh_span_is_short_eq_top}{\texttt{span\_\allowbreak{}is\allowbreak{}Short\_\allowbreak{}eq\_\allowbreak{}top}}\par
+
+\noindent \grhKB{assets/grh_card_x}{\texttt{Data.\allowbreak{}card\_\allowbreak{}X}}\par
+
+\noindent \grhKB{assets/grh_sum_height_mul_kappa_le}{\texttt{Data.\allowbreak{}sum\_\allowbreak{}height\_\allowbreak{}mul\_\allowbreak{}kappa\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_norm_map_star_pi_g_sq}{\texttt{Data.\allowbreak{}norm\_\allowbreak{}map\_\allowbreak{}star\_\allowbreak{}pi\allowbreak{}G\_\allowbreak{}sq}}\par
+
+\noindent \grhKB{assets/grh_card_gl_dvd_chosen_group_order}{\texttt{Data.\allowbreak{}card\_\allowbreak{}GL\_\allowbreak{}dvd\_\allowbreak{}chosen\allowbreak{}Group\allowbreak{}Order}}\par
+
+\noindent \grhKB{assets/grh_principal_level_le_chosen_level}{\texttt{Data.\allowbreak{}principal\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}chosen\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_principal_level_le_column_level}{\texttt{Data.\allowbreak{}principal\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}column\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_chi_k_eq_one_of_dvd}{\texttt{Parameters.\allowbreak{}chi\allowbreak{}K\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}dvd}}\par
+
+\noindent \grhKB{assets/grh_expand_tower_deg_cyclotomic}{\texttt{Parameters.\allowbreak{}expand\_\allowbreak{}tower\allowbreak{}Deg\_\allowbreak{}cyclotomic}}\par
+
+\noindent \grhKB{assets/grh_exists_is_marked}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Marked}}\par
+
+\noindent \grhKB{assets/grh_cyclo_conductor_mem_different}{\texttt{Parameters.\allowbreak{}cyclo\allowbreak{}Conductor\_\allowbreak{}mem\_\allowbreak{}different}}\par
+
+\noindent \grhKB{assets/grh_r_odd}{\texttt{Data.\allowbreak{}r\_\allowbreak{}odd}}\par
+
+\noindent \grhKB{assets/grh_m_even}{\texttt{Data.\allowbreak{}m\_\allowbreak{}even}}\par
+
+\noindent \grhKB{assets/grh_has_log_upper_of_abs_le}{\texttt{Data.\allowbreak{}has\allowbreak{}Log\allowbreak{}Upper\_\allowbreak{}of\_\allowbreak{}abs\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_has_log_upper_of_le_of_nonneg}{\texttt{Data.\allowbreak{}has\allowbreak{}Log\allowbreak{}Upper\_\allowbreak{}of\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}nonneg}}\par
+
+\noindent \grhKB{assets/grh_has_log_upper_of_le}{\texttt{Data.\allowbreak{}has\allowbreak{}Log\allowbreak{}Upper\_\allowbreak{}of\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_has_log_lower_of_le}{\texttt{Data.\allowbreak{}has\allowbreak{}Log\allowbreak{}Lower\_\allowbreak{}of\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_lt_of_has_log_bound}{\texttt{Data.\allowbreak{}lt\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Log\allowbreak{}Bound}}\par
+
+\noindent \grhKB{assets/grh_mul_collision_sum_le_loss}{\texttt{Data.\allowbreak{}mul\_\allowbreak{}collision\allowbreak{}Sum\_\allowbreak{}le\_\allowbreak{}loss}}\par
+
+\noindent \grhKB{assets/grh_jet_size_le_add}{\texttt{Data.\allowbreak{}jet\allowbreak{}Size\_\allowbreak{}le\_\allowbreak{}add}}\par
+
+\noindent \grhKB{assets/grh_le_m}{\texttt{Data.\allowbreak{}le\_\allowbreak{}m}}\par
+
+\noindent \grhKB{assets/grh_le_loss}{\texttt{Data.\allowbreak{}le\_\allowbreak{}loss}}\par
+
+\noindent \grhKB{assets/grh_diagram_weight_le_by_index}{\texttt{Data.\allowbreak{}diagram\allowbreak{}Weight\_\allowbreak{}le\_\allowbreak{}by\_\allowbreak{}index}}\par
+
+\noindent \grhKB{assets/grh_k_even}{\texttt{Data.\allowbreak{}k\_\allowbreak{}even}}\par
+
+\noindent \grhKB{assets/grh_t_odd}{\texttt{Data.\allowbreak{}t\_\allowbreak{}odd}}\par
+
+\noindent \grhKB{assets/grh_prime_sum_eq_sum_local_ask}{\texttt{Data.\allowbreak{}prime\allowbreak{}Sum\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}local\allowbreak{}Ask}}\par
+
+\noindent \grhKB{assets/grh_nominal_weight_nonneg}{\texttt{Data.\allowbreak{}nominal\allowbreak{}Weight\_\allowbreak{}nonneg}}\par
+
+\noindent \grhKB{assets/grh_w_le_two_mul_b}{\texttt{Data.\allowbreak{}w\_\allowbreak{}le\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}b}}\par
+
+\noindent \grhKB{assets/grh_le_branch_exp}{\texttt{Data.\allowbreak{}le\_\allowbreak{}branch\allowbreak{}Exp}}\par
+
+\noindent \grhKB{assets/grh_is_chosen_star_iff}{\texttt{Data.\allowbreak{}is\allowbreak{}Chosen\_\allowbreak{}star\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_prod_q_chosen_place}{\texttt{Data.\allowbreak{}prod\_\allowbreak{}q\_\allowbreak{}chosen\allowbreak{}Place}}\par
+
+\noindent \grhKB{assets/grh_class_aut_column_level_eq_bot}{\texttt{Data.\allowbreak{}class\allowbreak{}Aut\_\allowbreak{}column\allowbreak{}Level\_\allowbreak{}eq\_\allowbreak{}bot}}\par
+
+\noindent \grhKB{assets/grh_omega_zpow_ne_one}{\texttt{Data.\allowbreak{}omega\_\allowbreak{}zpow\_\allowbreak{}ne\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_card_pi_places}{\texttt{Data.\allowbreak{}card\_\allowbreak{}pi\allowbreak{}Places}}\par
+
+\noindent \grhKB{assets/grh_card_std_classes_le_exp}{\texttt{Data.\allowbreak{}card\_\allowbreak{}std\allowbreak{}Classes\_\allowbreak{}le\_\allowbreak{}exp}}\par
+
+\noindent \grhKB{assets/grh_ramifying_op_finrank_comap_and_short}{\texttt{Data.\allowbreak{}ramifying\allowbreak{}Op\_\allowbreak{}finrank\_\allowbreak{}comap\_\allowbreak{}and\_\allowbreak{}short}}\par
+
+\noindent \grhKB{assets/grh_is_admissible_comb_name}{\texttt{is\allowbreak{}Admissible\allowbreak{}Comb\_\allowbreak{}name}}\par
+
+\noindent \grhKB{assets/grh_exists_chain_eq_sum}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}chain\_\allowbreak{}eq\_\allowbreak{}sum}}\par
+
+\noindent \grhKB{assets/grh_gauge_le_bmu_at_n}{\texttt{Data.\allowbreak{}gauge\allowbreak{}Le\_\allowbreak{}Bmu\_\allowbreak{}at\_\allowbreak{}N}}\par
+
+\subsection{Rows, traces, and spanning}\label{app:deeper:7}
+
+\noindent\textit{62 declarations from \texttt{New/Forms}, \texttt{New/Rows}, \texttt{New/Trace}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_line_scale}{\texttt{line\allowbreak{}Scale}}\par
+
+\noindent \grhKB{definitions/grh_carrier_index}{\texttt{Data.\allowbreak{}Carrier\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_flat_index}{\texttt{Data.\allowbreak{}Flat\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_pad_index}{\texttt{Data.\allowbreak{}Pad\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_e_sign}{\texttt{Data.\allowbreak{}e\allowbreak{}Sign}}\par
+
+\noindent \grhKB{definitions/grh_hecke_count}{\texttt{Data.\allowbreak{}hecke\allowbreak{}Count}}\par
+
+\noindent \grhKB{definitions/grh_first_block_hom}{\texttt{first\allowbreak{}Block\allowbreak{}Hom}}\par
+
+\noindent \grhKB{definitions/grh_aux_pair_level_group}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}level\allowbreak{}Group}}\par
+
+\noindent \grhKB{definitions/grh_aux_pair_kappa}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}{\leanunicode κ}}}\par
+
+\noindent \grhKB{definitions/grh_aux_level_char}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}aux\allowbreak{}Level\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_chosen_gl_rep}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}chosen\allowbreak{}GLRep}}\par
+
+\noindent \grhKB{definitions/grh_form_action}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}form\allowbreak{}Action}}\par
+
+\noindent \grhKB{definitions/grh_tensor_poly}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}tensor\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_weil_scalar}{\texttt{Divided\allowbreak{}Lattice.\allowbreak{}weil\allowbreak{}Scalar}}\par
+
+\noindent \grhKB{definitions/grh_aux_pair_b}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}b}}\par
+
+\noindent \grhKB{definitions/grh_aux_datum}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}aux\allowbreak{}Datum}}\par
+
+\noindent \grhKB{definitions/grh_conj_kernel}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}conj\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{definitions/grh_test_value}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}test\allowbreak{}Value}}\par
+
+\noindent \grhKB{definitions/grh_coset_kernel_sum}{\texttt{coset\allowbreak{}Kernel\allowbreak{}Sum}}\par
+
+\noindent \grhKB{definitions/grh_carrier_form}{\texttt{carrier\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_short_rows}{\texttt{Data.\allowbreak{}short\allowbreak{}Rows}}\par
+
+\noindent \grhKB{definitions/grh_carrier_char}{\texttt{Data.\allowbreak{}carrier\allowbreak{}Char}}\par
+
+\noindent \grhLeanSrc{New/Rows/Separation.lean}{L51-L59}{\texttt{Data.\allowbreak{}line\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_small_index}{\texttt{Data.\allowbreak{}Small\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_small_classes}{\texttt{Data.\allowbreak{}Small\allowbreak{}Classes}}\par
+
+\noindent \grhKB{definitions/grh_data_basis_vec}{\texttt{Data.\allowbreak{}basis\allowbreak{}Vec}}\par
+
+\noindent \grhKB{definitions/grh_pad_signs}{\texttt{Data.\allowbreak{}pad\allowbreak{}Signs}}\par
+
+\noindent \grhKB{definitions/grh_good_tuples}{\texttt{good\allowbreak{}Tuples}}\par
+
+\noindent \grhKB{definitions/grh_data_level_places}{\texttt{Data.\allowbreak{}level\allowbreak{}Places}}\par
+
+\noindent \grhKB{definitions/grh_member_index}{\texttt{Data.\allowbreak{}Member\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_lattice_scale}{\texttt{Data.\allowbreak{}lattice\allowbreak{}Scale}}\par
+
+\noindent \grhKB{definitions/grh_index_equiv_y}{\texttt{Data.\allowbreak{}index\allowbreak{}Equiv\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_splitting_v}{\texttt{splitting\allowbreak{}V}}\par
+
+\noindent \grhKB{definitions/grh_untwisted_aux_pair}{\texttt{Data.\allowbreak{}untwisted\allowbreak{}Aux\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_small_form_values}{\texttt{Small\allowbreak{}Form\allowbreak{}Values}}\par
+
+\noindent \grhKB{definitions/grh_line_poly}{\texttt{Data.\allowbreak{}line\allowbreak{}Poly}}\par
+
+\noindent \grhKB{definitions/grh_comparison_form}{\texttt{comparison\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_is_hc_param_param_v}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}is\allowbreak{}HCParam\_\allowbreak{}param\allowbreak{}V}}\par
+
+\noindent \grhKB{assets/grh_theta_eq_smul_star_lift_swap}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}theta\_\allowbreak{}eq\_\allowbreak{}smul\_\allowbreak{}star\_\allowbreak{}lift\_\allowbreak{}swap}}\par
+
+\noindent \grhKB{assets/grh_card_det_index_add_big_char_exp}{\texttt{Data.\allowbreak{}card\_\allowbreak{}det\allowbreak{}Index\_\allowbreak{}add\_\allowbreak{}big\allowbreak{}Char\allowbreak{}Exp}}\par
+
+\noindent \grhKB{assets/grh_exists_is_hc_param_of_has_gap}{\texttt{exists\_\allowbreak{}is\allowbreak{}HCParam\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Gap}}\par
+
+\noindent \grhKB{assets/grh_carrier_form_ne_zero}{\texttt{carrier\allowbreak{}Form\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_neg_index_pos_row_index_spec}{\texttt{Data.\allowbreak{}neg\allowbreak{}Index\_\allowbreak{}pos\allowbreak{}Row\allowbreak{}Index\_\allowbreak{}spec}}\par
+
+\noindent \grhKB{assets/grh_norm_det_sq_eq_pow_mul_det}{\texttt{norm\allowbreak{}Det\_\allowbreak{}sq\_\allowbreak{}eq\_\allowbreak{}pow\_\allowbreak{}mul\_\allowbreak{}det}}\par
+
+\noindent \grhKB{assets/grh_is_row_type_aux_pair}{\texttt{is\allowbreak{}Row\allowbreak{}Type\_\allowbreak{}aux\allowbreak{}Pair}}\par
+
+\noindent \grhKB{assets/grh_one_le_max_op_norm}{\texttt{one\_\allowbreak{}le\_\allowbreak{}max\allowbreak{}Op\allowbreak{}Norm}}\par
+
+\noindent \grhKB{assets/grh_integral_mul_hol_minors_pi_le}{\texttt{integral\_\allowbreak{}mul\_\allowbreak{}hol\allowbreak{}Minors\allowbreak{}Pi\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_first_minimum_mul_le_hom}{\texttt{first\allowbreak{}Minimum\_\allowbreak{}mul\_\allowbreak{}le\_\allowbreak{}hom}}\par
+
+\noindent \grhKB{assets/grh_carrier_form_spec}{\texttt{carrier\allowbreak{}Form\_\allowbreak{}spec}}\par
+
+\noindent \grhKB{assets/grh_comparison_form_mem_integral_forms}{\texttt{comparison\allowbreak{}Form\_\allowbreak{}mem\_\allowbreak{}integral\allowbreak{}Forms}}\par
+
+\noindent \grhKB{assets/grh_norm_sq_at_comparison_form_le}{\texttt{norm\allowbreak{}Sq\allowbreak{}At\_\allowbreak{}comparison\allowbreak{}Form\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_carrier_char_has_weight}{\texttt{Data.\allowbreak{}carrier\allowbreak{}Char\_\allowbreak{}has\allowbreak{}Weight}}\par
+
+\noindent \grhKB{assets/grh_group_alg_action_aux_lift}{\texttt{Data.\allowbreak{}group\allowbreak{}Alg\allowbreak{}Action\_\allowbreak{}aux\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_bad_share_le}{\texttt{bad\_\allowbreak{}share\_\allowbreak{}le}}\par
+
+\noindent \grhLeanSrc{New/Rows/HeckeValueHeight.lean}{L154-L216}{\texttt{Data.\allowbreak{}height\allowbreak{}Le\_\allowbreak{}inv\_\allowbreak{}ratio}}\par
+
+\noindent \grhKB{assets/grh_coset_kernel_sum_eq_f_natural}{\texttt{Data.\allowbreak{}coset\allowbreak{}Kernel\allowbreak{}Sum\_\allowbreak{}eq\_\allowbreak{}f\allowbreak{}Natural}}\par
+
+\noindent \grhKB{assets/grh_varsigma_add_w_gap}{\texttt{Data.\allowbreak{}varsigma\_\allowbreak{}add\_\allowbreak{}w\_\allowbreak{}gap}}\par
+
+\noindent \grhKB{assets/grh_inner_adjoint_comparison_form}{\texttt{inner\_\allowbreak{}adjoint\_\allowbreak{}comparison\allowbreak{}Form}}\par
+
+\noindent \grhKB{assets/grh_det_hecke_on_good_eq}{\texttt{Data.\allowbreak{}det\_\allowbreak{}hecke\allowbreak{}On\allowbreak{}Good\_\allowbreak{}eq}}\par
+
+\noindent \grhLeanSrc{New/Rows/ComparisonForms.lean}{L170-L192}{\texttt{table\allowbreak{}Theta\_\allowbreak{}adjoint\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_has_parahoric_type_chosen_gl_rep}{\texttt{Data.\allowbreak{}has\allowbreak{}Parahoric\allowbreak{}Type\_\allowbreak{}chosen\allowbreak{}GLRep}}\par
+
+\noindent \grhKB{assets/grh_norm_mod_kernel_sub_real_inner_le}{\texttt{norm\_\allowbreak{}mod\allowbreak{}Kernel\_\allowbreak{}sub\_\allowbreak{}real\allowbreak{}Inner\_\allowbreak{}le}}\par
+
+\subsection{Heights, exchange, and long forms}\label{app:deeper:8}
+
+\noindent\textit{66 declarations from \texttt{New/Exchange}, \texttt{New/Heights}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_chosen_index_emb}{\texttt{chosen\allowbreak{}Index\allowbreak{}Emb}}\par
+
+\noindent \grhKB{definitions/grh_l_value_data}{\texttt{LValue\allowbreak{}Data}}\par
+
+\noindent \grhKB{definitions/grh_chosen_level}{\texttt{LValue\allowbreak{}Data.\allowbreak{}chosen\allowbreak{}Level}}\par
+
+\noindent \grhKB{definitions/grh_det_vector_fn}{\texttt{det\allowbreak{}Vector\allowbreak{}Fn}}\par
+
+\noindent \grhKB{definitions/grh_tame_char_pow}{\texttt{Data.\allowbreak{}Tame\allowbreak{}Char.\allowbreak{}pow}}\par
+
+\noindent \grhKB{definitions/grh_theta_on_real_data}{\texttt{theta\allowbreak{}On\allowbreak{}Real\allowbreak{}Data}}\par
+
+\noindent \grhKB{definitions/grh_kernel_value}{\texttt{LValue\allowbreak{}Data.\allowbreak{}kernel\allowbreak{}Value}}\par
+
+\noindent \grhKB{definitions/grh_kernel_form}{\texttt{LValue\allowbreak{}Data.\allowbreak{}kernel\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_grid_level_gen}{\texttt{Data.\allowbreak{}grid\allowbreak{}Level\allowbreak{}Gen}}\par
+
+\noindent \grhKB{assets/grh_lower_point}{\texttt{Data.\allowbreak{}Pair.\allowbreak{}lower\allowbreak{}Point}}\par
+
+\noindent \grhKB{definitions/grh_chain_char}{\texttt{Data.\allowbreak{}chain\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_hom_x}{\texttt{Data.\allowbreak{}hom\allowbreak{}X}}\par
+
+\noindent \grhKB{definitions/grh_data_translations}{\texttt{Data.\allowbreak{}Translations}}\par
+
+\noindent \grhKB{definitions/grh_grid_param}{\texttt{Data.\allowbreak{}grid\allowbreak{}Param}}\par
+
+\noindent \grhKB{definitions/grh_end_weight_data}{\texttt{Data.\allowbreak{}end\allowbreak{}Weight\allowbreak{}Data}}\par
+
+\noindent \grhKB{definitions/grh_end_det_exp}{\texttt{Data.\allowbreak{}end\allowbreak{}Det\allowbreak{}Exp}}\par
+
+\noindent \grhKB{definitions/grh_signs_y}{\texttt{Data.\allowbreak{}signs\allowbreak{}Y}}\par
+
+\noindent \grhKB{definitions/grh_end_to_alg_form}{\texttt{Data.\allowbreak{}end\allowbreak{}To\allowbreak{}Alg\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_fixed_by_end_levels}{\texttt{Data.\allowbreak{}Fixed\allowbreak{}By\allowbreak{}End\allowbreak{}Levels}}\par
+
+\noindent \grhKB{definitions/grh_end_period}{\texttt{Data.\allowbreak{}end\allowbreak{}Period}}\par
+
+\noindent \grhKB{assets/grh_card_filter_basis_number}{\texttt{Data.\allowbreak{}card\_\allowbreak{}filter\_\allowbreak{}basis\allowbreak{}Number}}\par
+
+\noindent \grhKB{assets/grh_varsigma_strict_anti}{\texttt{Data.\allowbreak{}varsigma\_\allowbreak{}strict\allowbreak{}Anti}}\par
+
+\noindent \grhKB{assets/grh_param_w_lt_iff}{\texttt{Data.\allowbreak{}param\allowbreak{}W\_\allowbreak{}lt\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_card_neg_signs_w}{\texttt{Data.\allowbreak{}card\_\allowbreak{}neg\_\allowbreak{}signs\allowbreak{}W}}\par
+
+\noindent \grhKB{assets/grh_trivial_lift_eq_std_class_sum_translate}{\texttt{LValue\allowbreak{}Data.\allowbreak{}trivial\allowbreak{}Lift\_\allowbreak{}eq\_\allowbreak{}std\allowbreak{}Class\allowbreak{}Sum\_\allowbreak{}translate}}\par
+
+\noindent \grhKB{assets/grh_is_lift_weight_kappa}{\texttt{Data.\allowbreak{}is\allowbreak{}Lift\allowbreak{}Weight\_\allowbreak{}kappa}}\par
+
+\noindent \grhKB{assets/grh_exists_is_base_adapted}{\texttt{exists\_\allowbreak{}is\allowbreak{}Base\allowbreak{}Adapted}}\par
+
+\noindent \grhKB{assets/grh_slice_zero_comp}{\texttt{slice\_\allowbreak{}zero\_\allowbreak{}comp}}\par
+
+\noindent \grhKB{assets/grh_pi_g_bar_dvd_grid_level_gen}{\texttt{Data.\allowbreak{}pi\allowbreak{}GBar\_\allowbreak{}dvd\_\allowbreak{}grid\allowbreak{}Level\allowbreak{}Gen}}\par
+
+\noindent \grhKB{assets/grh_end_level_le_principal_level}{\texttt{Data.\allowbreak{}end\allowbreak{}Level\_\allowbreak{}le\_\allowbreak{}principal\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_theta_on_real_data_box_prod_eq_mul}{\texttt{theta\allowbreak{}On\allowbreak{}Real\allowbreak{}Data\_\allowbreak{}box\allowbreak{}Prod\_\allowbreak{}eq\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_exists_is_equivariant_lift}{\texttt{exists\_\allowbreak{}is\allowbreak{}Equivariant\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_theta_large_eq_apply_one_of_even_rank}{\texttt{theta\allowbreak{}Large\_\allowbreak{}eq\_\allowbreak{}apply\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}even\_\allowbreak{}rank}}\par
+
+\noindent \grhKB{assets/grh_std_exchange_of_periods}{\texttt{std\allowbreak{}Exchange\_\allowbreak{}of\_\allowbreak{}periods}}\par
+
+\noindent \grhKB{assets/grh_exists_rapid_with_real_slice}{\texttt{exists\_\allowbreak{}rapid\_\allowbreak{}with\_\allowbreak{}real\allowbreak{}Slice}}\par
+
+\noindent \grhKB{assets/grh_exists_std_exchange_top}{\texttt{exists\_\allowbreak{}std\allowbreak{}Exchange\_\allowbreak{}top}}\par
+
+\noindent \grhKB{assets/grh_is_form_neg_iff_and_integral_neg}{\texttt{is\allowbreak{}Form\_\allowbreak{}neg\_\allowbreak{}iff\_\allowbreak{}and\_\allowbreak{}integral\_\allowbreak{}neg}}\par
+
+\noindent \grhKB{assets/grh_theta_large_move}{\texttt{theta\allowbreak{}Large\_\allowbreak{}move}}\par
+
+\noindent \grhKB{assets/grh_exists_std_exchange_removing_planes}{\texttt{exists\_\allowbreak{}std\allowbreak{}Exchange\_\allowbreak{}removing\_\allowbreak{}planes}}\par
+
+\noindent \grhKB{assets/grh_partner_mem_of_std_col_datum}{\texttt{partner\_\allowbreak{}mem\_\allowbreak{}of\_\allowbreak{}std\allowbreak{}Col\allowbreak{}Datum}}\par
+
+\noindent \grhKB{assets/grh_adjoint_theta_eq_form_lift}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}adjoint\_\allowbreak{}theta\_\allowbreak{}eq\_\allowbreak{}form\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_of_le}{\texttt{Height\allowbreak{}Le.\allowbreak{}of\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_height_le_mul}{\texttt{Height\allowbreak{}Le.\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_card_mul_sum_det_le}{\texttt{card\_\allowbreak{}mul\_\allowbreak{}sum\_\allowbreak{}det\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_two_mul_card_det_index_add_le}{\texttt{Data.\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}card\_\allowbreak{}det\allowbreak{}Index\_\allowbreak{}add\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_std_level_index_last_res_level_eq}{\texttt{Data.\allowbreak{}std\allowbreak{}Level\allowbreak{}Index\_\allowbreak{}last\allowbreak{}Res\allowbreak{}Level\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_span_pi_g_bar}{\texttt{span\_\allowbreak{}pi\allowbreak{}GBar}}\par
+
+\noindent \grhKB{assets/grh_has_gap_grid_param}{\texttt{Data.\allowbreak{}has\allowbreak{}Gap\_\allowbreak{}grid\allowbreak{}Param}}\par
+
+\noindent \grhKB{assets/grh_boxes_end_weight_data_le}{\texttt{Data.\allowbreak{}boxes\_\allowbreak{}end\allowbreak{}Weight\allowbreak{}Data\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_card_v}{\texttt{Data.\allowbreak{}card\_\allowbreak{}V}}\par
+
+\noindent \grhKB{assets/grh_conj_hol_weight_eq_add_kernel_weight}{\texttt{Data.\allowbreak{}conj\allowbreak{}Hol\allowbreak{}Weight\_\allowbreak{}eq\_\allowbreak{}add\_\allowbreak{}kernel\allowbreak{}Weight}}\par
+
+\noindent \grhKB{assets/grh_exists_is_spherical_with_iota}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Spherical\allowbreak{}With\_\allowbreak{}iota}}\par
+
+\noindent \grhKB{assets/grh_inner_aux_lift}{\texttt{Data.\allowbreak{}inner\_\allowbreak{}aux\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_aux_lift_principal_rep}{\texttt{Data.\allowbreak{}aux\allowbreak{}Lift\_\allowbreak{}principal\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_is_hc_param_y}{\texttt{Data.\allowbreak{}is\allowbreak{}HCParam\_\allowbreak{}Y}}\par
+
+\noindent \grhKB{assets/grh_inner_iota_at_level}{\texttt{Data.\allowbreak{}inner\_\allowbreak{}iota\allowbreak{}At\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_grid_period_eq_end_period}{\texttt{Data.\allowbreak{}grid\allowbreak{}Period\_\allowbreak{}eq\_\allowbreak{}end\allowbreak{}Period}}\par
+
+\noindent \grhKB{assets/grh_exists_mul_end_period_mem_emb_val_ring}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}mul\_\allowbreak{}end\allowbreak{}Period\_\allowbreak{}mem\_\allowbreak{}emb\allowbreak{}Val\allowbreak{}Ring}}\par
+
+\noindent \grhKB{assets/grh_end_period_le}{\texttt{Data.\allowbreak{}end\allowbreak{}Period\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_aux_lift_injective_and_has_sum_inner}{\texttt{Data.\allowbreak{}aux\allowbreak{}Lift\_\allowbreak{}injective\_\allowbreak{}and\_\allowbreak{}has\allowbreak{}Sum\_\allowbreak{}inner}}\par
+
+\noindent \grhKB{assets/grh_is_tame_for_twisted_chi}{\texttt{Data.\allowbreak{}is\allowbreak{}Tame\allowbreak{}For\_\allowbreak{}twisted\allowbreak{}Chi}}\par
+
+\noindent \grhKB{assets/grh_grid_period_climb}{\texttt{Data.\allowbreak{}grid\allowbreak{}Period\_\allowbreak{}climb}}\par
+
+\noindent \grhKB{assets/grh_has_sum_inner_tri_lift}{\texttt{Data.\allowbreak{}has\allowbreak{}Sum\_\allowbreak{}inner\_\allowbreak{}tri\allowbreak{}Lift}}\par
+
+\noindent \grhKB{assets/grh_exists_is_triangle}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Triangle}}\par
+
+\noindent \grhKB{assets/grh_iota_at_level_injective}{\texttt{Data.\allowbreak{}iota\allowbreak{}At\allowbreak{}Level\_\allowbreak{}injective}}\par
+
+\noindent \grhKB{assets/grh_exists_is_tidy_integral_eq_grid_period}{\texttt{Data.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Tidy\_\allowbreak{}integral\_\allowbreak{}eq\_\allowbreak{}grid\allowbreak{}Period}}\par
+
+\subsection{Selmer conditions and congruences}\label{app:deeper:9}
+
+\noindent\textit{48 declarations from \texttt{New/Selmer}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_is_column}{\texttt{Is\allowbreak{}Column}}\par
+
+\noindent \grhKB{definitions/grh_row_block_index}{\texttt{Row\allowbreak{}Block\allowbreak{}Index}}\par
+
+\noindent \grhKB{definitions/grh_block_rep_2}{\texttt{block\allowbreak{}Rep}}\par
+
+\noindent \grhKB{definitions/grh_is_new_places}{\texttt{Is\allowbreak{}New\allowbreak{}Places}}\par
+
+\noindent \grhKB{definitions/grh_with_conj_inv}{\texttt{with\allowbreak{}Conj\allowbreak{}Inv}}\par
+
+\noindent \grhKB{definitions/grh_crys_rels}{\texttt{crys\allowbreak{}Rels}}\par
+
+\noindent \grhKB{definitions/grh_lambda_loss}{\texttt{lambda\allowbreak{}Loss}}\par
+
+\noindent \grhKB{definitions/grh_loss_2}{\texttt{loss}}\par
+
+\noindent \grhKB{definitions/grh_is_split_off_level}{\texttt{Data.\allowbreak{}Is\allowbreak{}Split\allowbreak{}Off\allowbreak{}Level}}\par
+
+\noindent \grhKB{definitions/grh_is_rank_one}{\texttt{Data.\allowbreak{}Pair.\allowbreak{}Is\allowbreak{}Rank\allowbreak{}One}}\par
+
+\noindent \grhKB{definitions/grh_places_above_g}{\texttt{places\allowbreak{}Above\allowbreak{}G}}\par
+
+\noindent \grhKB{definitions/grh_inv_avatar}{\texttt{Data.\allowbreak{}Tame\allowbreak{}Char.\allowbreak{}inv\allowbreak{}Avatar}}\par
+
+\noindent \grhKB{definitions/grh_is_split_place}{\texttt{Is\allowbreak{}Split\allowbreak{}Place}}\par
+
+\noindent \grhKB{definitions/grh_prime_below_plus}{\texttt{prime\allowbreak{}Below\allowbreak{}Plus}}\par
+
+\noindent \grhKB{definitions/grh_is_law_2}{\texttt{Is\allowbreak{}Law}}\par
+
+\noindent \grhKB{definitions/grh_hecke_operator}{\texttt{Data.\allowbreak{}hecke\allowbreak{}Operator}}\par
+
+\noindent \grhKB{definitions/grh_occurring_labels}{\texttt{Data.\allowbreak{}occurring\allowbreak{}Labels}}\par
+
+\noindent \grhKB{assets/grh_g_pow_sub_one_dvd_chosen_group_order}{\texttt{g\_\allowbreak{}pow\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}dvd\_\allowbreak{}chosen\allowbreak{}Group\allowbreak{}Order}}\par
+
+\noindent \grhKB{assets/grh_card_le_of_subset_places_above_g}{\texttt{card\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}subset\_\allowbreak{}places\allowbreak{}Above\allowbreak{}G}}\par
+
+\noindent \grhKB{assets/grh_exists_chosen_not_mem_places_dividing}{\texttt{exists\_\allowbreak{}chosen\_\allowbreak{}not\allowbreak{}Mem\_\allowbreak{}places\allowbreak{}Dividing}}\par
+
+\noindent \grhKB{assets/grh_is_apt_card_le}{\texttt{Is\allowbreak{}Apt.\allowbreak{}card\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_four_dvd_cyc_char_sub_one}{\texttt{four\_\allowbreak{}dvd\_\allowbreak{}cyc\allowbreak{}Char\_\allowbreak{}sub\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_cyc_inv_with_conj_inv}{\texttt{Is\allowbreak{}New\allowbreak{}Places.\allowbreak{}cyc\allowbreak{}Inv\_\allowbreak{}with\allowbreak{}Conj\allowbreak{}Inv}}\par
+
+\noindent \grhKB{assets/grh_mem_selmer_module_of_tame_eq_zero}{\texttt{Is\allowbreak{}New\allowbreak{}Places.\allowbreak{}mem\_\allowbreak{}selmer\allowbreak{}Module\_\allowbreak{}of\_\allowbreak{}tame\_\allowbreak{}eq\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_id_or_conj_inv_mem_inertia_above}{\texttt{id\allowbreak{}Or\allowbreak{}Conj\allowbreak{}Inv\_\allowbreak{}mem\_\allowbreak{}inertia\allowbreak{}Above}}\par
+
+\noindent \grhKB{assets/grh_inner_at_hecke_poly_on_forms}{\texttt{Level\allowbreak{}Places.\allowbreak{}Level\allowbreak{}Form.\allowbreak{}inner\allowbreak{}At\_\allowbreak{}hecke\allowbreak{}Poly\allowbreak{}On\allowbreak{}Forms}}\par
+
+\noindent \grhKB{assets/grh_is_of_fin_order_prod_psi_det}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}is\allowbreak{}Of\allowbreak{}Fin\allowbreak{}Order\_\allowbreak{}prod\_\allowbreak{}psi\_\allowbreak{}det}}\par
+
+\noindent \grhKB{assets/grh_range_group_alg_action_mem_invt_submodule}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}range\_\allowbreak{}group\allowbreak{}Alg\allowbreak{}Action\_\allowbreak{}mem\_\allowbreak{}invt\allowbreak{}Submodule}}\par
+
+\noindent \grhKB{assets/grh_inner_at_group_alg_action}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}inner\allowbreak{}At\_\allowbreak{}group\allowbreak{}Alg\allowbreak{}Action}}\par
+
+\noindent \grhKB{assets/grh_is_spherical_with_of_mem_eigen_part}{\texttt{Data.\allowbreak{}is\allowbreak{}Spherical\allowbreak{}With\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}eigen\allowbreak{}Part}}\par
+
+\noindent \grhKB{assets/grh_commute_hecke_algebra_principal_rep}{\texttt{Data.\allowbreak{}commute\_\allowbreak{}hecke\allowbreak{}Algebra\_\allowbreak{}principal\allowbreak{}Rep}}\par
+
+\noindent \grhKB{assets/grh_theta_mul_eq_theta_form_action}{\texttt{Aux\allowbreak{}Pair.\allowbreak{}theta\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}theta\_\allowbreak{}form\allowbreak{}Action}}\par
+
+\noindent \grhKB{assets/grh_exists_integral_multiple_eval_one}{\texttt{exists\_\allowbreak{}integral\_\allowbreak{}multiple\_\allowbreak{}eval\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_exists_inertia_eigenvalues}{\texttt{exists\_\allowbreak{}inertia\_\allowbreak{}eigenvalues}}\par
+
+\noindent \grhKB{assets/grh_places_dividing_union_subset_bad_places}{\texttt{places\allowbreak{}Dividing\_\allowbreak{}union\_\allowbreak{}subset\_\allowbreak{}bad\allowbreak{}Places}}\par
+
+\noindent \grhKB{assets/grh_cyc_inv_eq_of_is_frob}{\texttt{cyc\allowbreak{}Inv\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}is\allowbreak{}Frob}}\par
+
+\noindent \grhKB{assets/grh_is_labelled_column_of_has_product_label}{\texttt{is\allowbreak{}Labelled\allowbreak{}Column\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Product\allowbreak{}Label}}\par
+
+\noindent \grhKB{assets/grh_eq_zero_of_mem_even_classes}{\texttt{eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}even\allowbreak{}Classes}}\par
+
+\noindent \grhKB{assets/grh_prime_below_plus_star}{\texttt{prime\allowbreak{}Below\allowbreak{}Plus\_\allowbreak{}star}}\par
+
+\noindent \grhKB{assets/grh_exists_is_law}{\texttt{exists\_\allowbreak{}is\allowbreak{}Law}}\par
+
+\noindent \grhKB{assets/grh_mem_selmer_module}{\texttt{obeying\allowbreak{}Cocycles.\allowbreak{}mem\_\allowbreak{}selmer\allowbreak{}Module}}\par
+
+\noindent \grhKB{assets/grh_is_trace_ideal_with_conj_inv}{\texttt{is\allowbreak{}Trace\allowbreak{}Ideal\_\allowbreak{}with\allowbreak{}Conj\allowbreak{}Inv}}\par
+
+\noindent \grhKB{assets/grh_ribet_first_order}{\texttt{ribet\_\allowbreak{}first\_\allowbreak{}order}}\par
+
+\noindent \grhKB{assets/grh_has_triangle_cost_tate_twist}{\texttt{has\allowbreak{}Triangle\allowbreak{}Cost\_\allowbreak{}tate\allowbreak{}Twist}}\par
+
+\noindent \grhKB{assets/grh_sum_block_loss_le}{\texttt{sum\_\allowbreak{}block\allowbreak{}Loss\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_normalised_rep_quadratic_on_inertia}{\texttt{normalised\allowbreak{}Rep\_\allowbreak{}quadratic\_\allowbreak{}on\_\allowbreak{}inertia}}\par
+
+\noindent \grhKB{assets/grh_is_chosen_chosen_place}{\texttt{is\allowbreak{}Chosen\_\allowbreak{}chosen\allowbreak{}Place}}\par
+
+\noindent \grhKB{assets/grh_twist_avatar}{\texttt{Is\allowbreak{}Labelled\allowbreak{}Column.\allowbreak{}twist\_\allowbreak{}avatar}}\par
+
+\subsection{Discrete series and filling}\label{app:deeper:10}
+
+\noindent\textit{134 declarations from \texttt{Lib/DiscreteSeries}, \texttt{New/DiscreteSeries}, \texttt{New/Filling}, \texttt{New/RealPlace}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_is_idempotent_kernel}{\texttt{Is\allowbreak{}Idempotent\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{definitions/grh_param_add_rho}{\texttt{param\allowbreak{}Add\allowbreak{}Rho}}\par
+
+\noindent \grhKB{definitions/grh_block_diag_part}{\texttt{block\allowbreak{}Diag\allowbreak{}Part}}\par
+
+\noindent \grhKB{definitions/grh_compact_form}{\texttt{HCParam.\allowbreak{}compact\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_diag_char}{\texttt{diag\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_is_borel_matrix}{\texttt{Is\allowbreak{}Borel\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_hc_param_is_k_highest}{\texttt{HCParam.\allowbreak{}Is\allowbreak{}KHighest}}\par
+
+\noindent \grhKB{definitions/grh_lower_mask}{\texttt{lower\allowbreak{}Mask}}\par
+
+\noindent \grhKB{definitions/grh_pair_sign}{\texttt{pair\allowbreak{}Sign}}\par
+
+\noindent \grhKB{definitions/grh_fock_dual_pair}{\texttt{Fock\allowbreak{}Dual\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_fock_dual_pair_swap}{\texttt{Fock\allowbreak{}Dual\allowbreak{}Pair.\allowbreak{}swap}}\par
+
+\noindent \grhKB{definitions/grh_is_harmonic}{\texttt{Fock\allowbreak{}Dual\allowbreak{}Pair.\allowbreak{}Is\allowbreak{}Harmonic}}\par
+
+\noindent \grhKB{definitions/grh_haar_k}{\texttt{haar\allowbreak{}K}}\par
+
+\noindent \grhKB{definitions/grh_block_diag_alg}{\texttt{block\allowbreak{}Diag\allowbreak{}Alg}}\par
+
+\noindent \grhKB{definitions/grh_diag_torus}{\texttt{diag\allowbreak{}Torus}}\par
+
+\noindent \grhKB{definitions/grh_weyl_on}{\texttt{weyl\allowbreak{}On}}\par
+
+\noindent \grhKB{definitions/grh_osc_rows}{\texttt{Fock\allowbreak{}Dual\allowbreak{}Pair.\allowbreak{}osc\allowbreak{}Rows}}\par
+
+\noindent \grhKB{definitions/grh_flensted_jensen}{\texttt{HCParam.\allowbreak{}flensted\allowbreak{}Jensen}}\par
+
+\noindent \grhKB{definitions/grh_hol_minors}{\texttt{hol\allowbreak{}Minors}}\par
+
+\noindent \grhLeanSrc{New/Filling/BoxPartition.lean}{L452}{\texttt{Parameters.\allowbreak{}c}}\par
+
+\noindent \grhKB{definitions/grh_open_cell_const}{\texttt{Shape.\allowbreak{}open\allowbreak{}Cell\allowbreak{}Const}}\par
+
+\noindent \grhKB{definitions/grh_band_const}{\texttt{Shape.\allowbreak{}band\allowbreak{}Const}}\par
+
+\noindent \grhKB{definitions/grh_bessel_correlation}{\texttt{bessel\allowbreak{}Correlation}}\par
+
+\noindent \grhKB{definitions/grh_norm_correlation}{\texttt{norm\allowbreak{}Correlation}}\par
+
+\noindent \grhKB{definitions/grh_lat_middle_gram}{\texttt{lat\allowbreak{}Middle\allowbreak{}Gram}}\par
+
+\noindent \grhKB{definitions/grh_middle_base_change}{\texttt{middle\allowbreak{}Base\allowbreak{}Change}}\par
+
+\noindent \grhKB{definitions/grh_bessel_lattice_basis}{\texttt{bessel\allowbreak{}Lattice\allowbreak{}Basis}}\par
+
+\noindent \grhKB{definitions/grh_frame_disc}{\texttt{frame\allowbreak{}Disc}}\par
+
+\noindent \grhKB{definitions/grh_isotropic_frame_pair}{\texttt{isotropic\allowbreak{}Frame\allowbreak{}Pair}}\par
+
+\noindent \grhKB{definitions/grh_link_matrix}{\texttt{link\allowbreak{}Matrix}}\par
+
+\noindent \grhKB{definitions/grh_head_weight}{\texttt{head\allowbreak{}Weight}}\par
+
+\noindent \grhKB{definitions/grh_bessel_system}{\texttt{Bessel\allowbreak{}System}}\par
+
+\noindent \grhKB{definitions/grh_filling_g_fin}{\texttt{Filling.\allowbreak{}GFin}}\par
+
+\noindent \grhKB{definitions/grh_bessel_coord}{\texttt{Filling.\allowbreak{}Bessel\allowbreak{}Coord}}\par
+
+\noindent \grhKB{definitions/grh_filling_classes}{\texttt{Filling.\allowbreak{}Classes}}\par
+
+\noindent \grhKB{definitions/grh_filling_principal_level}{\texttt{Filling.\allowbreak{}principal\allowbreak{}Level}}\par
+
+\noindent \grhKB{definitions/grh_basis_scale}{\texttt{Filling.\allowbreak{}basis\allowbreak{}Scale}}\par
+
+\noindent \grhKB{definitions/grh_self_dual_char}{\texttt{Filling.\allowbreak{}self\allowbreak{}Dual\allowbreak{}Char}}\par
+
+\noindent \grhKB{definitions/grh_frame_scale_prod}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Scale\allowbreak{}Prod}}\par
+
+\noindent \grhKB{definitions/grh_siegel_const}{\texttt{Filling.\allowbreak{}siegel\allowbreak{}Const}}\par
+
+\noindent \grhKB{definitions/grh_filling_has_level}{\texttt{Filling.\allowbreak{}Has\allowbreak{}Level}}\par
+
+\noindent \grhKB{definitions/grh_filling_class_basis}{\texttt{Filling.\allowbreak{}class\allowbreak{}Basis}}\par
+
+\noindent \grhKB{definitions/grh_to_lat_basis}{\texttt{Filling.\allowbreak{}to\allowbreak{}Lat\allowbreak{}Basis}}\par
+
+\noindent \grhKB{definitions/grh_rat_to_adelic}{\texttt{Filling.\allowbreak{}rat\allowbreak{}To\allowbreak{}Adelic}}\par
+
+\noindent \grhKB{definitions/grh_adelic_to_inf}{\texttt{Filling.\allowbreak{}adelic\allowbreak{}To\allowbreak{}Inf}}\par
+
+\noindent \grhKB{definitions/grh_adelic_to_fin}{\texttt{Filling.\allowbreak{}adelic\allowbreak{}To\allowbreak{}Fin}}\par
+
+\noindent \grhKB{definitions/grh_filling_h}{\texttt{Filling.\allowbreak{}h}}\par
+
+\noindent \grhKB{definitions/grh_class_unip}{\texttt{Filling.\allowbreak{}class\allowbreak{}Unip}}\par
+
+\noindent \grhKB{definitions/grh_bessel_fn}{\texttt{Filling.\allowbreak{}bessel\allowbreak{}Fn}}\par
+
+\noindent \grhKB{definitions/grh_bessel_kernel}{\texttt{Filling.\allowbreak{}bessel\allowbreak{}Kernel}}\par
+
+\noindent \grhKB{definitions/grh_packet_const}{\texttt{Filling.\allowbreak{}packet\allowbreak{}Const}}\par
+
+\noindent \grhKB{definitions/grh_codim_factor}{\texttt{Filling.\allowbreak{}codim\allowbreak{}Factor}}\par
+
+\noindent \grhKB{definitions/grh_class_cutoff}{\texttt{Filling.\allowbreak{}class\allowbreak{}Cutoff}}\par
+
+\noindent \grhKB{definitions/grh_amplitude}{\texttt{Filling.\allowbreak{}amplitude}}\par
+
+\noindent \grhKB{definitions/grh_level_2}{\texttt{Level}}\par
+
+\noindent \grhKB{definitions/grh_is_std_level}{\texttt{Integral\allowbreak{}Place.\allowbreak{}Is\allowbreak{}Std\allowbreak{}Level}}\par
+
+\noindent \grhKB{definitions/grh_floor_zero_form}{\texttt{Level.\allowbreak{}floor\allowbreak{}Zero\allowbreak{}Form}}\par
+
+\noindent \grhKB{definitions/grh_head_density}{\texttt{Level.\allowbreak{}head\allowbreak{}Density}}\par
+
+\noindent \grhKB{definitions/grh_filling}{\texttt{Data.\allowbreak{}filling}}\par
+
+\noindent \grhLeanSrc{New/Filling/ColumnCoords.lean}{L51}{\texttt{Data.\allowbreak{}column\allowbreak{}Coords}}\par
+
+\noindent \grhKB{assets/grh_continuous_at_unit_or_one}{\texttt{continuous\allowbreak{}At\_\allowbreak{}unit\allowbreak{}Or\allowbreak{}One}}\par
+
+\noindent \grhKB{assets/grh_frame_gram_eq_frame_image}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Gram\_\allowbreak{}eq\_\allowbreak{}frame\allowbreak{}Image}}\par
+
+\noindent \grhKB{assets/grh_mem_floor_group}{\texttt{mem\_\allowbreak{}floor\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_floor_group_apply}{\texttt{floor\allowbreak{}Group\_\allowbreak{}apply}}\par
+
+\noindent \grhKB{assets/grh_frame_gram_weyl_elem_mul}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Gram\_\allowbreak{}weyl\allowbreak{}Elem\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_mem_unitri_group}{\texttt{mem\_\allowbreak{}unitri\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_mem_unitri_group_of_mem_bessel_u}{\texttt{mem\_\allowbreak{}unitri\allowbreak{}Group\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}bessel\allowbreak{}U}}\par
+
+\noindent \grhKB{assets/grh_mem_unitri_group_of_mem_floor_group}{\texttt{mem\_\allowbreak{}unitri\allowbreak{}Group\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}floor\allowbreak{}Group}}\par
+
+\noindent \grhKB{assets/grh_is_bounded_measurable_integrable_mul_comp}{\texttt{Is\allowbreak{}Bounded\allowbreak{}Measurable.\allowbreak{}integrable\_\allowbreak{}mul\_\allowbreak{}comp}}\par
+
+\noindent \grhKB{assets/grh_neg_count_neg_add}{\texttt{neg\allowbreak{}Count\_\allowbreak{}neg\_\allowbreak{}add}}\par
+
+\noindent \grhKB{assets/grh_is_herm_involution_is_unit}{\texttt{Is\allowbreak{}Herm\allowbreak{}Involution.\allowbreak{}is\allowbreak{}Unit}}\par
+
+\noindent \grhKB{assets/grh_is_hol_of_weight_weight_minors}{\texttt{is\allowbreak{}Hol\allowbreak{}Of\allowbreak{}Weight\_\allowbreak{}weight\allowbreak{}Minors}}\par
+
+\noindent \grhKB{assets/grh_is_hol_of_weight_sum}{\texttt{Is\allowbreak{}Hol\allowbreak{}Of\allowbreak{}Weight.\allowbreak{}sum}}\par
+
+\noindent \grhKB{assets/grh_abs_lowest_k_type_le}{\texttt{abs\_\allowbreak{}lowest\allowbreak{}KType\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_swap_osc_rows_e}{\texttt{Fock\allowbreak{}Dual\allowbreak{}Pair.\allowbreak{}swap\_\allowbreak{}osc\allowbreak{}Rows\_\allowbreak{}E}}\par
+
+\noindent \grhKB{assets/grh_measure_ball_le_covering}{\texttt{measure\_\allowbreak{}ball\_\allowbreak{}le\_\allowbreak{}covering}}\par
+
+\noindent \grhKB{assets/grh_mem_bessel_s}{\texttt{mem\_\allowbreak{}bessel\allowbreak{}S}}\par
+
+\noindent \grhKB{assets/grh_big_cell_unique}{\texttt{Filling.\allowbreak{}big\_\allowbreak{}cell\_\allowbreak{}unique}}\par
+
+\noindent \grhKB{assets/grh_is_hol_of_weight_hol_minors_pi}{\texttt{is\allowbreak{}Hol\allowbreak{}Of\allowbreak{}Weight\_\allowbreak{}hol\allowbreak{}Minors\allowbreak{}Pi}}\par
+
+\noindent \grhKB{assets/grh_gap_is_hol_of_weight_coeff_map}{\texttt{HCParam.\allowbreak{}Is\allowbreak{}KHighest.\allowbreak{}is\allowbreak{}Hol\allowbreak{}Of\allowbreak{}Weight\_\allowbreak{}coeff\allowbreak{}Map}}\par
+
+\noindent \grhKB{assets/grh_leading_minor_frame_gram_bessel_u_mul}{\texttt{Filling.\allowbreak{}leading\allowbreak{}Minor\_\allowbreak{}frame\allowbreak{}Gram\_\allowbreak{}bessel\allowbreak{}U\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_exists_big_cell_decomp}{\texttt{Filling.\allowbreak{}exists\_\allowbreak{}big\_\allowbreak{}cell\_\allowbreak{}decomp}}\par
+
+\noindent \grhKB{assets/grh_is_hol_of_weight_integral_mul_conj_hol_minors_pi}{\texttt{Is\allowbreak{}Hol\allowbreak{}Of\allowbreak{}Weight.\allowbreak{}integral\_\allowbreak{}mul\_\allowbreak{}conj\_\allowbreak{}hol\allowbreak{}Minors\allowbreak{}Pi}}\par
+
+\noindent \grhKB{assets/grh_ds_coeff_eq_flensted_jensen}{\texttt{ds\allowbreak{}Coeff\_\allowbreak{}eq\_\allowbreak{}flensted\allowbreak{}Jensen}}\par
+
+\noindent \grhKB{assets/grh_half_le_norm_ds_coeff}{\texttt{half\_\allowbreak{}le\_\allowbreak{}norm\_\allowbreak{}ds\allowbreak{}Coeff}}\par
+
+\noindent \grhKB{assets/grh_harish_chandra_degree_and_orbital}{\texttt{Orbital.\allowbreak{}harish\_\allowbreak{}chandra\_\allowbreak{}degree\_\allowbreak{}and\_\allowbreak{}orbital}}\par
+
+\noindent \grhKB{assets/grh_exists_det_compress_eq_exp_log_one_add}{\texttt{exists\_\allowbreak{}det\_\allowbreak{}compress\_\allowbreak{}eq\_\allowbreak{}exp\_\allowbreak{}log\allowbreak{}One\allowbreak{}Add}}\par
+
+\noindent \grhKB{assets/grh_measure_preserving_pi_orbit_measure}{\texttt{Filling.\allowbreak{}measure\allowbreak{}Preserving\_\allowbreak{}pi\_\allowbreak{}orbit\allowbreak{}Measure}}\par
+
+\noindent \grhKB{assets/grh_step_sum}{\texttt{Sieve\allowbreak{}System.\allowbreak{}step\_\allowbreak{}sum}}\par
+
+\noindent \grhKB{assets/grh_nonneg_and_lower_semicontinuous}{\texttt{Sieve\allowbreak{}System.\allowbreak{}nonneg\_\allowbreak{}and\_\allowbreak{}lower\allowbreak{}Semicontinuous}}\par
+
+\noindent \grhKB{assets/grh_eventually_mem_integral_off}{\texttt{Filling.\allowbreak{}eventually\_\allowbreak{}mem\_\allowbreak{}integral\allowbreak{}Off}}\par
+
+\noindent \grhKB{assets/grh_mem_unitary_level_iff}{\texttt{Filling.\allowbreak{}mem\_\allowbreak{}unitary\allowbreak{}Level\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_term_position_floor_group_spec}{\texttt{Filling.\allowbreak{}term\allowbreak{}Position\_\allowbreak{}floor\allowbreak{}Group\_\allowbreak{}spec}}\par
+
+\noindent \grhKB{assets/grh_sublattice_disc_mul_index_sq_le}{\texttt{Filling.\allowbreak{}sublattice\allowbreak{}Disc\_\allowbreak{}mul\_\allowbreak{}index\_\allowbreak{}sq\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_forall_incl_h_fin_sub_one_iff}{\texttt{Filling.\allowbreak{}forall\_\allowbreak{}incl\allowbreak{}HFin\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_card_res_field_eq_level_prime}{\texttt{Filling.\allowbreak{}card\_\allowbreak{}res\allowbreak{}Field\_\allowbreak{}eq\_\allowbreak{}level\allowbreak{}Prime}}\par
+
+\noindent \grhKB{assets/grh_coe_term_position}{\texttt{Filling.\allowbreak{}coe\_\allowbreak{}term\allowbreak{}Position}}\par
+
+\noindent \grhKB{assets/grh_terms_over_mul}{\texttt{Filling.\allowbreak{}terms\allowbreak{}Over.\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_norm_self_dual_char}{\texttt{Filling.\allowbreak{}norm\_\allowbreak{}self\allowbreak{}Dual\allowbreak{}Char}}\par
+
+\noindent \grhKB{assets/grh_is_unimodular_lat_middle}{\texttt{Filling.\allowbreak{}is\allowbreak{}Unimodular\_\allowbreak{}lat\allowbreak{}Middle}}\par
+
+\noindent \grhKB{assets/grh_incl_h_fin_mem_lat_stabilizer}{\texttt{Filling.\allowbreak{}incl\allowbreak{}HFin\_\allowbreak{}mem\_\allowbreak{}lat\allowbreak{}Stabilizer}}\par
+
+\noindent \grhKB{assets/grh_transpose_split_gram}{\texttt{Filling.\allowbreak{}transpose\_\allowbreak{}split\allowbreak{}Gram}}\par
+
+\noindent \grhKB{assets/grh_g_idele_val}{\texttt{Filling.\allowbreak{}g\allowbreak{}Idele\_\allowbreak{}val}}\par
+
+\noindent \grhKB{assets/grh_forall_self_dual_char_mul_eq_one_iff}{\texttt{Filling.\allowbreak{}forall\_\allowbreak{}self\allowbreak{}Dual\allowbreak{}Char\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_char_on_places_eval_places}{\texttt{Filling.\allowbreak{}char\allowbreak{}On\allowbreak{}Places\_\allowbreak{}eval\allowbreak{}Places}}\par
+
+\noindent \grhKB{assets/grh_tsum_sublattice_disc_inv_le}{\texttt{Filling.\allowbreak{}tsum\_\allowbreak{}sublattice\allowbreak{}Disc\_\allowbreak{}inv\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_eq_and_mem_class_unip_of_bessel_s}{\texttt{Filling.\allowbreak{}eq\_\allowbreak{}and\_\allowbreak{}mem\_\allowbreak{}class\allowbreak{}Unip\_\allowbreak{}of\_\allowbreak{}bessel\allowbreak{}S}}\par
+
+\noindent \grhKB{assets/grh_has_level_last}{\texttt{Filling.\allowbreak{}has\allowbreak{}Level\_\allowbreak{}last}}\par
+
+\noindent \grhKB{assets/grh_class_coord_conj_split_gram}{\texttt{Filling.\allowbreak{}class\allowbreak{}Coord\_\allowbreak{}conj\_\allowbreak{}split\allowbreak{}Gram}}\par
+
+\noindent \grhKB{assets/grh_pow_le_tail_scale}{\texttt{Filling.\allowbreak{}pow\_\allowbreak{}le\_\allowbreak{}tail\allowbreak{}Scale}}\par
+
+\noindent \grhKB{assets/grh_decr_position_param_w}{\texttt{Data.\allowbreak{}decr\allowbreak{}Position\_\allowbreak{}param\allowbreak{}W}}\par
+
+\noindent \grhKB{assets/grh_energy_add_le}{\texttt{Filling.\allowbreak{}energy\_\allowbreak{}add\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_map_split_gram_rat_middle}{\texttt{Filling.\allowbreak{}map\_\allowbreak{}split\allowbreak{}Gram\_\allowbreak{}rat\allowbreak{}Middle}}\par
+
+\noindent \grhKB{assets/grh_exists_rat_approx_unipotent_char_eq}{\texttt{Filling.\allowbreak{}exists\_\allowbreak{}rat\_\allowbreak{}approx\_\allowbreak{}unipotent\allowbreak{}Char\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_exists_bessel_s_mem_terms_over}{\texttt{Filling.\allowbreak{}exists\_\allowbreak{}bessel\allowbreak{}S\_\allowbreak{}mem\_\allowbreak{}terms\allowbreak{}Over}}\par
+
+\noindent \grhKB{assets/grh_varpi_ne_zero}{\texttt{Filling.\allowbreak{}varpi\_\allowbreak{}ne\_\allowbreak{}zero}}\par
+
+\noindent \grhKB{assets/grh_frame_scale_prod_pos}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Scale\allowbreak{}Prod\_\allowbreak{}pos}}\par
+
+\noindent \grhKB{assets/grh_bessel_fn_rat_to_inf_mul}{\texttt{Filling.\allowbreak{}bessel\allowbreak{}Fn\_\allowbreak{}rat\allowbreak{}To\allowbreak{}Inf\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_bessel_kernel_bessel_u_mul}{\texttt{Filling.\allowbreak{}bessel\allowbreak{}Kernel\_\allowbreak{}bessel\allowbreak{}U\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_abs_kappa_eq}{\texttt{Filling.\allowbreak{}abs\_\allowbreak{}kappa\_\allowbreak{}eq}}\par
+
+\noindent \grhKB{assets/grh_exists_has_level}{\texttt{Filling.\allowbreak{}Chars\allowbreak{}Agree.\allowbreak{}exists\_\allowbreak{}has\allowbreak{}Level}}\par
+
+\noindent \grhKB{assets/grh_link_bessel_u_mul}{\texttt{Filling.\allowbreak{}link\_\allowbreak{}bessel\allowbreak{}U\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_frame_disc_frame_gram_bessel_u_mul}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Disc\_\allowbreak{}frame\allowbreak{}Gram\_\allowbreak{}bessel\allowbreak{}U\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_frame_disc_weyl_elem_mul}{\texttt{Filling.\allowbreak{}frame\allowbreak{}Disc\_\allowbreak{}weyl\allowbreak{}Elem\_\allowbreak{}mul}}\par
+
+\noindent \grhKB{assets/grh_link_big_cell_eq_iff}{\texttt{Filling.\allowbreak{}link\_\allowbreak{}big\_\allowbreak{}cell\_\allowbreak{}eq\_\allowbreak{}iff}}\par
+
+\noindent \grhKB{assets/grh_tsum_class_cutoff_eq_one}{\texttt{Filling.\allowbreak{}tsum\_\allowbreak{}class\allowbreak{}Cutoff\_\allowbreak{}eq\_\allowbreak{}one}}\par
+
+\noindent \grhKB{assets/grh_lintegral_class_cutoff_eq_unip_covolume}{\texttt{Filling.\allowbreak{}lintegral\_\allowbreak{}class\allowbreak{}Cutoff\_\allowbreak{}eq\_\allowbreak{}unip\allowbreak{}Covolume}}\par
+
+\noindent \grhKB{assets/grh_summable_amplitude}{\texttt{Filling.\allowbreak{}summable\_\allowbreak{}amplitude}}\par
+
+\noindent \grhKB{assets/grh_has_sum_amplitude_sum_change_of_weight}{\texttt{Filling.\allowbreak{}has\allowbreak{}Sum\_\allowbreak{}amplitude\allowbreak{}Sum\_\allowbreak{}change\_\allowbreak{}of\_\allowbreak{}weight}}\par
+
+\noindent \grhKB{assets/grh_amplitude_sum_move}{\texttt{Filling.\allowbreak{}amplitude\allowbreak{}Sum\_\allowbreak{}move}}\par
+
+\noindent \grhKB{assets/grh_energy_sub_cut_le}{\texttt{Filling.\allowbreak{}energy\_\allowbreak{}sub\_\allowbreak{}cut\_\allowbreak{}le}}\par
+
+\noindent \grhKB{assets/grh_energy_le_of_level_pairs}{\texttt{Filling.\allowbreak{}energy\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}level\_\allowbreak{}pairs}}\par
+
+\noindent \grhKB{assets/grh_energy_le_of_level_lt}{\texttt{Filling.\allowbreak{}energy\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}level\_\allowbreak{}lt}}\par
+
+\noindent \grhKB{assets/grh_finrank_rows_le_mass}{\texttt{Data.\allowbreak{}finrank\_\allowbreak{}rows\_\allowbreak{}le\_\allowbreak{}mass}}\par
+
+\subsection{Endgame and the Generalized Riemann Hypothesis}\label{app:deeper:11}
+
+\noindent\textit{2 declarations from \texttt{New/Endgame}.}\par\smallskip
+
+\noindent \grhKB{definitions/grh_main_ask}{\texttt{Data.\allowbreak{}main\allowbreak{}Ask}}\par
+
+\noindent \grhLeanSrc{New/Endgame/ShortAndEnough.lean}{L115-L116}{\texttt{Data.\allowbreak{}scaled\allowbreak{}Inclusion}}\par

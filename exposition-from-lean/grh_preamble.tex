@@ -1,0 +1,255 @@
+% Preamble of main.tex, input right after \documentclass[11pt]{article}.
+
+\usepackage{fontspec}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{stmaryrd}
+\usepackage{mathrsfs}
+\usepackage{graphicx,environ}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,filecolor=blue,linktoc=all,bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{
+  pdftitle={The Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions},
+  pdfsubject={A natural-language account of the grh-lean formalization},
+  pdfkeywords={Riemann Hypothesis, Generalized Riemann Hypothesis, Dirichlet L-functions, grh-lean, Lean 4, SEEK-MATH}
+}
+
+\newcommand{\grhtodo}[2]{\par\medskip\noindent
+  \fcolorbox{red!68!black}{yellow!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \raggedright\textcolor{red!68!black}{\textbf{To complete}}\enspace #1\par
+    \small Corresponding Lean declaration\quad #2}}\par\medskip}
+\newfontfamily\leanunicode[BoldFont={STIX Two Math}]{STIX Two Math}
+\newsavebox{\grhmathbox}
+\NewEnviron{grhdisplay}{\[
+  \sbox{\grhmathbox}{$\displaystyle\BODY$}%
+  \ifdim\wd\grhmathbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\grhmathbox}}%
+  \else
+    \usebox{\grhmathbox}%
+  \fi
+\]}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{4em}
+\DeclareMathOperator{\ord}{ord}
+\providecommand{\dotminus}{\mathbin{\dot{-}}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+
+\usepackage{array,longtable,booktabs}
+\usepackage{float}% [H]: each chapter dependency figure stays at the end of its chapter
+\usepackage{placeins}% \FloatBarrier keeps each chapter dependency figure inside its chapter
+
+% Table of contents: parts, sections (chapters, appendices) and numbered subsections.
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.1em}
+\makeatother
+
+% Running heads: section on the left, page on the right; plain pages (title, parts) carry
+% the page number in the footer.
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\footnotesize\color{black!55}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{black!55}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{{\color{black!20}\hrule height\headrulewidth}\vskip-\headrulewidth}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\color{black!55}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\makeatletter
+% Unnumbered sections (Contents, Introduction, Notation, Lean declaration index, References,
+% Core notation guide) set the running head to their own title.
+\let\grh@section\section
+\renewcommand{\section}{\@ifstar{\grh@ssection}{\grh@section}}
+\newcommand{\grh@ssection}[1]{\grh@section*{#1}%
+  \begingroup\let\@mkboth\@gobbletwo\markboth{#1}{}\endgroup}
+% sections/references.tex sets its own heading; thebibliography does not add a second one.
+\let\grh@thebibliography\thebibliography
+\def\thebibliography{\let\section\@gobbletwo\grh@thebibliography}
+\makeatother
+
+% Theorem styles (numbering within sections, as before)
+\newtheoremstyle{grhstatement}{0pt}{0pt}{\normalfont}{}%
+  {\bfseries}{}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\enspace#3}}
+\newtheoremstyle{grhdescription}{0pt}{0pt}{\normalfont}{}%
+  {\bfseries}{}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\enspace#3}}
+\theoremstyle{grhdescription}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{notation}[definition]{Notation}
+\theoremstyle{grhstatement}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+% The main results, stated at the start of the Introduction: Theorem 1, Theorem 2, Corollary 3,
+% numbered by their own counter (their proofs are in Section 1.7).
+\newcounter{grhmain}
+\newtheorem{maintheorem}[grhmain]{Theorem}
+\newtheorem{maincorollary}[grhmain]{Corollary}
+
+\newcounter{grhappendixitem}
+\renewcommand{\thegrhappendixitem}{A.\arabic{grhappendixitem}}
+
+% Lean source links.
+\makeatletter
+\newcommand{\grh@leanurlcolor}{black!64}
+\DeclareRobustCommand{\grhSource}[3]{\begingroup
+  \hypersetup{urlcolor=\grh@leanurlcolor}%
+  \href{\detokenize{#2}\##3}{#1}\endgroup}
+
+% \grhLean{name}{file URL}{line anchor}. Inside a Part I statement box (where every call is in
+% the title) and inside the title of an Appendix A item, the links are collected and printed on one small grey line (Part I: at
+% the foot of the statement; Appendix A: under the item heading). Elsewhere, consecutive
+% calls print inline as one bracket: [Lean: A, B, C].
+\newif\ifgrh@deferlean
+\newif\ifgrh@haslean
+\newtoks\grh@leantoks
+\newcommand{\grh@resetlean}{%
+  \global\grh@hasleanfalse
+  \global\grh@leantoks={}%
+}
+\newcommand{\grh@appendlean}[3]{%
+  \ifgrh@haslean
+    \global\grh@leantoks=\expandafter{\the\grh@leantoks,\allowbreak\ \grhSource{#1}{#2}{#3}}%
+  \else
+    \global\grh@leantoks={\grhSource{#1}{#2}{#3}}%
+    \global\grh@hasleantrue
+  \fi
+}
+\newcommand{\grh@printlean}{%
+  {\raggedright\normalfont\scriptsize\color{black!45}%
+    \def\grh@leanurlcolor{black!45}%
+    \textsc{Lean:}\enspace\the\grh@leantoks\par}}
+% The Lean line stays on the page where the statement ends: the skips and penalties that the end
+% of the statement (a list, possibly after a display) leaves are removed and replaced by a fixed skip that cannot be a break.
+\newcommand{\grh@strip}{% remove trailing glue (11), kerns (12) and penalties (13)
+  \@tempswafalse
+  \ifnum\lastnodetype=11 \unskip\@tempswatrue\fi
+  \ifnum\lastnodetype=12 \unkern\@tempswatrue\fi
+  \ifnum\lastnodetype=13 \unpenalty\@tempswatrue\fi
+  \if@tempswa\expandafter\grh@strip\fi}
+\newcommand{\grh@flushlean}{%
+  \ifgrh@haslean
+    \par\grh@strip\nobreak\vskip3.5pt\noindent\grh@printlean
+    \grh@resetlean
+  \fi
+}
+\DeclareRobustCommand{\grhLean}[3]{%
+  \ifgrh@deferlean
+    \unskip\grh@appendlean{#1}{#2}{#3}\ignorespaces
+  \else
+    \allowbreak\enspace\begingroup\normalfont\footnotesize
+    \color{black!64}[Lean:~\grhSource{#1}{#2}{#3}\grh@leannext
+  \fi
+}
+\newcommand{\grh@leannext}{\@ifnextchar\grhLean{\grh@leanmore}{]\endgroup}}
+\newcommand{\grh@leanmore}[4]{,\allowbreak\ \grhSource{#2}{#3}{#4}\grh@leannext}
+
+% Links from the deeper-dependency lists of Appendix A (generated by tools/deep-links/apply_links.py)
+% and from Appendix B. \grhKB{assets/<id>}{text} opens a knowledge-base node in the companion
+% repository; \grhLeanSrc{file}{L<a>-L<b>}{text} opens a Lean declaration at the pinned revision.
+% \grhKBURL points to the public companion repository (it must end with research/).
+\newcommand{\grhKBURL}{https://github.com/EulerVertex-opensource/SEEK-Riemann-Hypothesis/blob/main/exposition-from-lean/research/}
+\newcommand{\grhLeanURL}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/}
+\DeclareRobustCommand{\grhKB}[2]{\href{\grhKBURL\detokenize{#1}.md}{#2}}
+\DeclareRobustCommand{\grhLeanSrc}[3]{\href{\grhLeanURL\detokenize{#1}\#\detokenize{#2}}{#3}}
+
+% grh-usedin-macro:begin
+\newcommand{\grhUsedIn}[1]{%
+  \par\removelastskip\nobreak\vspace{1.5pt}%
+  {\raggedright\normalfont\scriptsize\color{black!50}%
+    \hypersetup{linkcolor=blue!55!black}%
+    \noindent\textsc{Used in:}\enspace #1\par}%
+  \nobreak\medskip}
+% grh-usedin-macro:end
+\newsavebox{\grhinlinebox}
+\DeclareRobustCommand{\grhFit}[1]{\begingroup
+  \sbox{\grhinlinebox}{#1}%
+  \ifdim\wd\grhinlinebox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\grhinlinebox}}%
+  \else
+    \usebox{\grhinlinebox}%
+  \fi\endgroup}
+
+% grh-part1-guides-macros:begin
+% Chapter navigation guide box, proof roadmap, and continuation marker.
+\newenvironment{grhchapterguide}[1][Chapter guide]{%
+  \begin{tcolorbox}[grhstatusbox,title={#1}]\small\setlength{\parskip}{3pt}%
+}{\end{tcolorbox}}
+\newcommand{\grhProofRoadmap}[1]{%
+  \par\smallskip\noindent{\small\textbf{Proof roadmap.}\enspace\textit{#1}}\par\smallskip}
+\newcommand{\grhProofCont}[1]{%
+  \par\smallskip\noindent\textit{Proof of #1 (continued).}\enspace\ignorespaces}
+% grh-part1-guides-macros:end
+
+\newcommand{\grhAppendixItem}[3]{\par\bigskip
+  \noindent{\color{black!30}\rule{\linewidth}{0.5pt}}\par\nobreak\smallskip
+  \refstepcounter{grhappendixitem}\label{#2}%
+  \grh@resetlean\grh@deferleantrue
+  \noindent\textbf{#1~\thegrhappendixitem\enspace #3}\par\nobreak
+  \grh@deferleanfalse
+  \ifgrh@haslean
+    \vspace{1.5pt}\noindent\grh@printlean\nobreak
+    \grh@resetlean
+  \fi
+  \medskip}
+% Parts of an Appendix A item (statement, proof, citation): run-in, below the item heading.
+\newcommand{\grhItemPart}[1]{\par\smallskip\noindent
+  \ifstrequal{#1}{Statement}{}{\textit{#1.}\enspace}\ignorespaces}
+% Compact bullet lists (Appendix A).
+\newenvironment{grhlist}{\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}}{\end{itemize}}
+
+% Statement-like environments in Part I carry a left rule, so that their extent is visible,
+% and print their Lean links at the foot.
+\usepackage[most]{tcolorbox}
+\tcbset{
+  grhframe/.style={
+    blanker,breakable,left=9pt,
+    before skip=10pt plus 2pt,after skip=10pt plus 2pt,
+    borderline west={1.2pt}{0pt}{#1},
+    before upper={\grh@resetlean\grh@deferleantrue},
+    after upper={\grh@flushlean\grh@deferleanfalse}
+  },
+  grhstatusbox/.style={
+    enhanced,
+    colback=blue!3!white,colframe=blue!45!black!65,
+    boxrule=0.6pt,arc=2pt,
+    left=10pt,right=10pt,top=7pt,bottom=7pt,
+    before skip=12pt plus 2pt,after skip=12pt plus 2pt,
+    fonttitle=\bfseries\small,coltitle=blue!35!black,
+    colbacktitle=blue!8!white,
+    attach boxed title to top left={yshift=-2mm,xshift=8pt},
+    boxed title style={boxrule=0.5pt,colframe=blue!45!black!65,arc=1.5pt}
+  }
+}
+\tcolorboxenvironment{definition}{grhframe=black!35}
+\tcolorboxenvironment{remark}{blanker,breakable,before skip=\medskipamount,after skip=\medskipamount,
+  before upper={\grh@resetlean\grh@deferleantrue},
+  after upper={\grh@flushlean\grh@deferleanfalse}}
+\tcolorboxenvironment{notation}{grhframe=black!35}
+\tcolorboxenvironment{lemma}{grhframe=blue!45!black!55}
+\tcolorboxenvironment{proposition}{grhframe=blue!45!black!55}
+\tcolorboxenvironment{theorem}{grhframe=blue!45!black!55}
+\tcolorboxenvironment{corollary}{grhframe=blue!45!black!55}
+\tcolorboxenvironment{maintheorem}{grhframe=blue!65!black}
+\tcolorboxenvironment{maincorollary}{grhframe=blue!65!black}
+\makeatother
+
+\usepackage{fvextra}
+\newcommand{\grhreviewnotice}{%
+  \par\noindent\fcolorbox{red!65!black}{yellow!20}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \raggedright\bfseries This section is still under review; open issues are listed in
+      \hyperlink{grh-review-issues}{Appendix Z}.}}\par\medskip
+}
+

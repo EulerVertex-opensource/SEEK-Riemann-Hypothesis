@@ -1,0 +1,38 @@
+slug: alpoge_claude_rh_zeta_v2
+bibtex_key: alpoge_claude_rh_zeta_v2
+title: "The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function"
+authors:
+  - Claude Fable 5.2
+  - Codex Astra 6.2
+  - Gemini Carbon
+contributors_note: "Written at the behest of Michael O. Rubinstein"
+version: "Version 2. Working draft, 22 November 2026"
+year: 2026
+source_url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.tex
+source_page: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+source_last_modified: "2026-11-23T05:10:19Z"
+source_format: latex
+source_tex_local: research-local/raw_papers/alpoge_claude_rh_zeta_v2.tex
+source_pdf_local: research-local/raw_papers/alpoge_claude_rh_zeta_v2.pdf
+related_sources:
+  - "L. Alpöge, [Remark on a proof of the Riemann hypothesis], with a formal proof in Lean 4, 20 November 2026, https://alpo.ge/remark.pdf (cited in the paper as [Alp26]; not imported)"
+# The transcription (paper.md) used for extraction is not included in this
+# repository; read the source at source_url (Version 2, 22 November 2026).
+extraction:
+  method: latex-source-pandoc
+  generated_at: 2026-11-29T05:15:56Z
+  source_sha256: "e0f49211daeb4156c80f912469c601091f7863418c7b93bea237bae90a9c0500"
+  compiled_pdf_sha256: "b3af88dfe760482beec9c2b56d3a39d5f48bd0dbc3da56b154ccbef3bfabfaa6"
+  compiled_pdf_pages: 264
+  tools:
+    - "pandoc 3.7.0.2"
+    - "pdflatex (two passes, no errors) for .aux labels and page numbers"
+  reviewed: false
+  limitations:
+    - "The source is TeX, not a PDF; the local PDF was compiled from the downloaded TeX and is not a publisher copy."
+    - "Page markers are placed at paragraph starts from hidden labels; a paragraph spanning a page break carries its starting page only."
+    - "Displays with several labels in one aligned block are annotated '(equations ...)' after the display instead of tagged line by line."
+    - "Tables are converted to pipe tables; multi-column headings and column widths are lost; the long census table of III.13 should be checked against the PDF."
+    - "Framed boxes 'Alternative to the Lean proof' and 'Illustration — not used in the proof' are rendered as block quotes."
+    - "Citations are rendered as [Key, location]; bracketed numbers like [21] refer to the list of Lean source files at the end of Part II."
+    - "The paper describes a Lean development that is not available here; statements it marks [quoted] are taken from that development without proof."

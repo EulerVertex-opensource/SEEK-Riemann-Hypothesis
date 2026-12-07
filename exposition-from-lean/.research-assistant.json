@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "layout": "overleaf-shared",
+  "sync": {
+    "remote": "origin",
+    "overleafBranch": "master",
+    "strategy": "rebase",
+    "include": [
+      ".gitignore",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md"
+    ],
+    "signCommits": false
+  },
+  "latex": {
+    "projectRoot": ".",
+    "main": "main.tex",
+    "bibliography": "references.bib",
+    "macros": [
+      "macros.tex"
+    ],
+    "notations": "notations.tex",
+    "sections": "sections"
+  },
+  "research": {
+    "root": "research",
+    "project": "research/project.md",
+    "paperIndex": "research/papers.md",
+    "assets": "research/assets",
+    "definitions": "research/definitions",
+    "ideas": "research/ideas",
+    "plans": "research/plans",
+    "papers": "research/papers",
+    "localSourcePdfs": "research-local/raw_papers"
+  }
+}

@@ -1,0 +1,78 @@
+---
+type: lemma
+title: "Dimension bound for columns fixed by the central generator"
+status: draft
+source:
+  kind: note
+depends_on: [grh_mem_chosen_level_of_supported_on, grh_scalar_fin_central_gen_mem, grh_is_split_level_pi_places, grh_level_of_le_kf, grh_principal_level_le_column_level, grh_exists_central_gen, grh_mem_column_level, grh_finrank_level_space_smooth_form_rep, grh_class_aut_column_level_eq_bot, grh_class_aut_eq_bot_of_le_chosen_level, grh_card_x, lib_finite_class_number, grh_nat_cast_mem, grh_pi_g_bar_ne_zero, grh_pi_mul_star]
+uses_definitions: [grh_central_rep, grh_central_gen, grh_data_n_2, grh_column, grh_column_level, grh_parameters_2, grh_data_2, grh_pi_places, grh_chosen_level, grh_data_n, grh_is_level_2]
+tags: [lean, lean-source-deps, grh-lean, native]
+formal:
+  system: lean4
+  decl: "Data.finrank_ker_one_sub_centralGen_le"
+  module: "New.Columns.ChainValuation"
+  repo: "https://github.com/lsernau/grh-lean"
+  rev: "72fead102f663d5c7a407964a13dc0cf9d977207"
+  file: "New/Columns/ChainValuation.lean"
+  lines: "214-232"
+  statement_hash: "64a1a04c554e"
+  proof_hash: "8a2e121ba744"
+---
+
+## Statement
+
+Let $`P`$ be an [admissible parameter pair](../definitions/grh_parameters_2.md), let $`D`$ be [admissible data](../definitions/grh_data_2.md) for $`P`$, and let $`w`$ be a finite place in $`\mathcal P_\pi`$, the [set of prime divisors](../definitions/grh_pi_places.md) of the chosen algebraic integer $`\pi`$ of $`D`$ in the CM field $`E`$ of $`D`$. Write $`N`$ for the [chosen prime](../definitions/grh_data_n_2.md), $`\mathcal C_D`$ for the [space of level-invariant columns](../definitions/grh_column.md), the complex space of algebraic forms on $`X_0`$ of weight $`(\kappa,0)`$ fixed by the stage-zero [column level](../definitions/grh_column_level.md) $`K^{\mathrm{col}}_0`$, where $`X_0`$ is the stage-zero index set and $`\kappa`$ the column multiplicity function of $`D`$, and $`\nu=z_w^{\mathrm{ad}}`$ for the [chosen norm-one finite adele](../definitions/grh_central_gen.md). Then
+
+```math
+\dim_{\mathbb C}\ker\bigl(I_{\mathcal C_D}-\rho^{\mathrm{cen}}(\nu)\bigr)
+\le \frac{\dim_{\mathbb C} \mathcal C_D}{N-1}.
+```
+
+The operator $`\rho^{\mathrm{cen}}(\nu)`$ of the [central action on columns](../definitions/grh_central_rep.md) acts by right translation by the scalar matrix $`\nu I_{X_0}`$. The dimensions are taken over $`\mathbb C`$ and compared as real numbers. The denominator is positive because $`N`$ is prime.
+
+## Proof
+
+Put $`G=G_f(E,X_0)`$, $`H=K^{\mathrm{col}}_0`$, $`z=\nu I_{X_0}`$, and $`K=H\vee\langle z\rangle`$, where $`\langle z\rangle`$ consists of all integer powers of $`z`$. Write $`L=K_{\mathrm{chosen}}`$ for the [chosen congruence subgroup](../definitions/grh_chosen_level.md) in $`G`$. The definition of the column level gives $`H\le L`$. Since [the chosen central scalar lies in the integral subgroup supported at a place and its conjugate](grh_scalar_fin_central_gen_mem.md), $`z`$ lies in the standard integral subgroup $`K_0`$ and has identity component away from $`w`$ and its conjugate. The ideal of $`w`$ contains $`N`$, since [the level belongs to every prime ideal in the split set](grh_nat_cast_mem.md) and [the set of primes dividing](grh_is_split_level_pi_places.md) $`\pi`$ is a split level at $`N`$. Thus, since [integral unitary elements supported at the level prime lie in the chosen congruence subgroup](grh_mem_chosen_level_of_supported_on.md), applied to the singleton $`\{w\}`$, we get $`z\in L`$. Hence $`K\le L\le K_0`$, with the last inclusion given by the [containment of the level subgroup](grh_level_of_le_kf.md) in $`K_0`$. Put $`a=\overline{\pi_G}\pi\in\mathcal O_E`$. For the datum $`D`$, [the conjugate level element is nonzero](grh_pi_g_bar_ne_zero.md), and [the norm identity](grh_pi_mul_star.md) gives $`\pi\overline{\pi}=N\ne 0`$, so $`a\ne 0`$. Multiplication by $`a`$ is a homeomorphism of the finite adeles, with inverse multiplication by $`a^{-1}\in E`$. Thus $`a\widehat{\mathcal O}_E`$ is open, being the image of the open ring of integral finite adeles. Inside the open integral subgroup $`K_0`$, the principal subgroup $`K(a)`$ is cut out by requiring each entry of $`g-I_{X_0}`$ to lie in this open set. There are finitely many entries and each depends continuously on $`g`$, so $`K(a)`$ is open in $`G`$. The [principal-level containment](grh_principal_level_le_column_level.md) at stage $`0`$ gives $`K(a)\le H`$, so $`H`$ is open as a union of open cosets of $`K(a)`$, and $`K`$ is open as a union of translates of $`H`$. Since $`H\le K\le K_0`$, both $`H`$ and $`K`$ are [level subgroups](../definitions/grh_is_level_2.md); as open subgroups of a topological group they are closed, and being closed subsets of the compact subgroup $`K_0`$ they are compact.
+
+Set $`i=[K:H]`$. This index is finite and positive because the cosets of the open subgroup $`H`$ cover the compact group $`K`$. Since $`z`$ is central, $`H`$ is normal in $`K`$ and $`K/H`$ is generated by $`zH`$. The order of $`zH`$ is therefore $`i`$, so $`z^i\in H`$. At $`w`$, the [local valuation criterion for membership in the column level](grh_mem_column_level.md) bounds the multiplicative valuation of each entry of the distinguished last row of $`(z^i)_w-I_{X_0}`$ by $`\exp(-1)`$. Since the component of the scalar matrix at $`w`$ is $`\nu_wI_{X_0}`$ and evaluation at $`w`$ is a homomorphism, the last diagonal entry of this difference is $`\nu_w^i-1`$. Thus $`v_w(\nu_w^i-1)\le\exp(-1)<1`$. The defining property of the witness chosen from [the existence of an integral norm-one finite adele generating the residue units](grh_exists_central_gen.md) gives $`(N-1)\mid i`$ in the natural numbers. Since $`i>0`$, we have $`N-1\le i`$.
+
+Let $`S`$ be the ambient space of smooth algebraic forms of weight $`(\kappa,0)`$, and write $`S^J`$ for the subspace fixed by right translation by a subgroup $`J`$ of $`G`$. Thus $`\mathcal C_D=S^H`$. For $`f\in\mathcal C_D`$, the equation $`(I_{\mathcal C_D}-\rho^{\mathrm{cen}}(\nu))f=0`$ means $`f(xz)=f(x)`$ for every $`x\in G`$. This equality also gives invariance under $`z^{-1}`$ by substituting $`xz^{-1}`$ for $`x`$, and hence under all integer powers of $`z`$. The right stabilizer of $`f`$ is a subgroup containing $`H`$ and $`\langle z\rangle`$, so it contains $`K`$. Conversely, every member of $`S^K`$ lies in $`\mathcal C_D`$ and is fixed by $`z`$. The inclusion into $`S`$ therefore identifies the kernel with $`S^K`$.
+
+Let $`\Gamma`$ be the image of the rational unitary group of the standard definite space in $`G`$, and let $`W`$ be the coefficient space of the weight representation. This coefficient space is finite dimensional because it consists of complex coordinate vectors indexed by families of standard tableaux over the finitely many infinite places of $`E`$. The rational embedding is injective. Both levels have finite double-coset spaces, since [a level subgroup has finitely many double cosets](../library/borel_finiteness_properties/assets/lib_finite_class_number.md). The stabilizers $`\Gamma\cap gHg^{-1}`$ are trivial by [the triviality of rational stabilizers at the initial column level](grh_class_aut_column_level_eq_bot.md). The stabilizers $`\Gamma\cap gKg^{-1}`$ are trivial by [the triviality of rational stabilizers below the chosen congruence level](grh_class_aut_eq_bot_of_le_chosen_level.md). Its rank condition follows from $`|X_0|=n_0`$, by the [cardinality of the basis index set](grh_card_x.md), and $`n_0\le 2n_m`$, by the formula $`n_j=k+j(t+1)`$ for the [rank at stage](../definitions/grh_data_n.md) $`j`$.
+
+With the trivial level character (which is identically $`1`$ on $`H`$ and $`K`$), the [dimension formula for the level space of smooth forms with trivial double-coset stabilizers](grh_finrank_level_space_smooth_form_rep.md) now gives $`\dim_{\mathbb C}S^J=|\Gamma\backslash G/J|\dim_{\mathbb C}W`$ for $`J=H,K`$. Consider the canonical projection $`p\colon\Gamma\backslash G/H\to\Gamma\backslash G/K`$ sending $`\Gamma xH`$ to $`\Gamma xK`$, which is well defined because $`H\le K`$. Fix a double coset $`\Gamma gK\in\Gamma\backslash G/K`$ and define a map from the set of left cosets $`K/H`$ to the fiber $`p^{-1}(\Gamma gK)`$ by $`uH\mapsto\Gamma guH`$. This map is well defined because $`u_1H=u_2H`$ gives $`gu_1H=gu_2H`$, and it lands in the fiber because $`u\in K`$ gives $`\Gamma guK=\Gamma gK`$. It is surjective: if $`\Gamma xH\in p^{-1}(\Gamma gK)`$, then $`\Gamma xK=\Gamma gK`$, so $`x=\gamma gu`$ for some $`\gamma\in\Gamma`$ and $`u\in K`$, whence $`\Gamma xH=\Gamma guH`$. It is also injective: if $`\Gamma gu_1H=\Gamma gu_2H`$ with $`u_1,u_2\in K`$, choose $`\gamma\in\Gamma`$ and $`h\in H`$ such that $`\gamma gu_1h=gu_2`$; then $`\gamma=gu_2h^{-1}u_1^{-1}g^{-1}\in\Gamma\cap gKg^{-1}=\{1\}`$, so $`\gamma=1`$, whence $`gu_1h=gu_2`$, $`u_1h=u_2`$, and $`u_1H=u_2H`$. Thus every fiber of $`p`$ has cardinality $`|K/H|=[K:H]=i`$. Summing over the finite set $`\Gamma\backslash G/K`$ gives $`|\Gamma\backslash G/H|=i|\Gamma\backslash G/K|`$. Multiplying by $`\dim_{\mathbb C}W`$ yields $`\dim_{\mathbb C}\mathcal C_D=i\dim_{\mathbb C}S^K`$. Therefore
+
+```math
+(N-1)\dim_{\mathbb C}\ker\bigl(I_{\mathcal C_D}-\rho^{\mathrm{cen}}(\nu)\bigr)
+=(N-1)\dim_{\mathbb C}S^K
+\le i\dim_{\mathbb C}S^K
+=\dim_{\mathbb C}\mathcal C_D.
+```
+
+Division by the positive real number $`N-1`$ proves the bound.
+
+## Formalization
+
+[Pinned Lean declaration](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean#L214-L232)
+
+```lean
+lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centralGen w)).ker ≤
+  (D.N - 1 : ℝ)⁻¹ * finrank ℂ D.Column :=
+  let K := D.columnLevel 0 ⊔ .zpowers (scalarFin _ (D.centralGen w))
+  have a : K ≤ _ := sup_le inf_le_left (by simp [D.mem_chosenLevel_of_supportedOn _
+    (scalarFin_centralGen_mem ..), D.isSplitLevel_piPlaces.natCast_mem])
+  have :=
+    IsLevel.mk (a.trans levelOf_le_Kf) (Subgroup.isOpen_mono le_sup_left D.isLevel_columnLevel.2)
+  (Subgroup.exists_pow_mem_of_relIndex_ne_zero (this.isCompact.relIndex_ne_zero
+    D.isLevel_columnLevel.2) (Subgroup.zpowers_le.1 le_sup_right)).elim fun i ⟨o, b, e, _⟩ ↦ by
+  grw [le_inv_mul_iff₀ (by simp [Fact.out]), ← Nat.cast_pred Fin.pos', ← finrank_map_subtype_eq,
+    finrank_mono (t := levelSpace (smoothFormRep ..) K)
+    (map_le_iff_le_comap.2 fun v h k ↦ by ext; simp [sup_le (c := rightStab v.1) (fun _ k ↦
+    (by simpa using levelSpace_smoothFormRep_apply v.2 1 · ⟨_, k⟩)) (Subgroup.zpowers_le.2
+    (congr($(sub_eq_zero.1 h).1.1 ·).symm)) k.2 _]), Nat.le_of_dvd o
+    ((exists_centralGen ..).choose_spec.2 i (by simpa [← map_pow] using!
+    ((D.mem_columnLevel.1 e).2 _ w.2 (.inr ())).trans_lt (by decide))), b]
+  rify [finrank_levelSpace_smoothFormRep, classAut_columnLevel_eq_bot, card_classes_eq_classSum,
+    classSum_one_of_le (K := K) le_sup_left, implies_true,
+    D.classAut_eq_bot_of_le_chosenLevel a (by grind [card_X, n]), mul_assoc, le_rfl]
+```

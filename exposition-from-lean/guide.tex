@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+% Standalone Reader's Guide entry point for the GRH monograph.
+% Reuses grh_preamble.tex and \input's the existing front-matter sections and references
+% directly (zero duplicate text maintenance).
+%
+% Load xr-hyper BEFORE grh_preamble.tex (which loads hyperref).
+\usepackage{xr-hyper}
+\input{grh_preamble}
+
+% Path (without .aux) to the full monograph's auxiliary file, and target PDF filename
+% for external cross-reference links. xr looks for the .aux file relative to the current
+% directory, not the -output-directory, so pass the build path. Both may be overridden on
+% the command line, e.g.:
+%   xelatex -output-directory=<dir> \
+%     '\def\grhMainAux{<dir>/main}\def\grhFullPDF{main.pdf}\input{guide.tex}'
+\providecommand{\grhMainAux}{main}
+\providecommand{\grhFullPDF}{main.pdf}
+
+% Import all statement, chapter, and appendix labels from the full monograph's main.aux.
+% [nocite] prevents \bibcite collisions with sections/references.tex, which is \input below.
+\externaldocument[][nocite]{\grhMainAux}[\grhFullPDF]
+
+% Clear labels defined locally inside the sections \input below so they resolve internally
+% within guide.pdf without multiply-defined label warnings.
+\makeatletter
+\@for\grh@locallabel:=fig:grh-proof-architecture,tab:grh-main-closure,tab:grh-reader-routing,sec:proof-overview,sec:worked-walkthrough,grh:main:1:b395d12f1383,grh:main:1:2257fd56cc55,grh:main:1:bbe8fe05e39d\do{%
+  \global\expandafter\let\csname r@\grh@locallabel\endcsname\relax
+}
+\makeatother
+
+% PDF metadata and bookmark defaults for the standalone Reader's Guide.
+\hypersetup{
+  pdftitle={The Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions (Reader's Guide)},
+  pdfsubject={Standalone Reader's Guide to the natural-language account of the grh-lean formalization},
+  pdfkeywords={Riemann Hypothesis, Generalized Riemann Hypothesis, Dirichlet L-functions, grh-lean, Lean 4, SEEK-MATH, Reader's Guide},
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  filecolor=blue
+}
+
+\title{The Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions\\\large Reader's guide to the natural-language account of the grh-lean formalization\\\normalsize Working draft, translated from Lean with SEEK-MATH\\\small\href{https://github.com/EulerVertex-opensource/SEEK}{\texttt{github.com/EulerVertex-opensource/SEEK}}}
+\author{}
+\date{7 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[grhstatusbox,title={About this Reader's Guide}]
+\small\setlength{\parskip}{4pt}
+This guide collects the Introduction of the full account, with the statements of the main results, and the reader's companion that opens its Part~II: the Overview of the proof, the worked walkthrough of one scale and the Core notation guide, followed by the References. It is meant for a first reading: it sets out the architecture of the proof, its parameter scales and its notation before the reader turns to the full text.
+
+References to the chapters and appendices of the full account keep its numbering and link to the corresponding place in \href{\grhFullPDF}{\texttt{\grhFullPDF}}; these links open when both PDF files are in the same folder. The deeper dependencies are in the knowledge base of the companion repository, which the offline interactive Proof Atlas lets one browse.
+
+The proof is due to Levent Alpöge, with Claude~\cite{alpoge_remark_2026}. The text follows the Lean~4 development \texttt{grh-lean}, produced at Anthropic with Claude. No mathematician has yet read this text in full, and it has not been refereed; the Lean development remains the authoritative proof.
+\end{tcolorbox}
+
+\tableofcontents
+
+\clearpage
+
+% The full account opens Part I with the introduction; the guide has no parts.
+\let\grhGuideSavedPart\part
+\renewcommand{\part}[1]{}
+\input{sections/introduction}
+\let\part\grhGuideSavedPart
+\input{sections/proof_overview}
+\input{sections/worked_walkthrough}
+\input{sections/core_notation_guide}
+\clearpage
+\input{sections/references}
+
+\end{document}

@@ -1,0 +1,935 @@
+\section{Spanning the good row space}
+
+% grh-chapter-guide:begin
+\begin{grhchapterguide}[Chapter~4 guide]
+\textbf{Question.} How do second-moment and spread estimates, fed by Chapter~8's Bessel systems, select sufficiently few translates in $\mathsf G$ whose projected Poincaré images together span a subspace of dimension at least $(1-4/b^2)d$ in the $d$-dimensional good row space (Theorem~B, proved here as Proposition~\ref{grh:main:4:4efc58b8af75})? Here $\mathsf G$ is the product of the general linear groups on the row indices over the residue fields at the chosen places of both levels. The parameter $b$ is the positive scale of the admissible datum.
+
+\textbf{What this chapter proves.} For each admissible datum $D$, Proposition~\ref{grh:main:4:4efc58b8af75} shows that both $\dim_{\mathbb C}\mathcal C_D$ and $d=\dim_{\mathbb C}\mathcal R_D$ are positive, and some finite set $t\subseteq\mathsf G$ with $|t|\dim_{\mathbb C}\mathcal C_D\le 5d\log(1+b^2)$ satisfies $\dim_{\mathbb C}\bigl(\sum_{s\in t}\operatorname{im}P_s^{\mathrm{proj}}\bigr)\ge(1-4/b^2)d$.
+
+\textbf{Place in the global proof.} \emph{Upstream:} Chapter~2 data (Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}) and Chapter~8 (Theorem~\ref{grh:main:8:90feb6adae2e}, supplying the local Bessel systems used in Lemma~\ref{grh:main:4:d4f45b77171d}). \emph{Downstream:} Chapter~1 invokes Proposition~\ref{grh:main:4:4efc58b8af75} as Lemma~\ref{grh:main:1:35f2bb383fbc}; Chapter~6 uses the dimension transfer Proposition~\ref{grh:main:4:11638a1a185a} in Lemma~\ref{grh:main:6:57619639d252}; Chapter~7 uses Proposition~\ref{grh:main:4:b010d3178b42} in Theorem~\ref{grh:main:7:5e8002213af7}.
+\end{grhchapterguide}
+% grh-chapter-guide:end
+
+This chapter proves Proposition~\ref{grh:main:4:4efc58b8af75}: a few translates of the projected Poincaré maps already span almost all of the good row space. Chapter~1 uses it as Lemma~\ref{grh:main:1:35f2bb383fbc} for the upper bound on the covolume.
+
+Fix arithmetic parameters $P$ and an admissible datum $D$ for $P$, as in Definition~\ref{grh:main:2:903dc5354af4} and Definition~\ref{grh:main:2:cec3a9b89b2e}. The column and good row spaces have positive dimension (Proposition~\ref{grh:main:4:4efc58b8af75}). We obtain an upper bound on the cardinality of a single finite set of translates and a lower bound on the dimension of the span of the corresponding projected Poincaré images. We use a second-moment estimate to bound the dimensions of the preimages under the translated maps, a kernel estimate to bound their increase under ramification, and a logarithmic potential to select the translates.
+
+The first section states the proposition and deduces it from the spread of the translated maps (Lemma~\ref{grh:main:4:d4f45b77171d}) by the finite-selection lemma (Lemma~\ref{grh:main:4:6a66d83f68a2}). The next section bounds the dimension of translated preimages by a second moment. The section after it transfers this bound to ramified columns. The remaining sections supply the inputs: the iterated Poisson bound and global sieve (Lemmas~\ref{grh:main:4:6af28c260938} and~\ref{grh:main:4:9d14c098f44f}), and the fixing-set energy and total mass estimates (Lemmas~\ref{grh:main:4:783e3f3e68ab} and~\ref{grh:main:4:0fafe501b789}). The last subsection transfers traces, determinants, and dimensions between good-form spaces (Propositions~\ref{grh:main:4:917fc88e31f0}, \ref{grh:main:4:796c825b1498}, and~\ref{grh:main:4:11638a1a185a}); the dimension transfer yields the row-dimension bound (Lemma~\ref{grh:main:4:dccac6a330a4}) used for the rank hypothesis in Lemma~\ref{grh:main:4:d4f45b77171d}.
+
+\subsection{Spanning the row space with few translates}
+
+Write $\mathcal C_D$ for the column space of Definition~\ref{grh:appendix:grh_column}, consisting of stage-zero algebraic forms on $X_0$ of weight $(\kappa,0)$ (column multiplicities $\kappa$ and determinant exponent $0$) fixed by the stage-zero column level of Definition~\ref{grh:appendix:grh_column_level}. For a row-indexed Hermitian space $Y$, let $\mathcal F_D(Y)$ be the space of forms in Definition~\ref{grh:appendix:grh_principal_forms}, of the infinite type determined by the doubled row parameter and the signs of $Y$ and fixed by the principal congruence level at the chosen places. Let $\mathsf G$ be the product, over the chosen places at both levels, of the general linear groups over the corresponding residue fields, with matrices indexed by the row basis $I_Y$. Write $\rho_Y$ for the action of $\mathsf G$ on $\mathcal F_D(Y)$ induced by reduction, and $\rho_Y^{\mathrm{alg}}$ for its extension to the complex group algebra (Definition~\ref{grh:appendix:grh_principal_rep}).
+
+\begin{definition}[Good idempotent and good row space \grhLean{\texttt{Data.\allowbreak{}e\textsubscript{0}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean}{L312-L314}\grhLean{\texttt{Data.\allowbreak{}row\allowbreak{}Dim}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean}{L120-L121}]\label{grh:main:4:84cd3a807d2d}
+Let $Y_0$ be the initial framed Hermitian space of Definition~\ref{grh:appendix:grh_space_y}. For a polynomial family $c$, write $e_{\mathbf c}(c):=e^{\otimes}(I_Y,c)$ for the tensor product of its local label idempotents (Definition~\ref{grh:appendix:grh_tuple_idem}). Define the good idempotent, its image on principal-level forms, the initial good row space, and its dimension by
+
+\begin{grhdisplay}
+e_0=\sum_{c\in{\operatorname{good\,tuple\,families}}}{e_{\mathbf c}}(c),\qquad
+\mathcal G(Y)=\operatorname{im}\rho_Y^{\mathrm{alg}}(e_0),\qquad
+\mathcal R_D=\mathcal G(Y_0),\qquad d=\dim_{\mathbb C}\mathcal G(Y_0)={\dim_{\mathbb C} \mathcal R_D},
+\end{grhdisplay}
+
+Here $\mathcal R_D$ denotes $\mathcal G(Y_0)$, $\operatorname{good\,tuple\,families}$ is defined in Definition~\ref{grh:appendix:grh_good_tuple_families} (characterized in Definition~\ref{grh:main:4:24586a613f3e} below), and dimension means the natural-valued complex finite rank, which equals zero in infinite dimension.
+\end{definition}
+
+\begin{definition}[Good polynomial families \grhLean{\texttt{Data.\allowbreak{}good\allowbreak{}Tuple\allowbreak{}Families}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean}{L306-L310}\grhLean{\texttt{good\allowbreak{}Tuples}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean}{L53-L57}]\label{grh:main:4:24586a613f3e}
+Fix natural numbers $M,r$ and a finite family of finite fields $(k_w)_w$. A good tuple is a family $(c_w)_w$ in which each $c_w$ belongs to the finite set of monic polynomials of degree $r$ over $k_w$. Each $c_w$ is squarefree, has nonzero constant coefficient, and has no root $x\in k_w$ with $x^M=1$. At least one $c_w$ is a primitive label in the sense of Definition~\ref{grh:appendix:grh_is_primitive_label}. This means that it also is irreducible over $k_w$ and has a root $\xi\in\overline{k_w}$ such that, for every natural number $j$, $\xi^j=1$ exactly when $|k_w|^r-1$ divides $j$. For positive $|k_w|^r-1$, this says that $\xi$ has multiplicative order $|k_w|^r-1$. When $|k_w|^r-1=0$, the only exponent with $\xi^j=1$ is $j=0$.
+
+A good tuple family for $D$ consists of one good tuple at each of the two levels, taken over the residue fields of the chosen places at that level, with $r=|I_Y|$ and $M=M_\omega({s}_{D})$.
+\end{definition}
+
+The root exclusion is tested in the residue field itself, while primitivity uses its algebraic closure. Over $\mathbb F_2$ with $M=3$ and $r=2$, the polynomial $X^2+X+1$ satisfies the root exclusion because it has no root in $\mathbb F_2$, even though its roots in $\overline{\mathbb F}_2$ satisfy $x^3=1$. Each level of a good tuple family has at least one primitive label. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L102-L121}}{Source}
+
+\begin{definition}[Ramified columns and projected Poincaré maps \grhLean{\texttt{Data.\allowbreak{}ramifying\allowbreak{}Op}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean}{L195-L198}\grhLean{\texttt{Data.\allowbreak{}poincare}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean}{L11-L14}\grhLean{\texttt{Data.\allowbreak{}good\allowbreak{}Proj\allowbreak{}Translate}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean}{L30-L33}\grhLean{\texttt{Data.\allowbreak{}projected\allowbreak{}Poincare}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L118-L121}]\label{grh:main:4:8ab1de399a34}
+Let $b=\exp(\log b)$, where $\log b$ is the logarithmic scale specified by $D$. For a finite subset $a$ of the places dividing the chosen algebraic integer $\pi$ of $D$ with $\pi\overline{\pi}=N$ (see Lemma~\ref{grh:appendix:grh_data_seesaw}), the ramifying operator $R_a:\mathcal C_D\to \mathcal C_D$ is the action of the group-algebra element $\prod_{w\in a}(1-[z_w^{\mathrm{ad}}])$, where $z_w^{\mathrm{ad}}$ is the chosen central generator at $w$ (Definition~\ref{grh:appendix:grh_ramifying_op}). The empty product gives the identity operator. Let $A_{\rm ram}$ be the ramifying operator for all places dividing $\pi$, set $C_{\rm ram}=\operatorname{im}A_{\rm ram}$, and write $\jmath:C_{\rm ram}\hookrightarrow \mathcal C_D$ for the inclusion.
+
+The map $\mathcal P_D$ is the column coordinate isomorphism followed by the Poincaré map supplied by the compatibility of the filling with the initial graded lattice. Let $c_*\in\mathbb C^\times$ be the scalar chosen by the seesaw identity. Write $R_Y=\rho_{Y_0}^{\mathrm{alg}}(e_0)$, and let $R_Y^\circ$ denote the same operator with its image as codomain. For $s\in \mathsf G$, the scaled translate followed by the good projection and the projected Poincaré map on ramified columns are given by
+
+\begin{grhdisplay}
+T_s=|\mathsf G|R_Y^\circ\rho_{Y_0}(s),\qquad
+P_s^{\mathrm{proj}}=T_s\mathcal P_D(c_*\jmath):C_{\rm ram}\to \mathcal R_D.
+\end{grhdisplay}
+
+Here $s$ is the translate index in each map, and $c_*\jmath$ is the inclusion multiplied by $c_*$. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L154-L171}}{Level-valued Poincaré series map}
+\end{definition}
+
+The next proposition gives a lower bound on the dimension of the sum of the images of a finite selection of the projected Poincaré maps.
+
+
+\begin{proposition}[Spanning bound from few projected Poincaré maps (Theorem B) \grhLean{\texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L170-L178}]\label{grh:main:4:4efc58b8af75}
+For every admissible datum $D$ for $P$, both $\dim_{\mathbb C}\mathcal C_D$ and $d$ are positive, and some finite set $t\subseteq \mathsf G$ satisfies both inequalities
+
+\begin{grhdisplay}
+|t|\dim_{\mathbb C}\mathcal C_D\le 5d\log(1+b^2),\qquad
+(1-4/b^2)d\le\dim_{\mathbb C}\left(\sum_{s\in t}\operatorname{im}P_s^{\mathrm{proj}}\right).
+\end{grhdisplay}
+
+The positivity assertions are inequalities in $\mathbb N$, and the two quantitative bounds are inequalities in $\mathbb R$. The sum of subspaces is their supremum, with the zero subspace as the empty sum.
+\end{proposition}
+
+\begin{definition}[Spread condition for a family of linear maps \grhLean{\texttt{Is\allowbreak{}Spread}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean}{L88-L92}]\label{grh:main:4:2978447958a7}
+Let $I$ be an index type, $V$ a complex module with additive commutative group structure, and $W'$ a complex module with additive commutative monoid structure. Let $(B_s:V\to W')_{s\in I}$ be a family of complex-linear maps and let $\eta\in\mathbb R$. The family is spread with parameter $\eta$ if, for every complex submodule $F\subseteq W'$, upon setting $\varphi=\dim_{\mathbb C}(F)/\dim_{\mathbb C}(W')$, there exists $s\in I$ such that
+
+\begin{grhdisplay}
+\dim_{\mathbb C}(B_s^{-1}F)\le\left(\frac{1+\varphi}{2}+\eta\right)\dim_{\mathbb C}(V).
+\end{grhdisplay}
+
+Here $B_s^{-1}F$ is the linear preimage. In this definition, $\dim_{\mathbb C}$ denotes complex dimension for finite-dimensional spaces and takes the value zero for infinite-dimensional spaces. The quotient is taken in $\mathbb R$ with value zero when its denominator is zero. The predicate is defined for arbitrary index types, including the empty type, and for modules of arbitrary dimension.
+\end{definition}
+
+The next lemma uses the spread condition to give an upper bound on the size of a finite selection of maps and a lower bound on the dimension of the sum of their images.
+
+
+\begin{lemma}[Finite selection spanning nearly all of the target \grhLean{\texttt{exists\_\allowbreak{}few\_\allowbreak{}translates}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean}{L94-L111}]\label{grh:main:4:6a66d83f68a2}
+Let $V$ be a nonzero finite-dimensional complex vector space and $W'$ a finite-dimensional complex inner product space. Suppose $\eta>0$ and $(B_s:V\to W')_{s\in I}$ is spread with parameter $\eta$. There exists a single finite set $t\subseteq I$ such that
+
+\begin{grhdisplay}
+|t|\dim V\le 5\dim W'\log(1+\eta^{-1}),\qquad
+(1-4\eta)\dim W'\le\dim\left(\sum_{s\in t}\operatorname{im}B_s\right).
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+Put $n_C=\dim V$ and $d'=\dim W'$. If $d'=0$, take $t=\varnothing$. Suppose $d'>0$. For each finite set $t$, set $F_t=\sum_{s\in t}\operatorname{im}B_s$, $\alpha_t=\operatorname{codim}(F_t)/d'$, and $\psi(F_t)=5d'\log(1+\alpha_t/\eta)$. The empty set satisfies $|t|n_C+\psi(F_t)\le 5d'\log(1+\eta^{-1})$ because its span has codimension $d'$. Among the finite sets satisfying this constraint, choose one maximizing $\dim F_t$. A maximum is attained since the set of eligible dimensions is a nonempty subset of $\{0,\ldots,d'\}$.
+
+Suppose $\alpha_t>4\eta$. Apply the spread condition to $F_t$ (Definition~\ref{grh:main:4:2978447958a7}). The composition $V\xrightarrow{B_s}W'\to W'/F_t$ for the resulting $s$ has kernel $B_s^{-1}F_t$, and the dimension ratio of $F_t$ is $1-\alpha_t$. Rank–nullity~\cite[{Ch.~III, \S5, Theorem~5.3, p.~141}]{lang_algebra} and the spread bound give a positive lower bound for the rank $k'$ of this map.
+
+\begin{grhdisplay}
+k'=n_C-\dim B_s^{-1}F_t\ge n_C(\alpha_t/2-\eta)\ge n_C(\alpha_t+\eta)/5>0.
+\end{grhdisplay}
+
+The middle inequality follows from $\alpha_t>4\eta$. Since $k'>0$, the image of $B_s$ projects to a nonzero subspace of $W'/F_t$, so $s\notin t$. Adjoining $s$ increases the span dimension by $k'$ and decreases the codimension by $k'$. The change in potential is $5d'\log(1-k'/[d'(\alpha_t+\eta)])$. Since $0<k'\le d'\alpha_t$ and $\eta>0$, the logarithm has positive argument. The inequality $\log(1-u)\le-u$ for $0\le u<1$ bounds the change by $-5k'/(\alpha_t+\eta)\le-n_C$. Thus the enlarged set still satisfies the constraint and has larger span, contradicting maximality. It follows that $\alpha_t\le4\eta$, which gives the dimension bound. The potential is nonnegative, so the constraint gives the cardinality bound. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L88-L111}}{Source}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{grh:main:4:4efc58b8af75}]
+Fix $P$ and an admissible datum $D$ for $P$. Let $E$ be its CM field and let $S=\operatorname{filling}(D)$ be the filling datum attached to the admissible datum. Its level $K_c$ is the stage-zero column level. The level condition in Definition~\ref{grh:appendix:grh_filling_2} makes $K_c$ open in $G_f$ and contained in the standard integral subgroup, so $K_c$ is compact by Lemma~\ref{grh:appendix:grh_is_compact}. The class set $\mathcal C_S=\Gamma_f\backslash G_f/K_c$, the double coset space of the standard unitary lattice, contains the class of the identity.
+
+To prove finiteness, put $F=E^+$ and let $G$ be the algebraic unitary group over $F$ of the identity Hermitian form on $X_0$ over $E/F$. Its finite adelic points form $G_f$, and the image of $G(F)$ in $G_f$ is $\Gamma_f$. The archimedean factor is a finite product of compact ordinary unitary groups because the form is definite. Borel's standard subgroup $G_{\mathbb A}^{\circ}$ is therefore compact, since its finite factor is a product of compact integral groups~\cite[{\S1.2, p.~7}]{borel_finiteness_properties}. % [EXTERNAL]
+By Borel's Theorem~5.1~\cite[{\S5, p.~19}]{borel_finiteness_properties} and inversion of double cosets, % [EXTERNAL]
+\begin{grhdisplay}
+G(\mathbb A_F)=\bigcup_{j=1}^{m}G(F)q_jG_{\mathbb A}^{\circ}
+\end{grhdisplay}
+for finitely many $q_j$. The union of the $q_jG_{\mathbb A}^{\circ}$ is compact, and its projection $Q$ to $G_f$ satisfies $G_f=\Gamma_f Q$. The open cosets $xK_c$ cover $Q$. A finite subcover gives finitely many double cosets in $\mathcal C_S$.
+
+By Lemma~\ref{grh:appendix:grh_finrank_eq_two_mul_card_infinite_place}, the number of infinite places of $E$ is $[E:\mathbb Q]/2$, which is finite and positive. At each infinite place $v$, the filling uses the local system $S_v$ chosen from Theorem~\ref{grh:main:8:90feb6adae2e}, with finite nonempty coordinate set $I_{S_v}$. Hence the set $I_S=\prod_{v\mid\infty} I_{S_v}$ of Bessel coordinate tuples at the infinite places is finite and nonempty. The column coordinate isomorphism $\operatorname{coord}_D\colon\mathcal C_D\to\ell^2(\mathcal C_S\times I_S;\mathbb C)$, given by the Bessel coordinates of a centrally translated column, gives $\dim_{\mathbb C}\mathcal C_D=|\mathcal C_S|\,|I_S|>0$.
+
+Lemma~\ref{grh:appendix:grh_finrank_rows_ne_zero} gives $d=\dim_{\mathbb C}\mathcal R_D\ne0$. Thus $d>0$, and the dimension convention of Definition~\ref{grh:main:4:84cd3a807d2d} implies that $\mathcal R_D$ is finite-dimensional. Choose a complex basis of $\mathcal R_D$ and give it the Hermitian inner product for which this basis is orthonormal. The spread condition in Definition~\ref{grh:main:4:2978447958a7} depends only on subspaces, preimages, and dimensions, so it is independent of this choice.
+
+Since $b=e^B$ by Definition~\ref{grh:main:2:cec3a9b89b2e}, the exponent $B$ is a logarithmic lower bound for $b$ in the sense of Definition~\ref{grh:appendix:grh_has_log_lower}. Lemma~\ref{grh:appendix:grh_has_log_bound_pos} gives $b>0$, hence $\eta=(b^2)^{-1}>0$. By Definition~\ref{grh:main:4:8ab1de399a34}, $c_*\in\mathbb C^\times$, so Lemma~\ref{grh:main:4:d4f45b77171d} applies with $c=c_*$ to give spread with parameter $\eta$ for the family $L_s=T_s\mathcal P_D(c_*A_{\rm ram})\colon\mathcal C_D\to\mathcal R_D$ indexed by $s\in\mathsf G$. Lemma~\ref{grh:main:4:6a66d83f68a2} now supplies a single finite set $t\subseteq\mathsf G$ satisfying
+\begin{grhdisplay}
+|t|\dim_{\mathbb C}\mathcal C_D\le 5d\log(1+\eta^{-1}),\qquad
+(1-4\eta)d\le\dim_{\mathbb C}\left(\sum_{s\in t}\operatorname{im}L_s\right).
+\end{grhdisplay}
+
+For every $v\in\mathcal C_D$, the vector $A_{\rm ram}v$ lies in $C_{\rm ram}$ and the inclusion $\jmath$ sends it to $A_{\rm ram}v$. Thus Definition~\ref{grh:main:4:8ab1de399a34} gives $P_s^{\mathrm{proj}}(A_{\rm ram}v)=L_s(v)$, so $\operatorname{im}L_s\subseteq\operatorname{im}P_s^{\mathrm{proj}}$. Taking subspace sums preserves the inclusion, and dimension is monotone since the target is finite-dimensional. Substituting $\eta^{-1}=b^2$ and $4\eta=4/b^2$ gives both inequalities for the same $t$.
+\end{proof}
+
+\subsection{The spread bound from the second moment}
+
+The spread of the translated maps comes from a second-moment estimate over the finite group $\mathsf G$, which bounds the dimension of the preimage of a subspace under a well-chosen translate (Lemma~\ref{grh:main:4:4e9b780583b5}).
+
+In that lemma, a shape $\mathfrak s=(\varrho,\kappa,k_0)$ consists of a number $\varrho\in\mathbb N$ of hyperbolic planes, a finite index set $\kappa$ for the definite summand, and a distinguished index $k_0\in\kappa$ (Definition~\ref{grh:appendix:grh_filling_2}). This index set $\kappa$ is not the column multiplicity function $\kappa$ in the weight of $\mathcal C_D$.
+
+\begin{lemma}[Translated preimage dimension bound \grhLean{\texttt{Filling.\allowbreak{}Fits.\allowbreak{}exists\_\allowbreak{}translate\_\allowbreak{}finrank\_\allowbreak{}comap\_\allowbreak{}le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean}{L298-L345}]\label{grh:main:4:4e9b780583b5}
+Let $E$ be a field with a CM type and Weil data, let $\mathfrak s$ be a shape, and let $S$ be an admissible filling of shape $\mathfrak s$ over $E$ (Definitions~\ref{grh:appendix:grh_filling_2} and~\ref{grh:appendix:grh_filling_is_admissible}). Let $V$ be a finite-dimensional complex inner product space. At level $i$, the selected places are $\mathcal P_i$, with residue fields $k_w$. Write $I_{\mathrm{Bessel}}$ for the Bessel basis index set and $\mathcal C_S$ for the column-level classes. Write $I_S$ for the Bessel coordinate tuples (Definition~\ref{grh:appendix:grh_column_dim}) and $I_{\mathrm{col}}$ for the pairs of a column-level class and a Bessel coordinate tuple.
+
+\begin{grhdisplay}
+G_i=\prod_{w\in \mathcal P_i}\mathrm{GL}_{{I_{\mathrm{Bessel}}}}(k_w),\qquad G_S=\prod_{i\in\mathrm{Fin}(2)}G_i,\qquad I_{\mathrm{col}}=\mathcal C_S\times I_S.
+\end{grhdisplay}
+
+Fix $g=(g_i)_{i\in\mathrm{Fin}(2)}$ with $g_i\in\mathbb C[G_i]$, and fix $c\in\mathbb R$. Let $\rho:G_S\to\operatorname{End}_{\mathbb C}(V)$ be a representation with $\langle\rho(s)u,\allowbreak{}\rho(s)v\rangle=\langle u,\allowbreak{}v\rangle$ for every $s\in G_S$ and $u,v\in V$. Let $Q:\ell^2(I_{\mathrm{col}};\mathbb C)\to V$ be complex-linear. For $x=(x_1,x_2)$ and $y=(y_1,y_2)$, let $A(s)_{xy}$ be the $(x_2,y_2)$ coordinate of the full-side amplitude sum over terms lying over $(x_1,s,y_1)$ (Definition~\ref{grh:appendix:grh_amplitude_sum} with $T$ equal to the entire rational unitary group), and write $e_x$ for the coordinate unit vector. Write $b_S$ for the scale of $S$ (Definition~\ref{grh:appendix:grh_filling_2}). Assume the following.
+
+\begin{enumerate}
+\item For every $s\in G_S$ and $x,y\in I_{\mathrm{col}}$, $\langle\rho(s)Qe_y,\allowbreak{}Qe_x\rangle=cA(s)_{xy}$.
+\item For every $i$, $g_i$ is an idempotent with coefficients constant on conjugacy classes (Definition~\ref{grh:appendix:grh_is_central_proj}).
+\item For every $i$, $\operatorname{Re}((1-g_i)_1)\le (b_S^8)^{-1}/2$, where the subscript $1$ selects the coefficient at the group identity.
+\item The fixed real number $c$ satisfies $0<c$.
+\item For $R=\rho^{\mathrm{alg}}(\bigotimes_i g_i)$, the dimension of $\operatorname{im}R$ is at most $|G_S|$ times the global Bessel degree of $S$ times $\operatorname{mass}(E,r)$, where $r$ is the rank of the shape (Definitions~\ref{grh:appendix:grh_bessel_degree} and \ref{grh:appendix:grh_mass_2}).
+\end{enumerate}
+
+Then $(R^\circ\rho(s)Q)_{s\in G_S}$ is spread with parameter $\tfrac{19}{2}b_S^{-4}$, where $R^\circ$ is $R$ with codomain its image. Let $d_c=|I_{\mathrm{col}}|$ be the column dimension of $S$. For every complex subspace $F\subseteq\operatorname{im}R$, put $\varphi=\dim F/\dim\operatorname{im}R$, with real quotient zero when the denominator is zero. There exists $s\in G_S$ such that
+
+\begin{grhdisplay}
+\dim (R^\circ\rho(s)Q)^{-1}F\le\frac{d_c}{2}(1+\varphi+19b_S^{-4}).
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+Put $\delta=b_S^{-4}$, let $\nu$ be the unipotent covolume of $S$ (Definition~\ref{grh:appendix:grh_unip_covolume}), and let $M$ be the product of the global Bessel degree and $\operatorname{mass}(E,r)$. The standing size bounds (Lemma~\ref{grh:appendix:grh_of_size_bounds}) give $b_S\ge1000$ and $\nu>0$. The Bessel degree and standard lattice mass are both positive (Lemmas~\ref{grh:appendix:grh_bessel_degree_pos} and \ref{grh:appendix:grh_mass_pos}), so $M>0$. Take $\tau_{\mathrm{norm}}=(c\nu)^{-1/2}$, denote the unshifted normalized map by $P_0=\tau_{\mathrm{norm}} Q$, and write $P_s=\rho(s)P_0$. By unitarity, cancel $\rho(a)$ from both entries of the mixed inner product. The Gram hypothesis then gives the following formula, since $\tau_{\mathrm{norm}}^2c=\nu^{-1}$.
+
+\begin{grhdisplay}
+\langle P_{a'}e_y,P_a e_x\rangle=\nu^{-1}A(a^{-1}a')_{xy}.
+\end{grhdisplay}
+
+Fix $F$ and write $F_V$ for its image in $V$. Relative to an orthonormal basis of $V$, the dyad sum of a finite family $(v_x)_x$ is $\sum_x\overline{v_x}\otimes v_x$, where the first factor is the conjugate coordinate vector (Definition~\ref{grh:appendix:grh_dyad_sum}). Let $u_s$ be the dyad sum for $(P_s e_x)_x$, and let $v_F$ be the dyad sum for an orthonormal basis of $F_V$. The inner product of two dyad sums is the sum of the squared moduli of the inner products between the two vector families (Lemma~\ref{grh:appendix:grh_inner_dyad_sum}). Hence $\|v_F\|^2=\dim F$, and the normalized Gram formula gives the following identities.
+
+\begin{grhdisplay}
+\langle u_a,u_{a'}\rangle=\Theta(a^{-1}a'),\qquad
+\Theta(s)=\nu^{-2}\sum_{x,y\in I_{\mathrm{col}}}|A(s)_{xy}|^2.
+\end{grhdisplay}
+
+The energy of the full amplitude over $\Omega\subseteq G_S$ sums the squared norms over the two class indices and $s\in\Omega$, with normalization $\nu^{-2}$ (Definition~\ref{grh:appendix:grh_energy}). The full amplitude is summed over the entire rational indexing set, with value zero for a nonsummable family. Grouping the coordinate pairs by their class indices identifies the energy with $\sum_{s\in\Omega}\Theta(s)$. Apply the positive-type bound (Lemma~\ref{grh:main:4:0fafe501b789}) with the empty set of places at level zero, so the fixed-vector condition is vacuous. At every selected place at level zero supply the Boolean value true and the vector with every frame coordinate equal to one, which is nonzero because the frame has a distinguished top coordinate. The dyad identity supplies the inner-product realization, and the formula for $\Theta$ supplies nonnegativity. In the filling's energy normalization, the bound gives $\sum_s\Theta(s)\le(1+9\delta)d_c^2/M$.
+
+For each $a$, the map $a'\mapsto a^{-1}a'$ permutes $G_S$. Summing the dyad identity gives $\|\sum_s u_s\|^2=|G_S|\sum_s\Theta(s)$. The rank hypothesis yields $\dim F=\varphi\dim\operatorname{im}R\le\varphi|G_S|M$. The equality holds when the target space is zero as well, since both dimensions then vanish. Applying Cauchy–Schwarz to $\sum_s u_s$ and $v_F$, and then using $2\sqrt{xy}\le x+y$ for nonnegative $x,y$, gives
+
+\begin{grhdisplay}
+\frac{1}{|G_S|}\sum_s\operatorname{Re}\langle u_s,v_F\rangle\le d_c\sqrt{(1+9\delta)\varphi}\le\frac{d_c}{2}(1+9\delta+\varphi).
+\end{grhdisplay}
+
+Let $\mathcal B$ be the Bessel subgroup of the rational unitary group for the form obtained by adjoining the hyperbolic planes of $\mathfrak s$ to the rational middle-summand form of $S$. The Weil data supply stable unramifiedness, so the full amplitude splits into its $\mathcal B$ and $\mathcal B^c$ parts (Lemma~\ref{grh:appendix:grh_amplitude_sum_split}). At the identity, the $\mathcal B$ part is $\nu$ times the identity matrix on the coordinate pairs (Lemma~\ref{grh:appendix:grh_amplitude_sum_bessel_s_one}). For either level $i$, any central idempotent $z\in\mathbb C[G_i]$, and the inclusion $\iota_i:G_i\to G_S$ into that factor, the complementary-amplitude estimate (Lemma~\ref{grh:appendix:grh_sum_norm_amplitude_sum_le}) gives the following bound.
+
+\begin{grhdisplay}
+\sum_x\left\|\left(\sum_{t\in G_i}z_t\,\nu^{-1}A_{\mathcal B^c}(\iota_i(t)^{-1})_{xy}\right)_{y\in I_{\mathrm{col}}}\right\|_2\le\delta d_c.
+\end{grhdisplay}
+
+Take $i=0$ and $z=1$. The normalized Gram formula and the identity contribution from $\mathcal B$ identify the left side with $\sum_x\|(P_s^*P_s-I)e_x\|$, since $P_s^*P_s=P_0^*P_0$ by unitarity.
+
+For the trace estimate, take $z=1-g_i$, which is a central idempotent by the complement identity, and put $Z_i=\rho^{\mathrm{alg}}(\iota_i(1-g_i))$, extending $\iota_i$ to the group algebra. Expanding $\sum_y\langle P_0e_y,Z_iP_0e_y\rangle$ by the Gram formula gives normalized diagonal amplitude entries at $\iota_i(t)^{-1}$ weighted by the coefficients of $1-g_i$ (Lemma~\ref{grh:appendix:grh_as_algebra_hom_eq_sum}). By the bound on the real part of the identity coefficient of $1-g_i$, the real part of the $\mathcal B$ contribution is at most $\delta d_c$ (Lemma~\ref{grh:appendix:grh_re_trace_bessel_s_le}). For the $\mathcal B^c$ contribution, the real part of each diagonal entry is at most the Euclidean norm of its row, so the row-norm estimate gives at most another $\delta d_c$. The trace loss for each $Z_i$ is therefore at most $2\delta d_c$.
+
+The tensor product of the two central idempotents is a central idempotent (Lemma~\ref{grh:appendix:grh_is_central_proj_pi_tensor_elem}), and central idempotents act self-adjointly in the unitary representation (Lemma~\ref{grh:appendix:grh_self_adjoint}). Thus $R,Z_0,Z_1$ are orthogonal projections. The operators $Z_0$ and $Z_1$ commute because they act through distinct factors. Because there are two factors, $R=(I-Z_0)(I-Z_1)$, so $I-R=Z_0+Z_1-Z_0Z_1\le Z_0+Z_1$ in the self-adjoint operator order, since $Z_0Z_1$ is an orthogonal projection. The operator $R$ commutes with $\rho(s)$. Its complementary projection is idempotent and self-adjoint, so unitarity and the trace bounds give the following bound for every $s$.
+
+\begin{grhdisplay}
+\sum_x\|(I-R)P_s e_x\|^2=\sum_x\langle P_0e_x,(I-R)P_0e_x\rangle\le4\delta d_c.
+\end{grhdisplay}
+
+Set $U_s=(R^\circ\rho(s)Q)^{-1}F$. Apply the dimension estimate from Lemma~\ref{grh:appendix:grh_finrank_sub_le_re_inner_dyad_sum} to the map $P_s$, the correction $I-R$ acting on $V$, the source subspace $U_s$, and the target subspace $F_V$. The estimate with $z=1$ supplies the required Gram defect bound. For every $v\in U_s$, the corrected value $P_sv-(I-R)P_sv=\tau_{\mathrm{norm}} R\rho(s)Qv$ belongs to $F_V$, because $R\rho(s)Qv$ belongs to $F_V$ and $F_V$ is a complex subspace. The resulting bound is
+
+\begin{grhdisplay}
+\dim U_s\le\operatorname{Re}\langle u_s,v_F\rangle+\delta d_c+\sum_x\|(I-R)P_s e_x\|^2.
+\end{grhdisplay}
+
+The finite group is nonempty, so choose $s$ for which $\operatorname{Re}\langle u_s,\allowbreak{}v_F\rangle$ is at most its average. Adding the Gram defect and the projection loss to the average bound gives $\tfrac{d_c}{2}(1+\varphi+(9+2+8)\delta)$, which is the asserted preimage bound. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L263-L345}}{Source}
+\end{proof}
+
+\subsection{From second moments to ramified columns}
+
+The column coordinate isomorphism transfers the preimage bound of Lemma~\ref{grh:main:4:4e9b780583b5} to the column space. The ramification estimate (Appendix~\ref{app:deeper:6}, \grhKB{assets/grh_ramifying_op_finrank_comap_and_short}{dimension and shortness bounds for the ramifying operator}) then bounds the increase in preimage dimension under the ramifying operator.
+
+\begin{lemma}[Spread of projected translates of ramified columns \grhLean{\texttt{Data.\allowbreak{}ramified\allowbreak{}Columns\_\allowbreak{}fill\_\allowbreak{}rows}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean}{L16-L40}]\label{grh:main:4:d4f45b77171d}
+For every admissible datum $D$ for $P$ and every $c\in\mathbb C^\times$, the family $(T_s\mathcal P_D(cA_{\rm ram}):\mathcal C_D\to \mathcal R_D)_{s\in \mathsf G}$ is spread with parameter $(b^2)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Fix arithmetic parameters $P$, an admissible datum $D$ for $P$, and $c\in\mathbb C^\times$. Let $S=\operatorname{filling}(D)$ be the \grhKB{definitions/grh_filling}{filling data attached to admissible data}, let $Y_0$ be the initial framed Hermitian space, and put $V=\mathcal F_D(Y_0)$. The filling has shape $\mathfrak s_D$ and CM field $E=E(P,s_D)$, with the chosen embedding at each infinite place. Its scale $b_S$ is $b=\exp(\log b_D)$. At each infinite place $v$, Theorem~\ref{grh:main:8:90feb6adae2e} gives the prescribed local Bessel system for $P,D,v$, and $S$ uses the selected witness. The stage-zero admissibility theorem used in Definition~\ref{grh:appendix:grh_poincare} gives all thirteen filling-admissibility conditions of Definition~\ref{grh:appendix:grh_filling_is_admissible} for $S$. Write $I_{\mathrm{col}}=\mathcal C_S\times I_S$. Both the column-level class set $\mathcal C_S$ and the set $I_S$ of Bessel coordinate tuples are finite by Definition~\ref{grh:appendix:grh_column_dim}.
+
+For these parameters and the natural tower exponent $s_D$, the cyclotomic field $E=K(\zeta)$ carries \grhKB{assets/grh_gap_inst_weil_data_e}{Weil data}, where $\zeta$ has order $N_1(s_D)$. Definition~\ref{grh:main:2:903dc5354af4} gives $18480\mid N_0$ and $N_0\mid 2(d_P+1)$ with $d_P$ prime, so $N_0>0$. Since $3\cdot18480=11\cdot5040$ and $N_1(s_D)=N_0\,3^{\ell_{s_D}+5}2^{s_D}$ by Definition~\ref{grh:main:2:79bf0972bc10}, we have $5040\mid 3N_0\mid N_1(s_D)$. The power $\zeta^{N_1(s_D)/5040}$ has order $5040$, so $E$ is stably unramified by Definition~\ref{grh:appendix:grh_stably_unram}.
+
+Apply the stage-zero fit for $P,D$ (\grhKB{assets/grh_filling_fits}{the filling compatibility lemma}) with $Y_0$ and its chosen grading (Definition~\ref{grh:appendix:grh_grading_y}). Its indexing identifies the row basis $I_{Y_0}$ with $I_{\mathrm{Bessel}}$, keeping the $X_0$ indices and identifying the remaining string with the hyperbolic vectors and $z$ in the order specified by the grading. Write $I$ for this common index set. Lemma~\ref{grh:appendix:grh_card_row_index} gives $|I|=r_D$, so the shape rank is $r=r_D$ by the definition of rank (\grhKB{definitions/grh_shape_r}{Rank of the whole space associated with a shape}).
+
+At each infinite place $v$, the fit has parameter $l_v=l_W(v)$, twice the row weight in the chosen basis numbering (Definition~\ref{grh:appendix:grh_param_w}), and weight $\kappa_v$, the column multiplicity. It gives the local types $(l_v,\kappa_v)$ relative to the chosen sign frame, the idempotent type kernel, the finite-point factorization used below, and centrality of the inverse scalar twist $\eta$ in $G_f(E,X_0)$.
+
+The sign function and adelic frame are those of $Y_0$ in Definition~\ref{grh:appendix:grh_space_y}. By \grhKB{assets/grh_has_gap_signs_y_param_w}{the weight gap for the initial row signs}, applied to $P,D$, the parameter $l_v$ satisfies the doubled gap condition of Definition~\ref{grh:main:8:30e5e7dc6775} for these signs at every $v$, with gap $h=2r_D^8$ (\grhKB{definitions/grh_data_h}{Gap of the admissible data}). The principal forms of Definition~\ref{grh:appendix:grh_principal_forms} use the product kernel for $l_v/2$ on this framed space. Thus part~3 of the \grhKB{assets/grh_principal_forms_finite_dim}{finite-dimensionality of principal forms under the weight gap} gives finite-dimensionality of $V$.
+
+Write $G_i=\prod_{w\in\mathcal P_i}\mathrm{GL}_I(k_w)$ and $G_S=\prod_iG_i$. The filling and the chosen level of $D$ (Definition~\ref{grh:appendix:grh_chosen_level}) use the same sets $\mathcal P_i$, consisting of the places whose prime ideals contain both $g_i$ and $\overline{\pi_G}$. With the row indices of Definition~\ref{grh:appendix:grh_row_index} identified as above, let $\theta:G_S\to\mathsf G$ send the component at $w$ at level $i$ to the component at the tagged place $(i,w)$. This is the tagged product used for the column and row actions. The map is a group isomorphism since both multiplications are componentwise. Both finite groups contain the identity, so $0<|G_S|=|\mathsf G|$.
+
+By the filling-data conditions (Definition~\ref{grh:appendix:grh_filling_2}), the tagged family is finite and conjugate-apart, meaning that its place map is injective and no selected place is conjugate to a selected place, including itself. Since $E$ is a CM number field and $I$ is finite, for each $s\in G_S$ the chosen lift $a_s$ of $\theta(s)$ (Definition~\ref{grh:appendix:grh_lift_residue}) belongs to the integral unitary group $K_f(E,I)$ of Definition~\ref{grh:appendix:grh_kf}. Its tagged reduction is $\theta(s)$ by Lemma~\ref{grh:appendix:grh_reduce_family_lift_residue}.
+
+In the graded basis, the finite Gram matrix $J_f$ of $Y_0$ is the split Gram matrix with middle block $\operatorname{diag}(I_{X_0},-N)$, where the grading and the filling use the same chosen level $N$. Let $B=B^{\mathrm{lat}}(S)$ be the lattice basis matrix of Definition~\ref{grh:appendix:grh_lat_basis}. The standard-to-lattice basis change of Definition~\ref{grh:appendix:grh_incl_h_fin} gives $J_{\mathrm{lat}}=B^*J_fB$. The fit writes the finite point as $x_f=u\,tBk_1$, where $t$ is the block diagonal image of the unitary twist $\eta$ acting on $X_0$ and fixing the other blocks, so $t^*J_ft=J_f$. Here $u$ is a finite idele, so $\bar u u$ is invertible, and $k_1\in\mathrm{GL}_I(\widehat{\mathcal O}_E)$ reduces to the identity at the chosen places.
+
+The framed-space identity of Definition~\ref{grh:appendix:grh_space_2} gives $x_f^*J_fx_f=I$, hence $k_1^*J_{\mathrm{lat}}k_1=(\bar u u)^{-1}I$. Since $a_s$ preserves this scalar form, $k_1a_sk_1^{-1}$ preserves $J_{\mathrm{lat}}$. The conjugate and its inverse are integral, and its reductions still give the components of $s$ because $k_1$ reduces to the identity. This gives surjectivity from the lattice stabilizer of Definition~\ref{grh:appendix:grh_lat_stabilizer} and identifies the chosen-place reductions in the two frames.
+
+Let $\rho=\rho_{Y_0}\circ\theta$. By Definition~\ref{grh:appendix:grh_principal_rep}, this is a complex representation on $V$ with $\rho(s)$ equal to right translation by $a_s$. In the adelic frame of $Y_0$, the finite Gram matrix is the identity and the infinite Gram matrices are the prescribed sign matrices. Hence the Petersson invariance of Lemma~\ref{grh:appendix:grh_inner_form_rep} for bounded forms of this kernel type applies to each $a_s\in G_f(E,I)$ and makes $\rho$ unitary on $V$.
+
+As in Definition~\ref{grh:appendix:grh_poincare}, the standard principal level $K^{\mathrm{std}}$ of $S$ in this frame is the subgroup of $K_f(E,I)$ whose reduction lies in the trivial subgroup at the tagged places. This is the level used to define $V$. Lemma~\ref{grh:appendix:grh_is_open_level_of}, with this finite family of places, finite matrix index set and trivial reduction subgroup, gives openness in $G_f(E,I)$. Together with containment in $K_f(E,I)$ this gives the level condition of Definition~\ref{grh:appendix:grh_is_level_2}. By the \grhKB{assets/grh_measure_real_pos_of_is_level}{positivity of the Haar volume of a level subgroup}, we have $v_K=\operatorname{vol}_{\mathbb R}(K^{\mathrm{std}})>0$ for the measure giving $K_f(E,I)$ volume one.
+
+Let $Q:\ell^2(I_{\mathrm{col}};\mathbb C)\to V$ be the level-valued Poincaré map of Definition~\ref{grh:appendix:grh_poincare}, and let $J=\operatorname{coord}_D:\mathcal C_D\to\ell^2(I_{\mathrm{col}};\mathbb C)$ be the column coordinate isomorphism (\grhKB{definitions/grh_column_coords}{Bessel coordinates of a centrally translated column}). Thus $\mathcal P_D=QJ$ and $\dim_{\mathbb C}\mathcal C_D=|I_{\mathrm{col}}|$. For the Petersson unfolding (\grhKB{assets/grh_gap_petersson_poincare}{Petersson product of two Poincaré series as an amplitude sum}), use $Y_0$ with its chosen sign frame and grading of Gram parameter $N$, the admissible filling $S$ over the stably unramified field $E$, and the fit with types $(l_v,\kappa_v)$, idempotent kernel, standard indexing, central twist $\eta$, and the finite-point factorization above. Its periodization over the rational group is $Q$ by the definition of $\mathcal P_D$. For $s\in G_S$, the integral element $a_s$ has the required reduction, and the unit vectors $e_x,e_y$ are indexed by the filling classes and Bessel coordinate tuples. The unfolding gives
+
+\begin{grhdisplay}
+\langle\rho(s)Qe_y,Qe_x\rangle=v_KA(s)_{xy},
+\qquad s\in G_S,\quad x,y\in I_{\mathrm{col}},
+\end{grhdisplay}
+
+where, for $x=(x_1,x_2)$ and $y=(y_1,y_2)$, $A(s)_{xy}$ is the $(x_2,y_2)$ entry of the full-side amplitude sum (Definition~\ref{grh:appendix:grh_amplitude_sum}) over the terms lying over $(x_1,s,y_1)$ in the entire rational unitary group.
+
+Let $f$ be the number of infinite places of $E$ and put $M_0=M_\omega(s_D)=(N_0d_P)^{s_D+6}$. This modulus is a positive integer since $N_0>0$ and $d_P$ is prime. At level $i$, the filling-data conditions give $|\mathcal P_i|=f$, and the \grhKB{assets/grh_card_res_field_eq_level_prime}{residue field cardinality at a chosen place} for $E,\mathfrak s_D,S$ gives $|k_w|=g_i=:q_i$ for each $w\in\mathcal P_i$. Let $h_i$ be the sum of the tuple idempotents (Definition~\ref{grh:appendix:grh_tuple_idem}) over the good tuples at level $i$ (Definition~\ref{grh:main:4:24586a613f3e}) of degree $r$ and modulus $M_0$. The place and matrix index sets and the residue fields are finite. The good tuples form a finite set because each $k_w$ has only finitely many monic polynomials of degree $r$. The finite-sum lemma (\grhKB{assets/grh_is_central_proj_sum_tuple_idem}{Finite sums of tuple idempotents are central idempotents in the group algebra of a product of finite general linear groups}) therefore makes $h_i$ an idempotent with class-function coefficients, as in Definition~\ref{grh:appendix:grh_is_central_proj}.
+
+Write $X=\log x$ and $\beta=\log b$. The filling-data conditions give $b\ge1000$ and $f\le b/1000$, so $\beta>2$. Definition~\ref{grh:main:2:cec3a9b89b2e} gives $100\log\beta\le X\le\beta/10^{12}$, $e^{5X}\le r\le3e^{5X}\le3\sqrt b$, and $b^{10}\le q_i\le b^{11}$. The \grhKB{assets/grh_has_log_bound_scales}{logarithmic bounds for the scales of an admissible datum} and the chosen-place bounds (\grhKB{assets/grh_has_log_bound_chosen_place_levels}{logarithmic bound on the group order}) for these same $P,D,X,\beta$ give $e^{11X}\le f$ and $M_0\le b^{1/9}$, respectively. Since $X>0$, we have $r>1$, and $r\le3\sqrt b<b^{10}\le q_i$, so $q_i>0$. Take $\varepsilon_i=(1+M_0+2r)/q_i$ and $L_0=9\beta$. Since $\sqrt b\ge8$, we have $1+7\sqrt b\le b$, and therefore
+
+\begin{grhdisplay}
+1+M_0+2r\le1+7\sqrt b\le b,\qquad 0\le\varepsilon_i\le b^{-9}\le1.
+\end{grhdisplay}
+
+The lower bound on $\varepsilon_i$ required by the bad-share lemma holds with equality. Using $e^{5X}\beta\ge1$, $\log q_i\le11\beta$, and $e^X\ge\beta^{100}$ gives
+
+\begin{grhdisplay}
+\begin{aligned}
+2r(2r\log q_i+1)L_0
+&\le (6e^{5X})(67e^{5X}\beta)(9\beta)\\
+&=3618e^{10X}\beta^2\\
+&\le e^{11X}\le f,
+\end{aligned}
+\end{grhdisplay}
+
+where $\beta^{98}>3618$ since $\beta>2$. Apply the bad-share lemma (\grhKB{assets/grh_bad_share_le}{upper bound for the bad share of the regular representation}) with matrix index set $I$, place set $\mathcal P_i$, and parameters $q_i,M_0,r,f,\varepsilon_i,L_0$. Its good tuple set (\grhKB{definitions/grh_good_tuples}{Finite set of allowed polynomial tuples with a primitive label}) is the one defining $h_i$, since both require monic squarefree polynomials of degree $r$ with nonzero constant term, exclusion of $M_0$-th roots in the residue field, and a primitive label at some place. The tuple coefficient uses the same chosen faithful character at each $k_w$ and the same product of local label coefficients as the tuple idempotent definition, since every polynomial in the sum is a valid label of degree $|I|$. Using $f\le b/1000$, $\varepsilon_i\le b^{-9}$, and $e^{-L_0}=b^{-9}$, the lemma gives
+
+\begin{grhdisplay}
+\begin{aligned}
+\operatorname{Re}((1-h_i)_1)
+&\le f\varepsilon_i+e^{-L_0}\\
+&\le \frac{b^{-8}}{1000}+b^{-9}\\
+&\le \frac{b^{-8}}{500}\\
+&\le \frac{b^{-8}}{2},
+\end{aligned}
+\end{grhdisplay}
+
+where the penultimate inequality uses $b^{-1}\le1/1000$. This gives the complementary identity-coefficient bound at both levels.
+
+Under $\theta$, $\bigotimes_i h_i$ corresponds to the good idempotent $e_0$ of Definition~\ref{grh:main:4:84cd3a807d2d}. Indeed, by the tensor coefficient formula of Definition~\ref{grh:appendix:grh_pi_tensor_elem}, the coefficient at a residue tuple is the product of the two level sums of coefficients. Expanding gives one term for each pair of good tuples, with coefficient the product of the local label coefficients over the tagged places. These are exactly the terms of $e_0$ by Definition~\ref{grh:appendix:grh_good_tuple_families}. The group-algebra action formula of Lemma~\ref{grh:appendix:grh_as_algebra_hom_eq_sum} applies to the finite groups $G_S$ and $\mathsf G$ and their representations on $V$. Since $\rho(s)=\rho_{Y_0}(\theta(s))$, equality of the coefficients gives $R=\rho^{\mathrm{alg}}(\bigotimes_i h_i)=R_Y$ with $\operatorname{im}R=\mathcal R_D$. With $d=\dim_{\mathbb C}\mathcal R_D$, Lemma~\ref{grh:main:4:dccac6a330a4} gives
+
+\begin{grhdisplay}
+d\le |G_S|\,\operatorname{bessel\,degree}(S)\,\operatorname{mass}(E,r).
+\end{grhdisplay}
+
+Here $|\mathsf G|=|G_S|$, the Bessel degree is the product of the local degrees for the systems of $S$ (Definition~\ref{grh:appendix:grh_bessel_degree}), and the mass is that of the standard lattice genus over $E$ at the full shape rank $r=r_D$ (Definition~\ref{grh:appendix:grh_mass_2}).
+
+Apply Lemma~\ref{grh:main:4:4e9b780583b5} to the admissible filling $S$ over $E$ with its CM type and \grhKB{assets/grh_gap_inst_weil_data_e}{Weil data}, the finite-dimensional Petersson space $V$, the unitary representation $\rho$, and the complex-linear map $Q$. The Gram identity holds with the real scalar $v_K$. Each $h_i$ is a central idempotent and its complementary identity coefficient satisfies the required bound for $b_S=b$. The scalar $v_K$ is positive, and the displayed row-dimension bound gives the last hypothesis. Hence $(R^\circ\rho(s)Q)_{s\in G_S}$ is spread with parameter $\tfrac{19}{2}b^{-4}$. By Definition~\ref{grh:main:4:8ab1de399a34}, the map indexed by $\theta(s)$ in $(T_t\mathcal P_D)_{t\in\mathsf G}$ is $|\mathsf G|R^\circ\rho(s)QJ$. Multiplication by $|\mathsf G|>0$ preserves every complex subspace in both directions. The preimage of a subspace of $\mathcal R_D$ under this map is therefore the inverse image under $J$ of the corresponding preimage under $R^\circ\rho(s)Q$. Since $J$ is an isomorphism and $\theta$ is bijective, $(T_s\mathcal P_D)_{s\in\mathsf G}$ is spread with the same parameter.
+
+Fix a complex subspace $F\subseteq\mathcal R_D$. Put $\varphi=\dim_{\mathbb C}F/d$ for $d>0$ and $\varphi=0$ for $d=0$, as in Definition~\ref{grh:main:4:2978447958a7}. Choose $s\in\mathsf G$ from this spread bound, and let $F_0=(T_s\mathcal P_D)^{-1}F$, a complex subspace of $\mathcal C_D$. Since $c\ne0$ and $T_s\mathcal P_D$ is complex-linear, $T_s\mathcal P_D(cA_{\rm ram}v)\in F$ if and only if $T_s\mathcal P_D(A_{\rm ram}v)\in F$. Thus
+
+\begin{grhdisplay}
+(T_s\mathcal P_D(cA_{\rm ram}))^{-1}F=A_{\rm ram}^{-1}F_0.
+\end{grhdisplay}
+
+The chosen level $N$ of Definition~\ref{grh:appendix:grh_data_n_2} is prime by Lemma~\ref{grh:appendix:grh_data_n_prime} for $P,D$, so $N-1>0$. Take the chosen $\pi$ (\grhKB{definitions/grh_data_pi}{\texttt{Data.\allowbreak{}{\leanunicode π}}}) satisfying $\pi\bar\pi=N$, and let $\mathcal P_\pi$ be the whole finite set of places dividing $\pi$ (\grhKB{definitions/grh_pi_places}{Finite places dividing the chosen algebraic integer $\pi$}). The \grhKB{assets/grh_card_pi_places}{count of places dividing the chosen algebraic integer} gives $|\mathcal P_\pi|=f$ for $P,D$. The ramification estimate (\grhKB{assets/grh_ramifying_op_finrank_comap_and_short}{dimension and shortness bounds for the ramifying operator}) applies to $P,D$, this finite subset of places dividing $\pi$, and $F_0$ in the stage-zero level-invariant column space of Definition~\ref{grh:appendix:grh_column}. The operator in the estimate is the product of $I-z_w$ over these places, with $z_w$ the scalar translation of Definition~\ref{grh:appendix:grh_ramifying_op}. The full product is $A_{\rm ram}$, so the estimate gives
+
+\begin{grhdisplay}
+\dim_{\mathbb C}A_{\rm ram}^{-1}F_0
+\le\dim_{\mathbb C}F_0+\frac{f}{N-1}\dim_{\mathbb C}\mathcal C_D.
+\end{grhdisplay}
+
+For $P,D$, Lemma~\ref{grh:appendix:grh_log_n_mem_window} gives $\log N\ge\lambda_N$. The weight $w(v)$ in Definition~\ref{grh:appendix:grh_log_level_target} is the \grhKB{definitions/grh_nominal_weight}{Nominal weight of an infinite place}, with the same rounded $a$ and the same thick-place test. With this identification, the target bound (\grhKB{assets/grh_log_level_target_mem_icc}{Bounds for the logarithmic level target}) gives $\lambda_N\ge m\beta$ for $P,D$. The datum gives $m\ge e^{X/2}\ge\beta^{50}>101$, so $N\ge b^{101}\ge2b^9$ and $N-1\ge b^9$ since $b\ge1000$. Consequently,
+
+\begin{grhdisplay}
+\frac{f}{N-1}+\frac{19}{2}b^{-4}
+\le \frac{1}{1000}b^{-8}+\frac{19}{2}b^{-4}
+\le b^{-2},
+\end{grhdisplay}
+
+since $b^{-8}\le b^{-4}$ and $\tfrac{19}{2}+\tfrac{1}{1000}<10\le b^2$. Combining the bound for $\dim_{\mathbb C}F_0$ with the ramification preimage estimate gives
+
+\begin{grhdisplay}
+\dim_{\mathbb C}(T_s\mathcal P_D(cA_{\rm ram}))^{-1}F
+\le \left(\frac{1+\varphi}{2}+b^{-2}\right)\dim_{\mathbb C}\mathcal C_D.
+\end{grhdisplay}
+
+This holds for every $F$ with the prescribed convention for $\varphi$, so the family is spread with parameter $(b^2)^{-1}$.
+\end{proof}
+
+\subsection{One-sided Poisson summation and an explicit sieve bound}
+
+The second moment is controlled through a sieve kernel. This section introduces sieve systems in Definition~\ref{grh:main:4:0eae66f306f2} and uses one-sided Poisson summation at the archimedean and finite places to bound their kernel sums in Lemma~\ref{grh:main:4:6af28c260938}. For $x$ in the product ring $C_0$ of the Poisson bound, $x_v$ is its complex coordinate at the infinite place $v$. In Lemma~\ref{grh:main:4:9d14c098f44f}, $x_v(p,t)$ denotes a sequence of nonzero complex numbers.
+
+\begin{definition}[Sieve system of complex forms \grhLean{\texttt{Sieve\allowbreak{}System}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/EichlerFlag.lean}{L78-L91}]\label{grh:main:4:0eae66f306f2}
+Let $C_0$ be a commutative ring equipped with a measure space structure and let $U_0$ be a topological space. Fix maps $u:C_0\to U_0$ and $\iota:U_0\to C_0$, an index $n\in\mathbb N$, kernels $J_i:(U_0^{\mathbb N})^2\to\mathbb C$ for $i\in\mathbb N$, a function $\psi_{\mathrm{sieve}}:C_0\to\mathbb C$, a real number $E_n$, and weights $\Lambda_i:U_0^{\mathbb N}\to\mathbb R$ for $i\in\mathbb N$ and $\beta:C_0\to\mathbb R$. Write $p[i\gets u(x)]$ for the sequence obtained by replacing entry $i$ of $p$ by $u(x)$ and keeping the other entries. The sieve system is defined by the following conditions.
+
+\begin{grhlist}
+\item $\psi_{\mathrm{sieve}}(0)=1$.
+\item For every $i\le n$, every $p,q\in U_0^{\mathbb N}$, and every $\xi\in C_0$, the function $x\mapsto\psi_{\mathrm{sieve}}(\xi x)J_{i+1}(p[i\gets u(x)],\allowbreak{}q[i\gets u(x)])$ is integrable. If $\xi=0$, its integral equals $J_i(p,q)$. If $\xi$ is a unit in $C_0$, the modulus of its integral is at most $\beta(\xi)\Lambda_i(p)\Lambda_i(q)$.
+\item For every family $(p_a)_a$ of sequences indexed by a finite set and every $t\in U_0$, if $p_a(n)=t$ for every $a$, then $(J_{n+1}(p_a,p_b))_{a,b}$ is positive semidefinite.
+\item The kernel $J_{n+1}$ is continuous on pairs of sequences with the product topology.
+\item For every $p,q\in U_0^{\mathbb N}$, $|J_0(p,q)|\le E_n$.
+\item For every $i<n$ and every $p,q\in U_0^{\mathbb N}$, if $\xi=\iota(p(i))-\iota(q(i))$ is a unit in $C_0$, then $|J_{i+1}(p,\allowbreak{}q)|\le\beta(\xi)\Lambda_{i+1}(p)\Lambda_{i+1}(q)$.
+\end{grhlist}
+\end{definition}
+
+The following lemma bounds the kernel sums of a sieve system by one-sided Poisson summation at the archimedean and finite places.
+
+\begin{lemma}[One-sided iterated Poisson bound \grhLean{\texttt{Filling.\allowbreak{}one\_\allowbreak{}sided\_\allowbreak{}poisson}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean}{L86-L164}]\label{grh:main:4:6af28c260938}
+Let $E$ be a field with a CM type and let $S$ be an admissible filling of shape $\mathfrak s$ over $E$ (Definitions~\ref{grh:appendix:grh_filling_2} and~\ref{grh:appendix:grh_filling_is_admissible}). Let $T$ be a finite set of finite places of $E$, and let $\mathcal O_T$ be the ring of elements integral outside $T$ (Definition~\ref{grh:appendix:grh_rat_integral_off}). Given a finite set $A\subseteq E^\times$, assume $t,t^{-1}\in\mathcal O_T$ for every $t\in A$. Write $g$ for the product of the two level primes, and assume $g^{-1}\in\mathcal O_T$. Let $d_T$ be the diagonal map from $E$ to the product of its completions at $T$. Let $v$ range over the infinite places and write $\Phi_v$ for the corresponding complex embedding. Equip the ring $C_0$ below with the product of Lebesgue measure on each complex coordinate and additive Haar measure giving $\mathcal O_w$ mass one on each $E_w$ for $w\in T$. Equip $U_0$ with the product topology.
+
+\begin{grhdisplay}
+C_0=\mathbb C^{\{v\}}\times\prod_{w\in T}E_w,
+\qquad U_0=(\mathbb C^\times)^{\{v\}}\times\left(\prod_{w\in T}E_w\right)^\times.
+\end{grhdisplay}
+
+The map $u$ leaves each infinite coordinate unchanged if it is a unit and sends it to $1$ otherwise. It applies the same rule to the finite product ring as a whole. The map $\iota$ inverts each infinite coordinate and multiplies the inverse of the finite component by $d_T(g^{-1})$. The character $\psi_{\mathrm{sieve}}(x)$ is $\prod_v\exp(x_v-\overline{x_v})$ times the finite-place character of $S$ evaluated at the finite component $x_T$. The finite-place character extends $x_T$ by zero outside $T$ and then applies $x\mapsto\psi_f(-x/\varpi)$, where $\psi_f$ is the base finite-adelic additive character and $\varpi$ is the chosen different generator of $S$ (Definitions~\ref{grh:appendix:grh_unit_or_one}, \ref{grh:appendix:grh_wave}, \ref{grh:appendix:grh_char_on_places}, and~\ref{grh:appendix:grh_filling_2}).
+
+Write $\ell(v,a)$ for the squared frame scale at $v$ and index $a$ (Definition~\ref{grh:appendix:grh_frame_scale_sq}), and write $\kappa_v$ for the real frame parameter there (Definition~\ref{grh:appendix:grh_filling_kappa}). Let $N_S$ be the filling level (Definition~\ref{grh:appendix:grh_filling_2}) and $\varrho$ the number of hyperbolic planes. For $a<\varrho$, $\ell(v,a)$ is the square of the normalized basis scale $\kappa_v^{\varrho-a}/\sqrt{N_S}$ on the Bessel frame vector at zero-based position $a$, denoted here by $e_a$. For $a\ge\varrho$, $\ell(v,a)=1/N_S$. The scaled rational point with scale family $l$ and rational entry $y$ is $\operatorname{rat\,point}_T(l,y)=((l_v\Phi_v(y))_v,d_T(y))$ (Definition~\ref{grh:appendix:grh_rat_point}). For $p:\mathrm{Fin}(i)\to A$ and $t\in E^\times$, form the sequence with first $i$ entries given by $p$, entry $t$ at index $i$, and every later entry equal to $1$. At each index $a$, take the rational point of that entry with scales $\ell(\cdot,a)$ and apply $u$. Denote the resulting sequence by $h_i(p,t)$. Write $\widehat{\mathcal O}_E=\prod_w\mathcal O_w$ for the subring of everywhere integral finite adeles (the empty exceptional set in Definition~\ref{grh:appendix:grh_integral_off}). Normalize the finite-adelic Haar measure so that the mass $\mathrm{vol}(\widehat{\mathcal O}_E)$ equals the volume constant of Definition~\ref{grh:appendix:grh_volud4}. Define the measure factors by
+
+\begin{grhdisplay}
+c_a=\frac{\mathrm{vol}(\widehat{\mathcal O}_E)}{\prod_v\ell(v,a)^2}.
+\end{grhdisplay}
+
+For these $u,\iota,\psi_{\mathrm{sieve}}$, take a sieve system as in Definition~\ref{grh:main:4:0eae66f306f2} and real numbers $\Gamma,\varepsilon$. For every $a\in\mathbb N$ and every family $(z_v)_v$ of complex numbers satisfying $|z_v|^{-1}\le |\kappa_v|/g$ at every infinite place, assume that every finite set $X\subseteq\mathcal O_T\setminus\{0\}$ satisfies
+
+\begin{grhdisplay}
+\sum_{y\in X}\beta\bigl(\operatorname{rat\,point}_T((z_v/\ell(v,a))_v,y)\bigr)\le\varepsilon.
+\end{grhdisplay}
+
+The real inverse takes value zero at zero. Assume also that $\varepsilon\ge0$ and $\Lambda_i(p)\ge0$ for every $i\in\mathbb N$ and every $p\in U_0^{\mathbb N}$. For every $i\le n$, require
+
+\begin{grhdisplay}
+L_i^2\le\Gamma\prod_{a<i}c_a,\qquad L_i=\sum_{p:\mathrm{Fin}(i)\to A}\Lambda_i(h_i(p,1)).
+\end{grhdisplay}
+
+Then for every $i\le n$ and every finite subset $V_0\subseteq A$, we have
+
+\begin{grhdisplay}
+\operatorname{Re}\sum_{t\in V_0}\sum_{p,q:\mathrm{Fin}(i)\to A}J_{i+1}(h_i(p,t),h_i(q,t))\le\left(\prod_{a\le i}c_a\right)(E_n+(2i+1)\Gamma\varepsilon).
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+Proceed by strong induction on $i$. In each $h_i(p,1)$, replace the entry at index $i$ by $u(x)$, and let $F_i(x)$ be the sum of $J_{i+1}$ over all ordered pairs of the resulting sequences. We first show, by descending induction on $k$ from $n$ to $0$, that a finite sum of $J_{k+1}$ over all pairs of a family sharing entry $k$ is real and nonnegative, and its value at a limit of such families is at most the lower limit of their values. For $k=n$ this follows from positive semidefiniteness applied to the vector of ones and continuity of $J_{n+1}$. For $k<n$, the zero-frequency identity in Definition~\ref{grh:main:4:0eae66f306f2} writes the sum as the integral of the next sum after replacing entry $k+1$ of every sequence by the same $u(y)$. The new family shares entry $k+1$, so its sum is real and nonnegative. For each fixed $y$, replacement by $u(y)$ preserves convergence in the product topology. Fatou's lemma and the induction hypothesis therefore give the lower-limit inequality. Applying this at $k=i$ shows that $F_i$ is real and nonnegative and is lower semicontinuous wherever the updated sequences depend continuously on $x$, since the finite product $C_0$ of local fields is first countable. For every frequency $\xi$ the product $\psi_{\mathrm{sieve}}(\xi x)F_i(x)$ is integrable because it is a finite sum of the integrable kernel terms in Definition~\ref{grh:main:4:0eae66f306f2}. At zero the integral is $\sum_{p,\allowbreak{}q}J_i(h_i(p,1),h_i(q,1))$. At unit $\xi$ the triangle inequality and the individual bounds in that definition give $\beta(\xi)L_i^2$.
+
+In the adele space, let $\mathcal U$ be the open set of adeles whose finite part is integral outside $T$. Set $m_i(x)=((\ell(v,\allowbreak{}i)x_v)_v,\allowbreak{}\operatorname{eval\,places}_T(x_f))$, where the finite map projects onto the components at $T$. Each scale $\ell(v,i)$ is strictly positive. Multiplication by this scale on a complex coordinate has real determinant $\ell(v,i)^2$. The determinant of the product map is therefore $\prod_v\ell(v,i)^2$. The finite part of $\mathcal U$ is the open subgroup $(\prod_{w\in T}E_w)\times K_T$, where $K_T=\prod_{w\notin T}\mathcal O_w$. Its restricted finite adelic measure is Haar, hence a scalar multiple of the product of the chosen measure on $\prod_{w\in T}E_w$ and Haar probability on $K_T$. The preimage of $\prod_{w\in T}\mathcal O_w$ under projection is $\widehat{\mathcal O}_E$, which has product mass one and finite adelic mass $\operatorname{vol}(\widehat{\mathcal O}_E)$. This determines the scalar, and projection preserves it because $K_T$ has mass one. The pushforward under $m_i$ of Haar measure restricted to $\mathcal U$ is therefore $c_i$ times the product measure. Thus $H=\mathbf1_{\mathcal U}\operatorname{Re}(F_i\circ m_i)$ is nonnegative and integrable.
+
+For every $t\in V_0$, integrality outside $T$ puts its diagonal adele in $\mathcal U$. Its image has unit coordinates at infinity and is a unit in the finite product because $t\ne0$ and the scales are positive. Unit selection is continuous at these inputs, and the updated sequences are continuous there because only entry $i$ varies. Since $\mathcal U$ is open, $H$ is lower semicontinuous at these diagonal adeles. The sum of its values there is the real part of the kernel sum in the conclusion (see Lemma~\ref{grh:appendix:grh_frame_scale_sq_pos} and Definitions~\ref{grh:appendix:grh_eval_places} and \ref{grh:appendix:grh_integral_off}).
+
+To apply the one-sided Fourier bound (Appendix~\ref{app:deeper:3}, \grhKB{assets/grh_sum_le_of_fourier}{one-sided adelic Fourier bound}), bound the sum of the moduli of the Fourier integrals over an arbitrary finite frequency set. Reindex the frequencies by $y/\varpi$, a bijection because $\varpi\ne0$. For every $r\in\widehat{\mathcal O}_E$, translation by $r-\operatorname{adele\,of\,local}_T(\operatorname{eval\,places}_T(r))$ (where $\operatorname{adele\,of\,local}_T$ extends by zero off $T$, as in Definition~\ref{grh:appendix:grh_char_on_places}) preserves $\mathcal U$ and leaves $m_i$ unchanged, hence preserves $H$. These translations range over exactly the finite adeles that vanish on $T$ and are integral outside $T$. By translation invariance of Haar measure, a nonzero Fourier coefficient requires its character to equal $1$ on this subgroup. Pairing $y$ with these translations is equivalent to pairing the finite adele of $y$ with its $T$-components removed against every integral finite adele. The self-dual annihilator identity (Appendix~\ref{app:deeper:10}, \grhKB{assets/grh_forall_self_dual_char_mul_eq_one_iff}{the self-dual annihilator identity for the filling character}; cf.~\cite{tate_fourier_analysis}) identifies this triviality condition with integrality of the modified adele, which is equivalent to $y\in\mathcal O_T$.
+
+The zero-frequency contribution is $c_i\operatorname{Re}\int F_i$ by nonnegativity. For nonzero $y\in\mathcal O_T$, the frequency after the change of variables by $m_i$ is the rational point with scales $(z_v/\ell(v,i))_v$ and entry $y$, where $z_v=2\pi\mathrm i/\Phi_v(\varpi)$. The infinite part follows from the formula for the wave character. The product of the finite adelic integration variable with $y$ is integral off $T$, so the omitted components contribute $1$ by the self-dual annihilator identity above. The restriction identity (Appendix~\ref{app:deeper:10}, \grhKB{assets/grh_char_on_places_eval_places}{restriction of the filling character to the places in $T$}) therefore applies. This frequency is a unit since $y\ne0$, each $z_v\ne0$, and each scale is positive. The identity for the absolute value of the frame parameter (Appendix~\ref{app:deeper:10}, \grhKB{assets/grh_abs_kappa_eq}{the formula for the absolute value of the filling frame parameter}) gives $|z_v|^{-1}=|\kappa_v|/g$. Summing the unit-frequency sieve bounds and applying the frequency hypothesis to the finite set of nonzero integral $y$ bounds this contribution by $c_i\varepsilon L_i^2$. By the one-sided Fourier bound (Appendix~\ref{app:deeper:3}, \grhKB{assets/grh_sum_le_of_fourier}{one-sided adelic Fourier bound}), the real part of the kernel sum is at most $c_i(\operatorname{Re}\int F_i+\varepsilon L_i^2)$.
+
+When $i=0$, there is only one prefix. The initial kernel norm bound gives $\operatorname{Re}\int F_0\le E_n$, and $L_0^2\le\Gamma$ because the prefix product is empty. This gives $c_0(E_n+\Gamma\varepsilon)$. When $i>0$, split a prefix into its first $i-1$ entries and its last entry. In the zero-frequency integral, pairs whose last entries coincide contribute the kernel sum at the preceding index with $V_0=A$. Apply the induction hypothesis to this contribution. For distinct last entries $t,t'$, put $y=g^{-1}(t^{-1}-t'^{-1})$. This element is nonzero and belongs to $\mathcal O_T$ by the integrality hypotheses on $A$ and $g^{-1}$. The difference of the two $\iota$-values at index $i-1$ is the rational point with scales $(g/\ell(v,i-1))_v$ and entry $y$, and is a unit. Since $i-1<n$, the off-diagonal bound applies. Admissibility gives $1\le|\kappa_v|$, so $z_v=g$ satisfies the frequency hypothesis. Taking $X=\{y\}$ bounds $\beta$ at this frequency by $\varepsilon$. Nonnegativity of the weights bounds the sum over distinct last entries by $\varepsilon L_i^2$. Each of the Fourier and off-diagonal error terms is therefore at most $\Gamma\varepsilon\prod_{a<i}c_a$. Multiplication by $c_i$ extends the product of measure factors through index $i$ and increases the error coefficient from $2i-1$ to $2i+1$. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L82-L164}}{Source}
+\end{proof}
+
+\begin{lemma}[Global archimedean and finite-place sieve bound \grhLean{\texttt{Filling.\allowbreak{}sieve}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean}{L166-L213}]\label{grh:main:4:9d14c098f44f}
+Let $E$ be a number field with CM type and Weil data, and let $S$ be an admissible filling of shape $\mathfrak s$. Let $T$ be a conjugation-stable finite set of finite places of $E$. Write $R$ for the local product ring at $T$ with its integral-place structure, $\mathcal O$ for its ring of integers, and $d_T$ for evaluation at $T$, also applied to elements of $E$ through their finite adelic images. Let $A\subseteq E^\times$ be finite. Assume that the elements of $A$ and their inverses are integral outside $T$, and that $g^{-1}$ is integral outside $T$, where $g$ is the filling parameter.
+
+Write $\varrho$ for the number of hyperbolic planes of the shape, $n=\varrho+1$, $k$ for its column rank, and $b_S$ for the stored real scale of $S$, and let $f$ be the number of infinite places of $E$. At each infinite place $v$, let $J_v$ be the band-limit kernel family of the local Bessel system (Definition~\ref{grh:main:8:b7b342ddb6d9}, writing $J_v(i,\cdot,\cdot)$ for the level-$i$ kernel) and $\deg_v$ its degree. Set $\operatorname{bessel\,degree}(S)=\prod_v\deg_v$.
+
+Fix $e\in\mathbb R$, a family $J'$ of finite-part kernels, and a finite set $U\subseteq E^\times$ with $U\subseteq A$. Assume that the finite part has a sieve system (Definition~\ref{grh:main:4:0eae66f306f2}) with level parameter $\varrho$, kernel family $J'$ (writing $J'(i,\cdot,\cdot)$ for the level-$i$ kernel), bottom bound $e$, and character $\psi_{S,T}$ (Definition~\ref{grh:appendix:grh_char_on_places}). Its unit map takes an invertible element to the corresponding unit and every other element to the identity unit. Its evaluation map on units is $\iota(x)=d_T(g^{-1})x^{-1}$. Its prefix weight is $\Lambda^{\mathrm{fin}}_{n^6}$ (Definition~\ref{grh:appendix:grh_fin_head_weight}). For $K\in\mathbb N$ and a sequence $p$ of units, the weight $\Lambda^{\mathrm{fin}}_K$ at level $i$ is the product of the factors for $l<i$. With $D_l=\prod_{a\le l}p(a)$, the factor is $\sqrt{\operatorname{ind}_R(D_l)}^{\,K}$ if $D_l\in\mathcal O$ and zero otherwise. Here $\operatorname{ind}_R$ denotes the generalized index of Definition~\ref{grh:appendix:grh_gen_index_2}. The frequency bound (Definition~\ref{grh:appendix:grh_frequency_gain}) is
+
+\begin{grhdisplay}
+{\beta_{S,T}}(\xi)=\frac{\sqrt{{\operatorname{ind}_R}(\xi)}^{\,k\mathbin{\dot-}n^7}}{\operatorname{denom\,index}(\mathcal O,\xi)^6}\,b_S^{n^9 f},
+\end{grhdisplay}
+
+Here $\xi\in R$ and $\dot-$ denotes truncated subtraction on $\mathbb N$. The filling bounds give $n^7\le k$, so the exponent equals $k-n^7$. The denominator index $\operatorname{denom\,index}(\mathcal O,\xi)$ (Definition~\ref{grh:appendix:grh_denom_index}) is a positive integer. Field inverses and division use $0^{-1}=0$ and $x/0=0$. Let $\ell(v,a)$ denote the squared frame scale (Definition~\ref{grh:appendix:grh_frame_scale_sq}). For $a<\varrho$, it is the square of the normalized scale on the frame vector $e_a$. At $a=\varrho$, it is the square of the normalized scale on the last frame vector $z$ and equals $1/N$, where $N$ is the split prime of $S$. For $a>\varrho$, the exponent is zero and $\ell(v,a)=1/N$. Put $c_a=\mathrm{vol}(\widehat{\mathcal O}_E)/\prod_v\ell(v,\allowbreak{}a)^2$. For $p:\mathrm{Fin}(\varrho)\to A$ and $t\in U$, append $t$ at index $\varrho$ and fill the subsequent entries with $1$. At each infinite place $v$, let $x_v(p,t)$ be the sequence of complex units obtained by embedding each padded entry at $v$, multiplying the entry at index $a$ by $\ell(v,a)$, and applying the unit map with identity fallback. Let $y(p,t)$ be the sequence of units obtained by applying the map on units induced by $d_T$ to each padded entry. Then
+
+\begin{grhdisplay}
+\operatorname{Re}\sum_{t\in U}\sum_{p,q:\mathrm{Fin}(\varrho)\to A}
+\left(\prod_v J_v(n,x_v(p,t),x_v(q,t))\right)J'(n,y(p,t),y(q,t))
+\le\left(\prod_{a<n}c_a\right)\left(e\prod_v\frac{1+b_S^{-10}}{\deg_v}+\operatorname{bessel\,degree}(S)^{-1}b_S^{-6kf-10}\right).
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+The first part of the band-limit axiom (Definition~\ref{grh:main:8:b7b342ddb6d9}) gives a sieve system at each infinite place, with bottom bound $(1+b_S^{-10})/\deg_v$ and prefix weight $\Lambda^{\infty}_{n^6}$. For $K\in\mathbb N$, the weight $\Lambda^{\infty}_K$ multiplies the values of $\ell_K(r)=r^K\min(1,r)^6$ at the reciprocal absolute values of the successive partial products. Put $m_{\mathrm{freq}}=k\mathbin{\dot-}n^7$ and let $\Theta_{\mathfrak s}$ be the archimedean band constant (Definition~\ref{grh:main:8:7d16e96045ac}). The local frequency bound at $\xi$ is $\Theta_{\mathfrak s}b_S^{2000n^9}\ell_{m_{\mathrm{freq}}}(|\xi|^{-1})$. Equip $R=\prod_{w\in T}E_w$ with product Haar measure, with each $\mathcal O_w$ of measure one. Choose a uniformizer $\pi_w$ in each $E_w$. The compact open sets $R_j=\prod_{w\in T}\pi_w^{-j}\mathcal O_w$, $j\ge0$, have finite measure and increase to $R$. The restrictions to $R_0$ and to the disjoint layers $R_{j+1}\setminus R_j$ express the measure as a countable sum of finite measures. For $T=\varnothing$, the product is a singleton of mass one. This gives the s-finiteness required by the product construction. The product construction (Lemma~\ref{grh:appendix:grh_sieve_system_pi}) combines the archimedean systems with the given finite system by multiplying their forms, weights, frequency bounds, and bottom bounds. The assumptions on $A$ and $g^{-1}$ supply the integrality required by the one-sided Poisson bound (Lemma~\ref{grh:main:4:6af28c260938}). The product weight is nonnegative because each factor is formed from nonnegative absolute values, square roots, and natural-number powers, with zero factors allowed in the finite part.
+
+Use the Weil data and conjugation stability of $T$ to apply the damped-frequency estimate (Lemma~\ref{grh:appendix:grh_sum_frequencies_le}). Take $j\in\mathbb N$, $B\in\mathbb R$ with $B\ge1$, and families $c_v\in\mathbb C$ and $x_{v,\mathrm{bd}}\in\mathbb R$ indexed by the infinite places, with $|c_v|^{-1}\le |x_{v,\mathrm{bd}}|\le B$ for every $v$. Reciprocals at zero are defined to be zero. For any finite set $X$ of nonzero elements of $E$ integral outside $T$, the estimate gives
+
+\begin{grhdisplay}
+\sum_{y\in X}\left(\prod_v\ell_j(|c_v\Phi_v(y)|^{-1})\right)
+\frac{\sqrt{{\operatorname{ind}_R}(d_T(y))}^{\,j}}{\operatorname{denom\,index}(\mathcal O,d_T(y))^6}
+\le \left(\prod_v |x_{v,\mathrm{bd}}|^j(b_SB^2)^3\right)(b_S\operatorname{rd}_E)^{3f},
+\end{grhdisplay}
+
+Here $\Phi_v$ is the embedding at $v$ and $\operatorname{rd}_E$ is the root discriminant of $E$.
+
+To bound the sum over nonzero Poisson frequencies, take $j=m_{\mathrm{freq}}$, $c_v=z_v/\ell(v,a)$, and $x_{v,\mathrm{bd}}=\kappa_v^{2\varrho+1}/(gN)$, where $N$ is the split prime of $S$. The frequency hypothesis is $|z_v|^{-1}\le |\kappa_v|/g$. The formula for the squared frame scale (Definition~\ref{grh:appendix:grh_frame_scale_sq}) and the bound $|\kappa_v|\ge1$ give, for every $a\in\mathbb N$,
+
+\begin{grhdisplay}
+|c_v|^{-1}=\ell(v,a)|z_v|^{-1}\le\frac{|\kappa_v|^{2(\varrho\mathbin{\dot-}a)+1}}{gN}\le |x_{v,\mathrm{bd}}|.
+\end{grhdisplay}
+
+Because $g,N\ge1$ and admissibility gives $|\kappa_v|\le b_S^{23}$, we have $|x_{v,\mathrm{bd}}|\le b_S^{23(2\varrho+1)}\le b_S^{46n}$. Take $B=b_S^{46n}$. The combined frequency bound contributes the multiplier $\Theta_{\mathfrak s}^f b_S^{2001n^9 f}$ to the right-hand side of the damped-frequency estimate. Admissibility (Definition~\ref{grh:appendix:grh_filling_is_admissible}) gives $\prod_v(\Theta_{\mathfrak s}|x_{v,\mathrm{bd}}|^{m_{\mathrm{freq}}})\le\operatorname{bessel\,degree}(S)^{-1}b_S^{-7kf}$. Since $\operatorname{rd}_E\le b_S$, we also have $(b_SB^2)^{3f}(b_S\operatorname{rd}_E)^{3f}\le b_S^{(276n+9)f}$. Thus the nonzero frequency sum is at most $\operatorname{bessel\,degree}(S)^{-1}b_S^{(2001n^9+276n+9-7k)f}$. Since $276n+9\le299n^9$ for $n\ge1$, we may take the uniform bound
+
+\begin{grhdisplay}
+\varepsilon=\operatorname{bessel\,degree}(S)^{-1}b_S^{(2300n^9-7k)f}.
+\end{grhdisplay}
+
+For the prefix weight, put $K=n^6$ and $\lambda_{v,l}=\prod_{a\le l}\ell(v,a)$. Let $m_{\mathrm{pref}}(p,j)$ be the product of the first $j$ entries of $p$, with $m_{\mathrm{pref}}(p,0)=1$. For a prefix of length $i$, the tuple $(y_l)_{l<i}$ with $y_l=m_{\mathrm{pref}}(p,l+1)$ determines $p$, since $m_{\mathrm{pref}}(p,l+1)/m_{\mathrm{pref}}(p,l)$ recovers the entry at index $l$. We may therefore sum over the image of the prefix set with multiplicity one. Every $y_l$ is nonzero and integral outside $T$. For each $l$, let $X_l$ be the finite set of values of $y_l$ for which $d_T(y_l)\in\mathcal O$. The finite weight vanishes if any coordinate fails this condition. On $X_l$, multiplication by $d_T(y_l)$ carries $\mathcal O$ into itself, so the denominator index is $1$. By nonnegativity, enlarging the image to $\prod_{l<i}X_l$ gives an upper bound. The resulting sum factors as the product of the sums over the individual coordinates.
+
+For each $l<i$, apply the damped-frequency estimate (Lemma~\ref{grh:appendix:grh_sum_frequencies_le}) with $j=K$, $c_v=\lambda_{v,l}$, and $x_{v,\mathrm{bd}}=B=N^i$. The bound $|\kappa_v|\ge1$ gives $\ell(v,a)\ge N^{-1}$ for every $a$, so $|c_v|^{-1}\le N^{l+1}\le N^i$. The sum in this coordinate is consequently at most $N^{i(K+6)f}b_S^{3f}(b_S\operatorname{rd}_E)^{3f}\le N^{i(K+6)f}b_S^{9f}$. Multiplying these estimates and squaring shows that the sum $L_i$ of combined prefix weights satisfies $L_i^2\le N^{2i^2(K+6)f}b_S^{18if}$. At $i=0$ the products are empty. Using $N\le b_S^{60n}$ and $i\le\varrho<n$ gives
+
+\begin{grhdisplay}
+L_i^2\le b_S^{f(120n^9+720n^3+18n)}.
+\end{grhdisplay}
+
+The volume formula (Lemma~\ref{grh:appendix:grh_volud4_eq}) and the root-discriminant bound give $\mathrm{vol}(\widehat{\mathcal O}_E)=(2/\operatorname{rd}_E)^f\ge b_S^{-f}$ (using Lemma~\ref{grh:appendix:grh_root_discr_pos}). The squared frame scale satisfies $\ell(v,a)\le b_S^{46n}$. Hence $\prod_{a<i}c_a\ge b_S^{-if(92n+1)}\ge b_S^{-f(92n^2+n)}$. Combining this with the prefix estimate and $120n^9+720n^3+92n^2+19n\le951n^9$, we may take $\Gamma=b_S^{1000n^9f}$ in the comparison $L_i^2\le\Gamma\prod_{a<i}c_a$. The filling bounds give $2\varrho+1\le k\le b_S$ and $k\ge1000(2n)^9$. Since $f\ge1$, it follows that $(k-3300n^9)f\ge11$. Therefore
+
+\begin{grhdisplay}
+(2\varrho+1)\Gamma\varepsilon\le\operatorname{bessel\,degree}(S)^{-1}b_S^{1+(3300n^9-7k)f}\le\operatorname{bessel\,degree}(S)^{-1}b_S^{-6kf-10}.
+\end{grhdisplay}
+
+Apply the one-sided Poisson bound (Lemma~\ref{grh:main:4:6af28c260938}) with both the layer parameter and the summation index equal to $\varrho$, and with terminal set $U$. Substituting the product bottom bound $e\prod_v((1+b_S^{-10})/\deg_v)$ and the estimate for $(2\varrho+1)\Gamma\varepsilon$ gives the claimed inequality.
+\end{proof}
+
+\subsection{Energy input from the sieve kernel to the second moment}
+
+This section turns the sieve bound into the energy and total-mass bounds that the second-moment argument uses. For the filling $S$ of shape $\mathfrak s=(\varrho,\kappa,k_0)$ over $E$ in this subsection, write $k=|\kappa|$ for its column rank, $n=\varrho+1$ for its frame length, $r=k+2\varrho+1$ for its full rank, and $f$ for the number of infinite places of $E$ (Definitions~\ref{grh:appendix:grh_filling_2} and~\ref{grh:appendix:grh_filling_is_admissible}).
+
+\begin{definition}[Frame-vector fixer and prescribed fixing set \grhLean{\texttt{Filling.\allowbreak{}vector\allowbreak{}Fixer}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeBoundDefs.lean}{L25-L29}\grhLean{\texttt{Filling.\allowbreak{}fixing\allowbreak{}Set}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeBoundDefs.lean}{L36-L39}]\label{grh:main:4:fd547386e936}
+Let $S$ be a filling of shape $\mathfrak s$ over a field $E$ with CM type. Write $G_S$ for its residual group and $\mathcal P_i$ for its chosen set of places at layer $i\in\mathrm{Fin}(2)$. At a place $w\in\mathcal P_i$, let $D_w$ consist of a Boolean and a nonzero frame-coordinate vector over the residue field. The frame-vector fixer $\operatorname{Fixer}_S(i,w,D_w)$ is the subgroup of $G_S$ consisting of elements whose component $s_{i,w}$ fixes the vector embedded in the lattice frame under the following action. When the Boolean is false, the acting matrix is $s_{i,w}$. When the Boolean is true, it is the inverse adjoint $J_w^{-1}s_{i,w}^{-\mathsf T}J_w$, where $J_w$ is the split Gram matrix of the lattice basis over the residue field (Definition~\ref{grh:appendix:grh_vector_fixer}).
+
+Let $A_0\subseteq\mathcal P_0$ be finite, and specify a family $D_{\mathrm{fix}}=(D_w)_{w\in\mathcal P_0}$. The set $\operatorname{fixing\,set}_S(A_0,D_{\mathrm{fix}})$ consists of the elements $s\in G_S$ satisfying the frame-vector fixing condition at every $w\in A_0$ and for which either $A_0=\mathcal P_0$, or there is a place $w\in\mathcal P_0$ at which all leading minors of orders $0,\ldots,\varrho+1$ of the frame Gram matrix of $s_{0,w}$ are nonzero. The minor of order zero is $1$ (Definition~\ref{grh:appendix:grh_fixing_set}).
+\end{definition}
+
+\begin{lemma}[Energy bound on a prescribed fixing set \grhLean{\texttt{Filling.\allowbreak{}energy\_\allowbreak{}fixing\allowbreak{}Set\_\allowbreak{}le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean}{L102-L182}]\label{grh:main:4:783e3f3e68ab}
+Let $E$ have CM type and Weil data, and let $S$ be an admissible filling of shape $\mathfrak s$. For every $A_0,D_{\mathrm{fix}}$ as in the prescribed fixing-set definition and for the full amplitude $A$, the energy $\mathcal E_S$ (Definition~\ref{grh:appendix:grh_energy}) satisfies
+
+\begin{grhdisplay}
+{\mathcal E_S}(A,{\operatorname{fixing\,set}_S}(A_0,D_{\mathrm{fix}}))
+\le(1-b_S^{-4})(1+9b_S^{-4})\,{d_{\mathrm{main}}}\,b_S^{-6k|A_0|},
+\qquad {d_{\mathrm{main}}}=d_c^2/M.
+\end{grhdisplay}
+
+Here $d_c$ is the column dimension and $M$ is the product of the Bessel degree and the rank-$r$ mass. Division in the main energy (Definition~\ref{grh:appendix:grh_main_energy}) is defined to be zero when the denominator is zero.
+\end{lemma}
+
+\begin{proof}
+\grhProofRoadmap{First obtain the layer-zero bounds and the bound for an excluded link subspace. Next expand the cut link amplitudes and identify the archimedean Gram matrix and the normalized finite-place kernel in each terminal fiber. Then apply the global sieve bound, pass to the limits in the truncations, and compare the resulting cut link energy with the full energy.}
+
+Write $\mathfrak s=(\varrho,\kappa,k_0)$ and $k=|\kappa|$. Let $N=N_S$ be the split prime, put $T_N=\operatorname{diag}(I_\kappa,-N)$, and take $G=U(J_{T_N})(E)$ as the term set (Definition~\ref{grh:appendix:grh_filling_g_2}). The full amplitude in the statement uses the full-side sum on the universal term set, as in Lemma~\ref{grh:appendix:grh_energy_fixing_set_le}. By Definition~\ref{grh:appendix:grh_amplitude_sum}, its entries are sums over $G\cap\mathcal T^{\mathrm{over}}(c,s,c')=\mathcal T^{\mathrm{over}}(c,s,c')$, with the sum equal to zero for a nonsummable family. Equivalently, their Bessel coordinates are the entries of the full-amplitude coordinate kernel obtained by taking the entire rational group, as in the notation of Lemma~\ref{grh:appendix:grh_exists_translate_finrank_comap_le}. Thus $A=A_{S,\mathrm{full},G}$. For $u,u'$ in the rational Bessel unipotent subgroup $U_{\mathrm{Bes}}\le G$ (\grhKB{definitions/grh_bessel_u}{Block unitriangular subgroup of the split unitary group}) and $\gamma\in G$, closure under inverses and products gives $u^{-1}\gamma u'\in G$. This verifies the term-set stability in Lemma~\ref{grh:appendix:grh_energy_le_of_link_energy_le}.
+
+Write $b=b_S$, $h_{\mathrm{fix}}=|A_0|$, $Y=b^{-6kh_{\mathrm{fix}}}$, $\delta=b^{-4}$, $C_*=Yd_{\mathrm{main}}$, and $w_*=(1+\delta)C_*$. Let $\tau$ be the tail scale (Definition~\ref{grh:appendix:grh_tail_scale}), $\nu=d_{\mathrm{unip},S}$ the unipotent covolume (Definition~\ref{grh:appendix:grh_unip_covolume}), $d_1$ the Bessel energy (Definition~\ref{grh:appendix:grh_bessel_energy}), and $f$ the number of infinite places. Definition~\ref{grh:appendix:grh_weil_data} supplies the primitive $5040$th root of unity required by the energy comparison. The size bounds (Lemma~\ref{grh:appendix:grh_of_size_bounds}) give $b\ge1000$, $\tau\ge2$, $d_1,d_{\mathrm{main}}\ge0$, and $\nu>0$, so $C_*,w_*\ge0$.
+
+Put $\Omega=\operatorname{fixing\,set}_S(A_0,D_{\mathrm{fix}})$ and let $q_0=\mathbf g_S(0)$ be the level-zero prime (Definition~\ref{grh:appendix:grh_filling_g}). For each $s\in\Omega$, the image of $A_0$ under $w\mapsto(0,w,\epsilon_w)$ witnesses the condition of \grhKB{definitions/grh_fixes_norm_at_least}{Fixing nonzero frame vectors at places of prescribed norm product}, where $\epsilon_w$ is the Boolean in $D_w$. The map is injective, and Definition~\ref{grh:main:4:fd547386e936} supplies a nonzero fixed vector for each selected triple. The product of primes is $X=q_0^{h_{\mathrm{fix}}}>0$, including $X=1$ when $A_0$ is empty. By Definition~\ref{grh:appendix:grh_filling_2}, $h_{\mathrm{fix}}\le|\mathcal P_0|=f$. Divide the admissibility bound $\tau^{44}d_1\le d_{\mathrm{main}}$ (Definition~\ref{grh:appendix:grh_filling_is_admissible}) by $\tau^{24}>0$ and use $\tau^4=b^{kf}$ (Lemma~\ref{grh:appendix:grh_tail_scale_pow_four}) to obtain
+\begin{grhdisplay}
+\tau^{20}d_1\le \tau^{-24}d_{\mathrm{main}}
+=b^{-6kf}d_{\mathrm{main}}\le C_*.
+\end{grhdisplay}
+This gives the layer-zero normal-form bound in the energy comparison. Since $\tau\ge2$ and $d_1\ge0$, it also gives $d_1\le C_*$. Put $V=E^{\kappa\sqcup\{z\}}\times E^{\kappa\sqcup\{z\}}$, the space $E^{M\sqcup M}$ in Lemma~\ref{grh:appendix:grh_energy_le_of_link_energy_le}, where $M=\kappa\sqcup\{z\}$ indexes the middle basis. Take
+\begin{grhdisplay}
+R=\begin{cases}
+\{\Lambda:\Lambda\text{ is an }E\text{-linear subspace of }V\},
+  & A_0\subsetneq\mathcal P_0,\\
+\varnothing, & A_0=\mathcal P_0.
+\end{cases}
+\end{grhdisplay}
+In the first case every ambient $E$-linear subspace belongs to $R$, so the condition on an excluded subspace is vacuous. In the second case $h_{\mathrm{fix}}=f$. Definition~\ref{grh:appendix:grh_filling_2} gives $q_0\ge b^{10}>0$, so $X^k=q_0^{kf}\ge b^{10kf}>0$. Using $\tau^{12}=(\tau^4)^3=b^{3kf}$ and $d_{\mathrm{main}}\ge0$ gives
+\begin{grhdisplay}
+\frac{\tau^{12}}{X^k}d_{\mathrm{main}}
+\le b^{-7kf}d_{\mathrm{main}}\le b^{-6kf}d_{\mathrm{main}}=C_*.
+\end{grhdisplay}
+
+Put $G_\Delta=\{\gamma\in G:\Delta(\gamma)\ne0\}$, with $\Delta$ the frame discriminant (Definition~\ref{grh:appendix:grh_term_disc}). If $A_0=\mathcal P_0$, then $R=\varnothing$ and the cut link energy of $G_\Delta$ is zero, so it is at most $w_*\nu^2$. Suppose now that $A_0\subsetneq\mathcal P_0$. For a block $j=(c_j,s_j,c'_j,\Lambda_j)$ in that cut link energy, set
+\begin{grhdisplay}
+B_j=A^{\mathrm{cut}}_{G_\Delta\cap\operatorname{link}^{-1}(\{\Lambda_j\})}(c_j,s_j,c'_j).
+\end{grhdisplay}
+If $\Lambda_j$ is unrealized as a link in $G_\Delta$, the sum defining $B_j$ is empty and $B_j=0$ (Definitions~\ref{grh:appendix:grh_amplitude_sum} and~\ref{grh:appendix:grh_terms_of_link}). Summing over all of $R$ therefore adds only zero terms to the sum over realized links. The cut link energy is a nonnegative sum defined as the supremum of finite subsums (Definition~\ref{grh:appendix:grh_link_energy}), so it suffices to bound every finite sum of $\|B_j\|^2$ over blocks with $B_j\ne0$.
+
+Fix such a block. Since $s_j\in\Omega$ and $A_0\subsetneq\mathcal P_0$, the fixing-set condition gives a single chosen place $w$ at which all the required leading minors are nonzero. For any $\gamma\in\mathcal T^{\mathrm{over}}(c_j,s_j,c'_j)$, the position of $\gamma$ lies in the lattice stabilizer and reduces to $s_j$ (Definitions~\ref{grh:appendix:grh_terms_over}, \ref{grh:appendix:grh_term_position}, and~\ref{grh:appendix:grh_filling_reduction}). The frame Gram identity (Lemma~\ref{grh:appendix:grh_frame_gram_term_position}) sends the rational frame matrix of $\gamma$ to the finite adelic frame matrix of $h_{c_j}^{-1}\gamma_f h_{c'_j}$. The finite adelic frame matrix has integral entries at $w$. Coefficient change (Lemma~\ref{grh:appendix:grh_map_split_gram_lat_middle}) and entrywise reduction send its frame Gram matrix to that of $(s_j)_{0,w}$ in the residual group of Definition~\ref{grh:appendix:grh_g_res}. Determinants commute with reduction, so the corresponding rational leading minors are nonzero for every term over $(c_j,s_j,c'_j)$.
+
+Apply the coset expansion (Lemma~\ref{grh:appendix:grh_exists_has_sum_coset_amplitude}) on the cut side with the given shape, CM type, Weil data, and admissible filling, with classes and residual element $(c_j,s_j,c'_j)$, and with prescribed subspace $\Lambda_j$. Its sum over the nonzero-discriminant terms is $B_j\ne0$, and the preceding argument supplies the leading-minor hypothesis for every term over this triple. The expansion gives $t_j\in E^\times$, a rational representative $\sigma_j$ fixing every $e_a,e_a^*$ for $a<\varrho$, and a lattice-stabilizer element $n_j$. The rational top frame entry is $h_N(z,\sigma_jz)=t_j$, where $h_N$ is the filling Hermitian form, and $|\Phi_v(t_j)|^2>N^2$ for every infinite place $v$. Also $\operatorname{red}_S(n_j)=s_j$ and $\Lambda_j=\operatorname{link}(w_\varrho(\mathbf 1)\sigma_j)$, with the link and rational Weyl element as in Definitions~\ref{grh:appendix:grh_link_2} and~\ref{grh:appendix:grh_weyl_elem}. For a prefix $p$, let $a(p,t_j)=(p,t_j,1,\ldots)$. The coset amplitude at $w_\varrho(a(p,t_j))\sigma_j$ converges as $T$ increases to a vector $L_j(p)$, and the unordered sum of these vectors is $B_j$. The value $B_j\ne0$ and the zero convention for nonsummable families imply summability.
+
+Take any finite set $F$ of these blocks. Its squared-norm sum is zero if $F=\varnothing$, so assume $F\ne\varnothing$. Put $U=\{t_j:j\in F\}$ and take a finite $T_0\subseteq E^\times$ containing $U$. Truncate the prefixes to $p:\mathrm{Fin}(\varrho)\to T_0$. Lemma~\ref{grh:appendix:grh_exists_places_integral_off} gives cofinally many conjugation-stable finite sets $T$ outside which the entries of $T_0$ and their inverses, $g^{-1}$, the lattice basis and its inverse, and $N^{-1}$ are integral. Require also that the finitely many original and Weyl-shifted term positions be integral outside $T$. These conditions hold eventually by Lemma~\ref{grh:appendix:grh_eventually_is_integral_off}, so the eligible sets are still cofinal. Lemma~\ref{grh:appendix:grh_exists_is_filling_level} gives a standard filling level $F_T$ over $E_T=\prod_{w\in T}E_w$ (Definition~\ref{grh:appendix:grh_is_filling_level} and \grhKB{definitions/grh_level_2}{Level}).
+
+By Definitions~\ref{grh:main:4:fd547386e936} and~\ref{grh:appendix:grh_fixing_set}, $\Omega$ is the fixing set required by the finite sieve construction (\grhKB{assets/grh_gap_exists_finite_sieve_system}{a filling level gives a finite sieve system of normalized floor forms}). The construction gives an intermediate group $Z$ containing $(n_j)_T$ for every $j\in F$. For each compact open additive subgroup $L\subseteq E_T$, it gives a finite sieve system with kernels $J'$, bottom bound $e=(1+b^{-6})Y$, unit lift with identity fallback, and map $y\mapsto d_T(g^{-1})y^{-1}$ for the evaluation $d_T$ at $T$. Its character is $\psi_{S,T}$, its head weight is $\Lambda^{\mathrm{fin}}_{n^6}$ with $n=\varrho+1$, and its frequency gain is $\beta_{S,T}$ (Definitions~\ref{grh:appendix:grh_unit_or_one}, \ref{grh:appendix:grh_char_on_places}, \ref{grh:appendix:grh_fin_head_weight}, and~\ref{grh:appendix:grh_frequency_gain}). These are the finite sieve data of Lemma~\ref{grh:main:4:9d14c098f44f}.
+
+Fix $t\in U$ and the nonempty fiber $F_t=\{j\in F:t_j=t\}$. The tuple $(c_j,c'_j,\operatorname{red}_S(n_j),\sigma_j)$ determines the block index. Reduction recovers $s_j$, and the link of $w_\varrho(\mathbf 1)\sigma_j$ recovers $\Lambda_j$. This proves the injectivity required by the \grhKB{assets/grh_gap_sum_blocks_le_top_kernel}{bound on the sum of squared truncated amplitudes for a common terminal term}. Use the sequences $\omega(p)=y(p,t)$ and $x_v(p,t)$ from Lemma~\ref{grh:main:4:9d14c098f44f}. For $a<n$, put $d_a=k-1+2(\varrho-a)$ and let $\ell(v,a)$ be the squared frame scale, with $\ell(v,\varrho)=1/N$. Write $c_G=c_{G,\mathfrak s}$ for the open-cell constant and $I_S=\prod_v I_v$ for the product of the Bessel coordinate sets. Set
+\begin{grhdisplay}
+G(t)=\left(\prod_v(|\Phi_v(t)|^2-N^2)\right)^{k-1},
+\qquad
+r_0=\frac{\prod_v\bigl(\sqrt{c_G}\prod_{a<n}\ell(v,a)^{d_a}\bigr)}{|I_S|}.
+\end{grhdisplay}
+Here $k\ge1$ because $k_0\in\kappa$ (Definition~\ref{grh:appendix:grh_filling_2}). The compact unitary volumes and $2\pi^k/(k-1)!$ are positive, so $c_G>0$ (Definition~\ref{grh:main:8:ca92b821fee8}). The frame scales are positive (Lemma~\ref{grh:appendix:grh_frame_scale_sq_pos}) and all $I_v$ are finite and nonempty (\grhKB{definitions/grh_bessel_coord}{Bessel coordinate tuples at the infinite places}), so $r_0>0$.
+
+For $a<\varrho$, the exponent in the \grhKB{definitions/grh_head_density}{Head density of two families of units} is $k+1+2(\varrho-a-1)=d_a$. By the integral-place axiom (Definition~\ref{grh:appendix:grh_integral_place}), the modulus of a unit is the reciprocal of its positive generalized index. Since each $p_a$ and its inverse are integral outside $T$, the \grhKB{assets/grh_md_eval_places_rpow_half}{modulus at the exceptional places of a unit outside them, through its infinite absolute values} applies to each $p_a$. The density is finite and its real value is
+\begin{grhdisplay}
+H_T(p)=\kappa_\varrho(\omega(p),1)^{\operatorname{to\,real}}
+=\prod_{a<\varrho}\left(\prod_v|\Phi_v(p_a)|\right)^{-d_a}>0.
+\end{grhdisplay}
+Set $\rho(p)=r_0\sqrt{G(t)}/H_T(p)$. Then $\rho(p)H_T(p)=r_0\sqrt{G(t)}$.
+
+For $j\in F_t$ and an infinite place $v$, let $D_v=\operatorname{diag}(\lambda_v)$ be the prescribed diagonal basis scaling (\grhKB{definitions/grh_basis_scale}{Scaling factors for the normalized Bessel basis}). The normalized image is $R_v(\sigma_j)=D_v^{-1}\Phi_v(\sigma_j)D_v$, with $\Phi_v$ applied entrywise, and $D_v^*\Phi_v(J_{T_N})D_v=J_1$ (Definition~\ref{grh:appendix:grh_rat_to_inf} and \grhKB{definitions/grh_adelic_to_inf}{Normalized archimedean projection of the adelic unitary group}). Each $e_a$ and $e_a^*$ is an eigenvector of $D_v$ with nonzero eigenvalue and is fixed by $\Phi_v(\sigma_j)$. The conjugated matrix therefore fixes every such vector and belongs to the local $H_\varrho$ (Lemma~\ref{grh:main:8:56530119d298}). Since $D_vz=z/\sqrt N$, the normalized form $h_1$ gives
+\begin{grhdisplay}
+\begin{aligned}
+h_1(z,R_v(\sigma_j)z)
+&=z^*D_v^*\Phi_v(J_{T_N})\Phi_v(\sigma_j)D_vz\\
+&=N^{-1}\Phi_v(h_N(z,\sigma_jz))
+=\Phi_v(t)/N.
+\end{aligned}
+\end{grhdisplay}
+This is the terminal entry of the frame Gram matrix in Definition~\ref{grh:main:8:8c016aab18a9}. Since $t\ne0$ and $\ell(v,\varrho)=1/N$, it also equals $x_v(p,t)_\varrho=x_v(q,t)_\varrho$, with the unit fallback inactive. By Lemma~\ref{grh:appendix:grh_rat_to_inf_weyl_elem_mul},
+$R_v(w_\varrho(a(p,t))\sigma_j)=w_{x_v(p,t)}R_v(\sigma_j)$.
+The rational pair indexed by $a$ is indexed by $a+1$ in Lemma~\ref{grh:main:8:8400e903b9b5}, with the same exchange factors $x_v(p,t)_a$ and $\overline{x_v(p,t)_a}^{-1}$. The band-limit axiom of the local Bessel system thus applies to the cut function (\grhKB{definitions/grh_has_band_limits}{Band limits for a family of complex kernels} and \grhKB{definitions/grh_bessel_system}{Full and Cut Bessel Functions with Schur Bounds and Band Limits}). Its terminal identity (Definition~\ref{grh:main:8:8c016aab18a9}) expresses $J_v(n,x_v(p,t),x_v(q,t))$ as the inner product of the two normalized local correlations.
+
+In the normalized correlation at $v$ for $p$ (Definition~\ref{grh:main:8:d8e83b4998cc}), the prefix contributes $\prod_{a<\varrho}\ell(v,a)^{d_a}|\Phi_v(p_a)|^{d_a}$. The terminal factor is
+\begin{grhdisplay}
+\left(\sqrt{|\Phi_v(t)|^2/N^2-1}\right)^{k-1}
+=\ell(v,\varrho)^{k-1}\left(\sqrt{|\Phi_v(t)|^2-N^2}\right)^{k-1}.
+\end{grhdisplay}
+The remaining factor is $\sqrt{c_G}/|I_v|$. Multiplying these scalars over $v$ gives $\rho(p)$ since $\prod_v|I_v|=|I_S|$.
+
+On the cut side, every global correlation coordinate has a product integrand by the \grhKB{definitions/grh_bessel_fn}{Product of local Bessel coordinates over the infinite places} formula and coordinatewise group multiplication. The measure in the \grhKB{definitions/grh_amplitude}{Archimedean Bessel amplitude for a pair of classes} is $\mu_\infty=\bigotimes_v\mu_{J_1}$, the product of the local compact-dual measures.
+
+The hyperbolic planes, the compact block $X_0$, and the line $\mathbb Cz$ are mutually orthogonal for $h$ by Lemma~\ref{grh:main:8:56530119d298}. On each hyperbolic plane, the Gram matrix in the basis $(e_j,e_j^*)$ is $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The Gram matrix on $X_0$ is the identity, and $h(z,z)=-1$. Each block is real symmetric and squares to the identity, so the block-diagonal Gram matrix $J_1$ satisfies $J_1^*=J_1$ and $J_1^2=I$.
+
+The local compact-dual measure agrees with the \grhKB{definitions/grh_haar_u}{Cayley-chart measure on the unitary group of a Hermitian involution} for $J=J_1$ on the row index set of size $r$. Both definitions use Lebesgue measure on real coordinate matrices, the density $\max\{0,D_{J_1}/\operatorname{vol\,U}(r)\}$, and the chart $2C_{J_1}^{-1}-I$ on the locus where the Cayley denominator $C_{J_1}$ is invertible. Off that locus, the density is zero. Sending such points to $-I$ adds no mass, so restricting to the invertible locus before pushing forward gives the same measure. Since $J_1$ is a Hermitian involution, the \grhKB{assets/grh_is_haar_measure_haar_u}{Cayley-chart Haar theorem} applies. Thus $\mu_{J_1}$ is a Borel measure on $G_1=U(J_1)$ that is finite on compact subsets in the topology induced from $M_r(\mathbb C)$. The equation $g^*J_1g=J_1$ forces invertibility, since taking determinants gives $|\det g|^2=1$ using $\det J_1=\pm1$. Hence this equation defines $G_1$ as a closed subset of $M_r(\mathbb C)$. The intersections of $G_1$ with the closed balls of radii $m\in\mathbb N$ are compact and exhaust $G_1$. Each has finite measure, so $\mu_{J_1}$ is $\sigma$-finite.
+
+Fix a coordinate pair $((i_v)_v,(j_v)_v)$ and let $g_v$ be the component at $v$ of the archimedean translating element. The global integrand is $\prod_v f_v(y_v)$, where
+\begin{grhdisplay}
+f_v(y_v)=W_{v,\mathrm{cut}}(y_v)_{i_v}\,
+\overline{W_{v,\mathrm{cut}}(g_v^{-1}y_v)_{j_v}}.
+\end{grhdisplay}
+The local cut map $W_{v,\mathrm{cut}}\colon G_1\to\mathbb C^{I_v}$ is continuous by the definition of a \grhKB{definitions/grh_bessel_system}{Full and Cut Bessel Functions with Schur Bounds and Band Limits}. The fixed left translation $y\mapsto g_v^{-1}y$ is continuous because matrix multiplication is polynomial in the entries. Coordinate projections and complex conjugation are continuous, so $f_v$ is continuous and hence Borel on $G_1$. Therefore each $f_v\circ\operatorname{pr}_v$ is measurable for the product $\sigma$-algebra on $G_\infty=\prod_vG_1$, and so is their finite product. Since $G_1$ is second countable as a subspace of $M_r(\mathbb C)$, this product $\sigma$-algebra is the Borel $\sigma$-algebra of $G_\infty$.
+
+Tonelli's theorem for the finitely many $\sigma$-finite factors~\cite[{Theorem~2.37(a), \S2.5}]{folland_real_analysis} gives
+\begin{grhdisplay}
+\int_{G_\infty}\Bigl|\prod_v f_v(y_v)\Bigr|\,d\mu_\infty(y)
+=\prod_v\int_{G_1}|f_v|\,d\mu_{J_1}
+\qquad\text{in }[0,\infty],
+\end{grhdisplay}
+with $0\cdot\infty=0$. Use the convention of the \grhKB{definitions/grh_bessel_correlation}{Bessel correlation} that the integral of a nonintegrable coordinate is zero.
+\begin{grhlist}
+\item If some local absolute integral is zero, that $f_v$ vanishes almost everywhere and its integral is zero. The global absolute integral is zero by the displayed identity, so the global integral and the product of the local integrals both equal zero.
+\item If all local absolute integrals are positive and one is infinite, the corresponding measurable $f_v$ is nonintegrable and its integral is zero by convention. The global absolute integral is infinite, so the measurable global integrand is nonintegrable. Its integral is also zero, equal to the product of the local integrals.
+\item If all local absolute integrals are finite, the displayed identity gives absolute integrability on the product. Applying Fubini's theorem inductively over the places~\cite[{Theorem~2.37(b), \S2.5}]{folland_real_analysis} gives
+\begin{grhdisplay}
+\int_{G_\infty}\prod_v f_v(y_v)\,d\mu_\infty(y)
+=\prod_v\int_{G_1}f_v\,d\mu_{J_1}.
+\end{grhdisplay}
+\end{grhlist}
+Consequently, the global weighted correlation vector at $p$ is the tensor product of the normalized local correlations. The inner product factors over the product coordinates, so every $j\in F_t$ has the same Gram matrix, with entries
+\begin{grhdisplay}
+R_t(p,q)=\prod_v J_v(n,x_v(p,t),x_v(q,t)).
+\end{grhdisplay}
+
+The finitely many eventual neighborhood conditions in the block bound admit a common compact open additive subgroup $L$ of $E_T$. Indeed, products of sufficiently high powers of the local maximal ideals form a neighborhood basis at zero.
+
+Use the filling level $F_T$, the integral place $P$ (Definition~\ref{grh:appendix:grh_integral_place}), and the intermediate group $Z$ already chosen for the sieve. Set $Q=T^{\mathrm{lat}}_{S,E_T}$, $G_T=U(J_Q)$, and $h_F(x,y)=x^*J_Qy$. Definition~\ref{grh:appendix:grh_is_filling_level} gives the Hermitian invertible $Q$, the additive character $\psi_P=\psi_{S,T}$, and the distinguished unit $g_F=d_T(g)$. Thus $J_Q$ is Hermitian and invertible. Write $K_{F_T}(g)=\Gamma_{J_Q}(g_F)$ and $K=\Gamma_{J_Q}(1)$ for the principal congruence subgroups in the \grhKB{definitions/grh_integral_place_phase}{Bessel phase at an integral place}. The sieve construction gives $K_{F_T}(g)\le Z\le K$. Use the same representatives $a_c\in Z$ of the right cosets $c=K_{F_T}(g)a_c$ and the same phase at $P$ in both kernels. Their finite Bessel vector is $W_Z(y)_c=\chi_{g_F}(ya_c^{-1})$ by the finite sieve construction.
+
+For $t\in U$, write $t_T=d_T(t)$. The sequences $\omega(p)$ and $\omega(q)$ evaluate the padded tuples $(p,t,1,\ldots)$ and $(q,t,1,\ldots)$ at $T$, so they are $y(p,t)$ and $y(q,t)$ of the global sieve bound. Every padded entry is in $E^\times$, and $d_T$ maps its inverse to an inverse. In particular, both terminal entries are $t_T$. Write $w_p=w_{Q,\varrho}(\omega(p))$ and $w_q=w_{Q,\varrho}(\omega(q))$ for the Weyl elements (Definition~\ref{grh:appendix:grh_weyl_elem}). Use the \grhKB{definitions/grh_group_measure}{group measure of a level} $\mathsf M=\mathsf m_{0,\varrho+2}$ of $F_T$. For $l\in G_T$, the weighted correlation at $p$ is
+\begin{grhdisplay}
+\begin{aligned}
+B_p(l)&=H_T(p)\,\mathcal C_{\mathsf M}(W_Z,w_p l^{-1}),\\
+B_p(l)_{c,d}
+&=H_T(p)\int_{G_T}\chi_{g_F}(ya_c^{-1})
+   \overline{\chi_{g_F}(l w_p^{-1}y a_d^{-1})}\,d\mathsf M(y).
+\end{aligned}
+\end{grhdisplay}
+The formula for $B_q(l)$ replaces $p$ by $q$. The coordinate formula follows from $(w_p l^{-1})^{-1}=l w_p^{-1}$ and the definition of \grhKB{definitions/grh_bessel_correlation}{Bessel correlation}, including its convention for nonintegrable coordinates. The finite sieve construction (\grhKB{assets/grh_gap_exists_finite_sieve_system}{a filling level gives a finite sieve system of normalized floor forms}) defines its top kernel through the weighted vector
+\begin{grhdisplay}
+\mathcal J(\omega,l)=\kappa_\varrho(\omega,1)^{\operatorname{to\,real}}\,
+\mathcal C_{\mathsf M}(W_Z,w_{Q,\varrho}(\omega)l^{-1}).
+\end{grhdisplay}
+The two arguments $\omega(p)$ and $\omega(q)$ each contribute their head-density factor. Since $H_T(p)=\kappa_\varrho(\omega(p),\mathbf 1)^{\operatorname{to\,real}}$ and likewise for $q$, the weighted vectors are $B_p(l)$ and $B_q(l)$. The \grhKB{assets/grh_gap_sum_blocks_le_top_kernel}{bound on the sum of squared truncated amplitudes for a common terminal term} uses these same two weighted correlations with the same $W_Z$.
+
+The cutoff in both formulas is the set
+\begin{grhdisplay}
+D_{t,L}=\{l\in G_T:h_F(z,l^{-1}z)-t_T\in L\}.
+\end{grhdisplay}
+Indeed, $h_F(z,l^{-1}z)=(J_Ql^{-1})_{z,z}=Z_Q(l^{-1})_{\varrho\varrho}$ by the \grhKB{definitions/grh_form_frame_gram}{Frame Submatrix of the Split Gram Product}, and $\omega(p)_\varrho=t_T$. The set is Borel because $L$ is open and $l\mapsto h_F(z,l^{-1}z)$ is continuous by $l^{-1}=J_Q^{-1}l^*J_Q$. The block bound uses the stack $\mathsf m_{\varrho,2}$, as in the proof of Lemma~\ref{grh:appendix:grh_energy_fixing_set_le}. In the \grhKB{definitions/grh_stack_measure}{Descending convolution of the measures of a level}, both Heisenberg factors at floors $\varrho$ and $\varrho+1$ are $\delta_1$, and the floor measures there are $\theta$ and $\mu_H$, respectively. Thus $\mathsf m_{\varrho,2}=\mu_H*\theta$ in that order. Substitution in the two top-kernel formulas gives
+\begin{grhdisplay}
+\mathcal K_L(Z;\omega(p),\omega(q))
+=\int_{D_{t,L}}\langle B_p(l),B_q(l)\rangle\,d\mathsf m_{\varrho,2}(l)
+=K_L^{\mathrm{top}}(\omega(p),\omega(q)).
+\end{grhdisplay}
+
+Both normalizations use the additive Haar volume of $P$ with $\operatorname{vol}(\prod_{w\in T}\mathcal O_{E_w})=1$. Since $L$ is nonempty, open, and compact, its volume is positive and finite. The mass ratios both use the quotient $\mathsf M(Z)\,\mathsf M(K_{F_T}(g))/v_F^2$, where $v_F=\prod_{a<\varrho}\mathrm{mod}^{(a)}(g_F)$. This product is positive and finite by the \grhKB{definitions/grh_floor_modulus}{Floor modulus of a unit} formula and the positive finite modulus of $g_F$. Thus the mass ratios agree, including the real-value convention. Since $n=\varrho+1>\varrho$, the second branch of the finite sieve construction gives $J'(n,y(p,t),y(q,t))$. Its numerator, volume, and mass ratio are those of the normalized factor in the block bound. Substituting these equalities into the defining expressions gives the same normalized value in both formulas.
+
+Let $\mathcal A_{j,T}$ be the finite prefix sum of cut coset amplitudes. Apply the block bound on the cut side with the common $L$, the Gram matrix $R_t$, and the density identity on each nonempty fiber. Summing the block inequalities gives
+\begin{grhdisplay}
+r_0^2\sum_{j\in F}\|\mathcal A_{j,T}\|^2
+\le (1+b^{-6})a_*\,\operatorname{Re}
+\sum_{t\in U}\sum_{p,q:\mathrm{Fin}(\varrho)\to T_0}
+R_t(p,q)J'(n,y(p,t),y(q,t)).
+\end{grhdisplay}
+The \grhKB{definitions/grh_packet_const}{packet constant of a filling datum} formula gives $a_*\ge0$. Apply Lemma~\ref{grh:main:4:9d14c098f44f} with allowed set $T_0$, terminal set $U$, and bottom bound $e$. Write $D=\operatorname{bessel\,degree}(S)>0$ (Lemma~\ref{grh:appendix:grh_bessel_degree_pos}) and $V_E=\operatorname{vol}(\widehat{\mathcal O}_E)>0$. The volume formula and its nonvanishing (Definition~\ref{grh:appendix:grh_volud4} and Lemma~\ref{grh:appendix:grh_volud4_ne_zero}) identify $V_E=2^{r_2}/\sqrt{|\operatorname{disc}(E)|}$ with the volume in item~13 of Definition~\ref{grh:appendix:grh_filling_is_admissible}. The sieve factors $c_a=V_E/\prod_v\ell(v,a)^2$ are positive. Write $P_{\mathrm{fr}}=\prod_{v,a<n}\ell(v,a)^{d_a+1}$ for the frame-scale product in item~13. The formulas for its open-cell constant $C_{\mathrm{op}}$ and $c_G$ agree (Definition~\ref{grh:main:8:ca92b821fee8}). Hence
+\begin{grhdisplay}
+\frac{r_0^2\nu^2}{\prod_{a<n}c_a}
+=\frac{c_G^f}{V_E^n}\left(\frac{\nu P_{\mathrm{fr}}}{|I_S|}\right)^2>0.
+\end{grhdisplay}
+Item~13 gives $a_*\prod_{a<n}c_a/(r_0^2\nu^2)\le(1+b^{-9})d_{\mathrm{main}}D$. Combining with the sieve bound and canceling $D$ yields
+\begin{grhdisplay}
+\frac{\sum_{j\in F}\|\mathcal A_{j,T}\|^2}{\nu^2}
+\le (1+b^{-6})(1+b^{-9})d_{\mathrm{main}}
+\left[(1+b^{-6})Y(1+b^{-10})^f+b^{-6kf-10}\right].
+\end{grhdisplay}
+
+For fixed $F$ and $T_0$, pass to the limit in $T$ using the individual coset-amplitude limits (Lemma~\ref{grh:appendix:grh_exists_has_sum_coset_amplitude}) and continuity of finite sums and squared norms. The inequality persists because eligible $T$ are cofinal and the bound is uniform. As $T_0$ increases through the finite sets containing $U$, the rectangular truncation contains any prescribed finite set of prefixes once $T_0$ contains all its entries. Summability thus gives the same bound with $B_j$ in place of $\mathcal A_{j,T}$. Taking the supremum over finite $F$ bounds the cut link energy divided by $\nu^2$ by the same expression, since the omitted blocks have zero squared norm (Definition~\ref{grh:appendix:grh_link_energy}).
+
+Since $h_{\mathrm{fix}}\le f$, one has $b^{-6kf-10}\le Yb^{-10}$. Put $u=fb^{-10}$. The filling bound $f\le b/1000$ (Definition~\ref{grh:appendix:grh_filling_2}) gives $u\le b^{-9}/1000\le1/2$. Thus $(1+b^{-10})^f\le e^u\le1+2u\le1+b^{-9}$, since for $0\le u\le1/2$ the exponential series is bounded by $1+u/(1-u)$. With $x=b^{-6}$, both $b^{-9}$ and $b^{-10}$ are at most $x$. The normalized cut link energy is therefore bounded by
+\begin{grhdisplay}
+\begin{aligned}
+C_*(1+x)^2\bigl((1+x)^2+x\bigr)
+&=C_*(1+5x+8x^2+5x^3+x^4)\\
+&\le C_*(1+19x)\le w_*.
+\end{aligned}
+\end{grhdisplay}
+The last inequalities use $0\le x\le1$ and $b^2\ge19$. Multiplying by $\nu^2$ gives the cut link energy bound $w_*\nu^2$, also valid for empty $R$.
+
+Apply Lemma~\ref{grh:appendix:grh_energy_le_of_link_energy_le} with term set $G$, residual subset $\Omega$, constants $(C,w)=(C_*,w_*)$, and the choices of $X$ and $R$ above. The excluded-subspace condition and cut link energy inequality hold in both cases, and $\max(w_*\nu^2,0)=w_*\nu^2$. The left-hand side is $\mathcal E_S(A,\Omega)$ by Definition~\ref{grh:appendix:grh_energy}. The comparison gives the upper bound
+\begin{grhdisplay}
+(1+\delta)^2w_*+b^{-12}C_*=\bigl((1+\delta)^3+\delta^3\bigr)C_*.
+\end{grhdisplay}
+For $0<\delta\le1/4$, the difference between the desired and obtained multipliers is
+\begin{grhdisplay}
+(1-\delta)(1+9\delta)-\bigl((1+\delta)^3+\delta^3\bigr)
+=\delta(5-12\delta-2\delta^2)\ge0.
+\end{grhdisplay}
+Since $C_*\ge0$, this gives the stated bound for $\mathcal E_S(A,\Omega)$.
+\end{proof}
+
+The proof of the total mass bound combines the prescribed fixing-set energy estimate with a bound on the mass outside that set.
+
+
+\begin{lemma}[Total mass bound for a positive-type function \grhLean{\texttt{Filling.\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}positive\_\allowbreak{}type}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean}{L220-L257}]\label{grh:main:4:0fafe501b789}
+Let $E$ have CM type and Weil data, and let $S$ be an admissible filling of shape $\mathfrak s$ with residual group $G_S$. Let $\Theta:G_S\to\mathbb R$ be nonnegative everywhere. Suppose a family $(u_s)_{s\in G_S}$ in a complex inner product space satisfies $\langle u_a,\allowbreak{}u_{a'}\rangle=\Theta(a^{-1}a')$ for every $a,a'\in G_S$, with the right-hand side viewed in $\mathbb C$. Let $A_0\subseteq\mathcal P_0$ be finite, and choose a Boolean and a nonzero residue-field frame-coordinate vector $D_w$ for every $w\in\mathcal P_0$. Assume that for every subset $\Omega\subseteq G_S$ the sum of $\Theta$ over $\Omega$ is at most $\mathcal E_S(A,\Omega)$ (Definition~\ref{grh:appendix:grh_energy}), where $A$ is the full amplitude. Assume also that for every $s\in G_S$ with $\Theta(s)\ne0$ and every $w\in A_0$, the element $s$ belongs to the frame-vector fixer specified by $D_w$ (Definition~\ref{grh:main:4:fd547386e936}). Then
+
+\begin{grhdisplay}
+\sum_{s\in G_S}\Theta(s)\le(1+9b_S^{-4})\,{d_{\mathrm{main}}}\,b_S^{-6k|A_0|}.
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+Induct from strict supersets of $A_0$ in the finite set $\mathcal P_0$. At each subset the assertion is for every function, Gram realization, and choice of vector data satisfying the hypotheses. Write $H=\sum_{s\in G_S}\Theta(s)$ and suppose, for contradiction, that $H>(1+9b_S^{-4})d_{\mathrm{main}}b_S^{-6k|A_0|}$. Since $b_S\ge1000$ by the scale bounds of Definition~\ref{grh:appendix:grh_filling_2}, the factor $1-b_S^{-4}$ is positive. It suffices to show $(1-b_S^{-4})H\le\mathcal E_S(A,\allowbreak{}\operatorname{fixing\,set}_S(A_0,\allowbreak{}D_{\mathrm{fix}}))$. Combining this inequality with the fixing-set energy bound (Lemma~\ref{grh:main:4:783e3f3e68ab}) and canceling the positive factor would contradict the strict lower bound on $H$. By energy domination on the fixing set, it is enough to bound the mass of its complement by $b_S^{-4}H$. Only terms with $\Theta(s)\ne0$ contribute to this mass.
+
+For any place $w\in\mathcal P_0\setminus A_0$, write $k_w$ for its residue field, $J_w$ for its split Gram matrix, and $P_w$ for the inclusion of the ordered frame $(e_1,\ldots,e_\varrho,z)$ into the full lattice basis. Put $r=2\varrho+k+1$. For a minor of order $1\le l\le\varrho+1$, let $I_l:k_w^l\to k_w^{\varrho+1}$ be the zero-padding coordinate inclusion (Definition~\ref{grh:appendix:grh_incl_matrix}). Set $F_{\mathrm{false}}=P_wI_l$ and $F_{\mathrm{true}}=J_wP_wI_l$. Write $s_{0,w}$ for the layer-zero component of $s$ at $w$, and set $U_{\mathrm{false}}(s)=s_{0,w}$ and $U_{\mathrm{true}}(s)=s_{0,w}^{-\mathsf T}$. The component projection and inverse transpose are homomorphisms, so both $U_b$ are homomorphisms.
+
+Fix a Boolean $b$ and a nonzero $v\in k_w^l$, and put $y=F_bv$. Tensor each $u_a$ with the standard basis vector indexed by $U_b(a)y$ in $\mathbb C^{k_w^r}$. The inner product of the tensors indexed by $a,a'$ is $\Theta(a^{-1}a')$ times the indicator of $U_b(a)y=U_b(a')y$. By the homomorphism identity this gives a Gram realization of $\Theta_{b,\allowbreak{}v}(s)=\mathbf 1_{\{U_b(s)y=y\}}\Theta(s)$. Since $0\le\Theta_{b,v}\le\Theta$, the new function inherits energy domination on every subset and the support conditions on $A_0$.
+
+Update the data at $w$ to $(b,I_lv)$. Injectivity of the coordinate inclusion gives $I_lv\ne0$. When the Boolean is false, a nonzero term of $\Theta_{b,v}$ satisfies $s_{0,w}P_wI_lv=P_wI_lv$. When the Boolean is true, it satisfies $s_{0,w}^{-\mathsf T}J_wP_wI_lv=J_wP_wI_lv$, so $J_w^{-1}s_{0,w}^{-\mathsf T}J_w$ fixes $P_wI_lv$. These are the two fixing conditions for the updated data, so the support hypothesis holds on $A_0\cup\{w\}$. The updated coordinate vector is $I_lv$, and its image $F_bv$ under the indicated frame matrix is the vector used in the tensor construction.
+
+If $A_0=\mathcal P_0$, each nonzero term satisfies all the prescribed fixing conditions and belongs to the fixing set by its first alternative. The complement has mass zero. Otherwise choose $w\in\mathcal P_0\setminus A_0$. Every nonzero term in the complement already satisfies the fixing conditions on $A_0$, so its failure to lie in the fixing set means that no chosen place has all the specified leading minors nonzero. In particular, some specified minor vanishes at $w$. Assign each such term to one order of a vanishing minor and group the terms by the assigned order. There are at most $\varrho+2$ groups.
+
+For the chosen $w$, apply the induction hypothesis at $A_0\cup\{w\}$ to each $\Theta_{b,v}$ constructed above. Since $|A_0\cup\{w\}|=|A_0|+1$, the contradiction hypothesis gives the common stabilizer bound
+
+\begin{grhdisplay}
+\sum_{s\in G_S}\Theta_{b,v}(s)
+\le (1+9b_S^{-4})\,{d_{\mathrm{main}}}\,b_S^{-6k(|A_0|+1)}
+< H/b_S^{6k}.
+\end{grhdisplay}
+
+Let $q_0$ be the level-zero prime of $S$. By the chosen-place residue-field formula (Appendix~\ref{app:deeper:10}, \grhKB{assets/grh_card_res_field_eq_level_prime}{residue field cardinality at a chosen place}), $|k_w|=q_0$. For a positive order $l$, let $\Delta_l(s,w)$ be the corresponding leading frame minor. The split Gram matrix is symmetric, so
+
+\begin{grhdisplay}
+\det(F_{\mathrm{true}}^{\mathsf T}s_{0,w}F_{\mathrm{false}})
+=\det\bigl((P_wI_l)^{\mathsf T}J_ws_{0,w}(P_wI_l)\bigr)
+=\Delta_l(s,w).
+\end{grhdisplay}
+
+Apply the weighted determinant-zero bound (Appendix~\ref{app:deeper:8}, \grhKB{assets/grh_card_mul_sum_det_le}{weighted bound for vanishing determinants}) to the representation $s\mapsto s_{0,w}$, the two matrices $F_b$, and the original nonnegative function $\Theta$ with its Gram realization. This bound requires a common $Y\ge0$ bounding the $\Theta$-mass of the stabilizer of $F_bv$ under $U_b$ for both Booleans and every nonzero $v\in k_w^l$. It gives
+
+\begin{grhdisplay}
+q_0\sum_{\substack{s\in G_S\\\Delta_l(s,w)=0}}\Theta(s)
+\le 2H+q_0^l\sqrt{q_0^r}\,Y.
+\end{grhdisplay}
+
+The induction estimate allows $Y=H/b_S^{6k}$. The right-hand side is at most $3H$ if $q_0^l\sqrt{q_0^r}\,Y\le H$. The filling bounds give $b_S^{10}\le q_0\le b_S^{11}$ and $1000(2\varrho+2)\le k$. Since $l\le\varrho+1$, we have $11(2l+r)\le 11k+44\varrho+33\le12k$. Thus $q_0^{2l+r}\le b_S^{12k}$ and $q_0^l\sqrt{q_0^r}\le b_S^{6k}$, as required. The terms assigned to order $l$ lie in its vanishing set, so nonnegativity bounds their mass by $3H/q_0\le3H/b_S^{10}$. The order-zero minor is $1$, so its group is empty.
+
+Summing over at most $\varrho+2$ groups bounds the complement mass by $3(\varrho+2)H/b_S^{10}\le b_S^{-4}H$, using $\varrho\le k\le b_S$ and $b_S\ge1000$. This completes the contradiction.
+\end{proof}
+
+The second-moment application takes $A_0=\varnothing$ to bound the sum over all of $G_S$.
+
+\subsection{Transfer of traces, determinants, and dimensions of good forms}
+
+The last section compares good-form spaces on two Hermitian spaces with different signs. Traces and Hecke determinants agree, and the resulting dimension bound gives the rank hypothesis used in Lemma~\ref{grh:main:4:d4f45b77171d}.
+
+For the first three transfer results, fix sign families $s,s':I_Y\to\mathbb Z^\times$ on the row basis index set $I_Y$ of the admissible datum $D$, and fix spaces $V,V'$ over $E$ of the corresponding signatures (Definition~\ref{grh:appendix:grh_space_2}). Write $\Phi$ for the infinite places of the coefficient field of $D$. For every $v\in\Phi$, assume that $\operatorname{to\,HC\,param}_s(\operatorname{param\,W}(v))$ and $\operatorname{to\,HC\,param}_{s'}(\operatorname{param\,W}(v))$ have gap $h$ (Definitions~\ref{grh:appendix:grh_to_hc_param}, \ref{grh:appendix:grh_param_w}, and~\ref{grh:main:8:30e5e7dc6775}). For each $Y\in\{V,V'\}$, the gap for its signs makes the prescribed type kernel defining $\mathcal F_D(Y)$ a cusp kernel of order $h_2=r_D^8$ by Lemma~\ref{grh:appendix:grh_is_cusp_kernel_param_w}. The principal level is open by Lemma~\ref{grh:appendix:grh_is_open_level_of}, since it is defined by the trivial residue subgroup at the finitely many chosen places. Fixed-level finite-dimensionality (proved in the knowledge base: \grhKB{assets/grh_finite_level_space}{finite-dimensionality of fixed-level forms of cusp-kernel type}) applied to this kernel and level gives $\dim_{\mathbb C}\mathcal F_D(Y)<\infty$. Assume also that $V$ and $V'$ have rigid primitive labels (Definition~\ref{grh:appendix:grh_has_rigid_labels}).
+
+The Hecke algebra $\mathcal H$ of $D$ (Definition~\ref{grh:appendix:grh_data_hecke_algebra}) consists of operator families on the principal-level form spaces, each family realized by one common element of the group algebra of the subgroup of the finite adelic unitary group whose components at all chosen places are the identity. For $p\in\mathcal H$, write $p_Y$ for its action on $\mathcal F_D(Y)$ and $H_Y(p)$ for its restriction to the good form space $\mathcal G(Y)$ (Definition~\ref{grh:appendix:grh_hecke_on_good}). The restriction is well defined because the Hecke action commutes with the principal-level group algebra action. An eigensystem is a function $q:\Sigma_f(E)\times\mathbb N\to\mathbb C$, where $\Sigma_f(E)$ is the set of finite places of $E$. Write $Y_q$ for the intersection, over all $(w,j)$, of the $q(w,j)$-eigenspaces of $(T_{w,j})_Y$ on $\mathcal F_D(Y)$ (Definition~\ref{grh:appendix:grh_eigen_part}). The operators $(T_{w,j})_Y$ are the split Hecke operators at split places outside the chosen places and their conjugates, and zero at all other places. Rigidity means that for every $q$ and every chosen place, at most one primitive label has a place projection acting nontrivially on $Y_q$.
+
+\begin{proposition}[Trace transfer on good forms \grhLean{\texttt{Data.\allowbreak{}trace\_\allowbreak{}hecke\allowbreak{}On\allowbreak{}Good\_\allowbreak{}eq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean}{L51-L89}]\label{grh:main:4:917fc88e31f0}
+Under the preceding hypotheses, for every $p\in\mathcal H$ one has $\operatorname{tr}H_V(p)=\operatorname{tr}H_{V'}(p)$.
+\end{proposition}
+
+\begin{proof}
+Fix $p\in\mathcal H$. Put $E=E_D$ with its prescribed CM type, $I=I_Y$, and $K=K_{\mathrm{chosen}}$. By Lemma~\ref{grh:appendix:grh_card_row_index}, $r=|I|=r_D$. Write $\mathcal P_i$ for the family of chosen places above $g_i$, $J=\{(i,w):i\in\{0,1\},\ w\in\mathcal P_i\}$, and $w_j=w$ for $j=(i,w)$. Thus $\mathsf G=\prod_{j\in J}\mathrm{GL}_I(k_{w_j})$. For each $Y\in\{V,V'\}$ and every infinite place $v$, the gap hypothesis gives injectivity of $l_W(v)$, the parity condition $l_W(v)(a)+r-1\equiv0\pmod 2$ for all $a\in I$, and separation of at least $2h$ between entries of opposite signs. Lemma~\ref{grh:appendix:grh_is_cusp_kernel_param_w} then gives the cusp-kernel condition of order $h_2$ for the prescribed type kernel. The congruence level $K$ is defined by the trivial residue subgroup, so $K\subseteq K_f$ and $K$ is open by Definition~\ref{grh:appendix:grh_chosen_level} and Lemma~\ref{grh:appendix:grh_is_open_level_of}. The fixed-level finite-dimensionality result (\grhKB{assets/grh_finite_level_space}{finite-dimensionality of fixed-level forms of cusp-kernel type}) gives $\dim_{\mathbb C}\mathcal F_D(Y)<\infty$ for both spaces.
+
+The chosen places form a finite family since they lie above two rational primes. The places within each tagged family are distinct, and a prime ideal containing both $g_0$ and $g_1$ would contain $1$. Thus $j\mapsto w_j$ is injective. Suppose that $w$ in the $i$th family and its conjugate $\overline w$ are both chosen. Let $\mathfrak q$ be the contraction of the prime ideal $\mathfrak p_w$ to the ring of integers of $K_P=\mathbb Q(\sqrt{-d_P})$. Both $\mathfrak p_w$ and $\mathfrak p_{\overline w}$ contain the image of $\overline{\pi_G}$. Complex conjugation restricts to $K_P$ and sends $\mathfrak p_{\overline w}$ to $\mathfrak p_w$, so $\overline{\pi_G},\pi_G\in\mathfrak q$. Admissibility gives $\pi_G\overline{\pi_G}=g_0g_1$, hence $v_{\mathfrak q}(g_0g_1)\ge2$. The prime $\mathfrak q$ lies above $g_i$, and $g_{1-i}$ is a unit there. Since $16\mid N_0\mid 2(d_P+1)$, we have $d_P\equiv7\pmod 8$, so the discriminant of $K_P$ is $-d_P$. The congruence $g_i\equiv1\pmod{d_P}$ implies that $g_i$ does not divide the discriminant and is unramified in $K_P$. Thus $v_{\mathfrak q}(g_0g_1)=1$, a contradiction. This verifies the hypotheses for the chosen lift $\widetilde g\in K_f$ of each $g\in\mathsf G$ (Definitions~\ref{grh:appendix:grh_principal_rep} and~\ref{grh:appendix:grh_lift_residue}).
+
+Let $\mathcal F$ be the union of the sets of eigensystems with nonzero joint eigenspace on $V$ or $V'$. Each set is finite by Lemma~\ref{grh:appendix:grh_finite_eigen_part}, applied to the entire principal-level space. For each $q\in\mathcal F$, take the common Hecke selector $\pi_q\in\mathcal H$ from Lemma~\ref{grh:appendix:grh_exists_hecke_proj_eigen_part}. For $q'\in\mathcal F$ it acts on $Y_{q'}$ as the identity if $q'=q$ and as zero otherwise.
+
+For each $q$ and $j$, rigidity gives at most one occurring primitive label at $j$ on each of $V_q$ and $V'_q$. Admissibility gives $r=3^{a+1}$ for some $a\in\mathbb N$, and Lemma~\ref{grh:appendix:grh_dvd_card_res_field_sub_one} gives $9\mid(|k_{w_j}|-1)$. Lemma~\ref{grh:appendix:grh_exists_label_idem_eq_off_irreducible} therefore supplies a replacement $Q_{q,j}(c_j)$ for each label $c_j$. If $c_j$ is primitive, the replacement is primitive of the same degree and lies outside both sets of occurring labels. In every case the original and replacement idempotents have equal coefficients at matrices with reducible characteristic polynomial. Write $\mathcal T^{\mathrm{good}}$ for the good tuple families and $e_{\mathbf c}(c)$ for the tuple idempotent as in Definition~\ref{grh:main:4:84cd3a807d2d}. Set
+\begin{grhdisplay}
+B_q=e_0-\sum_{c\in\mathcal T^{\mathrm{good}}}
+e_{\mathbf c}\bigl((Q_{q,j}(c_j))_{j\in J}\bigr).
+\end{grhdisplay}
+
+For each good family choose a primitive label in its layer-zero tuple. The replacement in that coordinate acts by zero on every vector of $Y_q$. By Lemma~\ref{grh:appendix:grh_pi_tensor_elem_apply_eq_zero}, the replacement tuple idempotent acts by zero on $Y_q$, so $\rho_Y^{\mathrm{alg}}(B_q)$ agrees there with $\rho_Y^{\mathrm{alg}}(e_0)$. Each $\rho_Y^{\mathrm{alg}}(B_q)$ preserves every eigenspace by Lemma~\ref{grh:appendix:grh_principal_rep_mem_eigen_part}. On $Y_{q'}$ with $q'\in\mathcal F$, applying the selectors after these actions leaves only the term $q=q'$ in the sum below. All other eigenspaces are zero, and the eigenspaces span $\mathcal F_D(Y)$ by Lemma~\ref{grh:appendix:grh_i_sup_eigen_part}. Hence
+\begin{grhdisplay}
+p_Y\rho_Y^{\mathrm{alg}}(e_0)
+=\sum_{q\in\mathcal F}(p\pi_q)_Y\rho_Y^{\mathrm{alg}}(B_q).
+\end{grhdisplay}
+The map $P_Y=\rho_Y^{\mathrm{alg}}(e_0)$ is idempotent by Lemma~\ref{grh:appendix:grh_is_central_proj_e0}, and its image is $\mathcal G(Y)$. The Hecke action commutes with $P_Y$ by \grhKB{assets/grh_commute_hecke_algebra_principal_rep}{Hecke operators away from the chosen places commute with the principal-level representation}. Thus the left-hand side acts as $H_Y(p)$ on $\mathcal G(Y)$ and as zero on $\ker P_Y$. Its trace on $\mathcal F_D(Y)$ is $\operatorname{tr}H_Y(p)$.
+
+Suppose that every component $g_j$ of $g=(g_j)_{j\in J}\in\mathsf G$ has reducible characteristic polynomial. The coefficient of $g$ in each original tuple idempotent equals its coefficient in the replacement tuple idempotent by the local coefficient equalities and the product formula in Definition~\ref{grh:appendix:grh_tuple_idem}. The coefficient of $g$ in $B_q$ therefore vanishes. Thus every $g$ in the support of $B_q$ has a component $g_j$ with irreducible characteristic polynomial.
+
+For each $q$, choose a common representative $C_q$ of $p\pi_q$ in the group algebra of the subgroup trivial at the chosen places (Definition~\ref{grh:appendix:grh_data_hecke_algebra}). Write $\alpha_q(k)$ for the coefficients of $C_q$ and $\beta_q(g)$ for those of $B_q$. For each $Y$, take a finite Petersson-orthonormal basis $\mathcal B_Y$ of $\mathcal F_D(Y)$, allowing the empty basis, and let $R_Y$ be right translation on the ambient forms of the prescribed type. Write the trace of the sum of endomorphisms of $\mathcal F_D(Y)$ as the sum of their diagonal entries in $\mathcal B_Y$. Expand both group algebra actions by Lemma~\ref{grh:appendix:grh_as_algebra_hom_eq_sum_support} in the linear second argument of each Petersson pairing. Since $\rho_Y(g)y=R_Y(\widetilde g)y$, the representation law gives
+\begin{grhdisplay}
+\operatorname{tr}H_Y(p)
+=\sum_{q\in\mathcal F}\sum_{k\in\operatorname{supp} C_q}
+  \sum_{g\in\operatorname{supp} B_q}\alpha_q(k)\beta_q(g)
+  \sum_{y\in\mathcal B_Y}\langle y,R_Y(k\widetilde g)y\rangle_{\mathrm{Pet}}.
+\end{grhdisplay}
+The pairings are in the ambient form space.
+
+For the common-trace theorem, set $B=h_2=r^8$ and $H=h=2r^8$. Write $f=|\Phi|$ and $X=\log x$, and take $s_D=22(e+1)$ with $m=2^{e+1}$ by admissibility (Definition~\ref{grh:main:2:cec3a9b89b2e}). Then $s_D>0$, and Lemma~\ref{grh:appendix:grh_card_infinite_place_e} gives $f=A_{s_D}2^{s_D}\varphi(N_0)$, which is even. Also $[E:\mathbb Q]=2f$, and $I$ is nonempty since $r=3^{a+1}$.
+
+The scale inequalities and $c\ge N_0\ge1$ give $X\ge10^{14}c$, so $X\ge100$ and $N_0\le X$. The tower formula in Definition~\ref{grh:main:2:79bf0972bc10} gives $A_{s_D}\le243s_D$ since $s_D>0$. Using $s_D\le32X$, $2^{s_D}=m^{22}$, $m\le2e^{X/2}$, and $\varphi(N_0)\le N_0$ gives
+\begin{grhdisplay}
+f\le7776X\cdot 2^{22}e^{11X}N_0<2^{35}X^2e^{11X}\le e^{12X}.
+\end{grhdisplay}
+For the last inequality, $2^{35}\le e^{X/2}$ and $e^{X/4}\ge X^2/32\ge X$. The rank bounds give $e^{5X}\le r\le3e^{5X}$, hence $r+1\le4e^{5X}$ and
+\begin{grhdisplay}
+16[E:\mathbb Q](r+1)^3\le2^{11}e^{27X}\le e^{40X}\le r^8.
+\end{grhdisplay}
+Moreover $r\ge4$, so $500\le r^5$ and $10\le r^3$. Consequently $500r^3+10r^5\le2r^8=H$, as required for the gap threshold. Finally $18480\mid N_0$ and $3\cdot18480=11\cdot5040$ give $5040\mid3N_0$. The tower formula gives $3N_0\mid N_1(s_D)$. A primitive $N_1(s_D)$th root in $E$, raised to the power $N_1(s_D)/5040$, is a primitive $5040$th root.
+
+Fix $q,k,g$ in the trace sum and a coordinate $j$ at which $g_j$ has irreducible characteristic polynomial. For any $u\in K$, the element $\widetilde g u$ lies in $K_f$ and its reduction at $w_j$ is $g_j$, since $\operatorname{red}(\widetilde g)=g$ by Lemma~\ref{grh:appendix:grh_reduce_family_lift_residue} and $\operatorname{red}(u)=1$. By Lemmas~\ref{grh:appendix:grh_mem_kf_iff} and~\ref{grh:appendix:grh_reduce_at_eq_of_at_place}, the component of $\widetilde g u$ at $w_j$ is the image of a matrix $T\in\mathrm{GL}_I(\mathcal O_{w_j})$ reducing to $g_j$. The component of $k$ at $w_j$ is the identity by Lemma~\ref{grh:appendix:grh_mem_trivial_on}, so $k\widetilde g u$ has the same component. Coefficient reduction sends the monic characteristic polynomial of $T$ to the characteristic polynomial of $g_j$.
+
+For a nonzero polynomial over $E_{w_j}$, let $\nu$ be the least normalized valuation of its coefficients. For a uniformizer $\varpi$, scaling each of two polynomials $F$ by $\varpi^{-\nu(F)}$ gives integral polynomials with nonzero reductions. Their reductions have nonzero product, so $\nu$ is additive on products. If the characteristic polynomial of $T$ factors over $E_{w_j}$ into two monic factors of positive degree, each factor has $\nu\le0$ and their $\nu$-values sum to zero. Both factors would therefore have integral coefficients, and their monic reductions would still have positive degree, contradicting irreducibility of the characteristic polynomial of $g_j$. Thus every element of the coset $(k\widetilde g)K$ has irreducible characteristic polynomial at $w_j$.
+
+Apply Lemma~\ref{grh:appendix:grh_exists_trace_eq} to $k\widetilde g$, $K$, $l_W$, $B$, and $H$. The signed gap and cusp-kernel hypotheses hold for both spaces, and $\mathcal B_Y$ is an orthonormal basis of the fixed space in that lemma. The lemma gives the same value of the inner sum for $V$ and $V'$. The coefficients of the finite expansion are shared, so $\operatorname{tr}H_V(p)=\operatorname{tr}H_{V'}(p)$.
+\end{proof}
+
+\begin{proposition}[Equality of Hecke determinants on good forms \grhLean{\texttt{Data.\allowbreak{}det\_\allowbreak{}hecke\allowbreak{}On\allowbreak{}Good\_\allowbreak{}eq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean}{L91-L98}]\label{grh:main:4:796c825b1498}
+Fix admissible data $D$ for parameters $P$ and framed Hermitian spaces $V$ and $V'$ on the row basis index set of $D$. Assume that at every infinite place $v\in\Phi$ of the coefficient field $E$ of $D$, the Harish–Chandra parameters formed with the respective signs of $V$ and $V'$ and the common parameter array at $v$ both have the data gap $h$. Assume also that both spaces have rigid labels. Then for every $p\in\mathcal H$, the actions $H_V(p)$ and $H_{V'}(p)$ on $\mathcal G(V)$ and $\mathcal G(V')$ have equal determinants.
+\end{proposition}
+
+\begin{proof}
+For each $Y\in\{V,V'\}$, the gap hypothesis gives the injectivity, parity and opposite-sign separation required by Lemma~\ref{grh:appendix:grh_is_cusp_kernel_param_w}, so the type kernel on $Y$ is a cusp kernel of order $h_2=r_D^8$. The principal level consists of integral unitary elements whose reductions at the finitely many chosen places are all the identity (Definition~\ref{grh:appendix:grh_chosen_level}). It is open in the finite adelic unitary group by Lemma~\ref{grh:appendix:grh_is_open_level_of} with the trivial residue subgroup. The finite-dimensionality theorem for fixed-level forms of cusp-kernel type (proved in the knowledge base: \grhKB{assets/grh_finite_level_space}{finite-dimensionality of fixed-level forms of cusp-kernel type}) therefore applies to $\mathcal F_D(Y)$, and its subspace $\mathcal G(Y)$ is also finite-dimensional.
+
+For each $j\in\mathbb N$, the gap and rigid-label hypotheses give equality of the traces of $H_V(p^j)$ and $H_{V'}(p^j)$ by Proposition~\ref{grh:main:4:917fc88e31f0}. For each $Y\in\{V,V'\}$, the restriction $p\mapsto H_Y(p)$ preserves multiplication and the unit by Definition~\ref{grh:appendix:grh_hecke_on_good}, so $H_V(p)^j$ and $H_{V'}(p)^j$ have equal traces. For $j=0$ these operators are the identities, whose traces are the dimensions of their respective spaces.
+
+Choose a finite complex basis of each good-form space, and let $A$ and $A'$ be the matrices of $H_V(p)$ and $H_{V'}(p)$. The matrix of a power is the corresponding power of the matrix, and trace is preserved in passing to a matrix. Thus $\operatorname{tr}(A^j)=\operatorname{tr}((A')^j)$ for every $j\in\mathbb N$. Since $\mathbb C$ is algebraically closed of characteristic zero, apply Lemma~\ref{grh:appendix:grh_charpoly_eq_mul_of_trace_pow_add} with the auxiliary finite set empty. The extra trace sum is $0$ and the extra product is $1$, so the characteristic polynomials coincide. Each determinant is the product of the roots of the characteristic polynomial counted with multiplicity, and the determinant of each operator equals that of its matrix. This also covers dimension zero, where the product is empty and equals $1$.
+\end{proof}
+
+The next proof applies the determinant equality to the identity minus a Hecke element that projects onto a prescribed eigenspace on the primed space.
+
+
+\begin{proposition}[Transfer of vanishing of a good Hecke eigenspace \grhLean{\texttt{Data.\allowbreak{}good\allowbreak{}Forms\_\allowbreak{}inf\_\allowbreak{}eigen\allowbreak{}Part\_\allowbreak{}eq\_\allowbreak{}bot}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean}{L100-L110}]\label{grh:main:4:b010d3178b42}
+Under the same hypotheses on $D,V,V'$, let $q$ be any complex-valued function on the product of the set of finite places of $E$ with $\mathbb N$. Let $V_q$ and $V'_q$ be the simultaneous Hecke eigenspaces of principal-level forms from Definition~\ref{grh:appendix:grh_eigen_part}. At each index $(w,j)$, impose the eigenvalue equation with eigenvalue $q(w,j)$, including when the indexed operator is zero. If $\mathcal G(V')\cap V'_q=\{0\}$, then $\mathcal G(V)\cap V_q=\{0\}$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{grh:appendix:grh_exists_hecke_proj_eigen_part} to $q$ and the finite set of eigensystems occurring in $V'$ (Lemma~\ref{grh:appendix:grh_finite_eigen_part}). The resulting Hecke element $\pi_{\mathrm{sel}}$ acts as the identity on the eigenspace for $q$ and as zero on the eigenspaces for every other system in that set. These eigenspaces span the principal-level forms on $V'$ (Lemma~\ref{grh:appendix:grh_i_sup_eigen_part}), so the image of $\pi_{\mathrm{sel}}$ on those forms lies in $V'_q$. The action preserves good forms, so its restriction has image in $\mathcal G(V')\cap V'_q=\{0\}$. Hence $H_{V'}(1-\pi_{\mathrm{sel}})$ is the identity and has determinant $1$.
+
+The determinant equality (Proposition~\ref{grh:main:4:796c825b1498}) for $1-\pi_{\mathrm{sel}}$ gives $\det H_V(1-\pi_{\mathrm{sel}})=1$, so $H_V(1-\pi_{\mathrm{sel}})$ is injective. If $y\in\mathcal G(V)\cap V_q$, then $\pi_{\mathrm{sel}}$ acts on $y$ as the identity, so $H_V(1-\pi_{\mathrm{sel}})y=0$. Injectivity gives $y=0$.
+\end{proof}
+
+For the next proposition, $W(j)$ denotes the signed diagonal lift space at index $j$ with its adelic frame (Definition~\ref{grh:appendix:grh_space_w}).
+
+\begin{proposition}[Equality of the row dimension and the good-form dimension on the lift \grhLean{\texttt{Data.\allowbreak{}finrank\_\allowbreak{}rows\_\allowbreak{}eq\_\allowbreak{}finrank\_\allowbreak{}good\allowbreak{}Forms}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean}{L114-L118}]\label{grh:main:4:11638a1a185a}
+For any admissible datum $D$ for parameters $P$ and every $j$ in the lift index set of Definition~\ref{grh:appendix:grh_lift_index}, that is, every $j\in\mathbb N$ with $1\le j\le m$, we have
+
+\begin{grhdisplay}
+{\dim_{\mathbb C} \mathcal R_D}=\dim_{\mathbb C}\mathcal G({W}(j)).
+\end{grhdisplay}
+\end{proposition}
+
+\begin{proof}
+Take $V=Y_0$ and $V'=W(j)$. The gap results for the signs of $Y_0$ and $W(j)$ (proved in the knowledge base: \grhKB{assets/grh_has_gap_signs_y_param_w}{the weight gap for the initial row signs} and \grhKB{assets/grh_has_gap_param_w}{the weight gap for the lift-space signs}) give the two required gap conditions with the common Harish–Chandra parameter array at every $v\in\Phi$. Lemma~\ref{grh:appendix:grh_has_rigid_labels_space_y_zero} and Lemma~\ref{grh:appendix:grh_has_rigid_labels_space_w} give rigid labels on $Y_0$ and $W(j)$, respectively. Apply the trace equality (Proposition~\ref{grh:main:4:917fc88e31f0}) with $p=1$. Both actions are identities, so equality of traces gives equality of the complex dimensions of the good forms on $Y_0$ and $W(j)$. By Definition~\ref{grh:main:4:84cd3a807d2d}, the dimension of the good forms on $Y_0$ is $\dim_{\mathbb C}\mathcal R_D$.
+\end{proof}
+
+\href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean#L51-L118}}{Source for the good-form transfer arguments}
+
+\begin{lemma}[Mass bound on the row dimension \grhLean{\texttt{Data.\allowbreak{}finrank\_\allowbreak{}rows\_\allowbreak{}le\_\allowbreak{}mass}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean}{L13-L25}]\label{grh:main:4:dccac6a330a4}
+For any parameters $P$ and admissible datum $D$ for $P$, let $d=\dim_{\mathbb C}\mathcal R_D$ viewed as a real number. Then $d\le |\mathsf G|\,\allowbreak{}\operatorname{bessel\,degree}(S)\,\allowbreak{}\operatorname{mass}(E,\allowbreak{}r_D)$, where $\operatorname{bessel\,degree}(S)$ is the Bessel degree of the filling $S$ attached to $D$, $E$ is its coefficient field, $r_D$ is its row rank, $\mathsf G$ is the product of the row general linear groups over the residue fields at the chosen places, and $\operatorname{mass}(E,r_D)$ is the mass of the standard rank-$r_D$ lattice genus in Definition~\ref{grh:appendix:grh_mass_2}.
+\end{lemma}
+
+\begin{proof}
+Put $E=E_D$, $S=\operatorname{filling}(D)$, and $R=I_{Y_0}=I_{\mathrm{Bessel}}$. Equip $E$ with the fixed CM type of the filling (Definition~\ref{grh:appendix:grh_cm_type_2} and \grhKB{definitions/grh_filling}{Filling data attached to admissible data}). The row rank $r_D$ is the field $r$ of $D$ in Definition~\ref{grh:main:2:cec3a9b89b2e}, and Lemma~\ref{grh:appendix:grh_card_row_index} gives $|R|=r_D$. Write $J$ for the tagged chosen-place set and $w_a$ for the place of $a\in J$, so $\mathsf G=\prod_{a\in J}\mathrm{GL}_R(k_{w_a})$. By Definition~\ref{grh:appendix:grh_principal_rep}, the family is finite and injective, and $\overline{w_a}\ne w_b$ for all $a,b\in J$.
+
+Put $\xi=\log x$. The prime component $d_P$ of $P$ satisfies $d_P\ge29$, since $18480\mid N_0$ and $N_0\mid 2(d_P+1)$ by Definition~\ref{grh:main:2:903dc5354af4}. The constant $C_P$ is a natural-number witness viewed as a real number, so it is nonnegative. The other summands in $c$ besides $2d_P+6$ are also nonnegative, so $c\ge64$ by Definition~\ref{grh:main:2:b08674f32529}. The bounds in Definition~\ref{grh:main:2:cec3a9b89b2e} give $\xi\ge10^{14}c\ge100$ and $m\ge e^{\xi/2}\ge1$. Thus $j=m$ belongs to the lift index set of Definition~\ref{grh:appendix:grh_lift_index}. Proposition~\ref{grh:main:4:11638a1a185a} gives $\dim_{\mathbb C}\mathcal R_D=\dim_{\mathbb C}\mathcal G(W(m))$ in $\mathbb N$. By Definition~\ref{grh:appendix:grh_good_forms}, the good forms $\mathcal G(W(m))$ are the image of $e_0$ acting on $\mathcal F_D(W(m))$.
+
+At each infinite place $v$, the doubled row parameter $l_v=l_W(v,\cdot)$ of Definition~\ref{grh:appendix:grh_param_w} has gap $h=2r_D^8$ in the sense of Definition~\ref{grh:appendix:grh_hc_param_has_gap} for the signs of $Y_0$, by \grhKB{assets/grh_has_gap_signs_y_param_w}{the weight gap for the initial row signs}. The \grhKB{assets/grh_exists_is_hc_param_of_has_gap}{realization of integer vectors with a gap as doubled Harish–Chandra parameters} gives weight data $(\kappa,\eta)$ with doubled parameter $(l_v)_v$. In particular, $l_v$ is injective and $l_v(i)+r_D-1$ is even for all $i\in R$. Since $k=\max\{r_D+1-m,0\}$ and $m\ge1$, we have $k+m-1\ge r_D$ (Definitions~\ref{grh:appendix:grh_data_k} and~\ref{grh:main:2:9bfad140ffaa}). Every row basis number is less than $r_D$, so the signs of $W(m)$ are all positive by Definition~\ref{grh:appendix:grh_signs_w}, and its Gram matrix and frame are the identity by Definition~\ref{grh:appendix:grh_space_w}. At $j=m$, the lift gap gives gap $h$ for these signs (see \grhKB{assets/grh_has_gap_param_w}{the weight gap for the lift-space signs}). Thus $\mathcal F_D(W(m))$ is finite-dimensional by the result on \grhKB{assets/grh_principal_forms_finite_dim}{finite-dimensionality of principal forms under the weight gap}. Its level condition is invariance under the chosen level $K$ by Definition~\ref{grh:appendix:grh_principal_forms}. This is the kernel of simultaneous reduction on $K_0=K_f(E,R)$ by Definitions~\ref{grh:appendix:grh_chosen_level} and~\ref{grh:appendix:grh_kf}.
+
+The datum bounds and the definition of the stage rank give
+\begin{grhdisplay}
+r_D\le 3e^{5\xi}\le e^{5\xi+3},
+\qquad
+n_m=k+m(5r_D+1)\ge 5mr_D\ge e^{5.5\xi}.
+\end{grhdisplay}
+Since $5\xi+3<5.5\xi$, Lemma~\ref{grh:appendix:grh_nat_le_of_has_log_bound} gives $|R|=r_D\le 2n_m$. Thus Lemma~\ref{grh:appendix:grh_class_aut_eq_bot_of_le_chosen_level} gives $\Gamma\cap gKg^{-1}=\{1\}$ for every $g\in G_f$, where $G_f=G_f(E,R)$ and $\Gamma$ is the finite adelic image of the rational unitary group for the identity form (Definitions~\ref{grh:appendix:grh_kf} and~\ref{grh:appendix:grh_std_classes}).
+
+The integral subgroup $K_0$ is compact by \grhKB{assets/grh_is_compact_kf}{compactness of the integral subgroup $K_0$ of the finite adelic unitary group}. The chosen family is finite, so $K$ is open in $G_f$ by Lemma~\ref{grh:appendix:grh_is_open_level_of}, and $K\le K_0$ by Lemma~\ref{grh:appendix:grh_level_of_le_kf}. Thus $K_0$ is open as a union of cosets of $K$, and $K$ is compact by Lemma~\ref{grh:appendix:grh_is_compact}. Since $K_0/K$ is compact and discrete, the index $[K_0:K]$ is finite. The \grhKB{assets/grh_rel_index_level_of}{index of a congruence subgroup defined by simultaneous reduction} applies to the finite, injective, conjugation-separated family $a\mapsto w_a$ with residue subgroup $\{1\}$, and gives $[K_0:K]=|\mathsf G|$.
+
+For $L\in\{K_0,K\}$, put $X_L=\Gamma\backslash G_f/L$. Let $F=E^+$ and let $U$ be the unitary algebraic group over $F$ of the identity Hermitian form. Its $F$-points are the matrices over $E$ satisfying $g^*g=1$. Its finite adelic points are $G_f$ under the isomorphism $\mathbb A_{F,f}\otimes_F E\simeq\mathbb A_{E,f}$, obtained by taking the local decompositions $F_v\otimes_F E\simeq\prod_{w\mid v}E_w$ in the restricted products of Definition~\ref{grh:appendix:grh_af}. The finite projection of the diagonal image of $U(F)$ is therefore $\Gamma$.
+
+Apply Borel's theorem with $G=U$ over $F$~\cite[{\S1.2 and Theorem~5.1, equation~(1), p.~19}]{borel_finiteness_properties}. In Borel's notation the covering is
+\begin{grhdisplay}
+G_{\mathbb A}=G_{\mathbb A}^{\infty} C G_F
+\end{grhdisplay}
+for a compact subset $C$ of $G_{\mathbb A}$, where $G_F$ denotes the diagonally embedded rational points over $F$. Here $G_{\mathbb A}^{\infty}=G_\infty G_U$, with $G_U$ the compact product of integral subgroups at finite places. At each real place of $F$, the extension $E/F$ gives $\mathbb C/\mathbb R$ and the identity form gives the compact ordinary unitary group on $R$. Thus $G_\infty$ is a finite product of compact groups, and $G_{\mathbb A}^{\infty}C$ is compact by continuity of multiplication. The covering shows that $G_{\mathbb A}^{\infty}C$ meets every right $U(F)$-orbit.
+
+Invert $G_{\mathbb A}^{\infty}C$ and project to the finite factor $G_f$. The result is compact and meets every left $\Gamma$-orbit. Its image in the discrete space $G_f/K_0$ is finite and surjects onto $X_{K_0}$. For a representative $g$ of a class in $X_{K_0}$, the map $kK\mapsto\Gamma gkK$ from $K_0/K$ surjects onto the fiber of $X_K\to X_{K_0}$ above that class. Since $K_0/K$ is finite, $X_K$ is also finite.
+
+Write $H_g=\Gamma\cap gK_0g^{-1}$ for the stabilizer in Definition~\ref{grh:appendix:grh_class_aut}. It acts on $K_0/K$ by $h\cdot(kK)=g^{-1}hgkK$. Its orbits are precisely the fibers of $kK\mapsto\Gamma gkK$. The stabilizer of $kK$ in $H_g$ is $\Gamma\cap gkK(gk)^{-1}=\{1\}$. Since $K_0/K$ is finite and nonempty, a free orbit embeds $H_g$ in this finite set. Each orbit then has size $|H_g|$ by orbit--stabilizer~\cite[{Ch.~I, \S5, Proposition~5.1, p.~28}]{lang_algebra}, so the number of classes above $\Gamma gK_0$ is $[K_0:K]/|H_g|$. Reindexing $R$ by $\{0,\ldots,r_D-1\}$ preserves the identity form, the rational image, the levels, and the stabilizers. The mass in Definition~\ref{grh:appendix:grh_mass_2} therefore gives
+\begin{grhdisplay}
+|X_K|=[K_0:K]\sum_{\Gamma gK_0\in X_{K_0}}\frac{1}{|H_g|}
+      =|\mathsf G|\,\operatorname{mass}(E,r_D).
+\end{grhdisplay}
+
+On the standard space $W(m)$, the \grhKB{definitions/grh_to_alg_form}{automorphic-to-algebraic equivalence} matches the product type kernel of Definition~\ref{grh:appendix:grh_type_kernel} for $(l_v)_v$ with the algebraic forms of weight $(\kappa,\eta)$. Its \grhKB{assets/grh_to_alg_form_form_rep}{equivariance under finite adelic right translation} identifies the $K$-fixed subspaces. The coefficient space $V_\kappa=\mathbb C^{I_{R,\kappa}}$ is finite-dimensional because the Weyl index set $I_{R,\kappa}$ (\grhKB{definitions/grh_weyl_index}{Families of chosen standard fillings over places with a common row type}) is a product of finite tableau sets over the finitely many infinite places of $E$. The coefficient representation is the conjugate Weyl representation of Definition~\ref{grh:appendix:grh_conj_weyl_rep} pulled back along the rational archimedean embedding. The rational embedding into $G_f$ is injective since the field embeddings into its completions are injective. The level $K$ is compact open, its character is $1$, the class set is finite, and all stabilizers are trivial. Thus the formula for the \grhKB{assets/grh_finrank_level_space_smooth_form_rep}{dimension of the level space of smooth forms with trivial double-coset stabilizers} gives
+\begin{grhdisplay}
+\dim_{\mathbb C}\mathcal F_D(W(m))=|X_K|\,\dim_{\mathbb C}V_\kappa.
+\end{grhdisplay}
+
+By the product formula for compact formal degrees (\grhKB{assets/grh_prod_formal_degree}{the product of compact formal degrees equals the Weyl representation dimension}), $\dim_{\mathbb C}V_\kappa=\prod_v\deg(l_v)$ in $\mathbb R$. To match the local normalization, fix $v$, put $\lambda=l_v/2$, and let $\rho$ be the half-sum of the roots $e_i-e_j$ with $l_v(i)>l_v(j)$. For $p_i=\#\{j:l_v(j)>l_v(i)\}$, we have $2\rho_i=r_D-1-2p_i$. In the realization formula, the right-hand side decreases strictly with the index $p$ because the multiplicities are nonnegative. Since it realizes the $r_D$ distinct coordinates at $r_D$ possible indices, the index for $i$ is $p_i$. The \grhKB{assets/grh_lowest_k_type_eq}{lowest-$K$-type formula for the all-positive compact parameter} therefore gives
+\begin{grhdisplay}
+\Lambda_i=\eta_v+\sum_{p_i<t<r_D}\kappa_v(t)=\lambda_i-\rho_i.
+\end{grhdisplay}
+Parity makes $\lambda+\rho$ integral, so the rounding in the normalized coefficient gives the same shifted weight. All signs are positive, so the retained block of a unitary matrix $u$ is $u$, the second Flensted--Jensen argument is $1$, and the compact subgroup is all of $U(R)$ (see the \grhKB{definitions/grh_flensted_jensen}{Normalized Flensted–Jensen integral} and the \grhKB{definitions/grh_formal_degree}{Formal degree of a doubled Harish–Chandra parameter}). The coefficient defining $\deg(l_v)$ consequently agrees with the coefficient in the Harish--Chandra degree formula. Both use probability Haar measure in the coefficient and the same Cayley-chart measure in the outer integral.
+
+The rank $r_D$ is positive by Definition~\ref{grh:main:2:cec3a9b89b2e}. The injectivity and parity conditions hold, and the opposite-sign gap condition at threshold $500r_D^3+10r_D^5$ (Definition~\ref{grh:appendix:grh_gap_threshold}) is vacuous because all signs are positive. Thus \grhKB{assets/grh_harish_chandra_degree_and_orbital}{Harish–Chandra's formal degree formula} gives
+\begin{grhdisplay}
+\deg(l_v)
+=\frac{\displaystyle\prod_{\substack{i,j\in R\\l_v(j)<l_v(i)}}\frac{l_v(i)-l_v(j)}{2}}
+       {\displaystyle\prod_{q=0}^{r_D-1}q!},
+\end{grhdisplay}
+where each numerator factor is a half-difference. By \grhKB{assets/grh_filling_fits}{the filling compatibility lemma}, this is also the degree of the local Bessel system $S_v$ on the common index set $R$. The global Bessel degree is the product of the local degrees by Definition~\ref{grh:appendix:grh_bessel_degree}. The dimension and class-count formulas therefore give
+\begin{grhdisplay}
+\dim_{\mathbb C}\mathcal F_D(W(m))
+=|\mathsf G|\,\operatorname{bessel\,degree}(S)\,\operatorname{mass}(E,r_D)
+\qquad\text{in }\mathbb R.
+\end{grhdisplay}
+
+Finally, $\mathcal G(W(m))\subseteq\mathcal F_D(W(m))$, so its complex dimension is at most the displayed dimension. The row-dimension comparison at $j=m$ and the cast to $\mathbb R$ give the claimed bound.
+\end{proof}
+
+This gives the rank bound for $R_Y$ in Lemma~\ref{grh:main:4:d4f45b77171d}. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean#L15-L25}}{Source for the row dimension bound}
+
+
+\href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L159-L178}}{Endgame argument} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L263-L345}}{Moment estimates} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L1-L160}}{Global sieve} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean#L102-L128}}{Good-form idempotent} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean#L1-L118}}{Good-form transfer} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178}}{Endgame conclusion} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L1-L31}}{Moment setup} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L292-L342}}{Further moment estimates} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L82-L125}}{Global sieve estimate} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean#L55-L118}}{Transfer of determinants, vanishing, and dimension} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L16-L40}}{Filling theorem} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L173-L196}}{Poincaré series} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L92-L136}}{Bad share} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean#L15-L25}}{Row dimension} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean#L236-L246}}{Chain valuation} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L166-L184}}{Additional global sieve argument} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L121-L164}}{Moment calculation} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L220-L257}}{Additional moment calculation} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L102-L120}}{Moment identities} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L165-L182}}{Further moment identities} · \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean#L185-L213}}{Global sieve conclusion}
+
+% grh-chapter-fig:begin
+\begin{figure}[H]
+\centering
+\grhFit{\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  node distance=5mm,
+  stmt/.style={
+    draw=blue!45!black!70, fill=blue!3!white, rounded corners=2pt,
+    line width=0.6pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  ext/.style={
+    draw=black!55, fill=black!3!white, densely dashed, rounded corners=2pt,
+    line width=0.55pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  main/.style={
+    draw=blue!65!black, fill=blue!10!white, rounded corners=2.5pt,
+    line width=0.85pt, align=center, inner xsep=5pt, inner ysep=5pt
+  },
+  dep/.style={->, line width=0.65pt, draw=black!70}
+]
+\node[stmt, text width=2.8cm] (l410) at (1.5, 6.3) {Lem.~\ref{grh:main:4:6af28c260938}\\{\scriptsize Iterated Poisson}};
+\node[stmt, text width=2.8cm] (l411) at (5.0, 6.3) {Lem.~\ref{grh:main:4:9d14c098f44f}\\{\scriptsize Global sieve}};
+\node[stmt, text width=3.0cm] (l413) at (8.7, 6.3) {Lem.~\ref{grh:main:4:783e3f3e68ab}\\{\scriptsize Fixing-set energy}};
+\node[stmt, text width=2.8cm] (l414) at (12.3, 6.3) {Lem.~\ref{grh:main:4:0fafe501b789}\\{\scriptsize Total mass}};
+\node[stmt, text width=2.8cm] (p415) at (1.5, 4.3) {Prop.~\ref{grh:main:4:917fc88e31f0}\\{\scriptsize Trace transfer}};
+\node[stmt, text width=2.8cm] (p416) at (5.0, 4.3) {Prop.~\ref{grh:main:4:796c825b1498}\\{\scriptsize Det.\ transfer}};
+\node[stmt, text width=3.0cm] (p418) at (8.7, 4.3) {Prop.~\ref{grh:main:4:11638a1a185a}\\{\scriptsize Dim.\ transfer}};
+\node[stmt, text width=2.8cm] (l47) at (12.3, 4.3) {Lem.~\ref{grh:main:4:4e9b780583b5}\\{\scriptsize Second moment}};
+\node[ext, text width=2.9cm] (t829) at (4.5, 2.2) {Thm.~\ref{grh:main:8:90feb6adae2e}\\{\scriptsize Bessel sys.\ (Ch.~8)}};
+\node[stmt, text width=2.9cm] (l419) at (8.7, 2.2) {Lem.~\ref{grh:main:4:dccac6a330a4}\\{\scriptsize Row-dim.\ rank}};
+\node[stmt, text width=3.1cm] (l48) at (8.7, 0.2) {Lem.~\ref{grh:main:4:d4f45b77171d}\\{\scriptsize Ramified spread}};
+\node[stmt, text width=3.1cm] (l46) at (3.8, 0.2) {Lem.~\ref{grh:main:4:6a66d83f68a2}\\{\scriptsize Greedy selection}};
+\node[main, text width=5.4cm] (p44) at (6.3, -1.7) {Prop.~\ref{grh:main:4:4efc58b8af75}\\{\scriptsize Spanning good row space with few translates}};
+\draw[dep] (l410.east) -- (l411.west);
+\draw[dep] (l411.east) -- (l413.west);
+\draw[dep] (l413.east) -- (l414.west);
+\draw[dep] (l414.south) -- (l47.north);
+\draw[dep] (p415.east) -- (p416.west);
+\draw[dep] (p418.south) -- (l419.north);
+\draw[dep] (t829.south) -- (l48.north west);
+\draw[dep] (l419.south) -- (l48.north);
+\draw[dep] (l47.south) |- (l48.east);
+\draw[dep] (l46.south) -- ([xshift=-1.4cm]p44.north);
+\draw[dep] (l48.south) -- ([xshift=1.4cm]p44.north);
+\end{tikzpicture}}
+\caption{Cited dependencies in Chapter~4, from the one-sided Poisson sieve and dimension transfer to Proposition~\ref{grh:main:4:4efc58b8af75}. The dashed box marks the Chapter~8 local Bessel input.}
+\label{fig:ch4-deps}
+\end{figure}
+\FloatBarrier
+% grh-chapter-fig:end
+\clearpage% the next chapter starts on a new page, so this chapter's figure and Source row stay in it

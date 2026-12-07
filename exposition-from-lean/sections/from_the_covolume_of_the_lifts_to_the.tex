@@ -1,0 +1,1222 @@
+\section{From the covolume of the lifts to the location of the zeros}
+
+% grh-chapter-guide:begin
+\begin{grhchapterguide}[Chapter~1 guide]
+\textbf{Question.} How do the covolume comparison, the second-scale window, and the one-sided criterion for nonvanishing assemble to prove the main theorems from the inputs of Chapters~2--8 and Appendix~A?
+
+\textbf{What this chapter proves.} Nonvanishing of Dirichlet $L$-functions for $\Re s>1/2$, with $s=1$ excluded for principal characters (Theorem~\ref{grh:main:1:2257fd56cc55}), Dirichlet GRH in the open critical strip (Corollary~\ref{grh:main:1:bbe8fe05e39d}), and the Riemann hypothesis (Theorem~\ref{grh:main:1:b395d12f1383}). The deductions use five structural inputs from Chapters~2--8, auxiliary height lemmas from Chapter~5, and the analytic results and row-volume factorization (Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}) from Appendix~A. The Dirichlet GRH proof uses item~3 of Lemma~\ref{grh:main:1:fe378017973b} to rule out zeros of the real Gamma factor at the arguments in the reflection formula. The proof of the Riemann hypothesis uses the same criterion together with the lemma's zeta identities.
+
+\textbf{Place in the global proof.} \emph{Upstream:} Chapter~2 (Theorem~\ref{grh:main:2:090005bd5914}), Chapter~3 (Lemma~\ref{grh:main:3:4603e0c07d44}), Chapter~4 (Proposition~\ref{grh:main:4:4efc58b8af75}), Chapter~5 (Theorem~\ref{grh:main:5:2c23ab402db2}, Lemmas~\ref{grh:main:5:3f43bc69c21a} and~\ref{grh:main:5:7acf3e79fc93}), Chapter~7 (Theorem~\ref{grh:main:7:5e8002213af7}), and Appendix~A (Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le}, Lemmas~\ref{grh:appendix:grh_is_polar_prime_error}, \ref{grh:appendix:grh_remainder_eq}, \ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le}, and~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}). \emph{Downstream:} Section~\ref{sec:completion-main-theorems} (Chapter~8) collects the five inputs and the resulting deductions of the main theorems.
+\end{grhchapterguide}
+% grh-chapter-guide:end
+
+This chapter proves the main theorems of the development: nonvanishing of Dirichlet $L$-functions to the right of the critical line (Theorem~\ref{grh:main:1:2257fd56cc55}), the location of their zeros in the critical strip (Corollary~\ref{grh:main:1:bbe8fe05e39d}), and the Riemann hypothesis (Theorem~\ref{grh:main:1:b395d12f1383}). It directly invokes results proved in Chapters~2--5 and~7 and in Appendix~A, which are stated or cited where they are used; Chapters~4 and~5 rely in turn on Chapters~8 and~6, respectively.
+
+After the definitions, the sections below follow the three steps of the argument.
+\begin{enumerate}
+\item \emph{Two bounds for one covolume.} For admissible data, the short forms of Chapter~3 and the spanning result of Chapter~4 produce a family of rows whose untwisted lifts have small covolume (Corollary~\ref{grh:main:1:d6fa711673d1}). Twisting (Chapters~5--7) and the product formula (Lemma~\ref{grh:main:5:50f14e6b6adf}) give a lower bound on twice the index bound plus the logarithm of any uniform upper bound over field automorphisms of $\mathbb C$ on the squared covolume of the untwisted lifts, for every linearly independent row family of sufficient dimension (Lemma~\ref{grh:main:1:2c23ab402db2}). Comparing the two gives a one-sided bound for the total remainder (Proposition~\ref{grh:main:1:65d07715ddf2}).
+\item \emph{Choosing the second scale.} The second-scale window (Lemma~\ref{grh:main:1:d623f6212a34}) supplies a scale at which the modulus-$M$ remainder minus a nonnegative multiple of the modulus-$1$ remainder has a small upper bound. Together with the total-remainder estimate, this gives the eventual bound $R_{p,M}(x)\le x^{8\varepsilon-1/2}$ in the chosen congruence class (Proposition~\ref{grh:main:1:9135b7d5f6cd}).
+\item \emph{Nonvanishing and the location of zeros.} After lifting any Dirichlet character modulo $q$ to modulus $18480q$, the eventual bound and the one-sided criterion (Lemma~\ref{grh:main:1:ae12d0c36fa5}) give nonvanishing for $\Re s>1/2$, with $s=1$ excluded for principal characters (Theorem~\ref{grh:main:1:2257fd56cc55}). Combining nonvanishing with Dirichlet zero reflection (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}) shows that every Dirichlet zero in the open critical strip lies on $\Re s=1/2$ (Corollary~\ref{grh:main:1:bbe8fe05e39d}). The zeta identities (Lemma~\ref{grh:main:1:fe378017973b}) give the corresponding conclusion for zeta after excluding its pole and trivial zeros.
+\end{enumerate}
+
+\subsection{The prime sum remainder}
+
+Let $M$ be a positive integer and let $p$ be a prime. The argument gives an upper bound for the remainder $R_{p,M}$, a centered weighted sum over prime powers $\nu\equiv1\bmod M$ (Definition~\ref{grh:main:1:d486c5e4c511}). When $p\equiv7\bmod8$, the only prime powers that can contribute to the sum are odd powers of primes inert in $\mathbb Q(\sqrt{-p})$ and powers of its ramified prime $p$. To see this, note first that the von Mangoldt weight vanishes off the prime powers (Definition~\ref{grh:appendix:grh_lambda_class}). For a prime $q$ and $k\ge1$, the factor $1-\chi_p(q^k)$ equals $1-\chi_p(q)^k$ by multiplicativity of the quadratic character modulo $p$ (Definition~\ref{grh:appendix:grh_chi_k_2}). It remains to determine how each prime decomposes in this field, which the next two paragraphs do.
+
+Assume $p\equiv7\bmod8$ and put $K=\mathbb Q(\sqrt{-p})$. The element $\alpha=(1+\sqrt{-p})/2$ satisfies the monic polynomial $f(T)=T^2-T+(p+1)/4$ in $\mathbb Z[T]$. The order $\mathbb Z[\alpha]$ has basis $1,\alpha$ and discriminant $(\alpha-\overline\alpha)^2=-p$. This discriminant is the field discriminant times $[\mathcal O_K:\mathbb Z[\alpha]]^2$, by change of basis in the trace pairing. Since $-p$ is squarefree, the index is one and the field discriminant is $-p$. Thus $\mathcal O_K/(q)\cong(\mathbb Z/q\mathbb Z)[T]/(f\bmod q)$. For $q\ne p$, the reduced polynomial has nonzero discriminant, so it is squarefree and the quotient is reduced. For $q=p$, the reduction is $(T-1/2)^2$, so there is exactly one prime ideal above $p$.
+
+For each prime $q$, choose a finite place $w$ above $q$ by Lemma~\ref{grh:appendix:grh_exists_nat_cast_mem}. Lemma~\ref{grh:appendix:grh_q_eq_iff_legendre_sym_ne_neg_one} gives $N\mathfrak p_w=q$ exactly when $\chi_p(q)\ne-1$. For $q\ne p$, we have $p\nmid q$, hence $\chi_p(q)\in\{1,-1\}$. If $\chi_p(q)=-1$, the first alternative of Lemma~\ref{grh:appendix:grh_prime_inert_or_eq_mul} makes $w$ the unique prime above $q$, of norm $q^2$, so $q$ is inert and the factor vanishes for even $k$. If $\chi_p(q)=1$, the second alternative gives $(q)=wJ$ with $Nw=NJ=q$. If $J=w$, then $w/(q)$ would be a nonzero square-zero ideal of $\mathcal O_K/(q)$, since this quotient has $q^2$ elements while $\mathcal O_K/w$ has $q$. Reducedness therefore gives $J\ne w$, so $q$ splits and the factor vanishes for every $k$. Finally, $\chi_p(p)=0$, so $N\mathfrak p_w=p$ at $q=p$. The second alternative and uniqueness of the prime above $p$ give $(p)=w^2$, so $p$ ramifies and $1-\chi_p(p^k)=1$ for every $k\ge1$.
+
+Let $\Lambda$ be the von Mangoldt function, let $\varphi$ be the Euler totient function, and write $\chi_p(\nu)=(\nu/p)$ for the quadratic character modulo $p$ (Definition~\ref{grh:appendix:grh_chi_k_2}). For $p=2$ this is the principal character modulo $2$. The term $A_{p,M}(s)$ averages, over characters modulo $M$, the logarithmic derivative of $\widetilde L$ for the quadratically twisted character minus that for the original character, using the quotients defined below. The average is then reduced by $1/\varphi(M)$.
+
+\begin{definition}[Prime sum remainder \grhLean{\texttt{prime\allowbreak{}Error}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean}{L36-L39}]\label{grh:main:1:d486c5e4c511}
+For real $y>0$, define
+
+\begin{grhdisplay}
+R_{p,M}(y)=
+\sum_{1\le\nu\le y}\mathbf 1_{\nu\equiv1\bmod M}
+ \Lambda(\nu)(1-\chi_p(\nu))(1/\nu-1/y)
+-\frac{\log y}{\varphi(M)}-\Re A_{p,M}(1).
+\end{grhdisplay}
+
+For a Dirichlet character $\chi$ modulo $M$, let $\chi^{(p)}$ be the product of the separate lifts to modulus $Mp$ of $\chi$ and $\chi_p$. For $s\in\mathbb C$, set
+
+\begin{grhdisplay}
+A_{p,M}(s)=\frac{1}{\varphi(M)}
+ \left(\sum_{\chi\bmod M}
+ \left[\frac{\widetilde L'(\chi^{(p)},s)}{\widetilde L(\chi^{(p)},s)}
+       -\frac{\widetilde L'(\chi,s)}{\widetilde L(\chi,s)}\right]-1\right).
+\end{grhdisplay}
+
+For a nonprincipal character, $\widetilde L$ agrees pointwise with the entire Dirichlet $L$-function $L(\chi,s)$. For the principal character, it is the entire continuation of $(s-1)L(s)$, including the continued value at $s=1$. Division is totalized, with each quotient set to zero when its denominator vanishes. The totalized derivative is zero wherever the function is not differentiable. Residues at poles are determined from the analytic expression on a punctured neighborhood.
+
+For $y\le0$, the sum over $1\le\nu\le y$ is empty, so $R_{p,\allowbreak{}M}(y)=-\log(y)/\varphi(M)-\Re A_{p,\allowbreak{}M}(1)$. Here the totalized real logarithm satisfies $\log(0)=0$ and $\log(y)=\log|y|$ for $y<0$.
+\end{definition}
+
+\subsection{Admissible data, rows, and columns}
+
+Fix a parameter record $P$ and admissible data $D$ for $P$ as in Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}, writing $d_P$ for its prime parameter, which Chapter~2 calls $d$; in this chapter $d$ denotes the row-space dimension. The data determine the natural number $N_1$ of Definitions~\ref{grh:main:2:79bf0972bc10} and~\ref{grh:main:2:52c63e52ad03}, the order of the chosen root of unity. They include the coefficient field $E=\mathbb Q(\sqrt{-d_P},\zeta_{N_1})$, real scales $x,x_1>0$ and $b>1$, a natural number $m\ge\sqrt{x}$ of lifts, and the weights, levels, and places. Take $a=N_1\lceil xb/N_1\rceil$, and let $f$ be the number of archimedean places of $E$. Under the identification of the archimedean places of $E$ with $(\mathbb Z/N_1\mathbb Z)^\times$ (Definition~\ref{grh:main:2:30cbd540f994}), the set $\mathrm{Tops}$ of Definition~\ref{grh:main:2:52c63e52ad03} consists of the places in the class $1\bmod N_0$, where $N_0$ is the modulus of $P$. The data specify the set of thick archimedean places separately.
+
+The columns are algebraic forms on a definite unitary group. Write $\mathcal C_D$ for the full column space (Definition~\ref{grh:appendix:grh_column}) and $d_V$ for its complex dimension. The rows are forms on the target unitary space $Y_0$ (Definition~\ref{grh:appendix:grh_space_y}) obtained by projecting principal-level forms with the good idempotent $e_0$ in the finite group algebra. The principal-level forms are fixed by right translation under the subgroup of the integral finite adelic unitary group whose elements reduce to the identity at every chosen place (Definition~\ref{grh:appendix:grh_principal_forms}). Definition~\ref{grh:main:4:84cd3a807d2d} gives this idempotent and its image $\mathcal R_D$, the good row space of complex dimension $d$. Each element of the translation group $\mathsf G$ in Definition~\ref{grh:main:1:97f039f05615} determines a projected Poincaré map from ramified columns to rows. The two level primes $g_0,g_1$ are part of the admissible data (Definition~\ref{grh:main:2:cec3a9b89b2e}). For an $m$-fold twist $\vartheta$, write $\Theta_\vartheta$ for the final-stage lift with its level and character, restricted to the good row space (Definition~\ref{grh:main:3:02fe0b360eb3}).
+
+Write $G_f$ for the finite adelic unitary group of the final-stage target, $\Gamma_f$ for the image of its rational points in $G_f$, and $K_1$ for the level subgroup of the untwisted lifts. The class sum in Definition~\ref{grh:main:1:0c945b0fe1d2} runs over $\Gamma_f\backslash G_f/K_1$. The summand at a representative $g$ has weight $1/|\Gamma_f\cap gK_1g^{-1}|$, the reciprocal of the order of the stabilizer of $gK_1$ under $\Gamma_f$ (Appendix~\ref{app:deeper:2}, \grhKB{definitions/grh_class_sum}{definition of the class sum}).
+
+\begin{definition}[Squared covolume of the untwisted lifts \grhLean{\texttt{LevelPlaces.\allowbreak{}LevelForm.\allowbreak{}covolumeSq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean}{L204-L206}]\label{grh:main:1:0c945b0fe1d2}
+For a finite family of rows and each field automorphism $\sigma$ of $\mathbb C$, apply $\sigma$ coordinatewise to the values of the untwisted lifts, form the pointwise inner products of the transformed values, and take their class sum. The squared covolume at $\sigma$ is the absolute value of the determinant of the resulting Gram matrix. The empty determinant equals $1$.
+\end{definition}
+
+Let $r$ be the row rank (Definition~\ref{grh:main:2:cec3a9b89b2e}) and $k=\max\{r+1-m,0\}$ the column rank (Definition~\ref{grh:main:2:9bfad140ffaa}). The main height is $H=mk\,\operatorname{dir\,cost}$ (Definition~\ref{grh:main:3:283eebb0b611}), where $\operatorname{dir\,cost}$ is the directional cost, namely the sum over infinite places of the differences between stage-zero jet sizes and weighted prime-power sums at nominal weights (Definition~\ref{grh:main:2:882f9a383666}). In terms of the weighted prime-power sum $\operatorname{prime\,sum}_D(a,\tau)$ (written $S(a,\tau)$ in Definition~\ref{grh:main:2:9da2878e233d}) and its expected main term $A_{\mathrm{main}}$ (Definition~\ref{grh:main:3:24806d5bac2c}), the total remainder is $R=\sum_{\tau\in\mathrm{Tops}}(\operatorname{prime\,sum}_D(a,\tau)-A_{\mathrm{main}})$. The choice of the second scale uses the identity expressing $R$ in terms of $R_{d_P,N_0}$ and $R_{d_P,1}$ (Lemma~\ref{grh:appendix:grh_remainder_eq}). Write $\mathcal B=fa(\log b)^3$ for the error budget (Definition~\ref{grh:main:2:882f9a383666}) and $L_0=\mathcal B\log b$.
+
+\begin{definition}[Level norm and admissible powers of a twist \grhLean{\texttt{Data.\allowbreak{}TameChar.\allowbreak{}levelNorm}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean}{L194-L195}\grhLean{\texttt{Data.\allowbreak{}MFoldTwist}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean}{L25-L28}]\label{grh:main:1:b67ddeaad8c8}
+The norm of a twist level is the product of the cardinalities of the residue fields at the specified tamely ramified places. An $m$-fold twist requires that at each such place every power of the local character from $1$ through $m$ be nontrivial.
+\end{definition}
+
+The index bound below uses the level norm to express its coprimality condition on twists. The set $\operatorname{Fin}(n)=\{i\in\mathbb N:i<n\}$ indexes the $n$ rows. For a prime $\ell$, an $\ell$-adic place is a unital ring homomorphism $j\colon\mathbb C\to\mathbb C_\ell$ (Definition~\ref{grh:main:3:b20829a0f694}). Here $\mathbb C_\ell$ is the completed algebraic closure of $\mathbb Q_\ell$, with absolute value $|\cdot|_\ell$ normalized by $|\ell|_\ell=\ell^{-1}$. The valuation subring at $j$ is $\{z\in\mathbb C:|j(z)|_\ell\le1\}$. The local space of integral forms at $j$ is the submodule of level forms with pointwise Weyl gauge at most $1$ (Definition~\ref{grh:main:3:2a61c214ffde}).
+
+\begin{definition}[Index bound for a finite family of rows \grhLean{\texttt{Data.\allowbreak{}Index\allowbreak{}Le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L128-L132}]\label{grh:main:1:1b9301672132}
+Let $(y_i)_{i\in\operatorname{Fin}(n)}$ be a family of rows and let $\delta\in\mathbb R$. The family has index at most $\delta$ if there is a function $e\colon\mathbb N\to\mathbb R$ whose sum over every finite subset of $\mathbb N$ is at most $\delta$ and for which the following holds. For every prime $\ell$, every $\ell$-adic place $j$, and every permissible $m$-fold twist $\vartheta$ whose level norm is coprime to $\ell$, there is an $n\times n$ matrix $U$ over the valuation subring at $j$ such that $|j(\det U)|_\ell\ge\exp(-e(\ell))$. For this matrix and every $i\in\operatorname{Fin}(n)$, the lift $\Theta_\vartheta(\sum_{i'\in\operatorname{Fin}(n)}U_{ii'}y_{i'})$ lies in the local space of integral forms at $j$.
+\end{definition}
+
+\subsection{The upper bound: short forms and few translates}
+
+The upper bound comes from the short integral ramified columns of Lemma~\ref{grh:main:1:4603e0c07d44}. Their images under finitely many rescaled projected Poincaré maps span almost all of the row space, and a basis chosen among these images has bounded squared covolume after untwisted lifting, uniformly over field automorphisms of $\mathbb C$ (Corollary~\ref{grh:main:1:d6fa711673d1}). In Definition~\ref{grh:main:1:97f039f05615} below, $I_Y$ is the basis index set of $Y_0$ (Definitions~\ref{grh:appendix:grh_row_index} and~\ref{grh:appendix:grh_space_y}), the ramified column space is the image of the ramifying operator in $\mathcal C_D$ (Definition~\ref{grh:main:4:8ab1de399a34}), and $s\in\mathsf G$ now denotes a translation.
+
+\begin{definition}[Projected Poincaré maps \grhLean{\texttt{Data.\allowbreak{}G}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean}{L301-L302}\grhLean{\texttt{Data.\allowbreak{}poincare}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean}{L11-L14}\grhLean{\texttt{Data.\allowbreak{}good\allowbreak{}Proj\allowbreak{}Translate}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean}{L30-L33}\grhLean{\texttt{Data.\allowbreak{}scaled\allowbreak{}Inclusion}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L114-L116}\grhLean{\texttt{Data.\allowbreak{}projected\allowbreak{}Poincare}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L118-L121}]\label{grh:main:1:97f039f05615}
+The translation group $\mathsf G$ is the direct product of the general linear groups over the residue fields at the selected finite places above $g_0$ and $g_1$. At each place the matrices are indexed by the basis index set $I_Y$ of $Y_0$. Let $i_N$ be the inclusion of the ramified column space into $\mathcal C_D$ scaled by the nonzero complex scalar chosen for the seesaw identity in Lemma~\ref{grh:main:3:f0cce45198f0}. Write $\mathcal P_D$ for the complex-linear Poincaré map from $\mathcal C_D$ to the principal-level forms on $Y_0$, obtained by forming the Poincaré series from the column coordinates. For $s\in\mathsf G$, the map $T_s$ translates by $s$, applies the group-algebra action of $e_0$, and multiplies by $|\mathsf G|$, with values in the row space. The projected Poincaré map from ramified columns to rows is $P_s^{\mathrm{proj}}=T_s\circ\mathcal P_D\circ i_N=|\mathsf G|\cdot e_0\,s\,\allowbreak{}\mathcal P_D\,i_N$.
+\end{definition}
+
+\begin{definition}[Everywhere integral ramified columns \grhLean{\texttt{Data.\allowbreak{}integral\allowbreak{}Ramified}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L123-L126}]\label{grh:main:1:aad6de3b1657}
+The set $\mathcal C_{\mathrm{ram},\mathrm{int}}$ consists of the ramified columns whose underlying forms belong to the column integrality module of Definition~\ref{grh:main:3:2a61c214ffde} at the identity translate $1$ for every prime $\ell$ and every $\ell$-adic place over $\ell$.
+\end{definition}
+
+The next lemma shows that the integral columns satisfying an additional norm bound span the ramified column space.
+
+\begin{lemma}[Short integral generators and an index bound (Theorem A) \grhLean{\texttt{Data.\allowbreak{}short\_\allowbreak{}forms}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L134-L168}]\label{grh:main:1:4603e0c07d44}
+There exists a positive rational number $q$ with the following two properties. Put $B_s=qP_s^{\mathrm{proj}}=q\cdot|\mathsf G|\cdot e_0\,s\,\allowbreak{}\mathcal P_D\,i_N$ and $h_{\mathrm{cov}}=H-mR+L_0$.
+
+\begin{enumerate}
+\item The columns $\phi\in\mathcal C_{\mathrm{ram},\allowbreak{}\mathrm{int}}$ that satisfy $\|\Theta_1 B_s\phi\|_\sigma^2\le\exp(h_{\mathrm{cov}})$ for every $s\in\mathsf G$ and every $\sigma\in\operatorname{Aut}(\mathbb C)$ span the ramified column space. Here $\Theta_1$ is the untwisted lift and $\|\cdot\|_\sigma^2$ denotes the squared norm at the automorphism $\sigma$ (Definition~\ref{grh:main:3:5e7b90bfef1c}). We call the integral ramified columns satisfying this bound the short columns.
+
+\item For every finite subset $T\subseteq\mathsf G$, every finitely indexed family of rows drawn from $\bigcup_{s\in T}B_s(\mathcal C_{\mathrm{ram},\allowbreak{}\mathrm{int}})$ has index at most $|T|d_V\mathcal B$ in the sense of Definition~\ref{grh:main:1:1b9301672132}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a parameter record $P$ and admissible data $D$ for $P$ as in Definition~\ref{grh:main:2:cec3a9b89b2e}. Take the positive rational $q$ from Lemma~\ref{grh:main:3:4603e0c07d44}. Its spaces $V^{\mathrm{ram}}$ and $\mathcal R$ are the ramified column space $\mathcal C_{\mathrm{ram}}$ and the good row space $\mathcal R_D$. In both chapters, $d_V=\dim_{\mathbb C}\mathcal C_D$, and $\mathcal C_{\mathrm{ram},\mathrm{int}}$ consists of the ramified columns whose underlying forms have uniform Weyl gauge at most $1$ at the identity translate at every $\ell$-adic place for every prime $\ell$.
+
+For $s\in\mathsf G$, Chapter~3 writes $\Pi_s$ for $T_s=|\mathsf G|e_0s$ and $\mathcal P$ for $\mathcal P_D$. Both chapters use the scaled inclusion $i_N=c\,i$ from the seesaw identity in Lemma~\ref{grh:main:3:f0cce45198f0}. Thus the maps of Lemma~\ref{grh:main:3:4603e0c07d44} are
+\begin{grhdisplay}
+ B_s=q\widetilde{\mathcal P}_s
+ =qT_s\mathcal P_D i_N
+ =qP_s^{\mathrm{proj}}
+ =q|\mathsf G|e_0s\mathcal P_D i_N.
+\end{grhdisplay}
+The two chapters use the same final-stage lifts, squared norms, $H$, and $R$. The ring automorphisms of $\mathbb C$ in Chapter~3 are the field automorphisms used here. Since $L=\log b$ and $L_0=\mathcal B\log b$, we have $H-mR+L\mathcal B=h_{\mathrm{cov}}$.
+
+\textit{Short columns.} Let $S_{\mathrm{short}}$ be the set of $\varphi\in\mathcal C_{\mathrm{ram},\mathrm{int}}$ satisfying $\|\Theta_1 B_s\varphi\|_\sigma^2\le\exp(h_{\mathrm{cov}})$ for every $s\in\mathsf G$ and every $\sigma$. Part~(a) of Lemma~\ref{grh:main:3:4603e0c07d44} gives a set $S\subseteq\mathcal C_{\mathrm{ram},\mathrm{int}}$ with $\operatorname{span}_{\mathbb C}S=V^{\mathrm{ram}}$ and $\|\Theta_1(B_s\varphi)\|_\sigma^2\le\exp(H-mR+L\mathcal B)=\exp(h_{\mathrm{cov}})$ for every $\varphi\in S$, $s$, and $\sigma$. Thus $S\subseteq S_{\mathrm{short}}$. Since $S_{\mathrm{short}}\subseteq\mathcal C_{\mathrm{ram},\mathrm{int}}\subseteq V^{\mathrm{ram}}$, we obtain
+\begin{grhdisplay}
+ V^{\mathrm{ram}}=\operatorname{span}_{\mathbb C}S
+ \subseteq\operatorname{span}_{\mathbb C}S_{\mathrm{short}}
+ \subseteq V^{\mathrm{ram}}.
+\end{grhdisplay}
+
+\textit{Index bound.} Fix a finite set $T\subseteq\mathsf G$ and a family $(y_\alpha)_{\alpha\in I}$ as in the lemma. Choose a bijection $\pi\colon\operatorname{Fin}(n)\to I$, where $n=|I|$. Apply part~(b) of Lemma~\ref{grh:main:3:4603e0c07d44} to $(y_{\pi(i)})_{i\in\operatorname{Fin}(n)}$ with $t_{\mathsf G}=T$. Its membership hypothesis holds because each $y_{\pi(i)}$ lies in $B_s(\mathcal C_{\mathrm{ram},\mathrm{int}})$ for some $s\in T$. By Definition~\ref{grh:main:3:1b9301672132}, there is a single function $e\colon\mathbb N\to\mathbb R$ whose sum over every finite subset of $\mathbb N$ is at most $|T|d_V\mathcal B$. For every prime $\ell$, every place $j=\iota_\ell$, and every permissible $m$-fold twist $\vartheta$ with $\gcd(\ell,\mathrm N(\vartheta))=1$, there is a matrix $u$ over $\mathcal O_j$ such that
+\begin{grhdisplay}
+ \begin{aligned}
+ |j(\det u)|_\ell&\ge\exp(-e(\ell)),\\
+ \Theta_\vartheta\left(\sum_{k\in\operatorname{Fin}(n)}u_{ik}y_{\pi(k)}\right)
+ &\in\mathrm{Int}_j\qquad (i\in\operatorname{Fin}(n)).
+ \end{aligned}
+\end{grhdisplay}
+Here $\mathcal O_j$ and $\mathrm{Int}_j$ are the valuation subring and the integral-form module in Definition~\ref{grh:main:1:1b9301672132}. Relabel both matrix indices by setting $U_{\pi(i),\pi(k)}=u_{ik}$. A change in the ordering of $I$ conjugates the matrix by a permutation matrix and hence preserves its determinant. The new row combinations are the same combinations relabelled by $\pi$. Thus $U$ gives the required index bound. If $I=\varnothing$, the determinant is $1$ and the row conditions are vacuous. In particular, $T=\varnothing$ forces $I=\varnothing$. This proves both properties for the same $q$.
+
+For the reader's convenience, the remaining paragraphs recall the Chapter~3 proofs of the choice of the positive rational and of the two parts used above.
+
+\textit{Chapter~3 argument for the choice of $q$.} Let $\mathcal P_{\mathrm{ns}}$ be the set of primes $p<\lceil x_1\rceil$ with $\chi_K(p)\ne1$ (Definition~\ref{grh:main:3:c60fa6075ca3}). This set is finite because it is contained in $\{0,1,\dots,\lceil x_1\rceil-1\}$. Lemma~\ref{grh:appendix:grh_data_n_prime}, applied to $P$ and $D$, shows that the level $N=N(D)$ is prime. Hence $T_{\mathrm{pr}}=\mathcal P_{\mathrm{ns}}\cup\{N\}$ is a finite set of primes. Put $g_\ell=\operatorname{gain}(\ell)$ on $\mathcal P_{\mathrm{ns}}$ and $g_\ell=0$ elsewhere, and set $k_\ell=\lfloor\operatorname{err}_D(\ell)-g_\ell\rfloor\in\mathbb Z$ for every $\ell\in\mathbb N$. By Definition~\ref{grh:main:3:e5eccee3182e}, $\operatorname{err}_D(\ell)=0$ outside $T_{\mathrm{pr}}$. There we have $\operatorname{err}_D(\ell)=g_\ell=0$ and $k_\ell=\lfloor0\rfloor=0$. Thus Lemma~\ref{grh:main:3:24fd765b470e} applies to $T_{\mathrm{pr}}$ and $k$, giving the positive rational $q$ and the identities
+\begin{grhdisplay}
+ q=\prod_{\ell\in T_{\mathrm{pr}}}\ell^{k_\ell},\qquad
+ \log q=\sum_{\ell\in T_{\mathrm{pr}}}k_\ell\log\ell,\qquad
+ |q|_\ell=\ell^{-k_\ell}\quad(\ell\text{ prime}),
+\end{grhdisplay}
+where $|\cdot|_\ell$ is the norm on $\mathbb C_\ell$. Put $B_s=q\widetilde{\mathcal P}_s$.
+
+\textit{Chapter~3 argument for part~(a).} Take $S=S_0$ from Lemma~\ref{grh:main:3:a48b0961edb9}. It gives $\operatorname{span}_{\mathbb C}S_0=V^{\mathrm{ram}}$, $S_0\subseteq\mathcal C_{\mathrm{ram},\mathrm{int}}$, and $|\sigma\circ i(\varphi)(g)|_W^2\le e^{\mathcal B}$ for every $\varphi\in S_0$, every $\sigma$, and every $g\in G_X$. Fix $\varphi\in S_0$, $s\in\mathsf G$, and $\sigma$. Since $\sigma$ fixes the positive rational $q$ and the squared Weyl norm is homogeneous of degree $2$ in the absolute value of the scalar, for every $g\in G_X$ we have
+\begin{grhdisplay}
+ |\sigma\circ i(q\varphi)(g)|_W^2\le q^2e^{\mathcal B}
+ =e^{2\log q+\mathcal B}.
+\end{grhdisplay}
+Also $q\varphi\in V^{\mathrm{ram}}$.
+
+Let $z=\mathcal P(i_N(q\varphi))=\mathcal P(c\,i(q\varphi))$. By linearity, $\Pi_s z=T_s\mathcal P i_N(q\varphi)=q\widetilde{\mathcal P}_s\varphi=B_s\varphi$. The seesaw identity in Lemma~\ref{grh:main:3:f0cce45198f0}, applied to the trivial twist and $q\varphi\in V^{\mathrm{ram}}$, gives $\iota_1(z)=B_\mu^{1,\Psi_1}(i(q\varphi))$, where $\Psi_1$ satisfies the good-datum conditions for the trivial twist. Lemma~\ref{grh:main:3:25fcdcbd1640} applies with $\Psi=\Psi_1$, $v=i(q\varphi)\in\mathcal C_D$, and $A=2\log q+\mathcal B$. For every $h\in G_Y$ it gives
+\begin{grhdisplay}
+ |\sigma\circ\iota_1(z)(h)|_W^2
+ \le\exp\!\left(2\log q+\mathcal B+h_0
+ +2\sum_{p\in\mathcal P_{\mathrm{ns}}}\operatorname{gain}(p)\log p+\mathcal B\right).
+\end{grhdisplay}
+Since $\mathcal P_{\mathrm{ns}}\subseteq T_{\mathrm{pr}}$ and $g_\ell=0$ on $T_{\mathrm{pr}}\setminus\mathcal P_{\mathrm{ns}}$, the sum equals $\sum_{\ell\in T_{\mathrm{pr}}}g_\ell\log\ell$. The displayed bound supplies the hypothesis of Lemma~\ref{grh:main:3:312d04134d2a} for $z$, $s$, and $\sigma$, with the displayed exponent as $A$. Since $\Theta_1(\Pi_s z)=\iota^{\mathrm{lev}}_1(\Pi_s z)$ by Definition~\ref{grh:main:3:02fe0b360eb3}, that lemma gives $\|\Theta_1(B_s\varphi)\|_\sigma^2\le e^{E_{\mathrm{arch}}}$ with
+\begin{grhdisplay}
+ E_{\mathrm{arch}}=x^{99}+2\log q+2\mathcal B+h_0
+ +2\sum_{\ell\in T_{\mathrm{pr}}}g_\ell\log\ell.
+\end{grhdisplay}
+For $\ell\in T_{\mathrm{pr}}$ we have $k_\ell\le\operatorname{err}_D(\ell)-g_\ell$ and $\log\ell\ge0$. The formula for $\log q$ and Lemma~\ref{grh:main:3:f8f8e88fa166}, applied to $T_{\mathrm{pr}}$, give
+\begin{grhdisplay}
+ 2\log q+2\sum_{\ell\in T_{\mathrm{pr}}}g_\ell\log\ell
+ \le2\sum_{\ell\in T_{\mathrm{pr}}}\operatorname{err}_D(\ell)\log\ell
+ \le2\mathcal B.
+\end{grhdisplay}
+Using $h_0\le H-mR+\mathcal B$ from Lemma~\ref{grh:main:3:f67d922d5196}, we obtain $E_{\mathrm{arch}}\le H-mR+x^{99}+5\mathcal B$.
+
+It remains to show $x^{99}+5\mathcal B\le L\mathcal B$. The real constant $c(P)$ in Definition~\ref{grh:main:2:b08674f32529} is the sum of $C_P$, $2d_P+6$, and a bracket consisting of $N_0$ and absolute values. The natural-number witness $C_P$ fixed before that definition is nonnegative, as are $d_P$ and $N_0$. Hence $c(P)\ge6$. With the stored logarithms $\log x$, $L=\log b$, and $\log x_1$, the scale inequalities in Definition~\ref{grh:main:2:cec3a9b89b2e} give
+\begin{grhdisplay}
+ \log L\ge10^{12}c(P)\ge6\cdot10^{12},\qquad
+ \log x\ge100\log L>0,\qquad
+ L\ge10^6\log x_1\ge10^{12}\log x.
+\end{grhdisplay}
+Thus $x>1$, $L\ge\exp(6\cdot10^{12})\ge6$, and $b=e^L\ge x^{10^{12}}$. By Definition~\ref{grh:main:2:b3a038ed6e1a}, $a$ is the least nonnegative multiple of $N_1$ that is at least $xb$, so $a\ge xb$. Write $s_D$ for the tower stage of $D$. By Lemma~\ref{grh:appendix:grh_card_infinite_place_e}, the number $f$ of infinite places of $E$ equals $3^{\ell(s_D)+5}2^{s_D}\varphi(N_0)$, with $\ell(s_D)$ as defined there and $\varphi$ denoting Euler's totient function. Since $N_0\nmid d_P+1$ and $d_P+1\ne0$, we have $N_0\ne0$, so $\varphi(N_0)\ge1$ and $f\ge1$. Using $x>1$ and $L\ge1$, we obtain
+\begin{grhdisplay}
+ \mathcal B=faL^3\ge xb\ge x^{10^{12}+1}\ge x^{99}.
+\end{grhdisplay}
+As $\mathcal B\ge0$, we have $x^{99}+5\mathcal B\le6\mathcal B\le L\mathcal B$. Thus $E_{\mathrm{arch}}\le H-mR+L\mathcal B$, and monotonicity of $\exp$ gives part~(a).
+
+\textit{Chapter~3 argument for part~(b).} Fix $t_{\mathsf G}=T$ finite, $n$, and $y$ with each $y_i\in B_{s_i}(\mathcal C_{\mathrm{ram},\mathrm{int}})$ for some $s_i\in T$. Take $e(\ell)=|T|d_V\operatorname{err}_D(\ell)\log\ell$, with $\log 0=0$. Since $|T|d_V\ge0$, Lemma~\ref{grh:main:3:f8f8e88fa166} gives $\sum_{\ell\in U}e(\ell)\le|T|d_V\mathcal B$ for every finite $U\subseteq\mathbb N$.
+
+Fix a prime $\ell$, an $\ell$-adic place $\iota_\ell$, and an $m$-fold twist $\vartheta$ with $\gcd(\ell,\mathrm N(\vartheta))=1$. Put $\beta_\ell=-k_\ell=\lceil g_\ell-\operatorname{err}_D(\ell)\rceil\in\mathbb Z$. The strict upper bound for the ceiling gives $\beta_\ell<g_\ell-\operatorname{err}_D(\ell)+1$. Thus Lemma~\ref{grh:main:3:64bb305d1254} applies at $(\ell,\iota_\ell,\beta_\ell)$. It gives $n_\ell^{\mathrm{idx}}\in\mathbb N$ with $n_\ell^{\mathrm{idx}}\le\operatorname{err}_D(\ell)d_V$ and an $\mathcal O_{\iota_\ell}$-submodule $\mathcal L_\ell\subseteq\mathcal C_D$ with
+\begin{grhdisplay}
+ \operatorname{index\,divisibility}\bigl(\mathcal C_{\mathrm{int},\iota_\ell},
+ \mathcal L_\ell,\ell^{n_\ell^{\mathrm{idx}}}\bigr).
+\end{grhdisplay}
+It also gives the integrality statement (3.8) of that lemma for every ordinary twist of norm coprime to $\ell$ and every good datum for it. An $m$-fold twist is a twist with an additional power condition, so its underlying ordinary twist has the same tame data and level norm. Thus (3.8) applies to it with the seesaw datum $\Psi_\vartheta$ from Lemma~\ref{grh:main:3:f0cce45198f0}. For these same $\iota_\ell$ and $\beta_\ell$, Lemma~\ref{grh:main:3:5194395ada6f} gives $\Theta_\vartheta(B_s\varphi)\in\mathrm{Int}_{\iota_\ell}$ for every ramified column $\varphi$ with $i(\varphi)\in\mathcal L_\ell$ and every $s\in\mathsf G$. Its proof uses $|q|_{\iota_\ell}=|\ell^{-\beta_\ell}|_{\iota_\ell}$, which follows from the formula for $|q|_\ell$ and $\beta_\ell=-k_\ell$, and scalar homogeneity of the Weyl gauge (Lemma~\ref{grh:appendix:grh_weyl_gauge_smul}).
+
+Work over $\mathcal O_{\iota_\ell}$ by restriction of scalars. Set $M=i^{-1}(\mathcal C_{\mathrm{int},\iota_\ell})\subseteq V^{\mathrm{ram}}$ and $J=\Theta_\vartheta^{-1}(\mathrm{Int}_{\iota_\ell})\subseteq\mathcal R$. For each $s\in\mathsf G$, apply Lemma~\ref{grh:main:3:01e38be56f01} to $f=i$, $M'=M$, $S'=B_s^{-1}(J)$, and the target pair $(\mathcal C_{\mathrm{int},\iota_\ell},\mathcal L_\ell)$. Indeed $i(M)\subseteq\mathcal C_{\mathrm{int},\iota_\ell}$ by definition, and if $\varphi\in M$ with $i(\varphi)\in\mathcal L_\ell$, then $\varphi\in B_s^{-1}(J)$ by Lemma~\ref{grh:main:3:5194395ada6f}. Hence for every $s\in\mathsf G$ we have
+\begin{grhdisplay}
+ \operatorname{index\,divisibility}\bigl(M,B_s^{-1}(J),\ell^{n_\ell^{\mathrm{idx}}}\bigr).
+\end{grhdisplay}
+Apply Lemma~\ref{grh:main:3:dd2ad7ab9e8a} to the $\mathcal O_{\iota_\ell}$-linear maps $f_s=B_s$ and the finite set $T$. This gives
+\begin{grhdisplay}
+ \operatorname{index\,divisibility}\!\left(
+ \operatorname{span}_{\mathcal O_{\iota_\ell}}\!\left(
+ \bigcup_{s\in T} B_s(M)\cup J\right),J,\ell^{|T|n_\ell^{\mathrm{idx}}}\right).
+\end{grhdisplay}
+Each $y_i=B_{s_i}\varphi_i$ for some $\varphi_i\in\mathcal C_{\mathrm{ram},\mathrm{int}}$. The everywhere integral column $\varphi_i$ has Weyl gauge at most $1$ at every $\ell$-adic place, in particular at $\iota_\ell$. Hence $\varphi_i\in M$ and $y_i$ belongs to the displayed span. Definition~\ref{grh:main:3:7de941730389} applied to the family $y$ gives an $n\times n$ matrix $u$ over $\mathcal O_{\iota_\ell}$ with $\det u\mid\ell^{|T|n_\ell^{\mathrm{idx}}}$ and $\sum_k u_{ik}y_k\in J$ for every $i$. By the definition of $J$, for every $i$ we have
+\begin{grhdisplay}
+ \Theta_\vartheta\left(\sum_k u_{ik}y_k\right)\in\mathrm{Int}_{\iota_\ell}.
+\end{grhdisplay}
+Write $\ell^{|T|n_\ell^{\mathrm{idx}}}=\det u\cdot c_0$ with $c_0\in\mathcal O_{\iota_\ell}$, so $|c_0|_{\iota_\ell}\le1$. Since $|\ell|_{\iota_\ell}=\ell^{-1}$ by Lemma~\ref{grh:appendix:grh_norm_p_eq_inv} and the norm is multiplicative,
+\begin{grhdisplay}
+ \ell^{-|T|n_\ell^{\mathrm{idx}}}
+ =|\det u|_{\iota_\ell}|c_0|_{\iota_\ell}\le|\det u|_{\iota_\ell}.
+\end{grhdisplay}
+Finally, $n_\ell^{\mathrm{idx}}\le\operatorname{err}_D(\ell)d_V$ and $|T|\log\ell\ge0$ give
+\begin{grhdisplay}
+ \ell^{-|T|n_\ell^{\mathrm{idx}}}
+ =\exp(-|T|n_\ell^{\mathrm{idx}}\log\ell)\ge\exp(-e(\ell)).
+\end{grhdisplay}
+Hence $|\det u|_{\iota_\ell}\ge\exp(-e(\ell))$, completing part~(b).
+\end{proof}
+
+Scaling a projected Poincaré map by a positive scalar preserves its image, so the dimension bound below applies to the scaled maps as well.
+
+\begin{lemma}[A spanning family from finitely many translations (Theorem B) \grhLean{\texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean}{L170-L178}]\label{grh:main:1:35f2bb383fbc}
+The full column space and the row space have positive dimensions $d_V$ and $d$. There exists a finite subset $T\subseteq\mathsf G$ with $|T|d_V\le5d\log(1+b^2)$ such that the images of the projected Poincaré maps $P_s^{\mathrm{proj}}$ for $s\in T$ together span a subspace of dimension at least $(1-4/b^2)d$.
+\end{lemma}
+
+\begin{proof}
+We deduce the lemma from Proposition~\ref{grh:main:4:4efc58b8af75} by identifying the data and maps used in Chapters~1 and~4.
+
+\textit{Parameters, data, and scale.} Both chapters fix the same parameter record $P$ and admissible datum $D$ for $P$ as in Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}. By the definition of the scales in the admissible datum and Definition~\ref{grh:main:4:8ab1de399a34}, both chapters use $b=e^B=\exp(\log b)>1$, where $\log$ is the natural logarithm.
+
+\textit{Column and row spaces.} The full column space $\mathcal C_D$ of Definition~\ref{grh:appendix:grh_column} and the good row space $\mathcal R_D$ of Definition~\ref{grh:main:4:84cd3a807d2d} are the same spaces in both chapters. Here $d_V=\dim_{\mathbb C}\mathcal C_D$ and $d=\dim_{\mathbb C}\mathcal R_D$, with Chapter~4 using the same $d$.
+
+\textit{Translations and projected Poincaré maps.} In both chapters, the translation group $\mathsf G$ is the direct product of $\mathrm{GL}_{I_Y}(k_w)$ over the chosen finite places $w$ above the two level primes $g_0,g_1$ of $D$. Here $I_Y$ is the basis index set of $Y_0$ and $k_w$ is the residue field at $w$. These are the group in Definition~\ref{grh:main:1:97f039f05615} and the group acting on the principal-level forms of Definitions~\ref{grh:appendix:grh_principal_forms} and~\ref{grh:appendix:grh_principal_rep}.
+
+By Definitions~\ref{grh:main:1:97f039f05615}, \ref{grh:main:4:8ab1de399a34}, and~\ref{grh:main:4:84cd3a807d2d}, both chapters use the Poincaré map $\mathcal P_D$ formed from the column coordinates. Both scale the inclusion $\jmath\colon C_{\mathrm{ram}}\hookrightarrow\mathcal C_D$ of the ramified column space by the same nonzero complex scalar $c_*$ chosen for the seesaw identity in Lemma~\ref{grh:main:3:f0cce45198f0}. Thus $i_N=c_*\jmath$. Writing $R_Y=\rho_{Y_0}^{\mathrm{alg}}(e_0)$ and $R_Y^\circ$ for the same operator with codomain its image, we have $T_s=|\mathsf G|R_Y^\circ\rho_{Y_0}(s)$. Hence for every $s\in\mathsf G$ both chapters use the map
+\begin{grhdisplay}
+ P_s^{\mathrm{proj}}=T_s\circ\mathcal P_D\circ i_N
+ =T_s\mathcal P_D(c_*\jmath)\colon C_{\mathrm{ram}}\to\mathcal R_D.
+\end{grhdisplay}
+
+Apply Proposition~\ref{grh:main:4:4efc58b8af75} to $D$. It gives $\dim_{\mathbb C}\mathcal C_D>0$ and $d>0$ in $\mathbb N$, so $d_V>0$ and $d>0$. It also gives a finite subset $t\subseteq\mathsf G$ satisfying
+\begin{grhdisplay}
+ |t|\dim_{\mathbb C}\mathcal C_D\le 5d\log(1+b^2),\qquad
+ (1-4/b^2)d\le\dim_{\mathbb C}\left(\sum_{s\in t}\operatorname{im}P_s^{\mathrm{proj}}\right).
+\end{grhdisplay}
+Set $T=t$. Substituting $d_V=\dim_{\mathbb C}\mathcal C_D$ into the first inequality gives $|T|d_V\le 5d\log(1+b^2)$. As in the proposition, the sum $\sum_{s\in T}\operatorname{im}P_s^{\mathrm{proj}}$ is the supremum of the images in the subspace lattice of $\mathcal R_D$, with the zero subspace as the empty sum. This supremum is the subspace spanned by $\bigcup_{s\in T}\operatorname{im}P_s^{\mathrm{proj}}$. The second inequality therefore gives dimension at least $(1-4/b^2)d$ for that span. This proves both positivity assertions and both bounds.
+\end{proof}
+
+Together, the two lemmas give the family of rows used below.
+
+\begin{corollary}[Independent rows with bounded index and covolume \grhLean{\texttt{Data.\allowbreak{}exists\_\allowbreak{}family\_\allowbreak{}covolumeSq\_\allowbreak{}le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean}{L75-L92}]\label{grh:main:1:d6fa711673d1}
+For the finite translation set $T$ from the preceding lemma, put $\delta=|T|d_V\mathcal B$. There is a linearly independent family of $n$ rows with $(1-4/b^2)d\le n\le d$, index at most $\delta\le5d\log(1+b^2)\mathcal B$, and squared covolume after untwisted lifting at most $\exp(nh_{\mathrm{cov}})$ at every $\sigma\in\operatorname{Aut}(\mathbb C)$.
+\end{corollary}
+
+\begin{proof}
+Fix the admissible datum $D$ of Definition~\ref{grh:main:2:cec3a9b89b2e} and take the finite set $T$ from Lemma~\ref{grh:main:1:35f2bb383fbc}. Take the positive rational $q$ and the set of short columns $S_{\mathrm{short}}$ from Lemma~\ref{grh:main:1:4603e0c07d44}. Since $q\ne0$ and $S_{\mathrm{short}}$ spans the ramified column space, the maps of Definition~\ref{grh:main:1:97f039f05615} satisfy, for each $s\in T$,
+\begin{grhdisplay}
+\operatorname{span}_{\mathbb C} B_s(S_{\mathrm{short}})
+=\operatorname{im}P_s^{\mathrm{proj}},\qquad B_s=qP_s^{\mathrm{proj}}.
+\end{grhdisplay}
+Lemma~\ref{grh:main:1:35f2bb383fbc} gives $d>0$, so the good row space $\mathcal R_D$ (Definition~\ref{grh:main:4:84cd3a807d2d}) is finite-dimensional of dimension $d$, since the natural-valued row dimension is zero in infinite dimension (Definition~\ref{grh:appendix:grh_row_dim}). Choose a basis $y=(y_i)_{i\in\operatorname{Fin}(n)}$ of $\sum_{s\in T}\operatorname{im}P_s^{\mathrm{proj}}$ from the spanning set $\bigcup_{s\in T}B_s(S_{\mathrm{short}})$. The dimension bound of Lemma~\ref{grh:main:1:35f2bb383fbc} and the inclusion of this sum in $\mathcal R_D$ give $(1-4/b^2)d\le n\le d$.
+
+Each short column is everywhere integral in the sense of Definition~\ref{grh:main:1:aad6de3b1657}. The index clause of Lemma~\ref{grh:main:1:4603e0c07d44} therefore gives index at most $\delta=|T|d_V\mathcal B$ for the entire family in the sense of Definition~\ref{grh:main:1:1b9301672132}. Since $f,a\ge0$ and $b>1$, the natural logarithm at $b$ is positive and $\mathcal B=fa(\log b)^3\ge0$ by Definition~\ref{grh:main:2:882f9a383666}. Multiplying $|T|d_V\le5d\log(1+b^2)$ from Lemma~\ref{grh:main:1:35f2bb383fbc} by $\mathcal B$ gives $\delta\le5d\log(1+b^2)\mathcal B$.
+
+Put $z_i=\Theta_1(y_i)$. Take $E=E_D$ with the chosen complex embeddings inducing the infinite places used in the terminal lift (Definitions~\ref{grh:appendix:grh_data_e} and~\ref{grh:appendix:grh_cm_type_2}). The terminal matrix index set $I=I_{Y,D}(m)$ is finite, since it is the initial finite row index set with $m$ finite blocks adjoined (Definitions~\ref{grh:appendix:grh_row_index} and~\ref{grh:appendix:grh_data_y}). The terminal sign vector and adelic point in Definition~\ref{grh:appendix:grh_space_y} are both $1$. The framing identity and injectivity of the diagonal embedding therefore give the identity Gram matrix over $E_D$. Thus the terminal space is the standard space $I_\bullet(E_D,I)$ of Definition~\ref{grh:appendix:grh_std_space_2}, as in the proof of Lemma~\ref{grh:appendix:grh_exists_family_covolume_sq_le}.
+
+Take $S_1=\mathsf P_D(1)$ (Definition~\ref{grh:appendix:grh_level_places} and \grhKB{definitions/grh_data_level_places}{Level places attached to admissible data and a tame character}). Its chosen indices are the places above $g_0,g_1$ selected by $\overline{\pi_G}$, tagged by the level-prime index. Its twist index set is empty because $Q(1)=\varnothing$ by Lemma~\ref{grh:appendix:grh_twist_one_spec}. The combined place map $w$ is finite, injective, and conjugate-disjoint. The residue subgroup $H_1=L_1$ is $\{1\}$ because all its components at the chosen indices are identities. Its multiplicative character $\chi_1$ is therefore trivial. Take $(\kappa,e)=(\kappa_Y,e_D^{\mathrm{det}}(m))$. The lift and appendix levels both use the simultaneous reduction $\operatorname{red}_w$ on the standard integral subgroup $K_f(E_D,I)$, so Definitions~\ref{grh:appendix:grh_iota_at_level}, \ref{grh:appendix:grh_kf}, and~\ref{grh:appendix:grh_level_of_2} give
+\begin{grhdisplay}
+K_1=\{k\in K_f(E_D,I):\operatorname{red}_w(k)\in H_1\}
+=K^{\mathrm{cong}}(w,H_1).
+\end{grhdisplay}
+Both use the restricted reduction $\operatorname{red}_w|_{K_1}$. The codomain of the lift in Definition~\ref{grh:main:3:02fe0b360eb3}, restricted to the good rows, puts each $z_i$ in $\mathcal A^{\mathrm{lev}}_{S_1}(H_1,\chi_1,\kappa,e)$ (\grhKB{definitions/grh_level_form}{Algebraic forms of weight $(\kappa,e)$ with a prescribed level character}). In particular, each $z_i$ is right $K_1$-invariant.
+
+The formulas in Chapters~1 and~3 and in the appendix use the same terminal group $G_f=G_f(E_D,I)$, rational image $\Gamma_f$ (Definition~\ref{grh:appendix:grh_std_rat_points}), and level $K_1$. Part~7 of \grhKB{assets/grh_adelic_cutoff_finite_volume_level}{Cutoffs, finite quotient volume, and adelic level subgroups} applies to the finite family $w$ and the subgroup $H_1$, so $K_1$ is a level subgroup. Part~6 applies to the standard terminal space, whose signs are all $+1$. Thus $\mathcal C=\Gamma_f\backslash G_f/K_1$ is finite and every stabilizer $\Gamma_f\cap gK_1g^{-1}$ is finite. Each class weight is the reciprocal of a positive integer, and the finite-support sums are ordinary finite sums over $\mathcal C$ (\grhKB{definitions/grh_class_sum}{definition of the class sum} and \grhKB{definitions/grh_std_class_sum}{Class sum for the standard definite unitary space}).
+
+Fix $\sigma\in\operatorname{Aut}(\mathbb C)$. The chosen Weyl coordinates (\grhKB{definitions/grh_weyl_index}{Families of chosen standard fillings over places with a common row type}) and Gram matrix $G=G_{I,\kappa}$ (\grhKB{definitions/grh_weyl_gram}{\texttt{weyl\allowbreak{}Gram}}) agree because the infinite places, matrix index set, and multiplicities agree. Put $v_i(g)=\sigma\circ z_i(g)$ coordinatewise. If $g'$ represents the same class as $g$, write $g'=\gamma_f gk$ with $\gamma_f\in\Gamma_f$ and $k\in K_1$, and choose a rational unitary lift $\gamma$ of $\gamma_f$. Right invariance and left equivariance give $z_i(g')=\rho^{I_\bullet}_{\kappa,e}(\gamma)z_i(g)$. The result \grhKB{assets/grh_gram_form_map_weight_rep}{Gram form invariance after applying a complex ring endomorphism to weight coordinates} applies to the standard space, the rational unitary element $\gamma$, and the unital ring homomorphism $\sigma$. Applied to $z_i(g)$ and $z_j(g)$, it gives the identity for the \grhKB{definitions/grh_gram_form}{sesquilinear Gram form on Weyl coordinates}
+\begin{grhdisplay}
+v_i(g')^*Gv_j(g')=v_i(g)^*Gv_j(g).
+\end{grhdisplay}
+Taking $j=i$ and the real part gives invariance of the squared norm summand. Also,
+\begin{grhdisplay}
+\Gamma_f\cap g'K_1(g')^{-1}
+=\gamma_f(\Gamma_f\cap gK_1g^{-1})\gamma_f^{-1},
+\end{grhdisplay}
+so the weights are independent of the representatives as well.
+
+We may therefore compute all sums using any one family $(g_c)_{c\in\mathcal C}$ of representatives. With $a_c=|\Gamma_f\cap g_cK_1g_c^{-1}|$, the Chapter~3 and appendix squared norms of $z_i$ (Definitions~\ref{grh:main:3:5e7b90bfef1c}, \ref{grh:appendix:grh_weyl_norm_sq}, and~\ref{grh:appendix:grh_norm_sq_at}) both equal
+\begin{grhdisplay}
+\sum_{c\in\mathcal C} a_c^{-1}\operatorname{Re}\bigl(v_i(g_c)^*Gv_i(g_c)\bigr).
+\end{grhdisplay}
+The Chapter~1 and appendix covolumes (Definitions~\ref{grh:main:1:0c945b0fe1d2} and~\ref{grh:appendix:grh_covolume_sq}) use the same squared covolume construction on these lifts. Their common pairing matrix has entries
+\begin{grhdisplay}
+M_{ij}=\sum_{c\in\mathcal C} a_c^{-1}v_i(g_c)^*Gv_j(g_c).
+\end{grhdisplay}
+In particular, $|\det M|$ is the squared covolume in the statement.
+
+Each $y_i$ belongs to some $B_s(S_{\mathrm{short}})$ with $s\in T$, so the short-column inequality of Lemma~\ref{grh:main:1:4603e0c07d44} bounds the Chapter~3 squared norm of $z_i$ by $\exp(h_{\mathrm{cov}})$. By the equality of norms, the appendix norm hypothesis holds. The Hadamard bound of Lemma~\ref{grh:appendix:grh_covolume_sq_le} with $k=n$ and $\beta=h_{\mathrm{cov}}$ gives $|\det M|\le\exp(nh_{\mathrm{cov}})$. For $n=0$, the empty determinant is $1=\exp(0h_{\mathrm{cov}})$. Since $\sigma$ was arbitrary, the bound holds at every automorphism.
+\end{proof}
+
+\subsection{The lower bound: twisting and the product formula}
+
+The lower bound applies to every linearly independent family of rows that satisfies the dimension, index, and covolume bounds of Corollary~\ref{grh:main:1:d6fa711673d1}.
+
+\begin{lemma}[Lower bound on covolume and index of integral rows (Theorem C) \grhLean{\texttt{Data.\allowbreak{}integral\_\allowbreak{}forms\_\allowbreak{}long}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean}{L60-L71}]\label{grh:main:1:2c23ab402db2}
+For every linearly independent family of $n$ rows and every $\delta,V\in\mathbb R$, if $n\ge(1-4/b^2)d$, the family has index at most $\delta$, and its untwisted lifts have squared covolume at most $\exp(V)$ at every $\sigma\in\operatorname{Aut}(\mathbb C)$, then $d(H-3L_0)\le V+2\delta$.
+\end{lemma}
+
+Chapter~5 proves Lemma~\ref{grh:main:1:2c23ab402db2} in full as Theorem~\ref{grh:main:5:2c23ab402db2}. We give the short deduction here from the following inputs, together with the height lemmas of Chapter~5: a fit family of twists, the factorization of the lift volume, and two height bounds for volume ratios.
+
+Write $\mathcal I$ for the index set of pairs $(\ell,\iota)$ consisting of a prime $\ell$ and a field isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$ (Definition~\ref{grh:appendix:grh_prime_padic_iso}), where $\overline{\mathbb Q}_\ell$ is an algebraic closure of the $\ell$-adic field $\mathbb Q_\ell$. A height bound $c$ for a family indexed by $\mathcal I$ uses one common nonzero multiplier (Definition~\ref{grh:main:5:0bb27ea201bd}). One exponent bounds the archimedean size of the multiplier under every automorphism of $\mathbb C$. At each prime a single exponent bounds the local sizes of the multiplied members for every $\iota$. The archimedean exponent plus the sum of local exponents over primes below a cutoff must be at most $c$ for every sufficiently large cutoff. Chapter~5 writes the multiplier as $H$. Here $H$ denotes the main height.
+
+In the definition below, $j\in\{1,\ldots,m\}$ indexes the lifts (Definition~\ref{grh:main:3:8b65edd98fc9}). A bounded-weight automorphic character pair $p$ is ramified when its local tame character is nontrivial exactly at the chosen finite places (Definition~\ref{grh:main:5:2de364a091e3}). For such a pair, a tame character $\vartheta$, and a sign $s\in\mathbb Z^\times=\{-1,1\}$, write $R_p(\vartheta,s)$ for the ratio of partial $L$-value norms (Definition~\ref{grh:main:5:0bb666698afe}). This differs from the prime sum remainder $R_{p,M}$, where $p$ denotes a prime. In Definition~\ref{grh:main:1:839d50155ec9} below, $\overline w$ denotes the CM-conjugate of a finite place $w$ of $E$.
+
+\begin{definition}[Fit family of chain twists \grhLean{\texttt{Data.\allowbreak{}Is\allowbreak{}Fit\allowbreak{}Family}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean}{L252-L263}]\label{grh:main:1:0620b1ccdc19}
+A family $(\vartheta_{\ell,\allowbreak{}\iota})_{(\ell,\allowbreak{}\iota)\in\mathcal I}$ of $m$-fold twists is fit if it satisfies the following three conditions.
+
+\begin{enumerate}
+\item For every $(\ell,\iota)\in\mathcal I$, the prime $\ell$ is coprime to the level norm of $\vartheta_{\ell,\iota}$.
+\item For each lift index $j$, there is a real-valued family $(\gamma_\ell)$ that serves both bounds for all $(\ell,\iota)\in\mathcal I$ and whose sum over every finite set of primes is at most the congruence budget $B_0$ (Definition~\ref{grh:appendix:grh_data_b0}). For every $(\ell,\iota)\in\mathcal I$, both determinantal denominator bounds at $\iota$ hold with parameter $\gamma_\ell$. For $\eta=\vartheta_{\ell,\iota}^{\,j}$, the first bound uses the stage-$j$ auxiliary pair $O_D(\eta,j)$ (Definition~\ref{grh:appendix:grh_aux_pair}), the idempotent $e_0$, and the image of the adjoint theta lift on good forms at stage $j$ under $\eta$ (Definition~\ref{grh:appendix:grh_good_lift}). The second bound holds for every construction pair $p_{\mathrm{con}}$ (Definition~\ref{grh:main:7:dc3fd13a192b}) and every witness that it is rank one at index $j$ (Definition~\ref{grh:main:7:fe6983903cc0}). Form the character-lift datum of $p_{\mathrm{con}}$ using the lift-rank component of that witness and the underlying tame character of $\eta$. Use the auxiliary pair attached to this datum and the tuple idempotent (Definition~\ref{grh:appendix:grh_tuple_idem}) for the singleton matrix index type, with label $X-1$ at every chosen place. The subspace is the complex span of the trivial-character theta lift $\Xi$ of this datum (Definition~\ref{grh:main:7:b8f249dd8eb0}).
+\item For each lift index $j$, each ramified pair $p$, and each sign $s\in\mathbb Z^\times=\{-1,1\}$, the family $(R_p(\vartheta_{\ell,\allowbreak{}\iota}^{\,j},\allowbreak{}s)^{-1})_{(\ell,\allowbreak{}\iota)\in\mathcal I}$ has height at most $x^{999}$. Its entries are reciprocals of ratios of partial $L$-value norms, with inversion at zero giving zero.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Determinantal denominator bound \grhLean{\texttt{Denominator\allowbreak{}Le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean}{L47-L53}\grhLean{\texttt{Aux\allowbreak{}Pair.\allowbreak{}Is\allowbreak{}Tested}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean}{L37-L40}]\label{grh:main:1:839d50155ec9}
+For either determinantal denominator bound in the definition of a fit family, fix the corresponding $(\ell,\iota)\in\mathcal I$ and auxiliary pair $O$ (Definition~\ref{grh:appendix:grh_aux_pair_2}). Use the idempotent $e$ and complex subspace $Z$ of the auxiliary form space $\mathcal F_V$ (Definition~\ref{grh:appendix:grh_form_v}) specified for that bound. The auxiliary rank index types are finite. Write $r_O$ for the cardinality of the matrix index type of the source Hermitian space $W_O$ of $O$. Let $d_Z$ be the complex dimension of $Z$, using the value $0$ in infinite dimension. Let $P_Z$ be the orthogonal projection onto $Z$, viewed as a map into $\mathcal F_V$.
+
+Consider any two families $(y_a)$ and $(y'_b)$ in $\mathcal F_V$ indexed by $\operatorname{Fin}(d_Z)$. Suppose each $y_a$ lies in the module of integral level forms (Definition~\ref{grh:appendix:grh_integral_forms}) at every $\ell$-adic place $j\colon\mathbb C\to\mathbb C_\ell$. Suppose each $y'_b$ is integral at $j_\iota$, the composition of $\iota$ with the canonical map $\overline{\mathbb Q}_\ell\to\mathbb C_\ell$, and satisfies the Hecke test for $e$ and $Z^\perp$. The test requires $y'_b$ to be orthogonal, at every finite place $w$ with $\overline w\ne w$ outside the conjugation closure of the chosen and twist places of $O$, to the intersection of $Z^\perp$, the image of the action of $e$, and the kernel of the Hecke polynomial operator $H_{O,w}$ (Definition~\ref{grh:appendix:grh_hecke_poly_on_forms}) evaluated at the test value $X_O(w)$ (see Section~7.2).
+
+At real parameter $\gamma_\ell$, the denominator bound requires the following inequality for every such pair of families.
+
+\begin{grhdisplay}
+\left\|\iota\!\left(\det\left[\langle y_a,P_Zy'_b\rangle_{\mathbb C}\right]_{a,b\in\operatorname{Fin}(d_Z)}\right)\right\|_\ell
+\le \exp\!\left(d_Z\,r_O\,\gamma_\ell\right).
+\end{grhdisplay}
+
+Here $\langle\cdot,\cdot\rangle_{\mathbb C}$ is the level-form inner product on $\mathcal F_V$ (Definition~\ref{grh:appendix:grh_denominator_le}), and the norm is the $\ell$-adic norm on $\overline{\mathbb Q}_\ell$. If $d_Z=0$, the family hypotheses are vacuous, the empty determinant equals $1$, and both sides equal $1$.
+\end{definition}
+
+\begin{lemma}[Existence of a fit family of twists \grhLean{\texttt{exists\_\allowbreak{}is\allowbreak{}Fit\allowbreak{}Family}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean}{L20-L65}]\label{grh:main:1:5e8002213af7}
+Every admissible data set admits a fit family of $m$-fold twists indexed by $\mathcal I$.
+\end{lemma}
+
+\begin{lemma}[Factorization and nonvanishing of the lift volume \grhLean{\texttt{Data.\allowbreak{}volume\_\allowbreak{}iota\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}lift\allowbreak{}Volume}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean}{L32-L58}]\label{grh:main:1:b626f7d95405}
+Write $Z_\vartheta$ for the row volume of the twisted theta chain (Definition~\ref{grh:appendix:grh_data_u1d537}) and $Z_1$ for the untwisted row volume. There exists a complex-valued function $c$ on $m$-fold twists satisfying the height cost condition for reciprocal squared ratios with parameter $m^2$ (Definition~\ref{grh:main:5:a4d1a0db3c69}) such that, for every $m$-fold twist $\vartheta$, one has $Z_\vartheta\ne0$ and $Z_\vartheta=\|c(\vartheta)\|^d\prod_{j=1}^{m}\lambda_j(\vartheta)$, where $\lambda_j$ is the good-lift volume (Definition~\ref{grh:appendix:grh_lift_volume}).
+\end{lemma}
+
+\begin{lemma}[Height bounds for the two volume ratios \grhLean{\texttt{Data.\allowbreak{}height\allowbreak{}Le\_\allowbreak{}volume\_\allowbreak{}rows}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean}{L36-L58}\grhLean{\texttt{Data.\allowbreak{}height\allowbreak{}Le\_\allowbreak{}volume\_\allowbreak{}ratio\_\allowbreak{}sq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean}{L16-L32}]\label{grh:main:1:737e5440c4fb}
+For every fit family $(\vartheta_{\ell,\iota})$, if a linearly independent family of $n$ rows satisfies $n\ge(1-4/b^2)d$, has index at most $\delta$, and has squared covolume after untwisted lifting at most $\exp(V)$ at every $\sigma\in\operatorname{Aut}(\mathbb C)$, then the family $(Z_{\vartheta_{\ell,\allowbreak{}\iota}}/Z_1)_{(\ell,\allowbreak{}\iota)\in\mathcal I}$ has height at most $V+2\delta+db$. For every fit family $(\vartheta_{\ell,\iota})$, the family $(Z_1^2/Z_{\vartheta_{\ell,\allowbreak{}\iota}}^2)_{(\ell,\allowbreak{}\iota)\in\mathcal I}$ has height at most $2d(2L_0-H)$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{grh:main:1:5e8002213af7}]
+Fix an arbitrary admissible data set, consisting of a parameter record $P$ and an admissible datum $D$ for $P$ (Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}). Apply Theorem~\ref{grh:main:7:5e8002213af7} to this same pair $(P,D)$ and write $\theta_\kappa$ for the resulting $m$-fold twists. The indices $\kappa=(\ell,\iota)$ of Definition~\ref{grh:main:7:b0de6c4b6b19} are precisely the elements of $\mathcal I$ (Definition~\ref{grh:appendix:grh_prime_padic_iso}), since a ring isomorphism between fields is a field isomorphism. The level places $Q_\kappa$ and local characters of $\theta_\kappa$ satisfy Definition~\ref{grh:main:1:b67ddeaad8c8}, and the level norm is $\prod_{w\in Q_\kappa}q_w$. For every $j\in J_D=\{1,\ldots,m\}$ (Definition~\ref{grh:main:7:907480da2853}), the power twist $\eta=\theta_\kappa^{[j]}$ of Definition~\ref{grh:main:7:4d92bb845a90} is the Chapter~1 twist $\theta_\kappa^j$. It retains $Q_\kappa$ and raises the automorphic character and each local character to the $j$th power.
+
+Apply the three clauses of Definition~\ref{grh:main:7:0620b1ccdc19} to this family.
+
+\begin{enumerate}
+\item The first clause gives $\gcd\bigl(\ell,\prod_{w\in Q_\kappa}q_w\bigr)=1$ for every $\kappa=(\ell,\iota)$, as required by the first clause of Definition~\ref{grh:main:1:0620b1ccdc19}.
+
+\item Fix $j\in J_D$ and choose the function $\gamma_j\colon\mathbb N\to\mathbb R$ supplied by the second clause. Set $\gamma_\ell=\gamma_j(\ell)$ at each prime. Both chapters use the budget $B_0=fa(\log b)^3/(mk)$, with value zero if $mk=0$ (Definitions~\ref{grh:main:7:8ee6e640cbef} and~\ref{grh:appendix:grh_data_b0}). Thus $\sum_{\ell\in T}\gamma_\ell\le B_0$ for every finite set $T$ of primes.
+
+For each $\kappa=(\ell,\iota)$ and $\eta=\theta_\kappa^{[j]}$, the first bound uses the stage-$j$ auxiliary pair $O_D(\eta,j)$, the good idempotent $e_0$, and the image of $\theta_{\eta,j}^{*}$ restricted to $\mathcal F_D^{\mathrm{good}}(W_j)$. For each construction pair $p$ and each witness that $p$ is rank one at $j$ (Definitions~\ref{grh:main:7:dc3fd13a192b} and~\ref{grh:main:7:fe6983903cc0}), the second bound uses the character-lift datum formed from the lift-rank component of that witness and the underlying tame character of $\eta$ (Definition~\ref{grh:main:7:b8f249dd8eb0}). Its auxiliary pair has singleton source index type, and its tuple idempotent has label $X-1$ at every chosen place (Definition~\ref{grh:appendix:grh_tuple_idem}). The subspace is the complex span of the trivial-character lift $\Xi$, which is the zero subspace if $\Xi=0$. These are the two choices of $(O,e,Z)$ in Definition~\ref{grh:main:1:0620b1ccdc19}, with the first choice of $Z$ identified below. At this $j$, the same $\gamma_\ell$ serves both bounds for every $\iota$ over $\ell$ and every pair and witness.
+
+For the first bound, we identify the image of the restricted adjoint in Definition~\ref{grh:main:7:89f8f2da040b} with $\operatorname{im}\theta_D^{*,\mathrm{good}}(\eta,j)$ in Definition~\ref{grh:appendix:grh_good_lift}. The two definitions choose their maps into principal-level forms independently.
+
+\begin{enumerate}
+\item In Definition~\ref{grh:main:7:89f8f2da040b}, $W_j$ is the signed row Hermitian space at stage $j$ and $O(\eta,j)$ is the auxiliary pair $O_D(\eta,j)$ of Definition~\ref{grh:appendix:grh_aux_pair}, whose row space is $W^{(D)}(j)$. Thus $W_j=W^{(D)}(j)$. The source space $V_{O(\eta,j)}$ is $A_{\eta,j}=\mathcal F_V(O_D(\eta,j))$ (Definition~\ref{grh:appendix:grh_form_v}), and the principal-level forms on $W_j$ form $H_j=\mathcal F_D(W_j)$ (Definition~\ref{grh:appendix:grh_principal_forms}). The Chapter~7 map $\theta_{\eta,j}$ and the map $L_{\eta,j}$ chosen in Definition~\ref{grh:appendix:grh_aux_lift} and used in Definition~\ref{grh:appendix:grh_good_lift} are therefore both complex-linear maps $A_{\eta,j}\to H_j$.
+
+\item Let $\operatorname{u}\colon H_j\to(G(E,\varepsilon)\to\mathbb C)$ send each principal form to its underlying function. By Definition~\ref{grh:appendix:grh_principal_forms}, $H_j$ is a complex submodule of $\mathcal A(W_j,e)$, whose elements are functions on the adelic unitary group with pointwise operations and membership conditions. Two principal forms with the same underlying function are equal, so $\operatorname{u}$ is injective. Since $j\in J_D=\{1,\ldots,m\}$ and $m=m_D$ is the lift count of $D$, we have $1\le j\le m_D$, or equivalently $j\in J_{\mathrm{lift}}$ (Definition~\ref{grh:appendix:grh_lift_index}). The defining specification in Definition~\ref{grh:appendix:grh_aux_lift} therefore gives $\operatorname{u}(L_{\eta,j}\Xi)=\theta_{O_D(\eta,j)}(\Xi)$ for every $\Xi\in A_{\eta,j}$, where $\theta_{O_D(\eta,j)}$ is the auxiliary theta map of Definition~\ref{grh:appendix:grh_aux_pair_theta}. Since $j\in J_D$, Definition~\ref{grh:main:7:89f8f2da040b} likewise gives $\operatorname{u}(\theta_{\eta,j}\Xi)=\theta_{O_D(\eta,j)}(\Xi)$ for every $\Xi\in A_{\eta,j}$. The underlying functions agree for every $\Xi$, so injectivity gives $L_{\eta,j}\Xi=\theta_{\eta,j}\Xi$ for every $\Xi$. Hence $L_{\eta,j}=\theta_{\eta,j}$.
+
+\item By Definitions~\ref{grh:main:7:89f8f2da040b} and~\ref{grh:appendix:grh_aux_lift}, both adjoints use the Petersson product for $W_j$ restricted to $H_j$ and the level-form pairing on $A_{\eta,j}$ at the identity automorphism of $\mathbb C$. The latter pairing is the class sum of the pointwise Weyl Gram pairing at the auxiliary level and is a positive-definite Hermitian inner product by Definition~\ref{grh:appendix:grh_aux_lift}. Fix $f\in H_j$ and write $v=L_{\eta,j}^{*}f$ and $v'=\theta_{\eta,j}^{*}f$. Since $L_{\eta,j}=\theta_{\eta,j}$, both adjoint identities give
+\begin{grhdisplay}
+\langle L_{\eta,j}\Xi,f\rangle_{H_j}
+=\langle\Xi,v\rangle_{A_{\eta,j}}
+=\langle\Xi,v'\rangle_{A_{\eta,j}}
+\qquad(\Xi\in A_{\eta,j}).
+\end{grhdisplay}
+Subtracting gives $\langle\Xi,v-v'\rangle_{A_{\eta,j}}=0$ for every $\Xi$. Take $\Xi=v-v'$. Positive definiteness gives $v=v'$, so $\theta_{\eta,j}^{*}=L_{\eta,j}^{*}=\theta_D^{*}(\eta,j)$ as maps $H_j\to A_{\eta,j}$.
+
+\item In Definition~\ref{grh:main:7:89f8f2da040b}, $\mathcal F_D^{\mathrm{good}}(W_j)$ is the image of $H_j$ under $e_0$, the sum of the tuple idempotents over the good polynomial families of Definition~\ref{grh:main:4:24586a613f3e}. In Definition~\ref{grh:appendix:grh_good_lift}, $G_j=\mathcal F_D^{\mathrm{good}}(W^{(D)}(j))$ is the image of $H_j$ under $e^{\mathrm{good}}_0=\sum_{c\in\mathcal T^{\mathrm{good}}}e^{\otimes}(I_{Y_0},c)$, acting through the algebra extension of $\rho_D^{\mathrm{pr}}(W_j)$ (Definition~\ref{grh:appendix:grh_good_forms}). By Definition~\ref{grh:main:4:84cd3a807d2d}, the good polynomial families are the set $\mathcal T^{\mathrm{good}}$ of Definition~\ref{grh:appendix:grh_good_tuple_families}, characterized by Definition~\ref{grh:main:4:24586a613f3e}. The tuple idempotent for $c$ is $e^{\otimes}(I_{Y_0},c)$ (Definition~\ref{grh:appendix:grh_tuple_idem}). The two sums are thus the same group algebra element $e_0$. They act on the same space $H_j$ by the same representation, so $\mathcal F_D^{\mathrm{good}}(W_j)=G_j$, with the same $e_0$ in the first bound in both chapters. Definition~\ref{grh:appendix:grh_good_lift} gives $\theta_D^{*,\mathrm{good}}(\eta,j)=L_{\eta,j}^{*}\circ\iota_j$, where $\iota_j\colon G_j\hookrightarrow H_j$. Equality of the adjoints gives
+\begin{grhdisplay}
+\operatorname{im}\bigl(\theta_{\eta,j}^{*}|_{\mathcal F_D^{\mathrm{good}}(W_j)}\bigr)
+=\theta_{\eta,j}^{*}(G_j)
+=L_{\eta,j}^{*}(G_j)
+=\operatorname{im}\theta_D^{*,\mathrm{good}}(\eta,j)
+\subseteq A_{\eta,j}.
+\end{grhdisplay}
+Thus the first bound uses the same triple $(O_D(\eta,j),e_0,Z)$ in both chapters.
+\end{enumerate}
+
+Definitions~\ref{grh:main:1:839d50155ec9} and~\ref{grh:main:7:672107ee1f1b} impose the same integrality at every $\ell$-adic embedding on the first family and integrality at the embedding induced by $\iota$ on the second. They also require the second family to be orthogonal to the intersection of $Z^\perp$, the image of the action of $e$, and the kernel of the Hecke polynomial operator evaluated at $X_O(w)$, for every $w\ne\overline w$ outside the chosen and twist places and their conjugates. With $P_Z$ the orthogonal projection, $r_O$ the source index cardinality, and $d_Z$ the natural-valued complex dimension in both definitions, the Chapter~7 bounds give the required inequality
+\begin{grhdisplay}
+\left\|\iota\!\left(\det\left[\langle y_a,P_Zy'_b\rangle_{\mathbb C}\right]_{a,b\in\operatorname{Fin}(d_Z)}\right)\right\|_\ell
+\le \exp(d_Z r_O\gamma_\ell).
+\end{grhdisplay}
+When $d_Z=0$, the empty determinant and the right-hand side both equal $1$.
+
+\item In both chapters, a ramified pair has local tame character nontrivial exactly at the chosen places (Definitions~\ref{grh:main:5:2de364a091e3} and~\ref{grh:main:7:dc3fd13a192b}). Fix such a pair $p$, a lift index $j$, and $s\in\{-1,1\}$. For every $\kappa$, both definitions of $R_p(\eta,s)$ (Definitions~\ref{grh:main:5:0bb666698afe} and~\ref{grh:main:7:9e1bdf63ec44}) take the quotient of the same partial $L$-value moduli at $z_p$. Both values omit the chosen places and their conjugates, and the numerator also omits $Q_\kappa$ and its conjugate. Division and inversion at zero agree. Both height definitions (Definitions~\ref{grh:main:5:0bb27ea201bd} and~\ref{grh:main:7:0bb27ea201bd}) use one common nonzero multiplier, one archimedean exponent, and one local exponent per prime shared by all $\iota$ over that prime. They impose the same inequality for all sufficiently large cutoffs in the prime sum. The Chapter~7 height witnesses therefore give the Chapter~1 bound $x^{999}$ for $(R_p(\theta_\kappa^j,s)^{-1})_{\kappa\in\mathcal I}$.
+\end{enumerate}
+
+The family $(\theta_\kappa)_{\kappa\in\mathcal I}$ satisfies all three clauses of Definition~\ref{grh:main:1:0620b1ccdc19}. Since $(P,D)$ was arbitrary, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{grh:main:1:b626f7d95405}]
+We apply the statement of Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}, identifying its data, volumes, and fit-family predicate with those used here.
+
+\textit{Step 0. The common admissible datum.}
+In the standing Chapter~1 setting, fix a parameter record $P=(N_0,d_P)$ and an admissible datum $D$ for $P$ (Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}). The four conditions $18480\mid N_0$, $d_P$ prime, $N_0\mid 2(d_P+1)$, and $N_0\nmid d_P+1$ are those of Definition~\ref{grh:appendix:grh_parameters_2}. Use the Chapter~2 convention $K=\mathbb Q(i\sqrt{d_P})$. At stage $s=s_D$, Definition~\ref{grh:main:2:79bf0972bc10} gives $A_s=3^{\ell_3(s)+5}$ and $N=N_1(s)=N_0A_s2^s$. Since $N_0$ divides the positive integer $2(d_P+1)$, we have $N>0$. The field $K$ and order $N$ agree with Definition~\ref{grh:appendix:grh_parameters_e}. Its splitting field $E$ is a model of $K(\zeta_N)$, since the image of any $K$-embedding of $E$ into $\mathbb C$ is the splitting field of the same cyclotomic polynomial in $\mathbb C$.
+
+\textit{Reference embedding and labels.}
+At this fixed $(P,s_D)$, the reduction maps and integer labels of Definition~\ref{grh:main:2:30cbd540f994} are those of Definitions~\ref{grh:appendix:grh_parameters_place_class} and~\ref{grh:appendix:grh_place_of_int}, respectively. The full label in these definitions is the \grhKB{definitions/grh_place_mul_equiv}{Cyclotomic isomorphism from infinite places to residue-class units}, denoted by \texttt{Parameters.placeMulEquiv}.
+
+On the splitting-field model $E=E(P,s_D)$, both constructions use the same reference $K$-algebra embedding $\lambda_{P,s_D}\colon E\hookrightarrow\mathbb C$, given by \texttt{IsAlgClosed.lift} in the \texttt{CommGroup} instance for the infinite places at $(P,s_D)$. This instance transports the group law along $\sigma\mapsto v_{\lambda_{P,s_D}\circ\sigma}$, where $v_j$ denotes the infinite place of an embedding $j$. The inverse is \texttt{Parameters.galOfPlace}. Thus $v_{\lambda_{P,s_D}}$ is the identity place, and its CM representative is $\lambda_{P,s_D}$ by the \texttt{CMType} instance. The arguments of \texttt{IsAlgClosed.lift} are fixed by $(P,s_D)$ and the corresponding algebra structures, independently of the thick set. The two thick-place clauses of the datum, \texttt{Data.thick\_eq\_neg\_one\_mod} and \texttt{Data.three\_term}, use \texttt{Parameters.placeClass} with this instance, and Definition~\ref{grh:appendix:grh_data_e} gives $E_D=E(P,s_D)$. The shared labeling convention in Definition~\ref{grh:main:2:30cbd540f994} uses these same operations on the datum. If $K(\zeta_N)$ is written as a concrete subfield of $\mathbb C$, identify it with $E$ via $\lambda_{P,s_D}$ onto its image. Its inclusion into $\mathbb C$ then pulls back to $\lambda_{P,s_D}$.
+
+Write $C_{\mathrm{cyc}}$ for the cyclotomic character of $\operatorname{Gal}(E/K)$. For $v=v_{\lambda_{P,s_D}\circ\sigma}$, both full labels are $C_{\mathrm{cyc}}(\sigma)$. For $q\mid N$, both $[v]_q$ and $\chi_q(v)$ are its reduction in $(\mathbb Z/q\mathbb Z)^\times$. Both integer labels apply the inverse full map to the unit represented by $\nu$, and give $v_{\lambda_{P,s_D}}$ if the residue of $\nu$ is a nonunit.
+
+\textit{Admissibility in Appendix~A.}
+Use the same $s,m,r,g,\pi_G$ and finite thick-place set $T=\mathcal T$ in Definition~\ref{grh:appendix:grh_data_2}, with $(L_X,L_B,L_{X_1})=(X,B,X_1)$. Definitions~\ref{grh:main:2:cec3a9b89b2e} and~\ref{grh:appendix:grh_data_2} refer to the same declaration \texttt{Data}. Its conditions match as follows.
+
+\begin{grhlist}
+\item Both the real constant in Definition~\ref{grh:main:2:b08674f32529} and the parameter constant in Definition~\ref{grh:appendix:grh_data_2} denote \texttt{Parameters.c} (see \grhKB{definitions/grh_parameters_c}{The parameter constant from the jet-conjugate generator theorem}). They use the same stage-independent witness $C_P$, Chowla--Selberg term, and sum over primitive $N_0$th roots. Thus $s\le32L_X$ and all five logarithmic inequalities agree with Definition~\ref{grh:main:2:cec3a9b89b2e}. Since $s=22(e+1)\ge22$, we have $X\ge11/16>0$, then $X_1\ge10^6X>0$ and $B\ge10^6X_1>0$. In particular, the logarithms and square root of these positive scales agree.
+\item The bounds on $m,r$ agree since $\sqrt{x}=\exp(X/2)$ and $x^5=\exp(5X)$. The witnesses for $m=2^{e+1}$, $s=22(e+1)$, and $r=3^{e'+1}$ are the same.
+\item In the first thick-place clause take $q\mid N$ and $q\mid N_0 3^{a_s}$. Since $3^{a_s}=A_s$, Definition~\ref{grh:main:2:cec3a9b89b2e} gives $[v]_q=-1$ for every $v\in T=\mathcal T$, and the common reduction map gives $\chi_q(v)=-1$. For the second clause put $q_0=2^{s+1}$. We have $q_0\mid N=N_0A_s2^s$ since $2\mid N_0$. For $0<i<j\le324s$ and $\sigma,\tau,\rho\in T$, the common transported group law gives $\tau/\sigma=\tau\sigma^{-1}$ and $\rho/\sigma=\rho\sigma^{-1}$. The appendix premise is therefore $[\tau\sigma^{-1}]_{q_0}^{j}=[\rho\sigma^{-1}]_{q_0}^{i}$. Definition~\ref{grh:main:2:cec3a9b89b2e} gives $[\tau\sigma^{-1}]_{q_0}=1$, which equals $\chi_{q_0}(\tau/\sigma)$.
+\item Both definitions use the same $N$ and $M_\omega(s)=(N_0d_P)^{s+6}$, and $\exp L_B=b$. Thus the primality, congruence, divisibility, and real size bounds on each $g(i)$ transfer, with $\max\{g(i)-1,0\}=g(i)-1$ since $g(i)\ge2$. The common map $g$ is injective. In the same $\mathcal O_K$ with the same conjugation, the relation $\pi_G\overline{\pi_G}=g(0)g(1)$ is the Chapter~2 norm condition.
+\item The prime-window hypothesis uses the same range $[100B,2^s]$ for $U$, the same congruence modulus $M_\omega(s)^2$, and the same interval $[U,U+\sqrt B]$ for $\log p$. The Chapter~2 prime witness for each $U$ therefore satisfies Definition~\ref{grh:appendix:grh_data_2}.
+\end{grhlist}
+
+We can therefore use $P,D$ as the appendix data. The constructions attached to $D$ use the same $E_D=E(P,s)$ (Definition~\ref{grh:appendix:grh_data_e}), thick places, and integer labels. The row and lift volumes in the statement use the appendix definitions, as described in Step~2.
+
+Let $R=\mathcal R_D=\mathcal F_D^{\mathrm{good}}(Y_0)$, with $Y_0=Y^{(D)}(0)$, be the good row space (Definition~\ref{grh:appendix:grh_data_rows}), and write $m=m_D$ and $r=r_D$. Its complex dimension is the integer $d$ of the statement (Definition~\ref{grh:main:4:84cd3a807d2d}) and of Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}.
+
+The Chapter~5 tame character and twist (Definitions~\ref{grh:main:5:8e259d10d6f3} and~\ref{grh:main:5:6b054fd4a5a3}) and the appendix twist with its power condition (Definitions~\ref{grh:appendix:grh_data_twist} and~\ref{grh:appendix:grh_m_fold_twist}) use the same weight-zero character on $U(1)(\mathbb A)$ over $E_D$ and the same finite twist-place set $Q=S_\vartheta$. They require $Q\cap\bar Q=\varnothing$, trivial local characters off $Q$, nontrivial local characters on $Q$, and coprimality of $\prod_{w\in Q}|k_w|$ with the same product $g_{\mathrm{lev}}(D)N_{\mathrm{lev}}$ computed from $D$. Definition~\ref{grh:main:5:c66357a38c34} and the appendix power condition both require $\psi_w^n\ne1$ for every $w\in Q$ and $1\le n\le m$. This identifies the $m$-fold twists with the type in the lemma, including the \grhKB{definitions/grh_inst_one_twist}{Trivial twist} $1$ with $Q=\varnothing$ (Lemma~\ref{grh:main:7:8c0ddb9af2f8}).
+
+\textit{Step 1. Applying the factorization lemma.}
+Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume} applied to these $P,D$ yields $c\colon\operatorname{Twist}^{(m)}\to\mathbb C$ with the following properties.
+
+\begin{grhlist}
+\item[(A)] For every $\theta\colon\mathcal I_{\mathrm{padic}}\to\operatorname{Twist}^{(m)}$ satisfying $\operatorname{is\,fit\,family}$ (Definition~\ref{grh:appendix:grh_is_fit_family}), the family $y_\theta(\iota)=(|c(\theta(\iota))/c(1)|^2)^{-1}$ satisfies $\operatorname{height\,bound}(2m^2t\,x^{999},y_\theta)$. The squared modulus is viewed in $\mathbb C$, with $z/0=0$ and $0^{-1}=0$. Here $t=t_{\mathrm{aux},D}$ and $x=\exp(\log x^{(D)})$, and the height predicate is given at the end of the statement of that lemma.
+\item[(B)] For every $\vartheta\in\operatorname{Twist}^{(m)}$,
+\begin{grhdisplay}
+\mathfrak z(\vartheta)\ne0,\qquad
+\mathfrak z(\vartheta)=|c(\vartheta)|^d\prod_{j=1}^m\lambda_j(\vartheta).
+\end{grhdisplay}
+Here $\mathfrak z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$, where $\Theta_\vartheta$ is $\iota^{\mathrm{lev}}_\vartheta$ restricted to $R$. Also $\lambda_j(\vartheta)=\det(L_{\vartheta,j}^*L_{\vartheta,j})$, which the lemma identifies with $\lambda_D^{\mathrm{lift}}(\vartheta,j)$.
+\end{grhlist}
+
+We show that this $c$ has both properties required by the statement.
+
+\textit{Step 2. Factorization and nonvanishing.}
+
+\textit{(a) Row volume.}
+In Definition~\ref{grh:appendix:grh_data_u1d537}, $Z_\vartheta=\mathfrak z_D(\vartheta)$ uses the map $\Theta_\vartheta=\iota^{\mathrm{lev}}(\vartheta)\circ\mathrm{incl}_{\mathcal R_D}$ with the same target as $\iota^{\mathrm{lev}}(\vartheta)$ (Definition~\ref{grh:appendix:grh_data_theta}). The domain $R$ carries the Petersson inner product and the target carries the level-form pairing $\langle\cdot,\cdot\rangle_{\mathbb C}$. For every Petersson-orthonormal basis $(e_i)_{i=1}^d$ of $R$, the definition gives
+\begin{grhdisplay}
+\mathfrak z_D(\vartheta)=\det G,\qquad
+G=\bigl[\langle\Theta_\vartheta e_i,\Theta_\vartheta e_j\rangle_{\mathbb C}\bigr]_{1\le i,j\le d},
+\end{grhdisplay}
+with the empty determinant equal to $1$. To compare this with $\det(\Theta_\vartheta^*\Theta_\vartheta)$, use the adjoint for these two pairings. Since $R$ is finite-dimensional by Definition~\ref{grh:appendix:grh_data_u1d537}, for each target vector $y$ the functional $v\mapsto\langle\Theta_\vartheta v,y\rangle_{\mathbb C}$ is represented by a unique vector of $R$. Thus the adjoint exists and satisfies $\langle v,\Theta_\vartheta^*y\rangle=\langle\Theta_\vartheta v,y\rangle_{\mathbb C}$ for all $v\in R$ and all target vectors $y$. If the pairings are linear in the second argument, the matrix $M$ of $\Theta_\vartheta^*\Theta_\vartheta$ in the basis $(e_i)$ has entries
+\begin{grhdisplay}
+M_{ij}=\langle e_i,\Theta_\vartheta^*\Theta_\vartheta e_j\rangle
+      =\langle\Theta_\vartheta e_i,\Theta_\vartheta e_j\rangle_{\mathbb C}=G_{ij}.
+\end{grhdisplay}
+If the pairings are linear in the first argument, the coordinates of $x$ are $\langle x,e_i\rangle$, and the adjoint relation reads $\langle\Theta_\vartheta^*y,v\rangle=\langle y,\Theta_\vartheta v\rangle_{\mathbb C}$. Hence
+\begin{grhdisplay}
+M_{ij}=\langle\Theta_\vartheta^*\Theta_\vartheta e_j,e_i\rangle
+      =\langle\Theta_\vartheta e_j,\Theta_\vartheta e_i\rangle_{\mathbb C}=G_{ji}.
+\end{grhdisplay}
+In either case $\det(\Theta_\vartheta^*\Theta_\vartheta)=\det M=\det G$. For $d=0$ both sides are the empty determinant $1$. Thus $\mathfrak z(\vartheta)=\mathfrak z_D(\vartheta)=Z_\vartheta$, in agreement with the description of $Z_\vartheta$ as both the squared norm determinant and $\det(\Theta_\vartheta^*\Theta_\vartheta)$ in Definition~\ref{grh:main:5:b65b63e361f5}.
+
+\textit{(b) Lift volumes.}
+In the statement $\lambda_j$ is the good-lift volume $\lambda_D^{\mathrm{lift}}(\vartheta,j)$ (Definition~\ref{grh:appendix:grh_lift_volume}). By (B) this is the $\lambda_j(\vartheta)$ of Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume} for every $1\le j\le m$.
+
+\textit{(c) Modulus.}
+For $z\in\mathbb C$ we have $\|z\|=|z|$, so $\|c(\vartheta)\|^d=|c(\vartheta)|^d$. Substituting (a)--(c) into (B) gives, for every $m$-fold twist $\vartheta$,
+\begin{grhdisplay}
+Z_\vartheta\ne0,\qquad Z_\vartheta=\|c(\vartheta)\|^d\prod_{j=1}^m\lambda_j(\vartheta).
+\end{grhdisplay}
+
+\textit{Step 3. The height cost condition with parameter $m^2$.}
+By Definition~\ref{grh:main:5:a4d1a0db3c69} with $N=m^2$, we must show that every $\mathcal I$-indexed family $\theta$ fit for $D$ (Definition~\ref{grh:main:5:0620b1ccdc19}) satisfies
+\begin{grhdisplay}
+\operatorname{height\,bound}\bigl(2m^2t_0x^{999},\,
+   \iota\mapsto (|c(\theta_\iota)/c(1)|^2)^{-1}\bigr)
+\end{grhdisplay}
+in the sense of Definition~\ref{grh:main:5:0bb27ea201bd}. Fix such a $\theta$ and compare the ingredients with (A).
+
+\textit{(i) Index set.}
+The sets $\mathcal I$ and $\mathcal I_{\mathrm{padic}}$ (Definitions~\ref{grh:main:5:fe7764ee2c5e} and~\ref{grh:appendix:grh_prime_padic_iso} and Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}) both consist of pairs $(\ell,\iota_2)$ with $\ell$ prime and $\iota_2\colon\mathbb C\to\overline{\mathbb Q}_\ell$ a ring isomorphism.
+
+\textit{(ii) Bound.}
+Definition~\ref{grh:main:5:ce39c9eecf29} gives $t_0=5r$ and Definition~\ref{grh:appendix:grh_data_t} gives $t=t_{\mathrm{aux},D}=t(D)=5r_D$, so $t_0=t$. The Chapter~5 scale $x$ is the exponential of the stored logarithmic scale of $D$ (Definition~\ref{grh:appendix:grh_data_x_2}), hence the $x=\exp(\log x^{(D)})$ of the lemma. Thus $2m^2t_0x^{999}=2m^2t\,x^{999}$.
+
+\textit{(iii) Family.}
+If $d>0$, (B) forces $c(\vartheta)\ne0$ for every twist, including $1$. If $d=0$, we may take $c\equiv1$. In (B) the zeroth power is $1$. In (A) the resulting family is identically $1$, with height witnesses $H=1$, $\alpha=0$, and $e\equiv0$, and the required bound is nonnegative. Thus $c(1)$ and the squared modulus of each ratio are nonzero. Both definitions take the quotient in $\mathbb C$ and embed its squared modulus in $\mathbb C$ before inversion.
+
+\textit{(iv) Height predicate.}
+Definitions~\ref{grh:main:5:0bb27ea201bd} and~\ref{grh:appendix:grh_height_le}, and the height predicate in Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}, require witnesses $H\in\mathbb C\setminus\{0\}$, $\alpha\in\mathbb R$, and $e\colon\mathbb N\to\mathbb R$ chosen before the quantifiers in the three conditions below. Write $b$ for the bound in these conditions.
+\begin{grhlist}
+\item $|\sigma(H)|\le\exp(\alpha)$ for every ring automorphism $\sigma$ of $\mathbb C$.
+\item $\|\iota_2(Hy_\iota)\|\le\exp(e(\ell))$ for every $\iota=(\ell,\iota_2)$.
+\item $\alpha+\sum_{\ell<M,\ \ell\text{ prime}}e(\ell)\le b$ for every sufficiently large $M\in\mathbb N$.
+\end{grhlist}
+The two predicates therefore coincide.
+
+\textit{(v) Transfer of the fitting conditions.}
+Compare Definition~\ref{grh:main:5:0620b1ccdc19} with Definition~\ref{grh:appendix:grh_is_fit_family}. Both quantify over $j\in J_{\mathrm{lift}}=\{1,\ldots,m\}$ (Definitions~\ref{grh:main:5:c66357a38c34} and~\ref{grh:appendix:grh_lift_index}) and use the power twist $\vartheta_\iota^j$, which keeps the place set $Q_\iota$.
+
+\textit{Condition 1.}
+The level norm of $\theta_\iota$ is $\prod_{w\in Q_\iota}|k_w|$ (Definitions~\ref{grh:main:5:8e259d10d6f3} and~\ref{grh:main:1:b67ddeaad8c8}). This is the product $\prod_{w\in Q_\iota}q_w$ of residue-field cardinalities in the appendix condition. Both conditions require $\ell$ to be coprime to this number.
+
+\textit{Condition 2.}
+Since $X\ge11/16$, we have $x^{9/2}>2$, and hence $r\ge x^5>2\sqrt{x}\ge m$. Thus $m>0$ and $k_0=\max(r+1-m,0)>0$. The main-text budget is $B_0=F/(mk_0)$ with $F=faL^3$ and $L=\log b$ (Definition~\ref{grh:main:5:ce39c9eecf29}). This equals $B^{(D)}_0=fa(\log b)^3/(mk^{\mathrm{col}}_D)$ with $k^{\mathrm{col}}_D=k_0$ (Definitions~\ref{grh:appendix:grh_data_b0} and~\ref{grh:appendix:grh_is_fit_family}). Both use the same $f$ from the common field and the same rounding of $xb$ to a multiple of the cyclotomic order (Definition~\ref{grh:appendix:grh_data_a}). Use the main-text witness $\gamma_j$ in the appendix condition, since the finite-prime-sum bound agrees.
+
+\textit{First requirement.}
+Both use $O_D(\vartheta_\iota^j,j)$ at $\iota_2$ with parameter $\gamma_j(\ell)$ (Definition~\ref{grh:appendix:grh_aux_pair}). The group-algebra element is $e_0=e_0^{\mathrm{good}}$, the sum of tensor products of label idempotents over good families (Definition~\ref{grh:appendix:grh_data_e0}). Definitions~\ref{grh:main:6:ebf88364bc8c} and~\ref{grh:appendix:grh_aux_lift} select forward maps from $\mathcal F_V(O_D(\vartheta_\iota^j,j))$ to $\mathcal F_D(W_j)$. Since $1\le j\le m_D$, both maps give the auxiliary theta formula of this pair on underlying functions. The map from principal forms to their underlying functions is injective (Definition~\ref{grh:appendix:grh_principal_forms}), so the forward maps agree. Their adjoints use the same restricted Petersson product and the same level-form pairing at the identity, given in both lift definitions by the weighted class sum at the auxiliary level. By uniqueness the adjoints agree. The good subspace is the image of the same action of $e_0$ on the principal forms (Definition~\ref{grh:appendix:grh_good_forms}). Restricting either adjoint to this subspace gives the same image as the good lift of Definition~\ref{grh:appendix:grh_good_lift}.
+
+\textit{Second requirement.}
+Fix a pair $p$ of the common datum and an appendix rank-one witness $H$ at $j$. First identify the weights in the two rank-one tests. By Step~0, both use $r=r_D$, $\mathcal T=\mathrm{Thick}$, $N_1=N_1(s_D)>0$, and the same stored logarithms $X,B,X_1$. Thus they use $x=e^X>0$, $b=e^B>0$, and $x_1=e^{X_1}>0$ (Definitions~\ref{grh:main:2:cec3a9b89b2e} and~\ref{grh:appendix:grh_data_x1}). The rounding operation in Definitions~\ref{grh:main:2:b3a038ed6e1a} and~\ref{grh:appendix:grh_data_a} is $\operatorname{round\,up}_D(y)=N_1\max\{0,\lceil y/N_1\rceil\}$, with the quotient in $\mathbb R$. In both definitions $a=\operatorname{round\,up}_D(xb)$. The base weights in Definitions~\ref{grh:main:2:b3a038ed6e1a} and~\ref{grh:appendix:grh_data_w} are therefore
+\begin{grhdisplay}
+b_1=b_{1,D}=\operatorname{round\,up}_D(a/x),\qquad
+b_2=b_{2,D}=\operatorname{round\,up}_D(a/x_1).
+\end{grhdisplay}
+In Definition~\ref{grh:main:2:9bfad140ffaa} the half-gap is $h_2=r^8$ and the gap is $h=2h_2$. In Definitions~\ref{grh:appendix:grh_data_h2} and~\ref{grh:appendix:grh_data_w} they are $h_2(D)=r_D^8$ and $h_D=2h_2(D)$. Substitution in Definitions~\ref{grh:main:2:2a7502c7156b} and~\ref{grh:appendix:grh_data_w} gives, at every infinite place $v$,
+\begin{grhdisplay}
+\begin{aligned}
+w_j(v)&=j(2r^8)+r^8+
+\begin{cases}
+ b_1 & v\in\mathcal T,\\
+ b_2 & v\notin\mathcal T,
+\end{cases}\\
+w^{\mathrm{stage}}(j,v)&=
+\begin{cases}
+ b_{1,D} & v\in\mathrm{Thick},\\
+ b_{2,D} & v\notin\mathrm{Thick}
+\end{cases}
++j(2r_D^8)+r_D^8 .
+\end{aligned}
+\end{grhdisplay}
+The two weights agree in both branches.
+
+The witness $H$ gives the lift-rank conditions $|\mathcal I^{(1)}_{z_p}|=2z_p$ and $2\le z_p$ on the common tagged index type $N_{z_p}=\mathcal I^{(1)}_{z_p}$ with blocks of sizes $12,4,4,\max(2z_p-20,0)$. It gives $m<z_p\le r_D=r$ and $1\le j\le m$, which is $j\in J_{\mathrm{lift}}$. It also gives $\psi_p=\omega^j$ for the same residue-character family $\omega$ of $D$. The rank-one condition in Definition~\ref{grh:main:5:db5f46114063} and the appendix condition (\grhKB{definitions/grh_is_rank_one}{Rank-One Pair at a Lift Index}) use the same declaration \texttt{Data.Pair.IsRankOne}. Thus they evaluate the same residue-character family $\omega$ (\grhKB{definitions/grh_data_omega}{\texttt{Data.\allowbreak{}{\leanunicode ω}}}) on the datum of Step~0, including the specified residue characters at the chosen places. Finally $H$ gives $c_p(v)\le w^{\mathrm{stage}}(j,v)$ and $w^{\mathrm{stage}}(j,v)+r_D\le c_p(v)+t_{\mathrm{aux},D}$ for every $v$. The weight identity and $t_0=t_{\mathrm{aux},D}$ from (ii) give the two weight inequalities of Definition~\ref{grh:main:5:db5f46114063}. Thus $H$ supplies the main-text rank-one witness with its original lift-rank component on the index type of Definition~\ref{grh:main:7:fe6983903cc0}.
+
+Apply the second clause of Definition~\ref{grh:main:5:0620b1ccdc19} with this witness. Both sides form the character-lift datum on $N_{z_p}$ from that lift-rank component and the tame character of $\vartheta_{\iota,j}=\vartheta_\iota^j$. For $D$ and the tame character of $\vartheta_{\iota,j}$, the \grhKB{definitions/grh_data_level_places}{Level places attached to admissible data and a tame character} construction gives chosen places $M$ and twist places $Q_\iota$ (Definition~\ref{grh:main:7:b8f249dd8eb0}). Both data have jet degree $c_p(v)-z_p$ and character $\nu_p\vartheta_{\iota,j}$, with tame part $\psi_{p,w}\psi_{\vartheta_\iota,w}^{\,j}$. Definitions~\ref{grh:main:7:b8f249dd8eb0}, \ref{grh:appendix:grh_l_value_data_aux_pair}, and~\ref{grh:appendix:grh_trivial_lift} use the same \texttt{LValueData.auxPair} and \texttt{LValueData.trivialLift} on these data. Thus the auxiliary pair, including its chosen singleton inclusion into $N_{z_p}$, and the unscaled $U(1)$ class-sum lift $\Xi$ at the chosen principal level agree. Both bounds use the tuple idempotent of Definition~\ref{grh:appendix:grh_tuple_idem}, with label $X-1$ at each chosen place, and the subspace $Z=\mathbb C\,\Xi$, which is zero if $\Xi=0$.
+
+For either requirement fix the common auxiliary pair $O$, group-algebra element $a_0$, and subspace $Z$. Set $\beta=\gamma_j(\ell)$. Write $r',n'$ for the source and target index types of $O$ in Definition~\ref{grh:main:5:dd8fb3f8ff00}, denoted by $r,n$ in Definition~\ref{grh:appendix:grh_denominator_le}. The hypothesis gives the bound of Definition~\ref{grh:main:5:dd8fb3f8ff00} with $\iota_\ell=\iota_2$ and $Z'=Z$. We transfer it to the denominator condition of Definitions~\ref{grh:appendix:grh_denominator_le} and~\ref{grh:appendix:grh_is_fit_family}.
+
+\begin{grhlist}
+\item \textit{Pairing and projection.}
+Definition~\ref{grh:main:1:839d50155ec9} specifies the inner product of Definition~\ref{grh:appendix:grh_denominator_le}. The two denominator definitions refer to the same declaration. The appendix uses the index-normalized pairing at the identity on $\mathcal F_V(O)$ (Definition~\ref{grh:appendix:grh_form_v}). Let $K$ be the auxiliary level subgroup of $O$, $K_0$ the standard lattice stabilizer, $G_f$ the finite adelic group of the target, $\Gamma_f$ the rational unitary group's image, and $G_{\mathrm W}$ the Weyl Gram matrix of its weight. The \grhKB{definitions/grh_inner_at}{Index-normalized twisted Weyl pairing on level forms}, specialized to the identity automorphism, gives
+\begin{grhdisplay}
+\langle f,h\rangle_{\mathrm{id}}
+=[K_0:K]\int_{\Gamma_f\backslash G_f}
+       \overline{f(g)}^{\mathsf T}G_{\mathrm W}h(g)\,dg_{K_0},
+\end{grhdisplay}
+where the class integral uses $\operatorname{vol}(K_0)=1$. Thus both bounds use the same pairing, including $[K_0:K]$. They therefore use the same $Z^\perp$ and the same projection $\operatorname{pr}_{Z'}=P_Z$ as maps into $\mathcal F_V(O)$.
+
+\item \textit{Integral families.}
+Take arbitrary $y,y'$ satisfying the tests of Definition~\ref{grh:appendix:grh_denominator_le}. Put $s=\dim_{\mathbb C}Z$, which is finite by the finite-dimensionality of $\mathcal F_V(O)$ in that definition. Set $u_a=y_a$ and $v_b=y'_b$ under $\operatorname{Fin}(s)=\{0,\ldots,s-1\}$. Definitions~\ref{grh:main:5:b20829a0f694} and~\ref{grh:appendix:grh_padic_place} both use unital ring maps $j\colon\mathbb C\to\mathbb C_\ell$. At each such place, Definition~\ref{grh:main:5:4e16a5e841ed} and the integral module $I_j$ in Definition~\ref{grh:appendix:grh_denominator_le} impose the same Weyl gauge (Definition~\ref{grh:appendix:grh_weyl_gauge}) at every finite adelic argument of the form, with the same level and weights of $O$. Hence each $u_a$ is integral at every $\ell$-adic place. Each $v_b$ is integral at $j_{(\ell,\iota_2)}$ because this place and $j_{\iota_2}$ in the appendix definition are both $\iota_2$ followed by the canonical inclusion into $\mathbb C_\ell$.
+
+\item \textit{Hecke testing.}
+The split finite places in Definition~\ref{grh:main:5:9cc0cae18f7c} with the chosen and twist places and their conjugates excluded are exactly the places $w\ne\bar w$ outside $\Sigma_O\cup\overline{\Sigma_O}$ in Definition~\ref{grh:appendix:grh_denominator_le}. At each of them both tests use
+\begin{grhdisplay}
+\operatorname{im}(\widetilde\rho_O(a_0))\cap
+ \ker H_{O,w}(X_O(w))\cap Z^\perp .
+\end{grhdisplay}
+Chapter~5 takes the test value $X_O(w)$ from Definition~\ref{grh:appendix:grh_is_tested}. With the common pairing and subspace, $T_{a_0,Z^\perp}(y'_b)$ supplies precisely the required Hecke test for $v_b$.
+
+\item \textit{Inequality.}
+Definition~\ref{grh:main:5:dd8fb3f8ff00} now applies to $u,v$. The matrix in its inequality agrees entry by entry with the appendix matrix. The embeddings agree and both norms are the same extended $\ell$-adic norm on $\overline{\mathbb Q}_\ell$. The source index type $r'$ is the type $r$ in Definition~\ref{grh:appendix:grh_denominator_le} and the type $R$ in Definition~\ref{grh:appendix:grh_is_fit_family} for this pair. All three right-hand sides are $\exp(s|r'|\beta)$. For $s=0$, both sides of the inequality are $1$ by the empty determinant convention.
+\end{grhlist}
+
+This proves both requirements of the appendix condition at every $\iota$ using the same $\gamma_j$ and the same finite-prime-sum bound.
+
+\textit{Condition 3.}
+The ramified-pair hypothesis is the same in both predicates. Fix $j$, such a pair $p$, and $s\in\{-1,1\}$. The main-text and appendix pairs have the same character $\nu_p$, weight $-c_p$, tame part $\psi_p$, and index $1\le z_p\le c_p(v)$ at every infinite place $v$ (Definitions~\ref{grh:main:5:2de364a091e3}, \ref{grh:main:7:dc3fd13a192b}, and~\ref{grh:appendix:grh_is_fit_family}, and \grhKB{definitions/grh_data_pair}{Automorphic character and index pair}). The common set $C=M$ of \grhKB{definitions/grh_is_chosen}{Chosen finite places of the cyclotomic extension} consists of those whose prime ideals contain the conjugate of the image of $\pi_G$ in $E$, as in Definition~\ref{grh:main:7:b8f249dd8eb0}. It is finite since $\pi_G\overline{\pi_G}=g(0)g(1)\ne0$ (Definition~\ref{grh:main:2:cec3a9b89b2e}). For fixed $\iota$, put $\mu=\mu_{\vartheta_\iota}$ and $Q=Q_\iota$. The power twist has automorphic character $\mu^j$ and the same level set $Q$. Definition~\ref{grh:main:5:0bb666698afe} therefore gives
+\begin{grhdisplay}
+R_p(\vartheta_\iota^j,s)
+ =\frac{|L^{M\cup Q}(z_p,(\nu_p\mu^{js})^{-1})|}
+        {|L^M(z_p,\nu_p^{-1})|}.
+\end{grhdisplay}
+The appendix uses the same characters and omitted sets. Write $(\eta,S)$ for either $(\nu_p^{-1},M)$ or $((\nu_p\mu^{js})^{-1},M\cup Q)$. The conventions for the partial functions give the Euler product on the real interval $(1,\infty)$ and its finite right-hand limit at $1$ when that limit exists. See Definitions~\ref{grh:main:5:0bb666698afe}, \ref{grh:main:5:6996b9a4bef1}, \ref{grh:main:7:9e1bdf63ec44}, and~\ref{grh:appendix:grh_is_fit_family}, and the partial Hecke $L$-function conventions used in Lemma~\ref{grh:appendix:grh_l_value_prod_int_pos} and Definition~\ref{grh:appendix:grh_hecke_value_prod}.
+
+To establish that limit for both choices, let $\chi(a)=\eta(a/\bar a)$ on $\mathbb A_E^\times$. This is a continuous unitary character. For principal $a$, the norm-one element $a/\bar a$ is principal, so $\chi(a)=1$. Hence $\chi$ is a unitary Hecke character of $\mathbb A_E^\times/E^\times$ (see \grhKB{definitions/grh_hecke_char}{Unitary Hecke characters of a CM field}). The weight of $\eta$ at $v$ is $c_p(v)\ge z_p\ge1$, since the twist has weight zero. On an idele with component $\zeta$ of modulus $1$ at $v$ and $1$ elsewhere, the quotient $a/\bar a$ has component $\zeta^2$ at $v$, so the weight formula gives $\chi(a)=\zeta^{2c_p(v)}$. Varying $\zeta$ gives a nontrivial character on these ideles of absolute norm $1$. In particular $\chi$ lies outside the imaginary powers of the norm (Definitions~\ref{grh:appendix:grh_has_weight} and~\ref{grh:main:5:8e259d10d6f3}).
+
+Put $T=S\cup\bar S$. For a finite $w\notin T$ and a local unit at $w$, the quotient of its associated idele by its conjugate has archimedean components $1$ and finite unit components that can differ from $1$ only at $w$ and $\bar w$. At these places the tame characters of $\eta$ are trivial, since that of $\nu_p$ is trivial off $M$ and that of $\mu$ is trivial off $Q$ (Definitions~\ref{grh:main:7:dc3fd13a192b} and~\ref{grh:main:5:8e259d10d6f3}). The weight formula therefore gives $\chi_w=1$ on local units at $w$. Thus all retained Euler factors are unramified and independent of the uniformizer.
+
+Hecke's continuation theorem\footnote{Dinakar Ramakrishnan and Robert J. Valenza, \emph{Fourier Analysis on Number Fields} (Springer, 1999), \href{https://doi.org/10.1007/978-1-4757-3085-2}{Theorem~7-19, p.~279}.} gives an entire completed $L$-function for $\chi$. Removing the archimedean factors multiplies by reciprocal gamma factors, so the finite part $L_{\mathrm{fin}}(u,\chi)$ is holomorphic at $1$. For real $u>1$, the common partial product equals
+\begin{grhdisplay}
+L_{\mathrm{fin}}(u,\chi)
+\prod_{\substack{w\in T\\ \chi_w\text{ unramified}}}
+ \left(1-\chi_w(\varpi_w)q_w^{-u}\right),
+\end{grhdisplay}
+where $\varpi_w$ is a local uniformizer. At omitted ramified places the standard factor is $1$. The displayed multiplier is a finite product of entire functions, so each partial product has a finite right-hand limit at $1$. The same continuation argument appears in the proof of Lemma~\ref{grh:appendix:grh_height_le_inv_hecke_value_prod_div}.
+
+The two definitions give equal values at $z_p>1$ by the common Euler products, and at $z_p=1$ by uniqueness of the finite right-hand limits. The endpoint value in Definition~\ref{grh:main:5:6996b9a4bef1} is therefore determined by the Euler product on $(1,\infty)$.
+
+For nonvanishing, verify the split tame character hypotheses of Definition~\ref{grh:appendix:grh_split_tame_char} and Lemma~\ref{grh:appendix:grh_l_value_prod_int_pos} for each $(\eta,S)$. The field $E_D$ of Step~0 is CM with its fixed embeddings extending $K\subseteq\mathbb C$. The set $M$ is nonempty since $a_\pi=\overline{\pi_G}$ in $\mathcal O_E$ is a nonunit by $a_\pi\overline{a_\pi}=g_0g_1$. Every $w\in M$ lies over one of the $g_i$.
+
+Write $n_{\mathrm{cyc}}=N_1(s_D)$ for the cyclotomic order from Step~0. By admissibility $g_i\equiv1\pmod{n_{\mathrm{cyc}}d_P}$ and $g_i$ is odd. The polynomials $T^2+d_P$ and $T^{n_{\mathrm{cyc}}}-1$ have only simple roots modulo $g_i$, since $g_i\nmid 2d_Pn_{\mathrm{cyc}}$. Their roots lift over finite unramified extensions of $\mathbb Q_{g_i}$, so $g_i$ is unramified in $E=K(\zeta_{n_{\mathrm{cyc}}})$, as in the level-prime argument in the proof of Lemma~\ref{grh:main:6:b8c0198b0844}. For $w\mid g_i$, the normalized ideal valuations therefore satisfy
+\begin{grhdisplay}
+v_w(a_\pi)+v_{\bar w}(a_\pi)=v_w(g_0g_1)=1 .
+\end{grhdisplay}
+This gives $M\cap\bar M=\varnothing$. The residue characteristics at $M\cup\bar M$ divide $g_0g_1$, and twist coprimality excludes those characteristics from $Q\cup\bar Q$. Since $Q\cap\bar Q=\varnothing$, each of the two sets $S$ is finite, nonempty, and disjoint from its conjugate.
+
+Both choices of $\eta$ are continuous circle-valued characters trivial on the diagonal norm-one points. Their weight is $c_p(v)>0$, as above. Their residue characters are $\psi_{p,w}^{-1}$ and $\psi_{p,w}^{-1}\psi_{\vartheta_\iota,w}^{-js}$, respectively, with inverses taken on residue-field units and extended by zero at zero. These formulas follow by taking products and inverses of the weight formulas on norm-one ideles with integral finite part. Their reductions are units because the conjugate finite part is an integral inverse. Ramification of $p$ gives support $M$ for the first factor. The power construction (\grhKB{definitions/grh_m_fold_twist_pow_twist}{The $n$th power of an $m$-fold twist} and Definition~\ref{grh:main:7:4d92bb845a90}), the $m$-fold power condition, and $s=\pm1$ give support $Q$ for the second factor. The supports are disjoint, so the two tame parts are nontrivial precisely on their respective sets $S$.
+
+Apply Lemma~\ref{grh:appendix:grh_l_value_prod_int_pos} to each $(\eta,S)$ at the positive integer index $e=z_p$. The denominator is the product at index $0$, which is $1$. The numerator is positive and contains $|L^S(z_p,\eta)|^2$. The partial function in that lemma uses the same Euler product and the same right-hand limit just established, so each $|L^S(z_p,\eta)|$ is positive. Thus both definitions take a quotient with a nonzero denominator and a nonzero value. Both embed the real quotient in $\mathbb C$ before inversion. Hence the main-text inverse-ratio family is exactly the $y_\iota$ of Condition~3 of Definition~\ref{grh:appendix:grh_is_fit_family}. The main-text condition gives it height at most $x^{999}$, with the same predicate by (iv).
+
+Consequently $\theta$ satisfies $\operatorname{is\,fit\,family}$. By (A) and (i)--(iv),
+\begin{grhdisplay}
+\operatorname{height\,bound}
+ \bigl(2m^2t_0x^{999},\,\iota\mapsto (|c(\theta_\iota)/c(1)|^2)^{-1}\bigr)
+\end{grhdisplay}
+holds. As $\theta$ was an arbitrary family fit for $D$, this gives $\operatorname{costs\,squares}_D(m^2,c)$ in the sense of Definition~\ref{grh:main:5:a4d1a0db3c69}. Steps~2 and~3 show that $c$ has all the properties required by the statement.
+\end{proof}
+
+\begin{proof}
+This proof establishes the two height bounds for the volume ratios. Fix a parameter record $P$ and an admissible datum $D$ for $P$ as in Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}. We use the correspondence between the notation of Chapters~1 and~5 given in the Core notation guide.
+
+\textit{Spaces, scales, and constants.} The good row space $\mathcal R_D$ is the row space $W$ of Definition~\ref{grh:main:5:aeb39cc55e11}. Both use $d$ for its complex dimension, with value zero in infinite dimension. Write $L=\log b$, so $b=\exp(L)$. The error budget $\mathcal B=fa(\log b)^3$ and error unit $L_0=\mathcal B\log b$ correspond to $F=faL^3$ and $Q=LF$ in Definition~\ref{grh:main:5:ce39c9eecf29}. The column rank $k=\max\{r+1-m,0\}$ and main height $H=mk\,\operatorname{dir\,cost}$ correspond to $k_0=\max(r+1-m,0)$ and $h=mk_0\operatorname{dir\,cost}$ in that definition. Thus $Q=L_0$ and $h=H$.
+
+\textit{Indices, height bounds, volumes, and fit families.} The Chapter~1 index set $\mathcal I$ of pairs $(\ell,\iota)$ consisting of a prime $\ell$ and a field isomorphism $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$ is the set
+\begin{grhdisplay}
+\mathcal I=\coprod_{\ell\ \mathrm{prime}}
+\operatorname{Iso}_{\mathrm{ring}}(\mathbb C,\overline{\mathbb Q}_\ell)
+\end{grhdisplay}
+of Definition~\ref{grh:main:5:fe7764ee2c5e}. Both chapters use Definition~\ref{grh:main:5:0bb27ea201bd} for a height bound $c$. For each $m$-fold twist $\vartheta$ (Definitions~\ref{grh:main:1:b67ddeaad8c8} and~\ref{grh:main:5:c66357a38c34}), $\Theta_\vartheta$ is the restriction of $\iota^{\mathrm{lev}}_\vartheta$ to $\mathcal R_D=W$ (Definition~\ref{grh:main:3:02fe0b360eb3}). The row volume
+\begin{grhdisplay}
+ Z_\vartheta=\mathfrak z_D(\vartheta)
+ =\bigl(\operatorname{norm\,det}(\Theta_\vartheta)\bigr)^2\in\mathbb C
+\end{grhdisplay}
+used in Lemma~\ref{grh:main:1:b626f7d95405} and Definition~\ref{grh:appendix:grh_data_u1d537} is therefore the one in Definition~\ref{grh:main:5:b65b63e361f5}. In both cases $Z_1$ is its value at the trivial $m$-fold twist.
+
+Let $(\vartheta_{\ell,\iota})_{(\ell,\iota)\in\mathcal I}$ be fit in the sense of Definitions~\ref{grh:main:1:0620b1ccdc19} and~\ref{grh:main:1:839d50155ec9}, and set $\theta_{(\ell,\iota)}=\vartheta_{\ell,\iota}$. We check the conditions of Definition~\ref{grh:main:5:0620b1ccdc19}. Conditions~(1) and~(3) agree in the two chapters. They require coprimality of $\ell$ with the level norm of $\theta_{(\ell,\iota)}$ and the height bound $x^{999}$ on $(R_p(\vartheta_{\ell,\iota}^{\,j},s)^{-1})_{(\ell,\iota)\in\mathcal I}$ for every $j\in\{1,\ldots,m\}$, every ramified pair $p$ (Definition~\ref{grh:main:5:2de364a091e3}), and every $s\in\mathbb Z^\times$. For condition~(2), we compare the two determinantal denominator predicates.
+
+\textit{The auxiliary pairings.} Let $E=E_D$ be the CM field of $D$ with its chosen embeddings. Let $O$ be an auxiliary pair over $E$ with finite source and target index sets $r'$ and $n'$ (Definition~\ref{grh:appendix:grh_aux_pair_2}), and put $\mathcal F_V=\mathcal F_V(O)$ as in Definition~\ref{grh:appendix:grh_form_v}.
+
+Definition~\ref{grh:main:1:839d50155ec9} uses the pairing of Definition~\ref{grh:appendix:grh_denominator_le}, namely $\langle\cdot,\cdot\rangle_\sigma$ at $\sigma=\mathrm{id}_{\mathbb C}$ (see \grhKB{definitions/grh_inner_at}{Index-normalized twisted Weyl pairing on level forms}). This is $[K_0:K]$ times the class integral with $\operatorname{vol}(K_0)=1$. Definition~\ref{grh:main:5:dd8fb3f8ff00} writes $\langle\cdot,\cdot\rangle$ on $\mathcal F_V$, conjugate-linear in the first variable and linear in the second. The pairing on the auxiliary form space used in Chapters~5 and~6 (Definitions~\ref{grh:main:6:ebf88364bc8c} and~\ref{grh:appendix:grh_aux_lift}) is the class sum at the auxiliary level $K$ of the pointwise Weyl Gram pairing (see \grhKB{definitions/grh_std_class_sum}{Class sum for the standard definite unitary space}),
+\begin{grhdisplay}
+ \langle\varphi,\varphi'\rangle_{\mathrm{cs}}
+ =\sum_{c\in\Gamma_f\backslash G_f/K}
+ \frac{\overline{\varphi(g_c)}^{\mathsf T}G_{\mathrm W}\,\varphi'(g_c)}
+ {|\Gamma_f\cap g_cKg_c^{-1}|},
+\end{grhdisplay}
+where $G_{\mathrm W}$ is the integral Weyl Gram matrix and the $g_c$ are double-coset representatives.
+
+We apply the class-sum formula at $\sigma=\mathrm{id}_{\mathbb C}$ (see \grhKB{assets/grh_inner_at_eq_std_class_sum}{Class-sum formula for the automorphism-twisted pairing of level forms}). Its hypotheses hold for the following reasons.
+\begin{enumerate}
+\item The field $E$ is CM with a chosen complex embedding inducing each infinite place, and $n'$ is a finite index type.
+\item The level-places datum $\mathsf P$ uses the finite chosen and twist index sets $I_{\mathrm{ch}}$ and $I_{\mathrm{tw}}$ of $O$. The combined place family $(w_i)_{i\in I_{\mathrm{ch}}\sqcup I_{\mathrm{tw}}}$ is injective and satisfies $\overline{w_i}\ne w_j$ for all $i,j$, by Definition~\ref{grh:appendix:grh_aux_pair_2}.
+\item Write $\bar K_O$ for the residue subgroup of $\prod_i\mathrm{GL}_{n'}(k_{w_i})$ in Definition~\ref{grh:appendix:grh_form_v}. Write $u\colon r'\hookrightarrow n'$ for the embedding of index sets. At a chosen index, $h_i$ fixes the basis vectors indexed by $u(r')$. At a twist index, $h_i$ preserves the span $S$ of the basis vectors indexed by $n'\setminus u(r')$. Both conditions are stable under products and inverses.
+\item The level character
+\begin{grhdisplay}
+ \chi(h)=\prod_{i\in I_{\mathrm{tw}}}
+ \psi_{w_i}\!\left(\det h_i[u,u]\right)^{-1}
+\end{grhdisplay}
+is a unital multiplicative homomorphism $\bar K_O\to\mathbb C$. Indeed, at a twist index, $h_iS\subseteq S$ gives $h_i[u,n'\setminus u(r')]=0$. Thus
+\begin{grhdisplay}
+ \begin{aligned}
+ (h_i h'_i)[u,u]&=h_i[u,u]\,h'_i[u,u],\\
+ \det h_i&=\det h_i[u,u]\cdot
+ \det h_i[n'\setminus u(r'),n'\setminus u(r')]\ne0.
+ \end{aligned}
+\end{grhdisplay}
+Consequently $\det h_i[u,u]\in k_{w_i}^{\times}$ and $h\mapsto\det h_i[u,u]$ is multiplicative. On $k_{w_i}^{\times}$, $\psi_{w_i}$ is a multiplicative character with $\psi_{w_i}(1)=1$. Hence $\psi_{w_i}(x)\psi_{w_i}(x^{-1})=1$ there, so its values there are nonzero. This makes $\chi$ well defined and multiplicative, with $\chi(1)=1$.
+\item The level $K=\{k\in K_0:\operatorname{red}(k)\in\bar K_O\}$, the groups $G_f$ and $K_0$, the weights $(\kappa,e)$, and the transformation laws defining $\mathcal F_V$ in Definition~\ref{grh:appendix:grh_form_v} are those of the level-form space $\mathcal A_{\kappa,e}$ for $(\mathsf P,\bar K_O,\chi,\kappa,e)$ (see \grhKB{definitions/grh_level_form}{Algebraic forms of weight $(\kappa,e)$ with a prescribed level character}). Definition~\ref{grh:appendix:grh_is_tested} makes the same identification of $\mathcal F_V$ with the space of algebraic forms of weight $(\kappa_O,e_O)$ and auxiliary level character, and Definition~\ref{grh:appendix:grh_denominator_le} uses its pairing on this space.
+\end{enumerate}
+
+At $\sigma=\mathrm{id}_{\mathbb C}$, the scalar involution $\sigma^{-1}(\overline{\sigma(z)})$ is $\overline z$ and the outer $\sigma^{-1}$ acts trivially. The formula gives, for all $\varphi,\varphi'\in\mathcal F_V$,
+\begin{grhdisplay}
+ \langle\varphi,\varphi'\rangle_{\mathrm{id}_{\mathbb C}}
+ =\sum_{c\in\Gamma\backslash G_f/K}
+ \frac{\overline{\varphi(g_c)}^{\mathsf T}G\,\varphi'(g_c)}
+ {|\Gamma\cap g_cKg_c^{-1}|},
+\end{grhdisplay}
+where $G$ is the integral Weyl Gram matrix for $\kappa$, and $\Gamma=\Gamma_f$ is the image of the rational unitary group. The formula holds for the fixed representatives $g_c$ of the standard class sum, which are also used in $\langle\cdot,\cdot\rangle_{\mathrm{cs}}$. Thus $\langle\varphi,\varphi'\rangle_{\mathrm{id}_{\mathbb C}}=\langle\varphi,\varphi'\rangle_{\mathrm{cs}}$. In particular, the index factor $[K_0:K]$ in Definition~\ref{grh:appendix:grh_denominator_le} gives exactly the class-sum normalization.
+
+\textit{The denominator predicates.} Fix $(\ell,\iota)\in\mathcal I$, an auxiliary pair $O$, an element $a_0$ of its chosen group algebra, a subspace $Z\le\mathcal F_V(O)$, and $\beta\in\mathbb R$. Equality of the inner products gives the same orthogonal complements $Z^\perp$ and the same orthogonal projection $P_Z=\operatorname{pr}_Z$. The other data in the predicates also agree.
+\begin{grhlist}
+\item The Hecke test in both cases is orthogonality to
+\begin{grhdisplay}
+ \operatorname{range}(\widetilde\rho_O(a_0))
+ \cap\ker\bigl(H_{O,w}(X_O(w))\bigr)\cap Z^\perp.
+\end{grhdisplay}
+The split finite places outside the conjugation closure of the level places in Definition~\ref{grh:main:5:9cc0cae18f7c} are exactly those with $\overline w\ne w$ and $w\notin\Sigma_O\cup\overline{\Sigma_O}$ in Definitions~\ref{grh:main:1:839d50155ec9} and~\ref{grh:appendix:grh_is_tested}.
+\item Integrality at an $\ell$-adic place $j$ is the pointwise Weyl gauge bound $\le1$ in Definitions~\ref{grh:appendix:grh_denominator_le} and~\ref{grh:main:5:4e16a5e841ed}. Both predicates require integrality at all $\ell$-adic places for the first family and at the distinguished place for the second family. This place $j_\iota$ is the same as the place attached to the index $(\ell,\iota)$ in Definition~\ref{grh:main:5:b20829a0f694}.
+\item Since $\mathcal F_V(O)$ is finite-dimensional, both predicates use $d_Z=s=\dim_{\mathbb C}Z$. Both use the source cardinality $r_O=|r'|$ and the $\ell$-adic norm of the image of the determinant under $\iota$.
+\end{grhlist}
+Thus both predicates impose the same conditions on the two families and give the same $\ell$-adic inequality for $\det[\langle y_a,P_Zy'_b\rangle]$, with right-hand side $\exp(d_Zr_O\beta)$. The Chapter~1 bound at $(\ell,\iota)$ with parameter $\beta$ therefore holds if and only if $\operatorname{denominator\,le}(\iota,O,a_0,Z,\beta)$ of Definition~\ref{grh:main:5:dd8fb3f8ff00} holds.
+
+\textit{The fitting condition.} Fix $j\in\{1,\ldots,m\}=J_{\mathrm{lift}}$ and take the family $(\gamma_\ell)$ from condition~(2) of Definition~\ref{grh:main:1:0620b1ccdc19} at this $j$. Define $\gamma_j\colon\mathbb N\to\mathbb R$ by $\gamma_j(\ell)=\gamma_\ell$ on primes and $\gamma_j(t)=0$ otherwise. Then $\sum_{\ell\in T}\gamma_j(\ell)\le B_0$ for every finite set $T$ of primes, with the same real congruence budget $B_0$ in both chapters (Definition~\ref{grh:appendix:grh_data_b0}).
+
+In both chapters, the first bound uses the stage-$j$ auxiliary pair of $\eta=\vartheta_{\ell,\iota}^{\,j}$, the element $e_0$, and the image of the adjoint theta lift restricted to the good forms on $W_j$. The second bound runs over the same pairs and rank-one witnesses at $j$. It uses the auxiliary pair of the special-value datum formed from the lift-rank component of the witness and the underlying tame character of $\eta$, the tuple idempotent with singleton source index type and label $X-1$ at each chosen place, and the complex span of the trivial-character theta lift $\Xi$ of that datum (Definition~\ref{grh:main:7:b8f249dd8eb0}). For each of these data, the equality of the denominator predicates converts the Chapter~1 bound with parameter $\gamma_\ell$ into the Chapter~5 bound with parameter $\gamma_j(\ell)$. This gives condition~(2) of Definition~\ref{grh:main:5:0620b1ccdc19}, with the same parameter serving both bounds. Hence $\theta$ is fit for $D$ in Chapter~5.
+
+\textit{First assertion.} Let $n\in\mathbb N$ and $\delta,V\in\mathbb R$. Let $y\colon\operatorname{Fin}(n)\to\mathcal R_D=W$ be a linearly independent family of $n$ rows with $n\ge(1-4/b^2)d$, index at most $\delta$, and squared covolume after untwisted lifting at most $\exp(V)$ for every $\sigma\in\operatorname{Aut}(\mathbb C)$. Definitions~\ref{grh:main:1:1b9301672132} and~\ref{grh:main:5:1b9301672132} give the same index condition, with Chapter~1's permissible $m$-fold twist and matrix $U$ corresponding to Chapter~5's $m$-fold twist and matrix $A$. Thus $\operatorname{index\,le}(y,\delta)$ holds. The field and ring automorphisms of $\mathbb C$ coincide, and Definitions~\ref{grh:main:1:0c945b0fe1d2} and~\ref{grh:main:5:373f1f38b3fe} give the same squared covolume. Hence $\operatorname{covol}_\sigma(\Theta_1\circ y)\le\exp(V)$ for every $\sigma\in\operatorname{Aut}_{\mathrm{ring}}(\mathbb C)$.
+
+All hypotheses of Lemma~\ref{grh:main:5:7acf3e79fc93} hold for $D$, $n$, $y$, $\delta$, $V$, and $\theta$. Applying it gives
+\begin{grhdisplay}
+ \operatorname{height\,bound}\left(V+2\delta+db,\
+ (\ell,\iota)\mapsto\frac{Z_{\vartheta_{\ell,\iota}}}{Z_1}\right),
+\end{grhdisplay}
+so the family $(Z_{\vartheta_{\ell,\iota}}/Z_1)_{(\ell,\iota)\in\mathcal I}$ has height at most $V+2\delta+db$.
+
+\textit{Second assertion.} Since $\theta$ is fit for $D$ in the sense of Definition~\ref{grh:main:5:0620b1ccdc19}, Lemma~\ref{grh:main:5:3f43bc69c21a} applies to $D$ and $\theta$ and gives
+\begin{grhdisplay}
+ \operatorname{height\,bound}\left(2d(2Q-h),\
+ (\ell,\iota)\mapsto\frac{Z_1^2}{Z_{\vartheta_{\ell,\iota}}^2}\right).
+\end{grhdisplay}
+Since $Q=L_0$ and $h=H$, we have $2d(2Q-h)=2d(2L_0-H)$. The family $(Z_1^2/Z_{\vartheta_{\ell,\iota}}^2)_{(\ell,\iota)\in\mathcal I}$ therefore has height at most $2d(2L_0-H)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{grh:main:1:2c23ab402db2}]
+Fix a parameter record $P$, an admissible datum $D$ for $P$ (Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e}), and a row family satisfying the hypotheses. By Lemma~\ref{grh:main:1:5e8002213af7}, choose a fit family $(\vartheta_{\ell,\iota})_{(\ell,\iota)\in\mathcal I}$. The trivial twist has no twist places, so it satisfies both local nontriviality conditions of Definition~\ref{grh:main:3:8b65edd98fc9} vacuously. Lemma~\ref{grh:main:1:b626f7d95405} therefore gives $Z_1\ne0$ and $Z_{\vartheta_{\ell,\iota}}\ne0$ for each $(\ell,\iota)\in\mathcal I$. Since the denominators are nonzero, ordinary cancellation applies under totalized division and gives the pointwise identity
+\begin{grhdisplay}
+\left(\frac{Z_{\vartheta_{\ell,\iota}}}{Z_1}\right)^2
+\frac{Z_1^2}{Z_{\vartheta_{\ell,\iota}}^2}=1.
+\end{grhdisplay}
+
+Lemma~\ref{grh:main:1:737e5440c4fb} gives height bounds $V+2\delta+db$ for the forward ratio family and $2d(2L_0-H)$ for the inverse-square ratio family. By Lemma~\ref{grh:main:5:e40e380307e2}, the pointwise square of the forward ratio family has height bound $2(V+2\delta+db)$. Lemma~\ref{grh:main:5:2294ae5264c1} gives the sum $2(V+2\delta+db)+2d(2L_0-H)$ as a height bound for the product of that square and the inverse-square ratio family. By the pointwise identity, the local norms of this product equal those of the constant family $1$. Apply Lemma~\ref{grh:main:5:1d367c9e9c6c} with equal bounds and equal local norms to give the same height bound for the constant family $1$. This bound is nonnegative by Lemma~\ref{grh:main:5:5703923238fe}, so
+\begin{grhdisplay}
+0\le 2(V+2\delta+db)+2d(2L_0-H).
+\end{grhdisplay}
+
+Write $B=\log b>0$ and $x=e^X$ as in Definition~\ref{grh:main:2:cec3a9b89b2e}. The formula for $c$ in Definition~\ref{grh:main:2:b08674f32529} contains the summand $2d_P+6$. All remaining summands are nonnegative, including $C_P$, the natural-number witness introduced just before that definition and viewed as a real number. Hence $c\ge6$. The scale inequalities give $\log B\ge10^{12}c>0$ and $X\ge100\log B>0$. It follows that $B\ge1$ and $x\ge1$.
+
+By Definition~\ref{grh:main:2:903dc5354af4}, $N_0\mid2(d_P+1)$, so $2(d_P+1)>0$ implies $N_0>0$. At stage $s$ of the datum, $A_s=3^{\ell_s+5}>0$, so $N_1=N_0A_s2^s>0$ (Definition~\ref{grh:main:2:79bf0972bc10}). The coefficient field $E=E_s=K(\zeta_{N_1})$ is the splitting field at stage $s$ (Definitions~\ref{grh:main:2:30cbd540f994} and~\ref{grh:main:2:52c63e52ad03}). The parameter record satisfies the hypotheses of Lemma~\ref{grh:appendix:grh_card_infinite_place_e}, which gives $f=A_s2^s\varphi(N_0)$. The factor $A_s2^s$ is a positive integer. The totient $\varphi(N_0)$ counts the units modulo $N_0$ (see the proof of Lemma~\ref{grh:appendix:grh_card_place_class_eq}), so $\varphi(N_0)\ge1$ because the unit group contains its identity. Thus $f\ge1$. Since $\lceil xb/N_1\rceil\ge xb/N_1$, the definition of $a$ (Definition~\ref{grh:main:2:b3a038ed6e1a}) and the formula $L_0=\mathcal B\log b$ with $\mathcal B=fa(\log b)^3$ (Definition~\ref{grh:main:2:882f9a383666}) give
+\begin{grhdisplay}
+b\le xb\le a\le fa(\log b)^4=L_0.
+\end{grhdisplay}
+
+The dimension $d$ is natural-valued (Definition~\ref{grh:main:4:84cd3a807d2d}), so $db\le dL_0$, including when $d=0$. Dividing the height inequality by $2$ and rearranging yields
+\begin{grhdisplay}
+dH\le V+2\delta+db+2dL_0\le V+2\delta+3dL_0.
+\end{grhdisplay}
+Subtracting $3dL_0$ gives $d(H-3L_0)\le V+2\delta$.
+\end{proof}
+
+\subsection{Comparing the two bounds}
+
+Applying the lower bound to the family of Corollary~\ref{grh:main:1:d6fa711673d1} using Lemma~\ref{grh:main:1:2c23ab402db2} and cancelling the main height $H$ bounds the total remainder.
+
+\begin{proposition}[One-sided bound for the total remainder (the main inequality) \grhLean{\texttt{star\_\allowbreak{}inequality}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean}{L117-L145}]\label{grh:main:1:65d07715ddf2}
+For every admissible choice of data,
+
+\begin{grhdisplay}
+mR\le 4L_0+4x^{99}+10\log(1+b^2)\mathcal B
+   \le (\log b)^2\mathcal B .
+\end{grhdisplay}
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{grh:main:1:2c23ab402db2} to the independent family of Corollary~\ref{grh:main:1:d6fa711673d1} with $V=nh_{\mathrm{cov}}$. Lemma~\ref{grh:appendix:grh_abs_main_height_add_remainder_le} gives $|H|+m|R|\le b^2x^{99}$. The rounding in Definition~\ref{grh:main:2:b3a038ed6e1a} gives $a\ge xb>0$, and Lemma~\ref{grh:appendix:grh_card_infinite_place_e} gives $f\ge1$. Since $b>1$, both $\mathcal B=fa(\log b)^3$ and $L_0=fa(\log b)^4$ are positive. Thus $h_{\mathrm{cov}}=H-mR+L_0$ gives $-h_{\mathrm{cov}}\le b^2x^{99}$. Together with $0\le d-n\le4d/b^2$ and $\delta\le5d\log(1+b^2)\mathcal B$, this gives
+
+
+\begin{grhdisplay}
+\begin{aligned}
+ d(H-3L_0)&\le nh_{\mathrm{cov}}+2\delta\\
+ &= dh_{\mathrm{cov}}+(d-n)(-h_{\mathrm{cov}})+2\delta\\
+ &\le d\bigl(H-mR+L_0+4x^{99}+10\log(1+b^2)\mathcal B\bigr).
+\end{aligned}
+\end{grhdisplay}
+
+Since $d>0$ (Lemma~\ref{grh:appendix:grh_finrank_rows_ne_zero}), divide by $d$ and cancel $H$ to obtain $mR\le4L_0+4x^{99}+10\log(1+b^2)\mathcal B$. Write $L=\log b$ and let $c$ be the fixed real parameter constant (Definition~\ref{grh:main:2:b08674f32529}). The defining formula gives $c\ge6$, since its summand $2d_P+6$ (written $2d+6$ there) is at least $6$ and its other summands are nonnegative, and the logarithmic scale inequalities of Definition~\ref{grh:main:2:cec3a9b89b2e} give
+
+\begin{grhdisplay}
+\begin{gathered}
+10^{12}{c}\le\log L,\qquad 100\log L\le\log x,\qquad 10^6\log x\le\log x_1,\\
+10^6\log x_1\le L,\qquad 6\log(\log x_1)\le\log L.
+\end{gathered}
+\end{grhdisplay}
+
+The first two inequalities give $\log x\ge100\cdot10^{12}\cdot6>0$. The third and fourth give $L\ge10^{12}\log x\ge25$. Thus $x\ge1$ and $b=e^L\ge x^{10^{12}}$. Since $a\ge xb$ (Definition~\ref{grh:main:2:b3a038ed6e1a}) and $f\ge1$ (Lemma~\ref{grh:appendix:grh_card_infinite_place_e}), we obtain
+
+\begin{grhdisplay}
+\frac{x^{99}}{\mathcal B}=\frac{x^{99}}{faL^3}\le\frac{x^{98}}{bL^3}\le L^{-3}.
+\end{grhdisplay}
+
+Also, $b\ge1$ gives $1+b^2\le2b^2$, hence $\log(1+b^2)\le2L+\log 2$. Dividing the intermediate upper bound by $\mathcal B>0$ therefore gives at most $24L+10\log 2+4L^{-3}$. For $L\ge25$, we have $L^2-24L=L(L-24)\ge25$ and $10\log 2+4L^{-3}<14$. Hence the bound is at most $(24L+14)\mathcal B\le L^2\mathcal B=(\log b)^2\mathcal B$.
+\end{proof}
+
+\subsection{Choosing the second scale}
+
+Proposition~\ref{grh:main:1:65d07715ddf2} bounds the total remainder at the scales $x$ and $x_1$ fixed by the data. To bound $R_{p,M}(x)$ itself, we move the second scale $x_1$ to a point where the modulus-$M$ remainder minus a nonnegative multiple of the modulus-$1$ remainder has a small upper bound. Throughout this section, fix a positive multiple $M$ of $18480$ and a prime $p\equiv M/2-1\bmod M$.
+
+\begin{lemma}[Second-scale window for the two prime sum remainders \grhLean{\texttt{IsPolar.\allowbreak{}exists\_\allowbreak{}window\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean}{L69-L99}\grhLean{\texttt{is\allowbreak{}Polar\_\allowbreak{}prime\allowbreak{}Error}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean}{L66-L111}]\label{grh:main:1:d623f6212a34}
+For all sufficiently large real $t$ and every specified $c_{\mathrm{win}}\in[0,e^t]$, there exists $u\in[t,t^2]$ such that
+
+\begin{grhdisplay}
+R_{p,M}(e^u)-c_{\mathrm{win}}R_{p,1}(e^u)\le e^{-t}.
+\end{grhdisplay}
+\end{lemma}
+
+\begin{proof}
+Apply the window bound for two polar functions (Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le}) with $E_1(v)=R_{p,M}(e^v)$ and $E_2(v)=R_{p,1}(e^v)$. Each $E_j$ is Borel measurable and satisfies $|E_j(v)|\le C_je^v$ for $v\ge0$. On $\Re s>2$, the integral $\int_0^\infty E_j(v)e^{(1-s)v}\,dv$ agrees with a meromorphic function $\Phi_j$ on the whole plane. The theorem requires the pointwise product $(s-1)\Phi_j(s)$ to be analytic at every point of $\Re s\ge1$. At $s=1$ the pointwise value of the product is zero because the factor $s-1$ vanishes. Analyticity forces the continuation from the punctured neighborhood to take the same value. The product is therefore divisible by $s-1$ as an analytic germ at $1$, ruling out a pole of $\Phi_j$ there. For every $\rho\in\mathbb C$ with $\Re\rho>0$, the theorem also requires $(s-\rho)\Phi_j(s)$ to tend to a complex number $r_j(\rho)$ in a punctured neighborhood of $\rho$. The two residue functions may differ. The pole lemma for the prime sum remainder (Lemma~\ref{grh:appendix:grh_is_polar_prime_error}) supplies these conditions when $p\equiv7\bmod8$ and $p$ is coprime to the modulus. Here $8\mid M/2$, and $(M/2-1)^2=1+M(M/4-1)$ gives $(M/2-1)^2\equiv1\bmod M$. The pole lemma therefore applies with modulus $M$ and with modulus $1$.
+\end{proof}
+
+\begin{proposition}[Eventual one-sided bound in the chosen congruence class \grhLean{\texttt{eventually\_\allowbreak{}primeError\_\allowbreak{}le\_\allowbreak{}rpow}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean}{L147-L167}]\label{grh:main:1:9135b7d5f6cd}
+For every positive multiple $M$ of $18480$, every prime $p\equiv M/2-1\bmod M$, and every real $\varepsilon$ with $0<\varepsilon<1/100$, one has $R_{p,M}(x)\le x^{8\varepsilon-1/2}$ for all sufficiently large real $x$.
+\end{proposition}
+
+\begin{proof}
+Fix a real $\varepsilon$ with $0<\varepsilon<1/100$.
+
+We first check that $(N_0,d_P)=(M,p)$ is a parameter record in the sense of Definition~\ref{grh:main:2:903dc5354af4}. Both $M$ and $p$ are natural numbers, and $p$ is prime by hypothesis. Since $M$ is a positive multiple of $18480$, we have $18480\mid M$. As $18480$ is even, so is $M$, and hence $M/2$ is a positive integer with $0<M/2<M$. The hypothesis $p\equiv M/2-1\pmod M$ gives $p+1\equiv M/2\pmod M$, so $p+1=M/2+kM$ for some integer $k$. Then $2(p+1)=(2k+1)M$, so $M\mid 2(p+1)$. If $M$ divided $p+1$, it would divide $(p+1)-kM=M/2$, which is impossible because $0<M/2<M$. Thus $M\nmid p+1$, and all four conditions hold for $P=(M,p)$. The real $\varepsilon$ satisfies $0<\varepsilon/6$ and $\varepsilon<1/100$, as Theorem~\ref{grh:main:2:090005bd5914} requires.
+
+For every sufficiently large real $x$, Theorem~\ref{grh:main:2:090005bd5914} applied to this parameter record, with $N_0=M$ and $d_P=p$, supplies admissible data (Definition~\ref{grh:main:2:cec3a9b89b2e}) with $\log b=x^\varepsilon$. Put $t=10^6\log x$.
+
+Write $q_{\mathrm{top}}=|\mathrm{Tops}|$ and let $q_{\mathrm{thick}}$ be the number of thick archimedean places. Put $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}$. By the count of places in the identity class (Lemma~\ref{grh:appendix:grh_card_place_class_eq}), $q_{\mathrm{top}}$ is the positive integer tower degree at the chosen stage. By Theorem~\ref{grh:main:2:090005bd5914}, $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b>0$, so $0\le c_{\mathrm{win}}\le\log b$. Since $x\ge1$ and $\varepsilon<1/100$, we have $\log b=x^\varepsilon\le x^{10^6}=e^t$. For sufficiently large $t$, Lemma~\ref{grh:main:1:d623f6212a34} applies to every $c_{\mathrm{win}}$ in $[0,e^t]$, including the ratio for the chosen data.
+
+The full set of constraints on the second scale is
+\begin{grhdisplay}
+10^6\log x\le\log x_1,\qquad
+10^6\log x_1\le\log b,\qquad
+6\log(\log x_1)\le\log\log b.
+\end{grhdisplay}
+
+The admissible data supplied by Theorem~\ref{grh:main:2:090005bd5914} satisfy $\log x_1\ge t^2$ at the original scale. Replace $x_1$ by $e^u$, with $u\in[t,t^2]$ supplied by Lemma~\ref{grh:main:1:d623f6212a34}. The lower bound $u\ge t=10^6\log x$ preserves the first constraint. The upper bound $0<u\le\log x_1$ for the original $x_1$ preserves the second constraint and, by monotonicity of the logarithm on positive inputs, the third. This replacement keeps the other original fields fixed, including $a,f,m$ and both sets of places, so the ratio $c_{\mathrm{win}}$ is fixed as well. The weights and total remainder are recomputed at the new scale.
+
+Before dividing by $a q_{\mathrm{thick}}$, we check that $a>0$. By the convention for the scale $a$ in Chapter~1 and Definition~\ref{grh:appendix:grh_data_a}, $a=N_1\lceil xb/N_1\rceil_{\mathbb N}$, where $N_1=N_1(s)$ for the stage $s$ of the datum $D$, $x=\exp(\log x^{(D)})$, $b=\exp(\log b_D)$, and $\lceil y\rceil_{\mathbb N}$ is the least natural number $n$ with $n\ge y$. By Definition~\ref{grh:main:2:79bf0972bc10}, $N_1(s)=N_0A_s2^s$ with $A_s=3^{\ell_s+5}\ge1$ and $2^s\ge1$. Here $N_0=M\ge18480$, so $N_1\ge M>0$. The scale $x$ is an exponential, so $x>0$. By Theorem~\ref{grh:main:2:090005bd5914}, $\log b=x^\varepsilon>0$, so $b>1$. Hence $xb/N_1>0$, and $\lceil xb/N_1\rceil_{\mathbb N}\ge xb/N_1$, which gives $a\ge N_1\cdot xb/N_1=xb>0$. The replacement of $x_1$ leaves $x$, $b$, and the stage $s$ fixed, so $a$ is the same positive number at the new scale. Together with $q_{\mathrm{thick}}>0$, this gives $a q_{\mathrm{thick}}>0$.
+
+At the new scale, the prime-sum identity (Lemma~\ref{grh:appendix:grh_remainder_eq}) gives the total remainder $R$ as
+\begin{grhdisplay}
+R=a\bigl[q_{\mathrm{thick}}\bigl(R_{p,M}(x)-R_{p,M}(x_1)\bigr)
+          +q_{\mathrm{top}}R_{p,1}(x_1)\bigr].
+\end{grhdisplay}
+Dividing by the positive real number $a q_{\mathrm{thick}}$ and using $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}$ gives
+\begin{grhdisplay}
+R_{p,M}(x)=\frac{R}{a q_{\mathrm{thick}}}+R_{p,M}(x_1)-c_{\mathrm{win}}R_{p,1}(x_1).
+\end{grhdisplay}
+
+Since $mR\le fa(\log b)^5$ (Proposition~\ref{grh:main:1:65d07715ddf2}) and $e^{-t}=x^{-10^6}$, the bound for the total remainder and the choice of $u$ give
+\begin{grhdisplay}
+R_{p,M}(x)\le \frac{fa(\log b)^5}{m a q_{\mathrm{thick}}}+x^{-10^6}.
+\end{grhdisplay}
+
+We have $f=\varphi(M)q_{\mathrm{top}}$ (Lemma~\ref{grh:appendix:grh_card_infinite_place_e}), $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b$ as at the original scale, and $m\ge\sqrt{x}$ by admissibility (Definition~\ref{grh:main:2:cec3a9b89b2e}). The first term is therefore at most $\varphi(M)(\log b)^6/\sqrt{x}=\varphi(M)x^{6\varepsilon-1/2}$. Thus $R_{p,\allowbreak{}M}(x)\le\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}$.
+
+Divide this two-term bound by the positive quantity $x^{8\varepsilon-1/2}$. The first term on the right becomes $\varphi(M)x^{-2\varepsilon}$, which tends to zero because $M$ is fixed and $\varepsilon>0$. The second term becomes $x^{-(10^6+8\varepsilon-1/2)}$, which tends to zero because $10^6+8\varepsilon-1/2>0$. For all sufficiently large $x$, each term is at most $1/2$, so their sum is at most $1$.
+\end{proof}
+
+\subsection{Nonvanishing and the location of zeros}
+
+The nonvanishing criterion below assumes an eventual upper bound on the same remainder.
+
+\begin{lemma}[One-sided criterion for nonvanishing \grhLean{\texttt{entireL\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}primeError\_\allowbreak{}le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean}{L23-L36}]\label{grh:main:1:ae12d0c36fa5}
+Let $M$ be a positive integer and let $\beta>1/2$. Fix an invertible residue class modulo $M$. Suppose that every prime $p$ in that class satisfies $p\equiv7\bmod8$, is coprime to $M$, and satisfies $R_{p,M}(x)\le x^{\beta-1}$ for all sufficiently large real $x$. Then for every character $\chi$ modulo $M$, $\widetilde L(\chi,s)\ne0$ at every $s\in\mathbb C$ with $\Re s>\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $M\in\mathbb N$ with $M\ge1$, let $\beta\in\mathbb R$ with $\beta>1/2$, and let $a\in(\mathbb Z/M\mathbb Z)^\times$ be the fixed residue class. Fix a Dirichlet character $\chi$ modulo $M$ and $\rho\in\mathbb C$ with $\Re\rho>\beta$. Put $y=|\Im\rho|$.
+
+For any modulus $N\ge1$ and character $\psi$ modulo $N$, the function $\widetilde L(\psi,\cdot)$ of Definition~\ref{grh:main:1:d486c5e4c511} coincides with $L^{\mathrm{ent}}(\psi,\cdot)$ of Definition~\ref{grh:appendix:grh_entire_l}. If $\psi\ne1$, both equal $L(\psi,\cdot)$. If $\psi=1$, both agree with $(s-1)L(\mathbf 1_N,s)$ for $s\ne1$. By Step~0 of the proof of Lemma~\ref{grh:appendix:grh_tendsto_sub_mul_log_deriv_entire_l}, $L^{\mathrm{ent}}(1,\cdot)$ is analytic and hence continuous at $1$, so its value there is the continued value of $\widetilde L(1,\cdot)$.
+
+\textbf{Step 1 (Reduction and choice of prime).}
+If $\Re\rho\ge1$, Lemma~\ref{grh:appendix:grh_entire_l_ne_zero} with $N=M$ gives $\widetilde L(\chi,\rho)\ne0$. We may therefore assume $\beta<\Re\rho<1$. Then $1/2<\beta<1$ and $\rho\notin\{0,1\}$.
+
+By hypothesis, every prime $p$ in the class $a$ satisfies $p\equiv7\pmod8$ and $\gcd(M,p)=1$. Apply Lemma~\ref{grh:appendix:grh_exists_entire_l_quad_twist_ne_zero} with $N=M$, $\beta>1/2$, height $y$, and the unit $a$. It gives a prime $p$ with $(p\bmod M)=a$ and
+\begin{grhdisplay}
+\widetilde L\bigl(\xi^{(p)},s\bigr)\ne0
+\qquad\text{for all }\xi\bmod M,\ \Re s\ge\beta,\ |\Im s|\le y.
+\end{grhdisplay}
+By Definitions~\ref{grh:main:1:d486c5e4c511} and~\ref{grh:appendix:grh_quad_twist}, $\xi^{(p)}=\operatorname{quad\,twist}(\xi,p)$ is the product of the lifts of $\xi$ and $\chi_p$ to modulus $Mp$. Fix this prime $p$. The hypotheses give $p\equiv7\pmod8$, $\gcd(M,p)=1$, and $X_p\in\mathbb R$ such that $R_{p,M}(x)\le x^{\beta-1}$ for every real $x\ge X_p$.
+
+\textbf{Step 2 (Vanishing orders and the meromorphic transform).}
+For any modulus $N\ge1$ and character $\psi$ modulo $N$, $\widetilde L(\psi,\cdot)$ is entire by Step~0 of the proof of Lemma~\ref{grh:appendix:grh_tendsto_sub_mul_log_deriv_entire_l}, and $\widetilde L(\psi,2)\ne0$ by Lemma~\ref{grh:appendix:grh_entire_l_ne_zero}. Since $\mathbb C$ is connected, the identity theorem rules out $\widetilde L(\psi,\cdot)$ vanishing identically on a neighborhood of any $s\in\mathbb C$. Its analytic vanishing order $m=\operatorname{ord}_s\widetilde L(\psi,\cdot)$ is therefore finite and belongs to $\mathbb N$. Locally, $\widetilde L(\psi,z)=(z-s)^m h(z)$ with $h$ analytic at $s$ and $h(s)\ne0$. Consequently,
+\begin{grhdisplay}
+\operatorname{ord}_s\widetilde L(\psi,\cdot)=0
+\quad\Longleftrightarrow\quad
+\widetilde L(\psi,s)\ne0.
+\end{grhdisplay}
+This is also the equivalence established in the proof of Lemma~\ref{grh:appendix:grh_tendsto_sub_mul_log_deriv_entire_l}. For each $\xi\bmod M$ and $s\in\mathbb C$, put $n_\xi(s)=\operatorname{ord}_s\widetilde L(\xi,\cdot)$ and $n'_\xi(s)=\operatorname{ord}_s\widetilde L(\xi^{(p)},\cdot)$. Both orders are nonnegative integers. Since $M\ge1$ and $Mp\ge1$, Step~1 gives $n'_\xi(s)=0$ for $\Re s\ge\beta$ and $|\Im s|\le y$, and Lemma~\ref{grh:appendix:grh_entire_l_ne_zero} gives $n_\xi(s)=n'_\xi(s)=0$ for $\Re s\ge1$.
+
+Set $E(v)=R_{p,M}(e^v)$. Lemma~\ref{grh:appendix:grh_chi_k_eq_legendre_sym} identifies the quadratic character in the weight with the Legendre symbol, and Lemma~\ref{grh:appendix:grh_quad_twist_apply} gives $\xi^{(p)}(k)=\xi(k)(k/p)$. With $\lambda(k)=\mathbf 1_{k\equiv1\bmod M}\Lambda(k)(1-\chi_p(k))$, the partial sums of Lemma~\ref{grh:appendix:grh_is_polar_prime_error} satisfy, for $x>0$,
+\begin{grhdisplay}
+S_0(x)-S_1(x)=\sum_{1\le k\le x}\lambda(k)\left(\frac1k-\frac1x\right).
+\end{grhdisplay}
+The twists and entire $L$-functions agree in the two formulas, so the constant $\kappa$ of that lemma is $\Re A_{p,M}(1)$ in Definition~\ref{grh:main:1:d486c5e4c511}. Substituting $x=e^v$ and using $\log(e^v)=v$ identifies $E$ with the error function of the lemma. The chosen $p$ satisfies its hypotheses, so $\operatorname{is\,polar}(E,r)$ holds in the sense of Definition~\ref{grh:appendix:grh_is_polar}, with
+\begin{grhdisplay}
+r(s)=\frac{\sum_{\xi\bmod M}\bigl(n_\xi(s)-n'_\xi(s)\bigr)}
+{\varphi(M)\,s(1-s)}
+\qquad (s\in\mathbb C).
+\end{grhdisplay}
+The orders are viewed in $\mathbb C$ before subtracting. Under the convention $a/0=0$, we have $r(0)=r(1)=0$.
+
+By Definition~\ref{grh:appendix:grh_is_polar}, $E$ is Borel measurable and there exist $C\in\mathbb R$ and $\Phi:\mathbb C\to\mathbb C$ with the following properties.
+\begin{grhlist}
+\item (i) $\Phi$ is meromorphic at every point of $\mathbb C$.
+\item (ii) $|E(v)|\le Ce^v$ for every real $v\ge0$.
+\item (iii) For every $s\in\mathbb C$ with $\Re s>2$, the Lebesgue (Bochner) integral $\int_0^\infty E(v)e^{(1-s)v}\,dv$ equals $\Phi(s)$.
+\item (iv) The function $s\mapsto(s-1)\Phi(s)$ is analytic at every point with $\Re s\ge1$.
+\item (v) For every $\rho'\in\mathbb C$ with $\Re\rho'>0$, $(z-\rho')\Phi(z)\to r(\rho')$ as $z\to\rho'$, $z\ne\rho'$.
+\end{grhlist}
+
+\emph{Fact (R).} For $\rho'\in\mathbb C$, meromorphicity of $\Phi$ at $\rho'$ gives $n\in\mathbb N$, $\varepsilon>0$, and a function $u$ analytic on $D(\rho',\varepsilon)$ such that $\Phi(z)=(z-\rho')^{-n}u(z)$ on the punctured disc. In particular, $\Phi$ is analytic on that punctured disc. The limit $(z-\rho')\Phi(z)\to0$ as $z\to\rho'$, $z\ne\rho'$, holds if and only if $\Phi$ agrees on a punctured neighborhood of $\rho'$ with a function $g$ analytic at $\rho'$. Indeed, agreement with such a $g$ gives $(z-\rho')\Phi(z)=(z-\rho')g(z)\to0$. Conversely, if $u\equiv0$ near $\rho'$, take $g\equiv0$. Otherwise write $u(z)=(z-\rho')^k h(z)$ on a smaller disc $D(\rho',\varepsilon')$, where $k\in\mathbb N$, $h$ is analytic there, and $h(\rho')\ne0$. Then $(z-\rho')\Phi(z)=(z-\rho')^{1+k-n}h(z)\to0$ forces $k\ge n$. Thus $g(z)=(z-\rho')^{k-n}h(z)$ is analytic on the smaller disc and agrees with $\Phi$ on its punctured disc.
+
+Since $e^v\to+\infty$ as $v\to+\infty$, there is $v_0\ge0$ such that $e^v\ge X_p$ for every $v\ge v_0$. Hence
+\begin{grhdisplay}
+E(v)=R_{p,M}(e^v)\le(e^v)^{\beta-1}=e^{(\beta-1)v}
+\qquad(v\ge v_0).
+\end{grhdisplay}
+
+\textbf{Step 3 (Sign of $r$ on the real axis).}
+Let $\sigma\in\mathbb R$ with $\sigma>\beta$.
+\begin{grhlist}
+\item If $\sigma>1$, all the orders $n_\xi(\sigma)$ and $n'_\xi(\sigma)$ vanish by Step~2, so $r(\sigma)=0$.
+\item If $\sigma=1$, then $r(1)=0$.
+\item If $\beta<\sigma<1$, then $|\Im\sigma|=0\le y$, so $n'_\xi(\sigma)=0$ for every $\xi$ by Step~2. Euler's totient $\varphi(M)$ is at least $1$ because it counts the units modulo $M$ (see the proof of Lemma~\ref{grh:appendix:grh_card_place_class_eq}). Since $\sigma>\beta>0$, $1-\sigma>0$, and the $n_\xi(\sigma)$ are nonnegative integers, we obtain
+\begin{grhdisplay}
+r(\sigma)=\frac{\sum_{\xi\bmod M}n_\xi(\sigma)}{\varphi(M)\,\sigma(1-\sigma)}\ge0.
+\end{grhdisplay}
+\end{grhlist}
+
+\textbf{Step 4 (Laplace transform of the nonnegative tail).}
+Define $G(v)=e^{(\beta-1)v}-E(v)$ for $v\in\mathbb R$. This function is Borel measurable. Since $\beta<1$ and $v_0\ge0$, we have $e^{(\beta-1)v}\le1\le e^v$ for $v\ge v_0$. The eventual upper bound on $E$ and property~(ii) give $0\le G(v)\le(1+C)e^v$ on $[v_0,\infty)$. Set
+\begin{grhdisplay}
+I(\sigma)=\int_{v_0}^\infty G(v)e^{(1-\sigma)v}\,dv\in[0,\infty]
+\qquad(\sigma\in\mathbb R).
+\end{grhdisplay}
+Since $G\ge0$ on $[v_0,\infty)$ and $v\ge v_0\ge0$ there, $I$ is nonincreasing. For $\sigma>2$, the integrand is bounded by $(1+C)e^{(2-\sigma)v}$, which is integrable on $[v_0,\infty)$, so $I(\sigma)<\infty$. Put $\sigma_c=\inf\{\sigma\in\mathbb R:I(\sigma)<\infty\}\in[-\infty,2]$.
+
+If $\Re s>\sigma_c$, monotonicity gives $I(\Re s)<\infty$, so the integral
+\begin{grhdisplay}
+H(s)=\int_{v_0}^\infty G(v)e^{(1-s)v}\,dv
+\end{grhdisplay}
+converges absolutely. On any compact subset $\mathcal K\subset\{\Re s>\sigma_c\}$, choose $\sigma_0\in(\sigma_c,\min_{s\in\mathcal K}\Re s)$ and put $\delta=\min_{s\in\mathcal K}\Re s-\sigma_0>0$. For each $k\in\mathbb N$ and $s\in\mathcal K$, the modulus of $G(v)(-v)^k e^{(1-s)v}$ is bounded on the integration interval by
+\begin{grhdisplay}
+\left(\sup_{v\ge0}v^k e^{-\delta v}\right)G(v)e^{(1-\sigma_0)v},
+\end{grhdisplay}
+which is integrable there. Dominated convergence, Fubini's theorem, and Morera's theorem, with Cauchy's theorem on triangles in $\{\Re s>\sigma_c\}$, give analyticity of $H$ on this half-plane and
+\begin{grhdisplay}
+H^{(k)}(s)=\int_{v_0}^\infty G(v)(-v)^k e^{(1-s)v}\,dv
+\qquad(k\ge0).
+\end{grhdisplay}
+
+For $\Re s>2$, the function $E(v)e^{(1-s)v}$ is integrable on $(0,\infty)$ by (ii). Since $\beta<1<2<\Re s$, the function $e^{(\beta-s)v}$ is integrable on $[v_0,\infty)$ with integral $e^{(\beta-s)v_0}/(s-\beta)$. Thus (iii) gives, for $\Re s>2$,
+\begin{grhdisplay}
+H(s)=K(s):=\frac{e^{(\beta-s)v_0}}{s-\beta}+P(s)-\Phi(s),
+\qquad P(s)=\int_0^{v_0}E(v)e^{(1-s)v}\,dv.
+\end{grhdisplay}
+Because $|E(v)|\le Ce^{v_0}$ on $[0,v_0]$, dominated convergence and Morera's theorem give that $P$ is entire. Hence $K$ is meromorphic on $\mathbb C$.
+
+\emph{(4a) Identity principle.}
+Set $U=\{\Re s>\max(\sigma_c,\beta)\}$, with $\max(-\infty,\beta)=\beta$. This is open and connected and contains $\{\Re s>2\}$ since $\sigma_c\le2$ and $\beta<1<2$. On $\{\Re s>2\}$, $\Phi(s)=e^{(\beta-s)v_0}/(s-\beta)+P(s)-H(s)$ is analytic. By (R), the set $S_\Phi$ of points of $U$ where $\Phi$ fails to be analytic is discrete in $U$ and disjoint from $\{\Re s>2\}$. Removing this set from $U$ leaves an open connected subset $U'=U\setminus S_\Phi$ containing $\{\Re s>2\}$. Since $\beta\notin U$, both $K$ and $H$ are analytic on $U'$ and agree on $\{\Re s>2\}$. The identity theorem gives $K(z)=H(z)$ at every $z\in U$ where $\Phi$ is analytic, and hence, by (R), on a punctured disc about each point of $U$.
+
+\emph{(4b) Landau's lemma.}
+If $\sigma_c>-\infty$, there are no $\delta>0$ and analytic $F$ on $D(\sigma_c,\delta)$ such that $F=H$ on $D(\sigma_c,\delta)\cap\{\Re s>\sigma_c\}$. Suppose such $\delta$ and $F$ exist. Gluing $F$ to $H$ gives an analytic function $\widetilde F$ on $W=\{\Re s>\sigma_c\}\cup D(\sigma_c,\delta)$. Put $\sigma_1=\sigma_c+\delta/2$ and $\varrho=3\delta/4$.
+
+To show $D(\sigma_1,\varrho)\subset W$, take $z\in D(\sigma_1,\varrho)$ with $\Re z\le\sigma_c$ and write $z=\sigma_c-u+ib$ with $u\ge0$. Then
+\begin{grhdisplay}
+\begin{aligned}
+|z-\sigma_c|^2=u^2+b^2
+&\le(\delta/2+u)^2+b^2-\delta^2/4\\
+&=|z-\sigma_1|^2-\delta^2/4
+<\tfrac{5}{16}\delta^2<\delta^2.
+\end{aligned}
+\end{grhdisplay}
+The first inequality uses $\delta u\ge0$, with equality when $u=0$. The strict bound uses $|z-\sigma_1|<\varrho$. Thus $z\in D(\sigma_c,\delta)$. Points of $D(\sigma_1,\varrho)$ with $\Re z>\sigma_c$ lie in $W$ by definition.
+
+Set $s^*=\sigma_c-\delta/8=\sigma_1-5\delta/8\in D(\sigma_1,\varrho)$. The Taylor series of $\widetilde F$ at $\sigma_1$ converges to $\widetilde F(s^*)$, and $\widetilde F^{(k)}(\sigma_1)=H^{(k)}(\sigma_1)$. Tonelli's theorem for nonnegative measurable functions gives
+\begin{grhdisplay}
+\begin{aligned}
+\widetilde F(s^*)
+&=\sum_{k=0}^\infty\frac{(\sigma_1-s^*)^k}{k!}
+  \int_{v_0}^\infty G(v)v^k e^{(1-\sigma_1)v}\,dv\\
+&=\int_{v_0}^\infty G(v)e^{(1-s^*)v}\,dv
+=I(s^*).
+\end{aligned}
+\end{grhdisplay}
+This gives $I(s^*)<\infty$ with $s^*<\sigma_c$, contradicting the definition of $\sigma_c$.
+
+\textbf{Step 5 (Exclusion of poles in $\Re s>\beta$).}
+We claim $\sigma_c\le\beta$. Suppose $\sigma_c>\beta$. Then $\sigma_c\in(\beta,2]$ is finite and $\sigma_c>1/2>0$.
+
+First, $r(\sigma_c)\ne0$. Otherwise (v) gives $(z-\sigma_c)\Phi(z)\to0$ as $z\to\sigma_c$, $z\ne\sigma_c$. By (R), there exist $\delta>0$ and $g$ analytic on $D(\sigma_c,\delta)$ such that $\Phi=g$ on the punctured disc. Shrink $\delta$ so that $\delta<\sigma_c-\beta$. The function $F(s)=e^{(\beta-s)v_0}/(s-\beta)+P(s)-g(s)$ is analytic on $D(\sigma_c,\delta)$ and equals $K(s)$ on the punctured disc. By (4a) it equals $H$ on $D(\sigma_c,\delta)\cap\{\Re s>\sigma_c\}$, contradicting (4b).
+
+By Step~3 and the preceding nonvanishing, $r(\sigma_c)>0$ is real. Restrict (v) at $\rho'=\sigma_c$ to real $z\downarrow\sigma_c$ to obtain $(z-\sigma_c)\Re\Phi(z)\to r(\sigma_c)>0$. Thus $\Re\Phi(z)\to+\infty$.
+
+Since $\sigma_c\ne\beta$, the function $e^{(\beta-z)v_0}/(z-\beta)+P(z)$ is bounded near $\sigma_c$. It follows that $\Re K(z)\to-\infty$ as real $z\downarrow\sigma_c$. By (R), $\Phi$ is analytic on some punctured disc $D(\sigma_c,\delta_1)\setminus\{\sigma_c\}$, where $\delta_1>0$. Hence (4a) gives $K(z)=H(z)=I(z)\ge0$ for real $z\in(\sigma_c,\sigma_c+\delta_1)$, a contradiction.
+
+Thus $\sigma_c\le\beta$, $U=\{\Re s>\beta\}$, and $H$ is analytic on $U$. For any $\rho'\in\mathbb C$ with $\Re\rho'>\beta$, we have $\rho'\in U$ and $\rho'\ne\beta$. By (4a),
+\begin{grhdisplay}
+\Phi(z)=\frac{e^{(\beta-z)v_0}}{z-\beta}+P(z)-H(z)
+\end{grhdisplay}
+on a punctured neighborhood of $\rho'$. The right-hand side is analytic at $\rho'$, so $(z-\rho')\Phi(z)\to0$ as $z\to\rho'$, $z\ne\rho'$. Since $\Re\rho'>\beta>0$, the same limit is $r(\rho')$ by (v). It follows that $r(\rho')=0$.
+
+\textbf{Step 6 (Conclusion).}
+Step~5 at $\rho'=\rho$ gives $r(\rho)=0$. Since $\varphi(M)\ge1$ and $\rho\notin\{0,1\}$, we have $\varphi(M)\rho(1-\rho)\ne0$. Therefore
+\begin{grhdisplay}
+\sum_{\xi\bmod M}\bigl(n_\xi(\rho)-n'_\xi(\rho)\bigr)=0.
+\end{grhdisplay}
+By Step~2, $\Re\rho>\beta$ and $|\Im\rho|=y$ give $n'_\xi(\rho)=0$ for every $\xi\bmod M$. Thus $\sum_{\xi\bmod M}n_\xi(\rho)=0$. The summands are nonnegative integers, so $n_\chi(\rho)=0$. The order-zero equivalence of Step~2 now gives $\widetilde L(\chi,\rho)\ne0$.
+\end{proof}
+
+%% Statement moved to sections/main_results.tex (start of the Introduction).
+\begin{proof}[Proof of Theorem~\ref{grh:main:1:2257fd56cc55}]
+Suppose $L(\chi,\rho)=0$ and lift $\chi$ to modulus $M=18480q$. The change-of-modulus formula multiplies the $L$-function by finitely many Euler factors, so the induced character’s $L$-function still vanishes at $\rho$. The Euler-factor calculation for this lift is given in the proof of Lemma~\ref{grh:appendix:grh_new_grh}. For a principal character, $\rho\ne1$, and multiplication by $\rho-1$ gives a zero of the corresponding entire function $\widetilde L$. For a nonprincipal character, $\widetilde L=L$.
+
+Choose the residue class $M/2-1$. Its square is $1$ modulo $M$, so the class is invertible and every prime in it is coprime to $M$. Each such prime is congruent to $7\bmod8$ because both $M/2$ and $M$ are divisible by $8$. Set $\varepsilon=(\min(\Re\rho,1)-1/2)/51$ and $\beta=1/2+8\varepsilon$. The numerator in the definition of $\varepsilon$ is positive and at most $1/2$, so $0<\varepsilon<1/100$. Since $8/51<1$, we have $\beta<\Re\rho$. The eventual bound (Proposition~\ref{grh:main:1:9135b7d5f6cd}) applies to every prime in the chosen class with exponent $8\varepsilon-1/2=\beta-1$. The one-sided criterion (Lemma~\ref{grh:main:1:ae12d0c36fa5}) rules out the resulting zero of the induced character’s $\widetilde L$ at $\rho$.
+\end{proof}
+
+Write $\Gamma$ for Euler's gamma function and $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ for the real Gamma factor, with the convention that $\Gamma_{\mathbb R}$ takes the value $0$ at its poles $0,-2,-4,\ldots$.
+
+%% Statement moved to sections/main_results.tex (start of the Introduction).
+\begin{proof}[Proof of Corollary~\ref{grh:main:1:bbe8fe05e39d}]
+The zero symmetry lemma (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}) uses the inducing primitive character’s functional equation and the fact that the finitely many Euler factors are nonzero in the range of real parts considered here. It gives either a zero of the Gamma factor of $\chi$ at $s$ or the equality $L(\chi^{-1},1-s)=0$. The condition $\Re s>0$ rules out the Gamma-factor zero: by Lemma~\ref{grh:main:1:fe378017973b}, item~3, $\Gamma_{\mathbb R}$ vanishes only at $0,-2,-4,\ldots$, so it is nonzero at $s$ and at $s+1$, the argument used for odd characters. If $\Re s<1/2$, then $1/2<\Re(1-s)<1$, so the right-half-plane nonvanishing theorem (Theorem~\ref{grh:main:1:2257fd56cc55}) for $\chi^{-1}$ rules out the reflected zero. If $\Re s>1/2$, the same theorem applies directly to $\chi$ at $s$, since $\Re s<1$. Thus $\Re s=1/2$. In particular, this holds for primitive characters.
+\end{proof}
+
+For $\zeta$, the identities in Lemma~\ref{grh:main:1:fe378017973b}, including the functional equation of the completed zeta function (cf.~\cite{davenport_multiplicative_number_theory}), give the same conclusion on the whole complex plane once the trivial zeros and the pole are excluded. Write $\widehat\zeta$ for the completed zeta function.
+
+\begin{lemma}[Zeta identities and the zeros of the real Gamma factor \grhLean{\texttt{riemann\allowbreak{}Zeta\_\allowbreak{}def\_\allowbreak{}of\_\allowbreak{}ne\_\allowbreak{}zero}}{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}{L154-L156}\grhLean{\texttt{completed\allowbreak{}Riemann\allowbreak{}Zeta\_\allowbreak{}one\_\allowbreak{}sub}}{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}{L106-L108}\grhLean{\texttt{Complex.\allowbreak{}Gamma{\leanunicode ℝ}\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}}{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean}{L76-L77}\grhLean{\texttt{riemann\allowbreak{}Zeta\_\allowbreak{}zero}}{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}{L151-L152}\grhLean{\texttt{Dirichlet\allowbreak{}Character.\allowbreak{}LFunction\_\allowbreak{}mod\allowbreak{}One\_\allowbreak{}eq}}{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean}{L66-L68}]\label{grh:main:1:fe378017973b}
+The following hold.
+\begin{enumerate}
+\item For every $s\in\mathbb C$ with $s\ne0$, one has $\zeta(s)=\widehat\zeta(s)/\Gamma_{\mathbb R}(s)$, with division totalized at zero.
+\item For every $s\in\mathbb C$, one has $\widehat\zeta(1-s)=\widehat\zeta(s)$.
+\item For every $s\in\mathbb C$, one has $\Gamma_{\mathbb R}(s)=0$ if and only if there exists $n\in\mathbb N$ such that $s=-2n$.
+\item One has $\zeta(0)=-1/2$.
+\item The $L$-function of the trivial character modulo $1$ agrees with $\zeta$ at every complex argument.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{grh:main:1:fe378017973b}]
+The five declarations linked in the lemma identify $\zeta$, $\widehat\zeta$,
+$\Gamma_{\mathbb R}$, and $L(\chi,\cdot)$ with Mathlib's
+\texttt{riemannZeta}, \texttt{completedRiemannZeta},
+\texttt{Complex.Gamma{\leanunicode ℝ}}, and
+\texttt{DirichletCharacter.LFunction} at $\chi$, respectively.
+We use these functions pointwise, including at the poles of their meromorphic
+counterparts. As in the conventions of Section~\ref{sec:lean-conventions},
+we take $\mathbb N=\{0,1,2,\ldots\}$ and $a/0=0$.
+
+The completion $\widehat\zeta$ is \texttt{completedHurwitzZetaEven} at parameter $0$.
+As specified in Definition~\ref{grh:appendix:grh_riemann_zeta_zeros_on_line},
+$\zeta$ is the even Hurwitz zeta function at parameter $0$. Its quotient
+uses the same completion and the real Gamma factor
+$\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ defined above.
+For a Dirichlet character $\chi$ modulo a positive integer $N$, the pointwise
+definition is
+\begin{grhdisplay}
+L(\chi,s)=N^{-s}\sum_{j\in\mathbb Z/N\mathbb Z}\chi(j)\,
+  \zeta_{\mathrm H}(a_j,s)
+\qquad(s\in\mathbb C).
+\end{grhdisplay}
+Here $\zeta_{\mathrm H}$ is the full Hurwitz zeta function, and $a_j$ is the
+class of $r_j/N$ in $\mathbb R/\mathbb Z$, with
+$r_j\in\{0,\ldots,N-1\}$ representing $j$. We use $N^{-s}=\exp(-s\log N)$.
+The last item uses this sum at $N=1$.\footnote{Pinned Mathlib
+definitions of the \href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean}}{Dirichlet $L$-function}
+and its \href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/ZMod.lean}}{finite sum}.}
+
+Let $H$ be Mathlib's \texttt{completedRiemannZeta{\leanunicode ₀}}.
+It is entire and satisfies its reflection law at every $s\in\mathbb C$.
+Together with the formula for the completion, this gives
+\begin{grhdisplay}
+H(1-s)=H(s),\qquad
+\widehat\zeta(s)=H(s)-\frac1s-\frac1{1-s}.
+\end{grhdisplay}
+Total division applies to both correction terms and to the quotient by the
+Gamma factor. In particular, $\widehat\zeta(0)=H(0)-1$ and
+$\widehat\zeta(1)=H(1)-1$.\footnote{Pinned Mathlib
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}}{definitions, completion formula, entireness, and reflection}.}
+
+\begin{enumerate}
+\item At parameter zero, the definition of the even Hurwitz zeta function
+takes the total quotient $\widehat\zeta(s)/\Gamma_{\mathbb R}(s)$ and assigns
+the value $-1/2$ at $s=0$.\footnote{Pinned Mathlib
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean}}{definition of the even Hurwitz zeta function}.}
+Thus the quotient identity for $s\ne0$ follows directly from the definition.
+At $s=1$, the value $\Gamma_{\mathbb R}(1)=1$ gives
+$\zeta(1)=\widehat\zeta(1)=H(1)-1$. At $s=-2n$ with $n\ge1$,
+the convention for $\Gamma_{\mathbb R}$ gives a zero denominator, so the
+total quotient is zero. The total reciprocal of $\Gamma_{\mathbb R}$
+is entire and agrees with the meromorphic reciprocal wherever
+$\Gamma_{\mathbb R}$ is regular.\footnote{Pinned Mathlib
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean}}{real Gamma factor, its value at one, and entireness of its reciprocal}.}
+Hence the quotient also gives the holomorphic continuation across the
+negative even arguments.
+
+\item Substituting $1-s$ in the formula for the completion and using the
+reflection law for $H$ gives
+\begin{grhdisplay}
+\widehat\zeta(1-s)=H(s)-\frac1{1-s}-\frac1s=\widehat\zeta(s).
+\end{grhdisplay}
+At $s=0$ and $s=1$, the two reciprocals have values $0$ and $1$ in either
+order, so the same calculation applies.\footnote{For the
+classical functional equation, cf.~\cite{davenport_multiplicative_number_theory}.}
+
+\item By convention, $\Gamma_{\mathbb R}(-2n)=0$ for all $n\in\mathbb N$.
+At every other $s$, put $z=s/2$. If $z\notin\mathbb Z$, then $z$ and $1-z$
+avoid the Gamma poles and $\sin(\pi z)\ne0$. Euler's reflection formula
+$\Gamma(z)\Gamma(1-z)=\pi/\sin(\pi z)$ has nonzero right-hand side, so
+$\Gamma(z)\ne0$. If $z\in\mathbb Z$, then $z\ge1$ and
+$\Gamma(z)=(z-1)!\ne0$.\footnote{Pinned Mathlib
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean}}{Euler reflection formula}
+and \href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean}}{Gamma values at positive integers}.}
+Since $\pi^{-s/2}=\exp(-(s/2)\log\pi)\ne0$, we obtain
+$\Gamma_{\mathbb R}(s)\ne0$ at every such $s$.
+
+\item The even Hurwitz definition in item~1 gives $\zeta(0)=-1/2$.
+This value agrees with the limit at $0$. On a sufficiently small punctured
+neighborhood of $0$, the formula for the completion and the Gamma
+recurrence give\footnote{Pinned Mathlib
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean}}{Gamma recurrence and value at one}.}
+\begin{grhdisplay}
+\begin{aligned}
+s\widehat\zeta(s)
+  &=sH(s)-1-\frac{s}{1-s}\longrightarrow-1,\\
+s\Gamma_{\mathbb R}(s)
+  &=2\pi^{-s/2}\Gamma(1+s/2)\longrightarrow2.
+\end{aligned}
+\end{grhdisplay}
+On $0<|s|<1$, both $s$ and $1-s$ are nonzero, and item~3 gives
+$\Gamma_{\mathbb R}(s)\ne0$. Multiplying numerator and denominator of the
+quotient in item~1 by $s$ therefore leaves it unchanged. Since the scaled
+numerator and denominator tend to $-1$ and $2$, respectively, the quotient
+tends to $-1/2$.
+
+\item Take $N=1$, which satisfies the positive-modulus condition, and let
+$\chi$ be the trivial character. The finite sum has the sole index $j=0$,
+with $r_0=0$ and $a_0=[0/1]=0$ in $\mathbb R/\mathbb Z$.
+The prefactor is $1^{-s}=\exp(-s\log 1)=1$. Also $0=1$ in
+$\mathbb Z/1\mathbb Z$, so $\chi(0)=\chi(1)=1$ because a character sends
+the identity to $1$. Thus $L(\chi,s)=\zeta_{\mathrm H}(0,s)$ for all
+$s\in\mathbb C$. Write
+\begin{grhdisplay}
+\zeta_{\mathrm H}(0,s)=
+  \zeta_{\mathrm H}^{\mathrm{even}}(0,s)+\zeta_{\mathrm H}^{\mathrm{odd}}(0,s).
+\end{grhdisplay}
+The odd part is odd in its parameter for every parameter in
+$\mathbb R/\mathbb Z$ and every complex $s$.\footnote{Pinned
+Mathlib \href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean}}{even and odd decomposition},
+\href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/HurwitzZetaOdd.lean}}{oddness in the parameter},
+and \href{\detokenize{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}}{specialization at parameter zero}.}
+Since $0=-0$, this gives
+$\zeta_{\mathrm H}^{\mathrm{odd}}(0,s)=-\zeta_{\mathrm H}^{\mathrm{odd}}(0,s)$.
+As $2\ne0$ in $\mathbb C$, the odd term vanishes. The even term is
+$\zeta(s)$ by definition. In particular, at $s=1$ both $L(\chi,1)$ and
+$\zeta(1)$ equal $H(1)-1$ by item~1.
+\end{enumerate}
+\end{proof}
+
+The Dirichlet nonvanishing theorem (Theorem~\ref{grh:main:1:2257fd56cc55}) for the trivial character modulo $1$ gives $\zeta(w)\ne0$ for every $w\in\mathbb C$ with $\Re w>1/2$ and $w\ne1$ by the identification of this character's $L$-function with $\zeta$ (Lemma~\ref{grh:main:1:fe378017973b}, item~5).
+
+%% Statement moved to sections/main_results.tex (start of the Introduction).
+\begin{proof}[Proof of Theorem~\ref{grh:main:1:b395d12f1383}]
+Let $s$ satisfy the stated hypotheses. If $\Re s>1/2$, right-half-plane nonvanishing at $w=s$ (Theorem~\ref{grh:main:1:2257fd56cc55} with the trivial character modulo $1$, as above) contradicts $\zeta(s)=0$. Suppose $\Re s<1/2$. The value of zeta at zero (Lemma~\ref{grh:main:1:fe378017973b}, item~4) gives $s\ne0$. If $\Gamma_{\mathbb R}(s)=0$, the characterization of its zeros (item~3 of the same lemma) gives $s=-2n$ for some $n\in\mathbb N$. When $n=0$, this contradicts $s\ne0$. When $n=n'+1$ for some $n'\in\mathbb N$, it contradicts the hypothesis excluding $-2(n'+1)$. Thus $\Gamma_{\mathbb R}(s)\ne0$, and the quotient identity for zeta (item~1) gives
+
+\begin{grhdisplay}
+\widehat\zeta(s)=\zeta(s)\,\Gamma_{\mathbb R}(s)=0 .
+\end{grhdisplay}
+
+The functional equation (item~2) gives $\widehat\zeta(1-s)=0$. Since $\Re(1-s)>1/2$, we have $1-s\ne0$, and the quotient identity for zeta gives
+
+\begin{grhdisplay}
+\zeta(1-s)=\frac{\widehat\zeta(1-s)}{\Gamma_{\mathbb R}(1-s)}=0 .
+\end{grhdisplay}
+
+Under total division, zero divided by any number is zero, so the equality holds for every value of $\Gamma_{\mathbb R}(1-s)$. The condition $s\ne0$ gives $1-s\ne1$. Right-half-plane nonvanishing (Theorem~\ref{grh:main:1:2257fd56cc55}) at $w=1-s$ now gives a contradiction. Therefore $\Re s=1/2$.
+\end{proof}
+
+The reflection argument applies throughout the half-plane $\Re s<1/2$, including $\Re s\le0$. The value of zeta at zero and the exclusions of the negative even integers ensure the nonvanishing of the Gamma factor at $s$. At $1-s$, the numerator in the quotient already vanishes. The resulting statement quantifies over the whole complex plane and excludes exactly $1$ and the points $-2(n+1)$ for $n\in\mathbb N$. These are the pole and the trivial zeros, as in the usual statement of the Riemann hypothesis~\cite[{\S8, pp.~59--60}]{davenport_multiplicative_number_theory}.
+
+\begin{tcolorbox}[grhstatusbox,title={Proof status: top-level reduction complete}]
+The top-level reduction for the main theorems---Dirichlet nonvanishing to the right of the critical line (Theorem~\ref{grh:main:1:2257fd56cc55}), the generalized Riemann hypothesis for general and primitive Dirichlet characters (Corollary~\ref{grh:main:1:bbe8fe05e39d}), and the Riemann hypothesis (Theorem~\ref{grh:main:1:b395d12f1383})---is now complete, conditional on the five structural inputs invoked in this chapter (together with the analytic and factorization lemmas of Appendix~A, auxiliary height lemmas of Chapter~5, and the zeta identities of Lemma~\ref{grh:main:1:fe378017973b}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{4pt}
+\item \emph{Existence of admissible data at large scale} (used in Proposition~\ref{grh:main:1:9135b7d5f6cd}): proved in Chapter~2 as Theorem~\ref{grh:main:2:090005bd5914}.
+\item \emph{Short integral generators and index bound} (Lemma~\ref{grh:main:1:4603e0c07d44}): proved in Chapter~3 as Lemma~\ref{grh:main:3:4603e0c07d44}.
+\item \emph{Spanning by few projected Poincaré translates} (Lemma~\ref{grh:main:1:35f2bb383fbc}): proved in Chapter~4 as Proposition~\ref{grh:main:4:4efc58b8af75}, using the local Bessel systems constructed in Chapter~8 (Theorem~\ref{grh:main:8:90feb6adae2e}).
+\item \emph{Volume-ratio height bounds and covolume lower bound} (Lemmas~\ref{grh:main:1:2c23ab402db2} and~\ref{grh:main:1:737e5440c4fb}): proved in Chapter~5 as Theorem~\ref{grh:main:5:2c23ab402db2} and Lemmas~\ref{grh:main:5:7acf3e79fc93} and~\ref{grh:main:5:3f43bc69c21a}, using the single-lift height bound of Chapter~6 (Lemma~\ref{grh:main:6:57619639d252}) and the row-volume factorization Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume}.
+\item \emph{Existence of a fit family of $m$-fold twists} (Lemma~\ref{grh:main:1:5e8002213af7}): proved in Chapter~7 as Theorem~\ref{grh:main:7:5e8002213af7}.
+\end{enumerate}
+Chapters~2--8 prove these five inputs, and Section~\ref{sec:completion-main-theorems} at the end of Chapter~8 collects how the proof is completed.
+\end{tcolorbox}
+
+% grh-chapter-fig:begin
+\begin{figure}[H]
+\centering
+\grhFit{\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  node distance=5mm,
+  stmt/.style={
+    draw=blue!45!black!70, fill=blue!3!white, rounded corners=2pt,
+    line width=0.6pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  ext/.style={
+    draw=black!55, fill=black!3!white, densely dashed, rounded corners=2pt,
+    line width=0.55pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  main/.style={
+    draw=blue!65!black, fill=blue!10!white, rounded corners=2.5pt,
+    line width=0.85pt, align=center, inner xsep=5pt, inner ysep=5pt
+  },
+  dep/.style={->, line width=0.65pt, draw=black!70}
+]
+\node[ext, text width=2.7cm] (l17) at (1.5, 4.4) {Lems.~\ref{grh:main:1:4603e0c07d44}, \ref{grh:main:1:35f2bb383fbc}\\{\scriptsize Short forms (Ch.~3), spanning (Ch.~4)}};
+\node[ext, text width=2.6cm] (l113) at (4.7, 4.4) {Lem.~\ref{grh:main:1:5e8002213af7}\\{\scriptsize Fit family (Ch.~7)}};
+\node[ext, text width=2.6cm] (l114) at (7.7, 4.4) {Lem.~\ref{grh:main:1:b626f7d95405}\\{\scriptsize Vol.\ fact.\ (App.~A)}};
+\node[ext, text width=2.7cm] (l115) at (10.8, 4.4) {Lem.~\ref{grh:main:1:737e5440c4fb}\\{\scriptsize Vol.\ heights (Ch.~5)}};
+\node[stmt, text width=3.1cm] (c19) at (2.1, 2.3) {Cor.~\ref{grh:main:1:d6fa711673d1}\\{\scriptsize Upper covolume bound}};
+\node[stmt, text width=3.4cm] (l110) at (7.7, 2.3) {Lem.~\ref{grh:main:1:2c23ab402db2}\\{\scriptsize Lower covolume bound}};
+\node[ext, text width=2.8cm] (aabs) at (11.8, 2.3) {App.~A~\ref{grh:appendix:grh_abs_main_height_add_remainder_le}\\{\scriptsize $|H|+m|R|$ bound}};
+\node[main, text width=4.6cm] (p116) at (5.6, 0.2) {Prop.~\ref{grh:main:1:65d07715ddf2}\\{\scriptsize Total remainder $mR\le(\log b)^2\mathcal B$}};
+\node[ext, text width=3.4cm] (awin) at (11.5, 0.2) {App.~A~\ref{grh:appendix:grh_exists_window_sub_mul_le}, \ref{grh:appendix:grh_is_polar_prime_error}\\{\scriptsize Polar window}};
+\node[stmt, text width=2.9cm] (l117) at (11.5, -1.7) {Lem.~\ref{grh:main:1:d623f6212a34}\\{\scriptsize Second-scale window}};
+\node[ext, text width=3.4cm] (ch2) at (2.2, -1.7) {Thm.~\ref{grh:main:2:090005bd5914} (Ch.~2)\\{\scriptsize \& App.~A~\ref{grh:appendix:grh_remainder_eq}}};
+\node[main, text width=3.8cm] (p118) at (6.7, -1.7) {Prop.~\ref{grh:main:1:9135b7d5f6cd}\\{\scriptsize Eventual $R_{p,M}(x)\le x^{8\varepsilon-1/2}$}};
+\node[ext, text width=3.0cm] (aref) at (2.2, -3.5) {App.~A~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}\\{\scriptsize Zero reflection}};
+\node[main, text width=3.8cm] (c121) at (6.7, -3.5) {Cor.~\ref{grh:main:1:bbe8fe05e39d}\\{\scriptsize Dirichlet GRH}};
+\draw[dep] (l17.south) -- (c19.north);
+\draw[dep] (l113.south) -- (l110.north);
+\draw[dep] (l114.south) -- (l110.north);
+\draw[dep] (l115.south) -- (l110.north);
+\draw[dep] (c19.south) -- (p116.north west);
+\draw[dep] (l110.south) -- (p116.north);
+\draw[dep] (aabs.south) -- (p116.north east);
+\draw[dep] (awin.south) -- (l117.north);
+\draw[dep] (ch2.east) -- (p118.west);
+\draw[dep] (aref.east) -- (c121.west);
+\draw[dep] (p116.south) -- (p118.north);
+\draw[dep] (l117.west) -- (p118.east);
+\end{tikzpicture}}
+\caption{Cited dependencies in the proofs of Chapter~1. Dashed boxes indicate inputs proved in Chapters~2--7 or Appendix~A. The Dirichlet GRH proof uses the displayed zero-reflection input and right-half-plane nonvanishing (Theorem~\ref{grh:main:1:2257fd56cc55}). Item~3 of Lemma~\ref{grh:main:1:fe378017973b} excludes the Gamma-factor alternative for both character parities in the open critical strip. The sequential analytic endgame from Proposition~\ref{grh:main:1:65d07715ddf2} and Lemma~\ref{grh:main:1:d623f6212a34} through Proposition~\ref{grh:main:1:9135b7d5f6cd} and Lemma~\ref{grh:main:1:ae12d0c36fa5} to that nonvanishing theorem and the Riemann hypothesis (Theorem~\ref{grh:main:1:b395d12f1383}) is summarized in Figure~\ref{fig:grh-proof-architecture} and Table~\ref{tab:grh-main-closure}.}
+\label{fig:ch1-deps}
+\end{figure}
+\FloatBarrier
+% grh-chapter-fig:end
+\clearpage% the next chapter starts on a new page, so this chapter's figure and Source row stay in it

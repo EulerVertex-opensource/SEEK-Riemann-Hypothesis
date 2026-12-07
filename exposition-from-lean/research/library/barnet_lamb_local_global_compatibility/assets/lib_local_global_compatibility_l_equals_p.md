@@ -1,0 +1,20 @@
+---
+type: theorem
+title: "Local-global compatibility at places above l"
+status: draft
+source:
+  kind: paper
+  paper_id: barnet_lamb_local_global_compatibility
+  location: "Theorem 1.2 and Corollary 1.3, §1, p. 5 (PDF p. 5); recalled properties (de Rham, HT numbers, r^c ≅ r^∨ε^{1−m}), §1, p. 4 (PDF p. 4); conventions, Introduction, pp. 2-3 [numbering of arXiv:1105.2240v1]"
+depends_on: [lib_galois_rep_conjugate_self_dual_gln]
+uses_definitions: []
+tags: [grh-lean, cited-standard]
+---
+
+## Statement
+
+Let $`E`$ be a CM field with complex conjugation $`c`$, let $`n\ge1`$, and let $`\Pi`$ be a cuspidal automorphic representation of $`\mathrm{GL}_n(\mathbb A_E)`$ with $`\Pi^\vee\cong\Pi\circ c`$ that is regular algebraic of weight $`a=(a_{\tau,1}\ge\dots\ge a_{\tau,n})_{\tau\colon E\to\mathbb C}`$. Let $`\ell`$ be a prime, $`\iota\colon\overline{\mathbb Q}_\ell\to\mathbb C`$ a field isomorphism, and $`\rho=\rho_{\ell,\iota}(\Pi)\colon\mathrm{Gal}(\overline E/E)\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)`$ the attached continuous semisimple representation, characterized by the equality of the characteristic polynomials of $`\iota\rho(\mathrm{Frob}_w)`$ with $`\prod_i(X-q_w^{(n-1)/2}\alpha_{w,i})`$, where $`q_w`$ is the order of the residue field of $`E_w`$, at the finite places $`w\nmid\ell`$ where $`\Pi_w`$ is unramified with Satake parameters $`\alpha_{w,i}=\chi_{w,i}(\varpi_w)`$ for a uniformizer $`\varpi_w`$ of $`E_w`$ ($`\Pi_w`$ a subquotient of the normalized induction of unramified characters $`\chi_{w,i}`$) and $`\mathrm{Frob}_w`$ is a geometric Frobenius. Let $`w`$ be a place of $`E`$ above $`\ell`$. Then:
+
+1. $`\rho|_{\mathrm{Gal}(\overline{E_w}/E_w)}`$ is de Rham, hence potentially semistable by Berger's $`p`$-adic monodromy theorem (here with $`p=\ell`$), and for every embedding $`\tau\colon E\to\overline{\mathbb Q}_\ell`$ inducing $`w`$ its $`\tau`$-Hodge–Tate weights are $`\{a_{\iota\tau,1}+n-1,\dots,a_{\iota\tau,n}\}`$, with the convention that the cyclotomic character has Hodge–Tate weight $`-1`$.
+2. Assume $`n\ge2`$. The Weil–Deligne representation $`\mathrm{WD}(\rho|_{\mathrm{Gal}(\overline{E_w}/E_w)})`$ attached by Fontaine's theory and $`\iota^{-1}\mathrm{rec}\bigl(\Pi_w\otimes|\det|^{(1-n)/2}\bigr)`$ have isomorphic semisimplifications, where $`\mathrm{rec}`$ is the local Langlands correspondence of Harris–Taylor, normalized so that uniformizers correspond to geometric Frobenius elements. If moreover $`\Pi`$ has Shin-regular weight ($`n`$ odd, or $`a_{\tau,i}>a_{\tau,i+1}`$ for some $`\tau`$ and some odd $`i`$) and $`\Pi_w`$ has a nonzero Iwahori-fixed vector, then even $`\iota\,\mathrm{WD}(\rho|_{\mathrm{Gal}(\overline{E_w}/E_w)})^{F\text{-ss}}\cong\mathrm{rec}\bigl(\Pi_w\otimes|\det|^{(1-n)/2}\bigr)`$, where $`(\cdot)^{F\text{-ss}}`$ denotes Frobenius semisimplification; this case is what the source (Theorem 1.2) proves, and the general isomorphism of semisimplifications is the main theorem of its sequel, Barnet-Lamb–Gee–Geraghty–Taylor, Local-global compatibility for $`l=p`$, II (arXiv:1105.2242).
+3. If $`\Pi_w`$ is unramified, with Satake parameters $`\alpha_{w,1},\dots,\alpha_{w,n}`$, then $`\rho|_{\mathrm{Gal}(\overline{E_w}/E_w)}`$ is crystalline, and the characteristic polynomial of geometric Frobenius on its Weil–Deligne representation, which is unramified with trivial monodromy, is $`\iota^{-1}\prod_{i=1}^n\bigl(X-q_w^{(n-1)/2}\alpha_{w,i}\bigr)`$. For $`n\ge2`$ and Shin-regular weight this follows from the source's Theorem 1.2 (an unramified $`\Pi_w`$ has Iwahori-fixed vectors, and a potentially semistable representation whose Weil–Deligne representation is unramified with monodromy operator $`N=0`$ is crystalline); in general it is Chenevier–Harris, Construction of automorphic Galois representations II, Thm 3.2.3(c), where, for the crystalline Frobenius $`\varphi`$ on $`D_{\mathrm{cris}}(\cdot)`$ and $`f_w`$ the residue degree of $`E_w/\mathbb Q_\ell`$, the linear Frobenius $`\varphi^{f_w}`$ is the action of geometric Frobenius on $`\mathrm{WD}`$.

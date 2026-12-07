@@ -1,0 +1,1103 @@
+\section{Local control of the discrete series with large gaps}
+
+% grh-chapter-guide:begin
+\begin{grhchapterguide}[Chapter~8 guide]
+\textbf{Question.} How do Gaussian and two-factor discrete-series estimates construct the local Bessel systems that supply the local archimedean input to Theorem~B (Proposition~\ref{grh:main:4:4efc58b8af75}, establishing Lemma~\ref{grh:main:1:35f2bb383fbc})?
+
+\textbf{What this chapter proves.} The Gaussian shape of the large-gap discrete-series coefficient near the identity (Theorem~\ref{grh:main:8:b150d0766d24}) and the existence, at every infinite place of the field attached to an admissible datum $D$, of a local Bessel system of the prescribed type (Theorem~\ref{grh:main:8:90feb6adae2e}). Section~8.6 then collects the completion of the main theorems of Part~I.
+
+\textbf{Place in the global proof.} \emph{Upstream:} Chapter~2 data (Section~8.5) and four Chapter~8 inputs whose proofs are in Appendix~A (Lemma~\ref{grh:appendix:grh_gap_exists_near_one} and Theorems~\ref{grh:appendix:grh_gap_laplace_method}, \ref{grh:appendix:grh_gap_exists_is_two_factor_bessel_pair_hom}, and~\ref{grh:appendix:grh_exists_is_bessel_function}). \emph{Downstream:} Chapter~4 invokes Theorem~\ref{grh:main:8:90feb6adae2e} in Lemma~\ref{grh:main:4:d4f45b77171d} to show that the filling attached to $D$ is admissible.
+\end{grhchapterguide}
+% grh-chapter-guide:end
+
+The local estimate for a discrete-series coefficient near the identity gives an explicit real factor, a relative error, and an absolute error. Its proof uses decay of weighted principal minors on the maximal compact subgroup (Lemma~\ref{grh:main:8:ccae019b2236}) and a lower bound for the normalization integral obtained from the ball-measure comparison of Lemma~\ref{grh:appendix:grh_measure_ball_le_integral_ds_coeff}. The construction of Bessel functions uses the estimate to bound a two-factor oscillatory integral from below.
+
+The chapter has two parts. The first proves the Gaussian shape of the coefficient near the identity, Theorem~\ref{grh:main:8:b150d0766d24}. The second uses it to construct Bessel functions. It sets up Bessel frames and the Bessel graph, states the two-factor Laplace lower bound (Theorem~\ref{grh:main:8:638525b3c5b0}), whose proof is given in Appendix~A, and locates the Bessel peak. It ends with the existence of the prescribed local Bessel system, Theorem~\ref{grh:main:8:90feb6adae2e}.
+
+\subsection{The Gaussian shape of the discrete-series coefficient}
+
+\begin{definition}[The signed unitary group and its maximal compact subgroup \grhLean{\texttt{sign\allowbreak{}Matrix}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Groups/ValuationPair.lean}{L116-L117}\grhLean{\texttt{USign}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Groups/ValuationPair.lean}{L192-L193}\grhLean{\texttt{max\allowbreak{}Compact\allowbreak{}U}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L51-L53}\grhLean{\texttt{haar\allowbreak{}K}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L58-L59}]\label{grh:main:8:19bc87138745}
+Let $n$ be a finite index set with $N=|n|$, and let $\varepsilon:n\to\{\pm1\}$. With the signs viewed as complex numbers, define the signed unitary group $G_\varepsilon$ and its maximal compact subgroup $K$ by
+\begin{grhdisplay}
+J_\varepsilon=\operatorname{diag}(\varepsilon),\qquad
+G_\varepsilon=\{g\in\mathrm{GL}_n(\mathbb C):g^*J_\varepsilon g=J_\varepsilon\},\qquad
+K=G_\varepsilon\cap U(n).
+\end{grhdisplay}
+Write $dk$ for the Haar probability measure on $K$.
+\end{definition}
+
+The local matrix estimates use the Frobenius norm
+\begin{grhdisplay}
+\|X\|_F^2=\sum_{i,j\in n}|X_{ij}|^2.
+\end{grhdisplay}
+The ball-measure comparison and the Bessel tail estimates use the operator norm $\|X\|_{\mathrm{op}}$ induced by the Euclidean norm on $\mathbb C^n$. When $n$ is nonempty, each unitary matrix $k$ satisfies $\|k\|_{\mathrm{op}}=1$ and $\|k\|_F^2=N$.
+
+\begin{definition}[Doubled Harish–Chandra parameters and their weights \grhLean{\texttt{HCParam}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L70-L72}\grhLean{\texttt{two\allowbreak{}Rho}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L38-L40}\grhLean{\texttt{param\allowbreak{}Add\allowbreak{}Rho}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L42-L44}\grhLean{\texttt{HCParam.\allowbreak{}lowest\allowbreak{}KType}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L95-L98}]\label{grh:main:8:122c547d0bf0}
+A doubled Harish–Chandra parameter for $\varepsilon$ is an integer vector $l:n\to\mathbb Z$. For a relation $R$ on $n$, define the signed root count by
+\begin{grhdisplay}
+d_R(i)=\#\{j:R(i,j),\ l_j<l_i\}-\#\{j:R(i,j),\ l_i<l_j\}.
+\end{grhdisplay}
+Let $\top$ be the relation holding on every pair of indices. The rounded root shift $\mu$, the compact-root count $c$, and the lowest $K$-type weight $\Lambda$ are given by
+\begin{grhdisplay}
+\mu_i=\left\lfloor\frac{l_i+d_\top(i)}2\right\rfloor,\qquad
+c_i=d_{\varepsilon_i=\varepsilon_j}(i),\qquad
+\Lambda_i=\mu_i-c_i.
+\end{grhdisplay}
+The floor expresses integer division for arbitrary $l$. For injective $l$, write $r_i=\#\{j:l_j<l_i\}$. Then $d_\top(i)=2r_i-(N-1)$, so the numerator defining $\mu_i$ is even whenever $l_i+N-1$ is even.
+\end{definition}
+
+The injectivity and parity requirements in the gap condition (Definition~\ref{grh:main:8:30e5e7dc6775} below) ensure that the numerator in the rounded root shift is even at every index.
+
+
+\begin{definition}[Gap and large gap for a doubled parameter \grhLean{\texttt{HCParam.\allowbreak{}Has\allowbreak{}Gap}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L85-L90}\grhLean{\texttt{HCParam.\allowbreak{}Has\allowbreak{}Large\allowbreak{}Gap}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L92-L93}]\label{grh:main:8:30e5e7dc6775}
+For $h\in\mathbb R$, the gap condition at $h$ requires $l$ to be injective, $l_i+N-1$ to be even for every $i$, and $|l_i-l_j|\ge2h$ whenever $\varepsilon_i\ne\varepsilon_j$. For $A\in\mathbb N$, the large-gap condition at $A$ is the gap condition at $h=500N^3+A$. Its opposite-sign inequality is
+\begin{grhdisplay}
+\varepsilon_i\ne\varepsilon_j
+\quad\Longrightarrow\quad
+|l_i-l_j|\ge 2(500N^3+A).
+\end{grhdisplay}
+For the undoubled parameter $\lambda=l/2$, the opposite-sign gap is therefore at least $500N^3+A$.
+\end{definition}
+
+\begin{lemma}[Principal minors as determinants on the full index set \grhLean{\texttt{principal\allowbreak{}Minor\_\allowbreak{}eq\_\allowbreak{}det}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/HuaIntegral.lean}{L125-L127}]\label{grh:main:8:d18ef9e1f8bf}
+For $S\subseteq n$, let $P_S$ be the orthogonal coordinate projection. For a complex square matrix $Y$ indexed by $n$, write $\Delta_S(Y)$ for its principal minor on $S$, with $\Delta_\varnothing(Y)=1$. Then
+\begin{grhdisplay}
+\Delta_S(Y)=\det(I-P_S+P_SY).
+\end{grhdisplay}
+The minor has the alternative formula
+\begin{grhdisplay}
+\Delta_S(Y)=\det(I-P_S+P_SYP_S).
+\end{grhdisplay}
+\end{lemma}
+\begin{proof}
+In the decomposition $S\sqcup S^c$, the first matrix is block upper triangular and the second is block diagonal. Both have diagonal blocks $Y_{SS}$ and $I_{S^c}$, so both determinants equal $\det Y_{SS}$, using the empty determinant convention when $S=\varnothing$.
+\end{proof}
+
+\begin{definition}[Weighted product of principal minors \grhLean{\texttt{weight\allowbreak{}Minors}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L31-L33}]\label{grh:main:8:4457aceee49e}
+For $w:n\to\mathbb Z$ and any complex square matrix $Y$ indexed by $n$, define
+\begin{grhdisplay}
+m_w(Y)=\prod_{t\in\mathbb Z}^{\mathrm{fin}}\frac{\Delta_{\{i:w_i\ge t\}}(Y)}{\begin{cases}\det Y,&t\le0,\\1,&t>0.\end{cases}}
+\end{grhdisplay}
+If only finitely many factors differ from $1$, the value is their product. If there are infinitely many such factors, the product is $1$. Complex division by zero gives zero. Thus if $\det Y=0$, every factor with $t\le0$ is zero, and the weighted product has value $1$.
+\end{definition}
+
+When the determinant is nonzero, lower and upper bounds on the weights give a finite formula for the weighted product.
+
+\begin{lemma}[Finite formula for weighted principal minors \grhLean{\texttt{weight\allowbreak{}Minors\_\allowbreak{}eq\_\allowbreak{}det\_\allowbreak{}zpow\_\allowbreak{}mul\_\allowbreak{}prod}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/ExpSurjective.lean}{L33-L40}]\label{grh:main:8:efbd9e68e267}
+Suppose $\det Y\ne0$ and $a,b\in\mathbb Z$ satisfy $a\le w_i\le b$ for every $i\in n$. Then
+\begin{grhdisplay}
+m_w(Y)=(\det Y)^a\prod_{a<t\le b}\Delta_{\{i:w_i\ge t\}}(Y).
+\end{grhdisplay}
+The product is over integers, and the determinant has an integer exponent. In particular, one can take the exponent to be $a=-\sum_i|w_i|$ with $b=\sum_i|w_i|$.
+\end{lemma}
+\begin{proof}
+Multiply the factor in the definition of the weighted product at each integer $t$ by $(\det Y)^{\mathbf1_{t\le0}-\mathbf1_{t\le a}}$. The rescaled factor is the corresponding minor divided by $(\det Y)^{\mathbf1_{t\le a}}$. For $t\le a$, the level set is the entire index set and the rescaled factor is one (Lemma~\ref{grh:appendix:grh_principal_minor_of_forall}). For $t>a$ and $t>b$, the level set is empty and the rescaled factor is also one. The remaining factors are the minors for $a<t\le b$. Only finitely many rescaling exponents are nonzero, and their sum is $-a$. Multiplying the rescaled product by $(\det Y)^a$ gives the formula. If $n$ is empty, all minors and $\det Y$ equal one, so the formula also holds for vacuous weight bounds.
+\end{proof}
+
+\begin{definition}[Squared norm weighted by coordinate gaps \grhLean{\texttt{gap\allowbreak{}Weighted\allowbreak{}Norm\allowbreak{}Sq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/GaussianShape.lean}{L15-L16}]\label{grh:main:8:13cf2c7c227f}
+For an integer weight $w$ and a complex square matrix $X$ on the same finite index set, put
+\begin{grhdisplay}
+G_w(X)=\sum_{i,j\in n}|w_i-w_j|\,|X_{ij}|^2\ge0.
+\end{grhdisplay}
+\end{definition}
+
+For square matrices $P$ and $X$ on the same index set, write $[P,X]=PX-XP$.
+
+\begin{lemma}[Threshold projection identities for commutators and traces \grhLean{\texttt{sum\_\allowbreak{}norm\_\allowbreak{}lie\_\allowbreak{}coord\allowbreak{}Proj\_\allowbreak{}sq}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/GaussianShape.lean}{L18-L25}]\label{grh:main:8:7ed7519506c7}
+Set $a_{\mathrm{thr},w}=\sum_i|w_i|$ and $P_t=P_{\{i:t\le w_i\}}$. On any finite index set, including the empty set,
+\begin{grhdisplay}
+\sum_{-a_{\mathrm{thr},w}<t\le a_{\mathrm{thr},w}}\|[P_t,X]\|_F^2=G_w(X),\qquad
+\sum_{-a_{\mathrm{thr},w}<t\le a_{\mathrm{thr},w}}\operatorname{tr}(P_tX)
+ =\sum_i(w_i+a_{\mathrm{thr},w})X_{ii}.
+\end{grhdisplay}
+The sums on the left are over integers, and the integer coefficients in the trace identity are viewed as complex numbers.
+\end{lemma}
+\begin{proof}
+Both $w_i$ and $w_j$ lie in $[-a_{\mathrm{thr},w},a_{\mathrm{thr},w}]$ (Lemma~\ref{grh:appendix:grh_neg_sum_abs_le_and_le_sum_abs}). The two indicators $\mathbf1_{t\le w_i}$ and $\mathbf1_{t\le w_j}$ differ for exactly $|w_i-w_j|$ integers in $-a_{\mathrm{thr},w}<t\le a_{\mathrm{thr},w}$. The first indicator is one for exactly $w_i+a_{\mathrm{thr},w}$ such integers. Entrywise,
+\begin{grhdisplay}
+[P_t,X]_{ij}=(\mathbf1_{t\le w_i}-\mathbf1_{t\le w_j})X_{ij},\qquad
+(P_tX)_{ii}=\mathbf1_{t\le w_i}X_{ii}.
+\end{grhdisplay}
+Expand the squared Frobenius norm (Lemma~\ref{grh:appendix:grh_frobenius_norm_sq_eq_sum}) and the trace with these identities and interchange the finite sums. On an empty index set all the sums are zero.
+\end{proof}
+
+The commutator identity gives the exponent when the squared-modulus estimates for the threshold principal minors are multiplied.
+
+
+\begin{lemma}[Exponential decay of weighted minors on the maximal compact subgroup \grhLean{\texttt{norm\_\allowbreak{}weight\allowbreak{}Minors\_\allowbreak{}sq\_\allowbreak{}le\_\allowbreak{}exp}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/GaussianShape.lean}{L27-L41}]\label{grh:main:8:ccae019b2236}
+For every integer weight $w$ on $n$ and every $k\in K$,
+\begin{grhdisplay}
+|m_w(k)|^2\le e^{-G_w(k)/2}.
+\end{grhdisplay}
+\end{lemma}
+\begin{proof}
+Fix a coordinate projection $P$ and set $M=I-P+PkP$. By Lemma~\ref{grh:main:8:d18ef9e1f8bf}, the principal minor on the coordinates of $P$ is $\Delta_{\{i\in n:P_{ii}=1\}}(k)=\det M$. Let $\alpha_1,\ldots,\alpha_N\ge0$ be the eigenvalues of the positive semidefinite matrix $M^*M$, with multiplicity. The determinant and trace formulas for Hermitian matrices~\cite[{Theorem~1.2.12, p.~42; Theorem~4.1.5, p.~171}]{horn_matrix_analysis} and the inequality $\alpha\le e^{\alpha-1}$ give
+\begin{grhdisplay}
+|\det M|^2=\prod_j\alpha_j
+ \le\exp\bigl(\operatorname{tr}(M^*M)-N\bigr).
+\end{grhdisplay}
+Set $B=Pk(I-P)$ and $C=(I-P)kP$. Taking the trace of the $P$ block of $k^*k=I$ and $kk^*=I$ gives $\operatorname{rank}P=\|PkP\|_F^2+\|C\|_F^2=\|PkP\|_F^2+\|B\|_F^2$ (Lemma~\ref{grh:appendix:grh_trace_star_mul_self_eq_norm_sq}). The restriction of $M$ to the complementary block is the identity, and $[P,k]=B-C$ with $B$ and $C$ supported on disjoint blocks. The rank identities and these block decompositions give
+\begin{grhdisplay}
+\|B\|_F^2=\|C\|_F^2,\qquad
+\operatorname{tr}(M^*M)-N=-\|C\|_F^2,
+\qquad
+\|[P,k]\|_F^2=\|B\|_F^2+\|C\|_F^2.
+\end{grhdisplay}
+Substituting these identities into the determinant bound gives
+\begin{grhdisplay}
+|\Delta_{\{i\in n:P_{ii}=1\}}(k)|^2\le e^{-\|[P,k]\|_F^2/2}.
+\end{grhdisplay}
+Apply this bound to each level set in Lemma~\ref{grh:main:8:efbd9e68e267}, with $a=-a_{\mathrm{thr},w}$ and $b=a_{\mathrm{thr},w}$. Since $|\det k|=1$, the determinant power contributes modulus one. Multiply the squared-modulus bounds and sum their exponents using Lemma~\ref{grh:main:8:7ed7519506c7}.
+\end{proof}
+
+\begin{definition}[Normalized Flensted–Jensen coefficient \grhLean{\texttt{HCParam.\allowbreak{}ds\allowbreak{}Coeff}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L110-L113}]\label{grh:main:8:de481db22d9c}
+Write $\psi_l$ for the coefficient indexed by the doubled parameter $l=2\lambda$. For complex square matrices $a,z$ indexed by $n$, the normalized Flensted–Jensen integral is
+\begin{grhdisplay}
+\mathrm{FJ}_l(a,z)=\frac1{C_\Lambda}
+ \int_K\frac{m_\Lambda(ak)\overline{m_\Lambda(k)}}{m_{-\mu}(k^*zk)}\,dk,
+\qquad
+C_\Lambda=\int_K|m_\Lambda(k)|^2\,dk.
+\end{grhdisplay}
+For any complex square matrix $g$ on $n$, form $a_g$ by retaining the entries with $\varepsilon_i=\varepsilon_j$ and setting the other entries to zero. Define
+\begin{grhdisplay}
+\psi_l(g)=\mathrm{FJ}_l(a_g,a_g^{-1}g).
+\end{grhdisplay}
+Complex division by zero gives zero, and the Bochner integral of a nonintegrable function is zero. The inverse of a square matrix $A$ is defined by multiplying the adjugate by $(\det A)^{-1}$ under the same scalar convention. It agrees with the ordinary inverse when $A$ is invertible and is zero when $A$ is singular. In particular, singular $a_g$ gives $a_g^{-1}g=0$. Group elements and unitary frame matrices have ordinary inverses. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean#L101-L113}}{Coefficient definition}
+\end{definition}
+
+\begin{definition}[Integral matrix logarithm increment \grhLean{\texttt{log\allowbreak{}One\allowbreak{}Add}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/FramedCoefficient.lean}{L41-L42}]\label{grh:main:8:655773c9e124}
+For any complex square matrix $X$ on a finite index set, define the logarithm increment by
+\begin{grhdisplay}
+Z={\operatorname{log\,increment}}(X)=\int_0^1(I+sX)^{-1}X\,ds.
+\end{grhdisplay}
+By the total matrix inverse convention, the integrand is zero whenever $I+sX$ is singular. The interval integral is zero if the integrand fails to be interval integrable. If $\|X\|_F\le1/2$, then $\|sX\|_F\le1/2$ for $0\le s\le1$. The small-perturbation inverse bound therefore ensures that $I+sX$ is invertible throughout the interval, and Lemma~\ref{grh:appendix:grh_norm_log_one_add_le} gives $\|Z\|_F\le2\|X\|_F$. \href{\detokenize{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/FramedCoefficient.lean#L41-L67}}{Matrix logarithm and norm bound}
+\end{definition}
+
+The logarithm definition uses the \grhKB{assets/grh_inv_one_add_bounds}{invertibility and inverse bound near the identity}, listed in Appendix~\ref{app:deeper:2}.
+
+\begin{theorem}[Gaussian shape of the discrete-series coefficient near the identity \grhLean{\texttt{ds\allowbreak{}Coeff\_\allowbreak{}gaussian\_\allowbreak{}shape}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/GaussianShape.lean}{L43-L99}]\label{grh:main:8:b150d0766d24}
+Let $n$ be a nonempty finite index set of size $N$. Fix signs $\varepsilon:n\to\{\pm1\}$, a doubled parameter $l:n\to\mathbb Z$, reals $\delta,T$, and natural numbers $L,A$. Suppose $l$ has large gap at $A$ and $|l_i|\le L$ for every $i\in n$. For every $g\in G_\varepsilon$ satisfying
+\begin{grhdisplay}
+\|g-I\|_F\le\delta,\qquad
+1\le T,\qquad
+N^2\le T,\qquad
+N^2\log(N+L+1)\le T,\qquad
+\delta T\le10^{-12},
+\end{grhdisplay}
+there exists a real $\kappa\in[0,1]$ such that
+\begin{grhdisplay}
+\left|\frac{\psi_l(g)}{e^{E(g)}}-\kappa\right|
+ \le\frac{\kappa}{10}+e^{-100T},
+\qquad
+E(g)=\operatorname{tr}\bigl(\operatorname{diag}(\Lambda){\operatorname{log\,increment}}(g-I)\bigr).
+\end{grhdisplay}
+We call $e^{E(g)}$ the exponential factor.
+\end{theorem}
+\begin{proof}
+Take
+\begin{grhdisplay}
+\kappa=e^{-q},\qquad q=\frac14G_{-\mu}(g-I).
+\end{grhdisplay}
+Set $X=g-I$, $Z=\operatorname{log\,increment}(X)$, $w=-\mu$, and $E=E(g)$. From $\|X\|_F\le\delta$ we have $\delta\ge0$. Since $T\ge1$ and $\delta T\le10^{-12}$,
+\begin{grhdisplay}
+\|X\|_F\le\delta\le10^{-12}<10^{-3}.
+\end{grhdisplay}
+The large-gap condition supplies the gap hypothesis at $h=500N^3+A$. With $g\in G_\varepsilon$ and $\|X\|_F<10^{-3}$, Lemma~\ref{grh:appendix:grh_exists_principal_minor_eq_exp} gives a single matrix $Y$ such that $\psi_l(g)=\mathrm{FJ}_l(I,Y)$. For every coordinate set $S$ satisfying
+\begin{grhdisplay}
+i\in S,\ j\notin S\quad\Longrightarrow\quad l_i<l_j
+\end{grhdisplay}
+and every $k\in K$, the expansion gives a complex number $\eta_S(k)$ with
+\begin{grhdisplay}
+\Delta_S(k^*Yk)=
+ \exp\left(\operatorname{tr}(P_SZ)+\frac14\|[P_S,X]\|_F^2+\eta_S(k)\right),
+\end{grhdisplay}
+\begin{grhdisplay}
+|\eta_S(k)|\le200000\|X\|_F
+ \left(\|[P_S,X]\|_F^2+\|[P_S,k]\|_F^2\right).
+\end{grhdisplay}
+For $S=n$, both commutators vanish, so $\eta_n(k)=0$ and
+\begin{grhdisplay}
+\det(k^*Yk)=e^{\operatorname{tr}Z}\ne0.
+\end{grhdisplay}
+If $i\in S_t=\{i:t\le w_i\}$ and $j\notin S_t$, then $\mu_i<\mu_j$ because $w=-\mu$. Under the gap hypothesis, the root-count formula for injective parameters in Definition~\ref{grh:main:8:122c547d0bf0} shows that the parameter entries and their root counts increase together, so the rounded root shift preserves the order of the original parameter entries:
+\begin{grhdisplay}
+\mu_i<\mu_j\quad\Longleftrightarrow\quad l_i<l_j.
+\end{grhdisplay}
+Thus each level set satisfies the order hypothesis of the principal-minor expansion.
+
+Set $a_{\mathrm{thr},w}=\sum_i|w_i|$. Use Lemma~\ref{grh:main:8:efbd9e68e267} to multiply the minor exponentials for $-a_{\mathrm{thr},w}<t\le a_{\mathrm{thr},w}$ and the determinant to the power $-a_{\mathrm{thr},w}$. By Lemma~\ref{grh:main:8:7ed7519506c7}, the quadratic terms sum to $q$. The linear terms sum to $\sum_i(w_i+a_{\mathrm{thr},w})Z_{ii}$, and the determinant contributes $-a_{\mathrm{thr},w}\operatorname{tr}Z$. Since $w_i=-\Lambda_i-c_i$, we obtain
+\begin{grhdisplay}
+m_w(k^*Yk)=e^{q-E-r(k)},\qquad
+r(k)=\sum_i c_iZ_{ii}-\sum_{-a_{\mathrm{thr},w}<t\le a_{\mathrm{thr},w}}\eta_{S_t}(k).
+\end{grhdisplay}
+In particular, the weighted minor is nowhere zero on $K$.
+
+The counting definition gives $|c_i|\le N$. Therefore
+\begin{grhdisplay}
+|\mu_i-\mu_j|
+ \le|\Lambda_i-\Lambda_j|+|c_i|+|c_j|
+ \le|\Lambda_i-\Lambda_j|+2N.
+\end{grhdisplay}
+Multiply by $|k_{ij}|^2$ and sum, using $\sum_{i,j}|k_{ij}|^2=N$, to get
+\begin{grhdisplay}
+G_w(k)\le G_\Lambda(k)+2N^2.
+\end{grhdisplay}
+Also, $|Z_{ii}|\le\|Z\|_F\le2\delta$ by Lemma~\ref{grh:appendix:grh_norm_log_one_add_le}. With $H(k)=G_\Lambda(k)/2$, the triangle inequality, the minor remainder bounds, and the threshold projection identities give
+\begin{grhdisplay}
+\begin{aligned}
+|r(k)|
+&\le2N^2\delta+200000\delta\bigl(G_w(X)+G_w(k)\bigr)\\
+&\le2N^2\delta+200000\delta\bigl(4q+2H(k)+2N^2\bigr)\\
+&\le10^6\delta\bigl(q+H(k)+N^2\bigr).
+\end{aligned}
+\end{grhdisplay}
+
+Write $a_{\Lambda}(k)=|m_\Lambda(k)|^2$ and $C_\Lambda=\int_Ka_{\Lambda}(k)\,dk$. The finite weighted-minor formula (Lemma~\ref{grh:main:8:efbd9e68e267}) makes $a_{\Lambda}$ continuous on $K$, since principal minors are polynomials and the determinant is nowhere zero there. Hence $a_{\Lambda}$ is integrable on the compact group by Lemma~\ref{grh:appendix:grh_integrable_of_compact_space}. The nonempty index set, the large-gap condition, and the componentwise parameter bounds allow us to apply Lemma~\ref{grh:appendix:grh_measure_ball_le_integral_ds_coeff} to a group $S$ with a measurable structure and measurable multiplication, a right-invariant measure $\nu$, and a homomorphism $j:S\to G_\varepsilon$ for which $s\mapsto|\psi_l(j(s))|^2$ is integrable. Write $\operatorname{of\,real}$ for the map taking a real number to its nonnegative part viewed in the extended nonnegative reals. For $R_{\mathrm{ball}}\ge1$, the ball-measure lemma gives
+\begin{grhdisplay}
+\nu\{s:\|j(s)\|_{\mathrm{op}}\le R_{\mathrm{ball}}\}
+\le
+{\operatorname{of\,real}}\!\left((2000(N+L+1)^6R_{\mathrm{ball}}^2)^{2N^2}\right)
+{\operatorname{of\,real}}\!\left(\int_S4|\psi_l(j(s))|^2\,d\nu(s)\right).
+\end{grhdisplay}
+Here both arguments of $\operatorname{of\,real}$ are nonnegative.
+
+Take $S=K$, $\nu=dk$, $j$ to be the inclusion, and $R_{\mathrm{ball}}=1$. By Lemma~\ref{grh:appendix:grh_ds_coeff_of_mem_max_compact_u}, the coefficient on $K$ equals $m_\Lambda$, so the required integrability follows. Each $k\in K$ has operator norm one because the index set is nonempty. The ball has mass one, and the factors on the right are finite and nonnegative. The comparison therefore gives
+\begin{grhdisplay}
+1\le4\bigl(2000(N+L+1)^6\bigr)^{2N^2}C_\Lambda.
+\end{grhdisplay}
+In particular, $C_\Lambda>0$. Taking logarithms, using $\log4\le4$ and $\log2000\le2000$, and applying the three lower bounds on $T$ gives
+\begin{grhdisplay}
+\begin{aligned}
+-\log C_\Lambda
+&\le\log4+2N^2\log2000+12N^2\log(N+L+1)\\
+&\le4+4000N^2+12N^2\log(N+L+1)\\
+&\le4016T.
+\end{aligned}
+\end{grhdisplay}
+
+Substitute the weighted minor formula into the denominator of $\mathrm{FJ}_l(I,Y)$. The function $e^{r(k)}=e^{q-E}/m_w(k^*Yk)$ is continuous by the finite product formula (Lemma~\ref{grh:main:8:efbd9e68e267}) and the nonvanishing of the denominator. The pointwise choices of $r(k)$ suffice because the integrands are continuous on the compact group and depend on these choices only through their exponentials. Using $\int_Ka_{\Lambda}(k)\,dk=C_\Lambda$ gives
+\begin{grhdisplay}
+\frac{\psi_l(g)}{e^E}-e^{-q}
+ =\frac1{C_\Lambda}\int_K e^{-q}a_{\Lambda}(k)\bigl(e^{r(k)}-1\bigr)\,dk.
+\end{grhdisplay}
+Since $q\ge0$, the chosen $\kappa=e^{-q}$ lies in $(0,1]$. It suffices to prove the pointwise estimate
+\begin{grhdisplay}
+\kappa a_{\Lambda}(k)|e^{r(k)}-1|
+ \le\frac{\kappa a_{\Lambda}(k)}{10}+C_\Lambda e^{-100T}.
+\end{grhdisplay}
+Fix $k$ and write $R=|r(k)|$. If $R<1/20$, the complex exponential series gives
+\begin{grhdisplay}
+|e^{r(k)}-1|\le e^R-1\le2R<\frac1{10}.
+\end{grhdisplay}
+Indeed, taking absolute values term by term gives the first bound, and comparison with the geometric series yields $e^R-1\le R/(1-R)\le2R$ for $R\le1/2$. Multiplying by $\kappa a_{\Lambda}(k)$ proves the pointwise estimate in this case.
+
+If $R\ge1/20$, put $\rho=10^6\delta$ and $S_{\mathrm{rem}}=q+H(k)+N^2$. The remainder estimate and $\delta T\le10^{-12}$ imply
+\begin{grhdisplay}
+\frac1{20}\le R\le\rho S_{\mathrm{rem}},\qquad
+0\le\rho\le\frac{10^{-6}}T,
+\qquad S_{\mathrm{rem}}\ge50000T.
+\end{grhdisplay}
+The lower bound for $S_{\mathrm{rem}}$ follows from $1/20\le(10^{-6}/T)S_{\mathrm{rem}}$. Since $1-10^{-6}/T\ge0$, we have $(1-\rho)S_{\mathrm{rem}}\ge(1-10^{-6}/T)50000T=50000T-1/20$. Using $N^2\le T$ and $T\ge1$, we obtain
+\begin{grhdisplay}
+\begin{aligned}
+q+H(k)-R
+&\ge(1-\rho)S_{\mathrm{rem}}-N^2\\
+&\ge50000T-\frac1{20}-T\\
+&\ge49998T.
+\end{aligned}
+\end{grhdisplay}
+By Lemma~\ref{grh:main:8:ccae019b2236}, $a_{\Lambda}(k)\le e^{-H(k)}$. Combine this with $|e^{r(k)}-1|\le e^R-1\le e^R$ to get
+\begin{grhdisplay}
+\kappa a_{\Lambda}(k)|e^{r(k)}-1|
+ \le e^{-q-H(k)+R}
+ \le e^{-49998T}
+ \le C_\Lambda e^{-100T}.
+\end{grhdisplay}
+The last inequality uses $C_\Lambda\ge e^{-4016T}$ and $T\ge0$. This proves the pointwise estimate in the second case as well. Integrate against the probability measure $dk$, use $\int_Ka_{\Lambda}(k)\,dk=C_\Lambda$, and apply the triangle inequality to the coefficient difference. Dividing by $C_\Lambda>0$ gives
+\begin{grhdisplay}
+\left|\frac{\psi_l(g)}{e^E}-\kappa\right|
+ \le\frac{\kappa}{10}+e^{-100T}.
+\end{grhdisplay}
+\end{proof}
+
+\subsection{Bessel frames, systems, and graph measure}
+
+This section fixes the Bessel shape, its unitary sign frame, Bessel systems of a given discrete-series type, and the Bessel graph with its measure.
+
+Fix a Bessel shape $\mathfrak s$ consisting of a number of hyperbolic planes, a finite compact index set, and a distinguished index in that set (see the setup of Theorem~\ref{grh:appendix:grh_exists_is_bessel_function}). Write $\varrho$ for its number of hyperbolic planes, $I_H$ for its compact index set, and $I_{\mathrm{Bessel}}$ for its full index set; set $n_{\mathfrak s}=\varrho+1$ for its ordered frame size and $R=|I_{\mathrm{Bessel}}|=|I_H|+2\varrho+1$ for its row rank. Its group $G_1$ preserves the complex Gram matrix $J_1$ with $\varrho$ hyperbolic planes, the identity form on the compact block, and Gram entry $-1$ on the extra middle line indexed by $z$. The ordered Bessel frame consists of the basis vectors of the first hyperbolic block in order, followed by the basis vector indexed by $z$ (Definition~\ref{grh:appendix:grh_bessel_frame}). Let $H_{\mathrm{cpt}}=U(I_H)$ and let $\iota_{\mathfrak s,1}:H_{\mathrm{cpt}}\to G_1$ send $h\in H_{\mathrm{cpt}}$ to the matrix that acts by $h$ on the compact block and fixes the other basis vectors.
+
+The split-index levels (Definition~\ref{grh:appendix:grh_fi_level}) are $i$ on the first hyperbolic block ($0\le i<\varrho$), $\varrho$ on the compact block and the $z$ line, and $2\varrho-i$ on the last hyperbolic block. The Bessel unipotent subgroup $\mathsf U$ consists of the elements of $G_1$ that are block upper unitriangular in increasing order of these levels. Write $\mathsf S\subseteq G_1$ for the Bessel subgroup. Its elements have the same entries as the identity in each ordered-frame column at every row whose level is at least that of the column (Lemma~\ref{grh:appendix:grh_mem_bessel_s_iff_frame_image}).
+
+For a Hermitian involution $J$, write $\mu_J$ for the compact-dual Haar measure on $U(J)$. It is the Cayley pushforward of the weighted coordinate measure specified in Section~8.5 and in Part~II, Notation.
+
+\begin{definition}[Unitary sign frame for a Bessel shape \grhLean{\texttt{Frame}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L14-L17}\grhLean{\texttt{Frame.\allowbreak{}mem\_\allowbreak{}unitary}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L17-L17}]\label{grh:main:8:b1c087c5c6f3}
+For signs $\varepsilon:I_{\mathrm{Bessel}}\to\{\pm1\}$, a unitary sign frame is an invertible complex matrix $p$ satisfying the sign-frame congruence and the unitarity condition
+\begin{grhdisplay}
+p^*J_1p=J_\varepsilon,\qquad p^*p=I.
+\end{grhdisplay}
+The induced topological group isomorphism is
+\begin{grhdisplay}
+{\operatorname{frame\,map}_{p}}:G_1\longrightarrow G_\varepsilon,
+\qquad y\longmapsto p^{-1}yp.
+\end{grhdisplay}
+For a doubled parameter $l$ for these signs, define the framed coefficient on $G_1$ by $\psi_l^p(y)=\psi_l(p^{-1}yp)$.
+\end{definition}
+
+Write $\mu_\varepsilon=\mu_{J_\varepsilon}$ for the compact-dual Haar measure on $G_\varepsilon=U(J_\varepsilon)$. For the doubled parameter $l$, the \emph{formal degree} is $d_l=\bigl(\int_{G_\varepsilon}|\psi_l(x)|^2\,d\mu_\varepsilon(x)\bigr)^{-1}$. The Bochner integral is zero for a nonintegrable integrand, and the reciprocal of zero is zero. The \emph{discrete-series kernel} is $d_l\overline{\psi_l}$.
+
+\begin{definition}[Bessel system of a specified discrete-series type \grhLean{\texttt{Filling.\allowbreak{}Is\allowbreak{}Bessel}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L19-L26}]\label{grh:main:8:95e4908a5f89}
+Fix a unitary sign frame $p$, a Bessel system $B$ of shape $\mathfrak s$ with bounds $b,f$, a doubled parameter $l$ for the frame signs, and weight data $k_w:\mathbb N\to\mathbb N$. Write $I_B$ for the coordinate set of $B$ and $W_{\text{uncut}}:G_1\to\mathbb C^{I_B}$ for its full function. Require $\deg B$ to equal the Weyl dimension product of $l$, with a factor $((l_i-l_j)/2)$ for each strictly ordered pair $j,i$ and denominator $\prod_{a\in\operatorname{Fin}(N)}a!$, where $N=|I_{\mathrm{Bessel}}|$.
+\begin{grhdisplay}
+\deg B=\mathsf d(l),\qquad
+\mathsf d(l)
+ =\frac{\displaystyle\prod_i\prod_{j:l_j<l_i}\bigl((l_i-l_j)/2\bigr)}
+ {\displaystyle\prod_{j=0}^{N-1}j!}.
+\end{grhdisplay}
+For Schur equivariance, let $\omega$ be the weight family on a singleton with $\omega(*)=k_w$, and let $V$ be the Weyl index set for the row set $I_H$ and weight family $\omega$ (see Section~\ref{app:deeper:2} and Definition~\ref{grh:appendix:grh_to_poly}). There exist mutually inverse matrices $A:\mathbb C^{I_B}\to\mathbb C^V$ and $A':\mathbb C^V\to\mathbb C^{I_B}$,
+\begin{grhdisplay}
+A\in M_{V\times I_B}(\mathbb C),\qquad
+A'\in M_{I_B\times V}(\mathbb C),\qquad
+AA'=I_V,\quad A'A=I_{I_B},
+\end{grhdisplay}
+such that for every $h\in H_{\mathrm{cpt}}$ and $y\in G_1$, the value $A W_{\text{uncut}}(\iota_{\mathfrak s,1}(h)y)$ equals the transpose of the \grhKB{definitions/grh_schur_2}{Schur matrix} of the singleton tuple $*\mapsto h^{\mathsf T}$ applied to $A W_{\text{uncut}}(y)$.
+\begin{grhdisplay}
+A\,W_{\mathrm{uncut}}(\iota_{\mathfrak s,1}(h)y)
+ =S_\omega(*\mapsto h^{\mathsf T})^{\mathsf T}
+ A\,W_{\mathrm{uncut}}(y).
+\end{grhdisplay}
+Here $\iota_{\mathfrak s,1}(h)$ is the middle-unitary embedding at form parameter $1$ in Definition~\ref{grh:appendix:grh_to_bessel_h}. The same matrices $A,A'$ work for every $h,y$.
+
+Let $\mu_\varepsilon$ denote the compact-dual Haar measure on $G_\varepsilon$. Require the following integral identity for every $y\in G_1$ and $i\in I_B$, with the inverse frame map applied to the integration variable.
+\begin{grhdisplay}
+\int_{G_\varepsilon} {\operatorname{discrete\,series\,kernel}_{l}}(x)
+ W_{\mathrm{uncut}}\bigl(y{\operatorname{frame\,map}_{p}}^{-1}(x)\bigr)_i\,d\mu_\varepsilon(x)
+ =W_{\mathrm{uncut}}(y)_i.
+\end{grhdisplay}
+The discrete-series kernel is the formal degree times the complex conjugate of the coefficient. The equality uses the Bochner convention that a nonintegrable integrand has integral zero. The inverse matrices force the Bessel and Weyl coordinate spaces to have the same dimension.
+\end{definition}
+
+The measure $du_{\mathfrak s}$ on $\mathsf U$ is the pushforward of the product of Lebesgue measure on the strictly upper-triangular complex coordinates of a unitriangular matrix of size $n_{\mathfrak s}$ and the measure $du^0_{\mathfrak s}$ on the subgroup fixing the ordered frame pointwise. The map sends $(x,u)$ to $u$ times the unitriangular lift of $x$. The measure $du^0_{\mathfrak s}$ is the image of product Lebesgue measure on the independent complex $\varrho\times |I_H|$ and real $\varrho\times\varrho$ matrix coordinates under the \grhKB{definitions/grh_bessel_haar0}{frame-stabilizer parametrization}.
+
+\begin{definition}[The Bessel graph and its measure \grhLean{\texttt{Shape.\allowbreak{}bessel\allowbreak{}Graph\allowbreak{}Measure}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L49-L51}]\label{grh:main:8:b91a5005d1e8}
+Define the Bessel graph and its coordinate map by
+\begin{grhdisplay}
+S=\{(g,h)\in G_1\times H_{\mathrm{cpt}}:\iota_{\mathfrak s,1}(h)^{-1}g\in\mathsf U\},
+\qquad
+\Phi_{\mathrm{graph}}:\mathsf U\times H_{\mathrm{cpt}}\longrightarrow S,
+\quad (u,h)\longmapsto(\iota_{\mathfrak s,1}(h)u,h).
+\end{grhdisplay}
+The inverse coordinate map sends $(g,h)$ to $(\iota_{\mathfrak s,1}(h)^{-1}g,h)$. Write $\mu_{I_H}$ for the compact-dual Haar measure on $H_{\mathrm{cpt}}=U(I_H)$. The graph measure $\nu$ is the pushforward of the product of the Bessel unipotent Haar measure $du_{\mathfrak s}$ and $\mu_{I_H}$.
+\begin{grhdisplay}
+\nu={\Phi_{\mathrm{graph}}}_*\bigl({d u_{\mathfrak s}}\otimes\mu_{I_H}\bigr).
+\end{grhdisplay}
+\end{definition}
+
+\begin{proposition}[Topological and measure properties of the Bessel graph]\label{grh:main:8:065dee5bb135}
+The Bessel graph is a closed subgroup, the coordinate map $\Phi_{\mathrm{graph}}$ is a homeomorphism, and $\nu$ is positive on nonempty open sets, finite on compact sets, and right invariant.
+\end{proposition}
+\begin{proof}
+Write $D(h)=\iota_{\mathfrak s,1}(h)$ and let $S$ be the graph of Definition~\ref{grh:main:8:b91a5005d1e8}. The block formula in Definition~\ref{grh:appendix:grh_to_bessel_h} makes $D$ a continuous homomorphism fixing the hyperbolic blocks and the $z$ line. The frame-column test in Lemma~\ref{grh:appendix:grh_mem_bessel_s_iff_frame_image} gives $D(H_{\mathrm{cpt}})\subseteq\mathsf S$. The Bessel normalizer property (\grhKB{assets/grh_bessel_s_le_normalizer_bessel_u}{the Bessel subgroup normalizes the unipotent subgroup}) gives $\mathsf S\le N_{G_1}(\mathsf U)$. Thus the pairs $(D(h)u,h)$ form a subgroup. The product with $(D(h')u',h')$ has unipotent coordinate $D(h')^{-1}uD(h')u'$, and the inverse has unipotent coordinate $D(h)u^{-1}D(h)^{-1}$.
+
+Put $P(i,j)\iff\operatorname{lev}(j)\le\operatorname{lev}(i)$, with levels as in Definition~\ref{grh:appendix:grh_fi_level}. By the block unitriangular definition of $\mathsf U$ above (\grhKB{definitions/grh_bessel_u}{Block unitriangular subgroup of the split unitary group}) and the \grhKB{assets/grh_mem_bessel_u}{Entrywise criterion for membership in the Bessel unipotent subgroup}, an element $u\in G_1$ belongs to $\mathsf U$ exactly when $u_{ij}=\delta_{ij}$ for all pairs satisfying $P(i,j)$. These are closed conditions on $D(h)^{-1}g$, so $S$ is closed in $G_1\times H_{\mathrm{cpt}}$. The formulas $\Phi_{\mathrm{graph}}(u,h)=(D(h)u,h)$ and $\Phi_{\mathrm{graph}}^{-1}(g,h)=(D(h)^{-1}g,h)$ give continuity in both directions.
+
+Apply the \grhKB{assets/grh_is_unimodular_haar_of_free_entries}{free-entry Haar criterion} with subgroup $\mathsf U$ and relation $P$. Its containment hypothesis is $\mathsf U\le\mathsf U$, and its normalization hypothesis is $\mathsf S\le N_{G_1}(\mathsf U)$, as above. With $A=\{a\in\mathbb N:a<\varrho\}$, the required predicate on $A\times I_{\mathrm{Bessel}}$ is
+\begin{grhdisplay}
+p(a,j)\iff a<\operatorname{lev}(j)<2\varrho-a.
+\end{grhdisplay}
+Write $e_b$ and $e_b^*$ for the first- and last-block indices labelled by $b\in A$. Every middle index qualifies because $a<\varrho<2\varrho-a$. For $e_b$, the upper bound holds automatically and the lower bound is $a<b$. For $e_b^*$, the lower bound holds automatically and the upper bound is $2\varrho-b<2\varrho-a$, again equivalent to $a<b$. With $Q=\{(a,j):p(a,j)\}$, the criterion uses the free-entry map (\grhKB{definitions/grh_free_entries}{Continuous real-linear extraction of selected matrix entries})
+\begin{grhdisplay}
+\mathrm{ent}_p(u)=\bigl((u_{e_a,j})_{(a,j)\in Q},
+                        (\operatorname{Im}u_{e_a,e_a^*})_{a\in A}\bigr).
+\end{grhdisplay}
+The paired index $e_a^*$ lies at the excluded upper endpoint and contributes its imaginary coordinate through the real factor. This is exactly the map on $\mathsf U$ that is \grhKB{assets/grh_injective_free_entries_bessel_u}{injective} and \grhKB{assets/grh_measure_preserving_free_entries_bessel_haar}{pushes $du_{\mathfrak s}$ forward to Lebesgue measure}. The measure $du_{\mathfrak s}$ in the pushforward lemma (\grhKB{definitions/grh_bessel_haar}{Pushforward measure on the Bessel unipotent subgroup}) uses the same product of coordinate measures and the same multiplication order $(x,y)\mapsto y\,\operatorname{lift}(x)$ as the definition above. If $\varrho=0$, the coordinate sets are empty and the pushforward lemma uses mass one on the singleton. The criterion therefore makes $du_{\mathfrak s}$ left Haar and right invariant.
+
+For the other factor, the identity form $I_H$ is a Hermitian involution. The compact-dual measure and the \grhKB{definitions/grh_haar_u}{Cayley-chart measure on the unitary group of a Hermitian involution} use the same coordinate measure, density, and chart. The \grhKB{assets/grh_is_haar_measure_haar_u}{Cayley-chart Haar theorem} thus makes $\mu_{I_H}$ left Haar. The group $H_{\mathrm{cpt}}=U(I_H)$ is compact because the unitary matrices form a closed bounded set in a finite-dimensional matrix space. A right translate of $\mu_{I_H}$ is left Haar and has the same positive finite total mass. By Haar uniqueness~\cite[Ch.~1, \S1.3, Theorem~1.3.5, p.~8]{deitmar_harmonic_analysis}, the translated measure equals $\mu_{I_H}$.
+
+Both factors are now positive on nonempty open sets and finite on compact sets. Under the homeomorphism, the inverse image of a nonempty open set contains a nonempty open rectangle, which has positive product measure. The inverse image of a compact set lies in the product of its compact coordinate projections, which has finite product measure. These give the asserted properties of $\nu$.
+
+For $h\in H_{\mathrm{cpt}}$, let $\alpha_h(u)=D(h)uD(h)^{-1}$. Haar uniqueness gives $(\alpha_h)_*du_{\mathfrak s}=c(h)\,du_{\mathfrak s}$ with $c(h)>0$~\cite[Ch.~1, \S1.3, Theorem~1.3.5, p.~8]{deitmar_harmonic_analysis}. Composition shows that $c$ is a homomorphism. For a nonnegative continuous compactly supported function $f$ with positive integral, the functions $f\circ\alpha_h$ have a common compact support bound, the image of $H_{\mathrm{cpt}}\times\operatorname{supp}f$ under $(h,u)\mapsto\alpha_{h^{-1}}(u)$. They are uniformly bounded, so dominated convergence gives continuity of
+\begin{grhdisplay}
+h\longmapsto\int_{\mathsf U} f\circ\alpha_h\,du_{\mathfrak s}
+              =c(h)\int_{\mathsf U} f\,du_{\mathfrak s}.
+\end{grhdisplay}
+The integral of $f$ is positive, so $c$ is continuous. The only compact subgroup of the positive reals under multiplication is $\{1\}$, so $c(h)=1$.
+
+For fixed $s'=\Phi_{\mathrm{graph}}(u',h')$, right translation by $s'$ becomes
+\begin{grhdisplay}
+(u,h)\longmapsto\bigl(\alpha_{h'^{-1}}(u)u',\,hh'\bigr)
+\end{grhdisplay}
+in graph coordinates. The first coordinate preserves $du_{\mathfrak s}$ by conjugation invariance and right invariance. The second preserves $\mu_{I_H}$ by right invariance. Hence the product measure is preserved, and its pushforward $\nu$ is right invariant.
+\end{proof}
+
+\subsection{The two-factor integral comparison}
+
+Theorem~\ref{grh:main:8:b150d0766d24} is applied to two parameters at once to bound a two-factor oscillatory integral from below.
+
+\begin{definition}[Steepness of a signed Harish–Chandra parameter \grhLean{\texttt{Is\allowbreak{}Steep}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/TwoFactorSetup.lean}{L22-L29}]\label{grh:main:8:8b8988ed2cd7}
+Let $n_1,X_{\mathrm z}$ be finite index sets, $d\in\mathbb N$, and $e:X_{\mathrm z}\sqcup\operatorname{Fin}(d)\simeq n_1$. Fix a doubled parameter $l$ on $n_1$ with signs $\varepsilon$ and lowest $K$-type weight $\Lambda$, and fix a real number $B$. Steepness of $l$ at $B$ relative to $e$ requires
+\begin{grhdisplay}
+\varepsilon_{e_{\mathrm L}(x)}=1,\quad \Lambda_{e_{\mathrm L}(x)}=0\quad(x\in X_{\mathrm z}),
+\qquad
+\varepsilon_{e_{\mathrm R}(i)}=(-1)^i\quad(i\in\operatorname{Fin}(d)),
+\end{grhdisplay}
+and requires $i\mapsto\Lambda_{e_{\mathrm R}(i)}$ on $\operatorname{Fin}(d)$ to be strictly decreasing with weights in the real interval $[-3B,-B]$. On the left and right summands, $e_{\mathrm L}$ and $e_{\mathrm R}$ denote $e\circ\mathrm{inl}$ and $e\circ\mathrm{inr}$, respectively.
+\end{definition}
+
+\begin{definition}[Phase, integrand, and conditions for the two-factor comparison \grhLean{\texttt{HCParam.\allowbreak{}phase}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/TwoFactorSetup.lean}{L17-L20}\grhLean{\texttt{Is\allowbreak{}Two\allowbreak{}Factor}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/TwoFactorSetup.lean}{L39-L50}]\label{grh:main:8:296812c2d0fc}
+With the first-factor data as above, take a finite set $n_2$ with signs $\eta$, a doubled parameter $u$ on $n_2$ with lowest $K$-type weight $\Lambda'$, a map $\tau:X_{\mathrm z}\to n_2$, and a group $S$. Let $j=(j_1,\allowbreak{}j_2):S\to G_\varepsilon\times G_\eta$ be a group homomorphism and $\phi:S\to\mathbb C$. For square complex matrices $Z_1,Z_2$ on the respective index sets, define the phase with the integer weights interpreted as complex scalars.
+\begin{grhdisplay}
+\operatorname{phase}(Z_1,Z_2)
+ =\operatorname{tr}(\operatorname{diag}(\Lambda)Z_1)
+  -\operatorname{tr}(\operatorname{diag}(\Lambda')Z_2).
+\end{grhdisplay}
+The corresponding oscillatory integrand is
+\begin{grhdisplay}
+\theta(s)=\psi_l(j_1(s))\overline{\psi_u(j_2(s))}\,\exp(-\phi(s)).
+\end{grhdisplay}
+The two-factor condition requires steepness of $l$ at $B$ relative to $e$ and the following identities for all $s,t\in S$.
+\begin{grhdisplay}
+\operatorname{phase}(j_1(s)-I,j_2(s)-I)=\phi(s),\qquad
+\operatorname{tr}(j_1(s)-I)=\operatorname{tr}(j_2(s)-I),
+\end{grhdisplay}
+\begin{grhdisplay}
+\phi(st)=\phi(s)+\phi(t),\qquad \operatorname{Re}\phi(s)=0.
+\end{grhdisplay}
+For every $x\in X_{\mathrm z}$, it requires $\eta_{\tau(x)}=1$ and $\Lambda'_{\tau(x)}=0$. For all $i,i'\in n_2$, it requires $\Lambda'_i\ge0$ and, whenever $\eta_i\ne\eta_{i'}$, $\Lambda'_i\le3B$. For every $v\in U(X_{\mathrm z})$ there exists $s\in S$ such that
+\begin{grhdisplay}
+j_1(s)-I=\iota_{e_{\mathrm L}}(v-I)\iota_{e_{\mathrm L}}^*,\qquad
+j_2(s)-I=\iota_\tau(v-I)\iota_\tau^*.
+\end{grhdisplay}
+The matrices $\iota_{e_{\mathrm L}}$ and $\iota_\tau$ are the coordinate matrices (Definition~\ref{grh:appendix:grh_incl_matrix}) of $e_{\mathrm L}$ and $\tau$, respectively. The column indexed by $x$ has a one in the row indexed by the image of $x$ and zeros elsewhere.
+\end{definition}
+
+In Lemma~\ref{grh:main:8:7e61238bebe6} below, $a$ denotes the map that retains entries within each sign block. Earlier chapters use $a$ for the rounded weight scale (Definition~\ref{grh:main:2:b3a038ed6e1a}).
+
+\begin{lemma}[Near-identity representative with the same oscillatory integrand \grhLean{\texttt{Is\allowbreak{}Two\allowbreak{}Factor.\allowbreak{}exists\_\allowbreak{}near\_\allowbreak{}one}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/TwoFactorSetup.lean}{L116-L148}]\label{grh:main:8:7e61238bebe6}
+Under the two-factor condition, suppose $B\ge1$ and $0<r\le1/100$. For every $s\in S$ satisfying
+\begin{grhdisplay}
+\|j_1(s)-a_{j_1(s)}\|_F^2+
+\|j_2(s)-a_{j_2(s)}\|_F^2\le r^2,
+\end{grhdisplay}
+where $a$ denotes the block-diagonal part for the corresponding signs, there exists $t\in S$ such that
+\begin{grhdisplay}
+\theta(t)=\theta(s),\qquad
+\|j_1(t)-I\|_F\le10r,\qquad
+\|j_2(t)-I\|_F\le10r.
+\end{grhdisplay}
+\end{lemma}
+
+The proof is given in Appendix~A as Lemma~\ref{grh:appendix:grh_gap_exists_near_one}.
+
+The Frobenius bounds at the representative $t$ give the norm hypothesis of Theorem~\ref{grh:main:8:b150d0766d24} with $\delta=10r$. This application also requires $(10r)T\le10^{-12}$.
+
+\begin{theorem}[Two-factor Laplace lower bound \grhLean{\texttt{Is\allowbreak{}Two\allowbreak{}Factor.\allowbreak{}laplace\_\allowbreak{}method}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/RestrictionLemma.lean}{L128-L192}]\label{grh:main:8:638525b3c5b0}
+Assume the two-factor condition, with $n_1,n_2$ nonempty finite sets and $X_{\mathrm z}$ finite. Equip $S$ with a topology and its Borel measurable structure, and suppose the translations $s\mapsto as$ and $s\mapsto sa$ are measurable for every fixed $a\in S$. Let $\nu$ be right invariant and finite on compact sets. Take $L,h\in\mathbb N$ and $\beta\in\mathbb R$. Suppose both parameters have large gap at $h$ and
+\begin{grhdisplay}
+B\ge1,\qquad |l_i|\le L,\qquad |u_m|\le L,\qquad
+\beta\ge10^{12},\qquad N_1+N_2+L\le\beta,
+\end{grhdisplay}
+where the componentwise bounds hold for every $i\in n_1$ and $m\in n_2$. Require also
+\begin{grhdisplay}
+10^{30}\bigl((N_1+N_2)^2\log\beta\bigr)^3\le h,
+\qquad N_1=|n_1|,\quad N_2=|n_2|.
+\end{grhdisplay}
+Assume $j_1$ is proper, $j_2$ is continuous, and
+\begin{grhdisplay}
+\|j_1(s)-I\|_{\mathrm{op}}\le1
+\quad\Longrightarrow\quad
+\|j_2(s)\|_{\mathrm{op}}\le\beta+1
+\quad(s\in S).
+\end{grhdisplay}
+Then
+\begin{grhdisplay}
+\nu_{\mathbb R}\{s:\|j_1(s)-I\|_{\mathrm{op}}\le1\}
+ \le\beta^{20(N_1+N_2)^2}\left|\int_S\theta(s)\,d\nu(s)\right|.
+\end{grhdisplay}
+Here $\nu_{\mathbb R}$ denotes the real-valued mass, with infinite mass mapped to zero. The closed operator-norm ball in the signed unitary group is compact by finite dimensionality and by the closed matrix equation defining preservation of the sign form. Its preimage under the proper map therefore has finite mass. The integral uses the Bochner convention.
+\end{theorem}
+
+The proof is given in Appendix~A as Theorem~\ref{grh:appendix:grh_gap_laplace_method}.
+
+\subsection{Bessel peak location and function existence}
+
+The bounded conjugation theorem (Theorem~\ref{grh:main:8:e6f21f8d3906}) chooses a point $x_{\mathrm{peak}}$ whose conjugated Bessel graph homomorphism satisfies the two-factor condition. Under the additional hypotheses of the Laplace lower bound (Theorem~\ref{grh:main:8:638525b3c5b0}), its integral inequality gives the comparison used to construct a bounded Bessel function with a controlled peak at the chosen point (Theorem~\ref{grh:main:8:94eb6fbce1df}).
+
+\begin{definition}[Conjugated Bessel graph homomorphism \grhLean{\texttt{bessel\allowbreak{}Pair\allowbreak{}Hom}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L89-L93}]\label{grh:main:8:6d7ed759783d}
+Fix a unitary sign frame $p$ and a point $x_{\mathrm{peak}}\in G_1$. For $s=(s_1,s_2)$ in the Bessel graph, define $j_{x_{\mathrm{peak}}}:S\to G_\varepsilon\times H_{\mathrm{cpt}}$ by
+\begin{grhdisplay}
+j_{x_{\mathrm{peak}}}:S\longrightarrow G_\varepsilon\times H_{\mathrm{cpt}},\qquad
+j_{x_{\mathrm{peak}}}(s)=\bigl(p^{-1}x_{\mathrm{peak}}^{-1}s_1x_{\mathrm{peak}}p,\ s_2\bigr).
+\end{grhdisplay}
+\end{definition}
+
+Below, a framed shape means a Bessel shape together with a fixed unitary sign frame (Definition~\ref{grh:main:8:b1c087c5c6f3}).
+
+\begin{lemma}[Properness of the first conjugated graph component \grhLean{\texttt{is\allowbreak{}Proper\allowbreak{}Map\_\allowbreak{}fst\_\allowbreak{}bessel\allowbreak{}Pair\allowbreak{}Hom}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L177-L179}]\label{grh:main:8:ef0caea7d237}
+Fix a framed shape. For every $x_{\mathrm{peak}}\in G_1$, the first component of $j_{x_{\mathrm{peak}}}$ is proper.
+\end{lemma}
+\begin{proof}
+Each column of a unitary matrix has norm one, so $H_{\mathrm{cpt}}$ lies in the compact product of closed unit disks indexed by $I_H\times I_H$. The equation $h^*h=I$ makes it a closed subset of this product, hence compact. By Proposition~\ref{grh:main:8:065dee5bb135}, the Bessel graph is closed. Indeed, the graph is the preimage of $\mathsf U$ under the continuous map $(g,h)\mapsto\iota_{\mathfrak s,1}(h)^{-1}g$, and the entrywise equations defining $\mathsf U$ are closed conditions. The first graph projection is the restriction to the closed graph of the projection $G_1\times H_{\mathrm{cpt}}\to G_1$. The restricted projection is proper because $H_{\mathrm{cpt}}$ is compact. The preimage of a compact $C\subseteq G_1$ is the intersection of the closed graph with the compact product $C\times H_{\mathrm{cpt}}$. Conjugation by $x_{\mathrm{peak}}^{-1}$ and the frame map to $G_\varepsilon$ are both homeomorphisms, so composing the first projection with these maps preserves properness.
+\end{proof}
+
+The second component of $j_{x_{\mathrm{peak}}}$ is the continuous second coordinate projection.
+
+\begin{theorem}[Existence of a bounded two-factor Bessel conjugation \grhLean{\texttt{Is\allowbreak{}Steep.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Two\allowbreak{}Factor\_\allowbreak{}bessel\allowbreak{}Pair\allowbreak{}Hom}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L105-L173}]\label{grh:main:8:e6f21f8d3906}
+Fix a framed shape $\mathfrak s$, a finite set $X_{\mathrm z}$, a real number $B$, and a doubled parameter $l$ for the frame signs. Let $e$ and $\tau$ be bijections with target sets $I_{\mathrm{Bessel}}$ and $I_H$, respectively,
+\begin{grhdisplay}
+e:X_{\mathrm z}\sqcup\operatorname{Fin}(2\varrho+2)
+ \simeq{I_{\mathrm{Bessel}}},\qquad
+\tau:X_{\mathrm z}\sqcup\{*\}\simeq I_H,
+\end{grhdisplay}
+and suppose $l$ is steep at $B$ relative to $e$. Choose an all-positive doubled parameter $u:I_H\to\mathbb Z$ and numbers $a\in\mathbb N$ and $b\in\mathbb R$. Assume the parameter's lowest $K$-type weight $\Lambda'$ satisfies $\Lambda'_i=a\mathbf1_{i=\tau(*)}$ for every $i\in I_H$. The weight condition and the bounds on $B,a,b$ are
+\begin{grhdisplay}
+\Lambda^\prime_i=
+\begin{cases}a,&i=\tau(*),\\0,&i\ne\tau(*),\end{cases}
+\qquad
+B\ge1,\qquad3B+a\le2b^2,\qquad8(\varrho+1)\le b.
+\end{grhdisplay}
+With $n_{\mathfrak s}=\varrho+1$ as above, there exists $x_{\mathrm{peak}}\in G_1$ with Bessel size at most $b^{5n_{\mathfrak s}}$,
+\begin{grhdisplay}
+{\operatorname{bessel\,size}}(x_{\mathrm{peak}})\le b^{5n_{\mathfrak s}},
+\end{grhdisplay}
+such that the two-factor condition holds for $l,u,j_{x_{\mathrm{peak}}},\tau\circ\mathrm{inl},B,e$ and the phase
+\begin{grhdisplay}
+\phi(s)=\sigma_T(s_1)-\overline{\sigma_T(s_1)}.
+\end{grhdisplay}
+Here $\sigma_T$ is the simple-root sum for the full form. The indices $e_1,\ldots,e_\varrho$ are the ordered indices of the first hyperbolic block, and $z$ is the index of the line with Gram entry $-1$ (Definition~\ref{grh:appendix:grh_bessel_frame}). On the ordered frame $(f_1,\allowbreak{}\ldots,\allowbreak{}f_{\varrho+1})=(e_1,\allowbreak{}\ldots,\allowbreak{}e_{\varrho},\allowbreak{}z)$, the simple-root sum is $\sigma_T(g)=\sum_{j=1}^{\varrho}g_{f_j,\allowbreak{}f_{j+1}}$. Here $\mathsf S$ denotes the Bessel subgroup of $G_1$, consisting of the matrices in $G_1$ that are unitriangular on the ordered frame $(f_1,\ldots,f_{\varrho+1})$ (each frame column equals the corresponding column of the identity matrix modulo the span of strictly earlier frame vectors). The Bessel size is
+\begin{grhdisplay}
+{\operatorname{bessel\,size}}(x_{\mathrm{peak}})=\inf_{s\in{\mathsf S}}\bigl(\|sx_{\mathrm{peak}}\|_{\mathrm{op}}+1\bigr).
+\end{grhdisplay}
+\end{theorem}
+
+The proof is given in Appendix~A as Theorem~\ref{grh:appendix:grh_gap_exists_is_two_factor_bessel_pair_hom}.
+
+\begin{definition}[Bounded measurable Bessel function \grhLean{\texttt{Is\allowbreak{}Bessel\allowbreak{}Function}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean}{L20-L24}]\label{grh:main:8:925dfb4d98c5}
+Let $I$ be finite and $\rho:H_{\mathrm{cpt}}\to U(\mathbb C^I)$ a unitary representation. A function $W:G_1\to\mathbb C^I$ is Bessel for $\rho$ if it is bounded and measurable and satisfies both equivariance identities
+\begin{grhdisplay}
+W(ny)=\operatorname{wave}(\sigma_T(n))W(y)
+ \quad(n\in\mathsf U,\ y\in G_1),\qquad
+W(\iota_{\mathfrak s,1}(h)y)=\rho(h)W(y)
+ \quad(h\in H_{\mathrm{cpt}},\ y\in G_1).
+\end{grhdisplay}
+The wave of $c\in\mathbb C$ is $\operatorname{wave}(c)=\exp(c-\bar c)$ (Definition~\ref{grh:appendix:grh_wave}). Thus the unipotent multiplier at $n$ is $\exp(\sigma_T(n)-\overline{\sigma_T(n)})$.
+\end{definition}
+
+\begin{definition}[Right convolution on the full Bessel group]\label{grh:main:8:b87f1b3be769}
+For a vector-valued function $F$ and a scalar function $z$ on $G_1$, define their right convolution by the Bochner integral with respect to the compact-dual Haar measure on $G_1$ used in Theorem~\ref{grh:appendix:grh_exists_is_bessel_function}
+\begin{grhdisplay}
+(F*z)(y)=\int_{G_1}z(a^{-1})F(ya)\,da.
+\end{grhdisplay}
+\end{definition}
+
+\begin{definition}[Bessel peak condition \grhLean{\texttt{Has\allowbreak{}Peak\allowbreak{}At}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L95-L103}\grhLean{\texttt{HCParam.\allowbreak{}formal\allowbreak{}Degree}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean}{L117-L118}]\label{grh:main:8:8871f2f7cf35}
+Fix a framed shape with unitary sign frame $p$, a doubled parameter $l$ for the frame signs, a unitary representation $\rho$ on $\mathbb C^I$ for finite $I$, a function $W:G_1\to\mathbb C^I$, a point $x_{\mathrm{peak}}\in G_1$, and $P\in\mathbb R$. With row rank $R=|I_{\mathrm{Bessel}}|$, write $D=8R^2+1$ for the exponent in the tail bound and $d_l$ for the formal degree. The peak condition requires $W$ to be Bessel for $\rho$, to satisfy $W*(d_l\psi_l^p)=W$, and to have $W(x_{\mathrm{peak}})\ne0$.
+\begin{grhdisplay}
+W*(d_l\psi_l^p)=W,\qquad W(x_{\mathrm{peak}})\ne0,
+\end{grhdisplay}
+Both bounds below must hold for every $y\in G_1$.
+\begin{grhdisplay}
+\|W(y)\|_{\mathrm{ext}}
+ \le\int_S^-|\psi_l^p(x_{\mathrm{peak}}^{-1}s_1y)|_{\mathrm{ext}}\,d\nu(s),
+\end{grhdisplay}
+\begin{grhdisplay}
+\int_S^-{\operatorname{of\,real}}\left(
+ \left(\frac2{\|p^{-1}x_{\mathrm{peak}}^{-1}s_1yp\|_{\mathrm{op}}}\right)^D\right)\,d\nu(s)
+ \le{\operatorname{of\,real}}(P)\,\|W(x_{\mathrm{peak}})\|_{\mathrm{ext}}.
+\end{grhdisplay}
+The formal degree is the reciprocal of the integral of the squared modulus of the coefficient against ambient volume. It is zero if the integral is zero or its integrand is nonintegrable. The measure $\nu$ is the Bessel graph measure, $\int^-$ denotes the extended nonnegative integral, and the extended norm uses the Euclidean norm on vectors. In the integrand, real division by zero is defined to give zero. The factor $\operatorname{of\,real}(P)$ is $\max(P,0)$ viewed as an extended nonnegative real.
+\end{definition}
+
+Here $\operatorname{to\,real}\colon[0,\infty]\to\mathbb R$ returns each finite nonnegative real unchanged and maps $\infty$ to $0$.
+
+\begin{theorem}[Existence of a Bessel function with a controlled peak \grhLean{\texttt{exists\_\allowbreak{}is\allowbreak{}Bessel\allowbreak{}Function}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean}{L181-L225}]\label{grh:main:8:94eb6fbce1df}
+Fix a framed shape and $x_{\mathrm{peak}}\in G_1$. Let $I_0$ be finite, $\rho:H_{\mathrm{cpt}}\to U(\mathbb C^{I_0})$ a continuous unitary representation, and $v\in\mathbb C^{I_0}$. For a doubled parameter $u$ on $I_H$ with the all-positive signature, suppose that for every $k\in H_{\mathrm{cpt}}$,
+\begin{grhdisplay}
+\langle v,\rho(k)v\rangle=\psi_u(k).
+\end{grhdisplay}
+Suppose the doubled parameter $l$ for the frame signs has large gap at $A\in\mathbb N$. Take $b\in\mathbb R$ and $d_0\in\mathbb N$ with $b\ge16$. Define $\theta$ from $j_{x_{\mathrm{peak}}}$ and the simple-root phase as above. If
+\begin{grhdisplay}
+\operatorname{to\,real}\bigl(\nu\{s:\|j_{x_{\mathrm{peak}},1}(s)-I\|_{\mathrm{op}}\le1\}\bigr)
+ \le b^{d_0}\left|\int_S\theta(s)\,d\nu(s)\right|,
+\end{grhdisplay}
+then there exists $W:G_1\to\mathbb C^{I_0}$ satisfying
+\begin{grhdisplay}
+{\operatorname{has\,peak\,at}}\bigl(l,\rho,W,x_{\mathrm{peak}},b^{D+d_0}\bigr).
+\end{grhdisplay}
+\end{theorem}
+
+\begin{proof}
+Let $x=x_{\mathrm{peak}}$. The set
+\begin{grhdisplay}
+C=\{a\in G_\varepsilon:\|a-I\|_{\mathrm{op}}\le1\}
+\end{grhdisplay}
+is compact. In the finite-dimensional matrix space, the equation $a^*J_\varepsilon a=J_\varepsilon$ is a closed condition and forces $a$ to be invertible because $J_\varepsilon$ is nonsingular. The norm inequality is closed and gives $\|a\|_{\mathrm{op}}\le2$. By Lemma~\ref{grh:main:8:ef0caea7d237}, the first component $j_{x,1}$ is proper, so $B_x=j_{x,1}^{-1}(C)$ is compact and Borel. Proposition~\ref{grh:main:8:065dee5bb135} gives $\nu(B_x)<\infty$ because the graph measure is finite on compact sets.
+
+Apply Theorem~\ref{grh:appendix:grh_exists_is_bessel_function} with $G=G_1$, $K=H_{\mathrm{cpt}}$, $I=I_0$, $R=\rho$ in the appendix's representation notation, and $n=d_0$. The graph measure $\nu_{\mathfrak s}$ is the same pushforward as $\nu$ in Definition~\ref{grh:main:8:b91a5005d1e8}. The appendix's $\psi_{u/2}$ is the coefficient of the doubled parameter $u$ written $\psi_u$ in Definition~\ref{grh:main:8:de481db22d9c}, so the assumed coefficient identity is the one required there. The formula for $j_x$ in Definition~\ref{grh:main:8:6d7ed759783d} identifies the appendix's ball with $B_x$. Together with the simple-root phase formula, it gives $\Theta_x=\theta$. The large-gap assumption supplies the appendix's injectivity, parity, and opposite-sign gap conditions by Definition~\ref{grh:main:8:30e5e7dc6775}. Thus the assumed comparison is the appendix's real-mass inequality with the same convention for Bochner integrals.
+
+The resulting $W$ is bounded and measurable and satisfies both equivariance identities in Definition~\ref{grh:main:8:925dfb4d98c5}. The appendix's formal degree $\deg_{l/2}$ is $d_l$, and its right convolution is the one in Definition~\ref{grh:main:8:b87f1b3be769}. Its conclusion gives $W*(d_l\psi_l^p)=W$, $W(x)\ne0$, and both bounds in Definition~\ref{grh:main:8:8871f2f7cf35}. The appendix exponent $N=8|J|^2+1$ equals $D=8|I_{\mathrm{Bessel}}|^2+1$, and $b^{N+n}=b^{D+d_0}>0$. Hence $W$ satisfies
+\begin{grhdisplay}
+{\operatorname{has\,peak\,at}}\bigl(l,\rho,W,x,b^{D+d_0}\bigr).
+\end{grhdisplay}
+\end{proof}
+
+\begin{corollary}[Peak location and quantitative Bessel function from the two-factor comparison]\label{grh:main:8:62295c4d542f}
+Assume the hypotheses of the bounded two-factor Bessel conjugation theorem. Write $R=N_1=|I_{\mathrm{Bessel}}|$ for the row rank of the shape and $N_2=|I_H|$ for the compact rank:
+\begin{grhdisplay}
+R=N_1=|{I_{\mathrm{Bessel}}}|,\qquad
+N_2=|I_H|.
+\end{grhdisplay}
+Suppose $N_1,N_2>0$, both parameters have large gap at a common $h\in\mathbb N$, and all components of both parameters have absolute value at most $L\in\mathbb N$. Assume
+\begin{grhdisplay}
+b\ge16,\qquad b^3\ge10^{12},\qquad
+N_1+N_2+L\le b^3,
+\end{grhdisplay}
+\begin{grhdisplay}
+10^{30}\bigl((N_1+N_2)^2\log(b^3)\bigr)^3\le h.
+\end{grhdisplay}
+If a continuous unitary representation $\rho$ on a finite coordinate space and a vector $v$ satisfy the compact coefficient identity, then a point $x_{\mathrm{peak}}$ as in the bounded conjugation theorem can be chosen together with a Bessel function $W$ with $W(x_{\mathrm{peak}})\ne0$ such that
+
+\begin{grhdisplay}
+{\operatorname{bessel\,size}}(x_{\mathrm{peak}})\le b^{5n_{\mathfrak s}},\qquad
+{\operatorname{has\,peak\,at}}\left(l,\rho,W,x_{\mathrm{peak}},
+ b^{8R^2+1+60(N_1+N_2)^2}\right).
+\end{grhdisplay}
+\end{corollary}
+\begin{proof}
+Choose $x_{\mathrm{peak}}$ by the bounded conjugation theorem (Theorem~\ref{grh:main:8:e6f21f8d3906}), which supplies the two-factor condition for $j_{x_{\mathrm{peak}}}$. The graph group has its Borel measurable structure and measurable multiplication, and its measure is right invariant and finite on compact sets (Proposition~\ref{grh:main:8:065dee5bb135}). The first component of $j_{x_{\mathrm{peak}}}$ is proper (Lemma~\ref{grh:main:8:ef0caea7d237}), and the second is continuous. The second component takes values in a unitary group on a nonempty index set (Definition~\ref{grh:main:8:6d7ed759783d}), so
+\begin{grhdisplay}
+\|j_{x_{\mathrm{peak}},2}(s)\|_{\mathrm{op}}=1\le b^3+1.
+\end{grhdisplay}
+This gives the local size condition for the Laplace bound (Theorem~\ref{grh:main:8:638525b3c5b0}) with $\beta=b^3$. The remaining hypotheses follow from the parameter and scale bounds in the statement. The two-factor comparison gives
+\begin{grhdisplay}
+\nu_{\mathbb R}\{s:\|j_{x_{\mathrm{peak}},1}(s)-I\|_{\mathrm{op}}\le1\}
+ \le b^{60(N_1+N_2)^2}\left|\int_S\theta(s)\,d\nu(s)\right|.
+\end{grhdisplay}
+Apply the controlled peak theorem (Theorem~\ref{grh:main:8:94eb6fbce1df}) with
+\begin{grhdisplay}
+d_0=60(N_1+N_2)^2,\qquad A=h.
+\end{grhdisplay}
+The controlled peak theorem gives a function $W$ at the chosen $x_{\mathrm{peak}}$ with $W(x_{\mathrm{peak}})\ne0$ (Definition~\ref{grh:main:8:8871f2f7cf35}). Combining its peak bound with the Bessel size estimate from the bounded conjugation theorem (Theorem~\ref{grh:main:8:e6f21f8d3906}) gives the two bounds of the statement.
+\end{proof}
+
+\subsection{The prescribed local Bessel system}
+
+This section applies these results at every infinite place of an admissible datum.
+
+\begin{theorem}[Existence of the prescribed local Bessel system \grhLean{\texttt{Data.\allowbreak{}exists\_\allowbreak{}bessel\allowbreak{}System}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingData.lean}{L51-L118}]\label{grh:main:8:90feb6adae2e}
+For every arithmetic parameter record $P$, every admissible datum $D$ for $P$, and every infinite place $v$ of the field $E$ determined by $D$, there is a Bessel system $B$ for $(\mathfrak s_D,b_D,f_D)$, the shape, real scale, and infinite-place count determined by $D$. The system comprises continuous full and cut maps on $G_1$ with a common finite nonempty coordinate set, a positive degree, a unitary representation of $H_{\mathrm{cpt}}$ with scalar commutant, and band-limit forms. The proof below verifies the cut-pair, rank, and band-limit requirements and gives the scaling of the iterated Schur bounds. The derivative law appears in the Notation section of Part~II and in the Bessel system definition linked in Section~\ref{app:deeper:10}. The required discrete-series type of the Bessel system uses the signs $\epsilon_{Y_0}$ of the initial row space $Y_0$ (Definition~\ref{grh:appendix:grh_space_y}), the chosen unitary sign frame $\mathcal F_{Y_0,D}$ constructed below, the doubled row parameter $l=\operatorname{param\,W}_D(v)$ (Definition~\ref{grh:appendix:grh_param_w}), and the Schur weight $\kappa_{D,v}$ of $D$ at $v$, given by the data column multiplicities (see Section~\ref{app:deeper:6}). The predicate $\operatorname{is\,bessel}(B,l,\kappa_{D,v})$ means that $B$ has this discrete-series type $(l,\kappa_{D,v})$ relative to the frame $\mathcal F_{Y_0,D}$ in the sense of Definition~\ref{grh:main:8:95e4908a5f89}.
+\begin{grhdisplay}
+\exists B:{\operatorname{Bessel\,system}}(\mathfrak s_D,b_D,f_D),\qquad
+{\operatorname{is\,bessel}}\bigl(B,l,\kappa_{D,v}\bigr).
+\end{grhdisplay}
+The admissibility conditions are the fields of the admissible-data record (Definition~\ref{grh:main:2:cec3a9b89b2e}). Write $\Phi$ for the set of infinite places of $E$.
+\end{theorem}
+
+The proof follows. The definitions and lemmas it cites for the Schur integral bound, the cut-pair and real-place conditions, the band limits, and the terminal correlation identity are stated after the proof.
+
+% Opening proof
+\textit{Proof of Theorem~\ref{grh:main:8:90feb6adae2e}.}
+\grhProofRoadmap{The proof has three main stages: (1)~verify the numerical, steepness, and Bessel-graph hypotheses (Proposition~\ref{grh:main:8:065dee5bb135}) to produce a bounded Bessel function with a controlled peak, then rescale it to obtain the full function $F$ fixed by discrete-series convolution and multiply $F$ by a Bessel-size cutoff to obtain a cut function that vanishes outside the cutoff region (using the Schur, cut-pair, and real-place numerical conditions of Definitions~\ref{grh:main:8:622563357a2a}--\ref{grh:main:8:08205c22d54a}); (2)~bound the archimedean band constant and record the sieve and Fourier conditions, the hyperbolic-basis subgroup, Weyl-element action, and terminal correlation conditions (Definitions~\ref{grh:main:8:7d16e96045ac}--\ref{grh:main:8:8c016aab18a9}, Lemmas~\ref{grh:main:8:56530119d298} and~\ref{grh:main:8:8400e903b9b5}); and (3)~assemble the Bessel system $B$ and verify degree matching, Schur equivariance, and the discrete-series kernel fixed-point identity.}
+Fix parameters $P$ and admissible data $D$ (Definition~\ref{grh:main:2:cec3a9b89b2e}) as in the statement. Let $\Phi$ be the set of infinite places of the attached field $E$.
+
+Fix $v\in\Phi$. Write $b$ for the data scale, $\mathfrak s$ for the data shape, $R=r_D$ for the data row rank, $k$ for the column rank, and $n_0=n_{\mathfrak s}=\varrho+1$ for the ordered frame size (in Chapter~2, $n_0$ denotes the stage-zero rank in Definition~\ref{grh:main:2:9bfad140ffaa}). The basis index set $I_Y=I_{\mathrm{Bessel}}$ of the initial row space has cardinality $R$ by Lemma~\ref{grh:appendix:grh_card_row_index} applied to the given parameter record $P$ and its admissible datum $D$. The compact summand is the stage-zero Hermitian space $X_0$ underlying the column forms of Definition~\ref{grh:appendix:grh_column}. Its basis indices enter $I_{\mathrm{Bessel}}$ as the tagged compact block indexed by $I_H$. The column basis has $k$ indices because its stage-zero rank is $k$ (Definition~\ref{grh:main:2:9bfad140ffaa}). Thus $|I_H|=|X_0|=k$, with $|X_0|$ counting basis indices. The full basis consists of two hyperbolic index blocks, each with $\varrho$ indices, the compact indices, and a separate index for $z$. Using the block decomposition in Definition~\ref{grh:appendix:grh_row_index} and ordering the first hyperbolic block, $z$, and the reversed last hyperbolic block along $\operatorname{Fin}(2\varrho+1)$ identifies $I_H\sqcup\operatorname{Fin}(2\varrho+1)$ with $I_{\mathrm{Bessel}}$, giving $R=k+2\varrho+1$.
+
+Write $m$ for the number of theta lifts of $D$. The initial row space $Y_0$ comes from the branch of the parameter grid with no extra base index, at coordinates $(0,0)$ and offset zero (Definition~\ref{grh:appendix:grh_space_y} and Appendix~\ref{app:deeper:8}). We call this the unshifted grid. By the definition of admissible data (Definition~\ref{grh:main:2:cec3a9b89b2e}), there is an $e\in\mathbb N$ with $m=2^{e+1}=2\cdot 2^e$. Thus $m\ge2$ and $m$ is even. The stage-rank definition (Definition~\ref{grh:main:2:9bfad140ffaa}) gives $k=R+1-m$ with ordinary subtraction, since $m<r_D=R$. In the grid numbering for $j=0$ from the definition of the chosen row space (Definition~\ref{grh:appendix:grh_space_y}), a base-block label $n\in\{0,\ldots,R-1\}$ has sign $-1$ exactly when $n-k$ is nonnegative and even. Hence these labels have the form $n=k+2t$ with $t$ a nonnegative integer. Since $R-1=k+m-2=k+2(2^e-1)$, the bound $n\le R-1$ is equivalent to $t\le2^e-1$. The grid numbering is a bijection on the base block, so the labels $k,k+2,\ldots,R-1$ give exactly $2^e=m/2$ negative signs. As $R=k+2\varrho+1$ and $R=k+m-1$, we have $m=2(\varrho+1)$, so the number of negative signs is $\varrho+1$.
+
+Apply the \grhKB{assets/grh_exists_frame_graded_gram}{graded Gram lemma} with the ring $\mathbb C$ and its unital identity map, $N=1>0$, compact set $X\sqcup\{*\}=I_H$ (with $*$ the distinguished compact index), string length $2\varrho+1$, and the basis bijection above. String reversal interchanges the hyperbolic partners and fixes only the position of $z$. Thus the graded matrix interchanges the hyperbolic partners, acts as the identity on $X_0$, and negates $z$. It is the Bessel Gram matrix $J_1$, and $J_1^*=J_1$, $J_1^2=I$. For $\varepsilon=\epsilon_{Y_0}$ the negative count is $\varrho+1=\lfloor((2\varrho+1)+1)/2\rfloor$, as required. Choose the lemma's witness $Y$ once for $D$. Its identity $Y^*Y=I$ on a finite square matrix implies invertibility, so $p=(Y^*)^{-1}=Y$ obeys $p^*J_1p=J_\varepsilon$ and $p^*p=I$. This fixes $\mathcal F_{Y_0,D}$. All applications below use this frame.
+
+Here $a$ again denotes the rounded weight scale of $D$ (Definition~\ref{grh:main:2:b3a038ed6e1a}). Take the common component bound $L=3a$, the large-gap parameter $A=R^7$, and the comparison scale $\beta=b^3$.
+
+Write $\xi=\log x$, $\ell_b=\log b$, $z_b=\log\ell_b$, and $\xi_1=\log x_1$ for the indicated logarithmic scales of $D$. The nonnegative summands of the fixed real parameter constant (Definition~\ref{grh:main:2:b08674f32529}) $c$ include $2d+6$ and $N_0$, so $c\ge6$ and $c\ge N_0$. Admissibility gives
+\begin{grhdisplay}
+z_b\ge10^{12}{c},\qquad \xi\ge100z_b,\qquad \xi_1\ge10^6\xi,\qquad \ell_b\ge10^6\xi_1\ge10^{12}\xi.
+\end{grhdisplay}
+Consequently $\xi\ge6\cdot10^{14}$. For a general real exponent $q$, an upper certificate for $\alpha$ gives $|\alpha|\le e^q$, and a lower certificate gives $e^q\le \alpha$. Lemma~\ref{grh:appendix:grh_le_of_has_log_bound} and Lemma~\ref{grh:appendix:grh_nat_le_of_has_log_bound} show for real and natural-number quantities, respectively, that $|\alpha|\le e^{\ell}$, $e^{\ell'}\le \alpha'$, and $\ell<\ell'$ imply $\alpha\le \alpha'$. At the tower stage $s$ of $D$, the modulus is $N_1=N_0A_s2^s$ (Definition~\ref{grh:main:2:79bf0972bc10}). In Section~8.4, $N_1$ denoted the row rank. The power and size conditions for the datum give $2^s=m^{22}\le 2^{22}e^{11\xi}$ and $22\le s\le32\xi$. From the definition of $A_s$, we have $A_s\le243s\le7776\xi$. Also $\log\xi\le\log\xi_1\le z_b/6$ and $\log(7776)+22\log 2<25$. Thus $\log(A_s2^s)\le11\xi+z_b/6+25\le11\xi+z_b/5$, using $z_b\ge 6\cdot 10^{12}$. Since $N_0\le c\le e^c$, the scale inequalities give
+\begin{grhdisplay}
+N_1\le e^{c+11\xi+z_b/5}\le e^{12\xi}<e^{\ell_b+\xi}=xb.
+\end{grhdisplay}
+The fixed arithmetic parameters (Definition~\ref{grh:main:2:903dc5354af4}) give $N_0\mid2(d+1)$ with $2(d+1)>0$, so $N_0>0$ and $N_1=N_0A_s2^s>0$. The rounding formula $a=N_1\lceil xb/N_1\rceil_{\mathbb N}$ thus uses a positive denominator. The ceiling interval gives $xb\le a\le xb+N_1\le2xb<e^{\ell_b+\xi+1}$. Combining this bound on $a$ with the admissible rank and lift bounds (Definition~\ref{grh:main:2:cec3a9b89b2e}), the column-rank formula (Definition~\ref{grh:main:2:9bfad140ffaa}), the logarithmic bound on the infinite-place count $f=|\Phi|$ (Definition~\ref{grh:main:2:52c63e52ad03} and the \grhKB{assets/grh_has_log_bound_scales}{logarithmic bounds for the scales of an admissible datum}), and $n_0=\varrho+1$ gives the following estimates.
+\begin{grhdisplay}
+\begin{gathered}
+e^{5\xi}\le R\le e^{5\xi+3},\qquad e^{5\xi-2}\le k\le R,\qquad
+e^{\xi/2-4}\le\varrho,\qquad n_0\le e^{\xi/2+3},\\
+e^{\ell_b+\xi}\le {a}\le e^{\ell_b+\xi+1},\qquad
+{f}\le e^{11\xi+z_b/5+{c}}\le e^{12\xi}.
+\end{gathered}
+\end{grhdisplay}
+The final inequality uses $c\le10^{-12}z_b$ and $z_b\le\xi/100$. From $\ell_b\ge10^{12}\xi$ we get $b\ge2000$, $b^3\ge10^{12}$, $8R\le b$, $\pi\le b$, and $R+L+1\le b^3$. For the last bound, each of $R,L,1$ is at most $e^{\ell_b+\xi+4}$, so their sum is at most $e^{\ell_b+\xi+6}\le b^3$. Since $R+k\le e^{5\xi+4}$ and $\log(b^3)=3\ell_b$, taking logarithms gives
+\begin{grhdisplay}
+\log\!\left(10^{30}\bigl((R+k)^2\log(b^3)\bigr)^3\right)
+\le30\xi+120+3z_b<35\xi\le\log A.
+\end{grhdisplay}
+Here $30\log 10+24+3\log 3\le120$, and $35\xi\le\log A$ follows from $R\ge e^{5\xi}$. Since $R\ge348$, we have $R^4\ge500$, $R^2\ge10$, and $R\ge1$. Thus $500R^3+A\le 2R^7\le h_D$ for the data gap (\grhKB{definitions/grh_data_h}{Gap of the admissible data}) $h_D=2R^8$, and $10R^5\le A$.
+
+For the given $P,D,v$, use the base-block clause of the \grhKB{definitions/grh_grid_param}{Doubled Harish--Chandra parameter at a grid node} in Section~\ref{app:deeper:8} with $(z,o,i,j)=(\mathrm{false},0,0,0)$, where $z$ is the grid flag. In the grid index definition (\grhKB{definitions/grh_grid_index}{Index set of a grid node}) the three counts are $z_{\mathbb N}=i=j=0$, so the index set is exactly $I_Y$ and has cardinality $R$. The false base numbering (\grhKB{definitions/grh_grid_number}{Numbering the Grid Indices}) is $\beta_D$, the chosen basis numbering written $\beta_{D,\mathrm{row}}$ in Definition~\ref{grh:appendix:grh_param_w}. For $y\in I_Y$, let $n_y$ be the natural-number value of $\beta_D(y)$. The block numbering (\grhKB{definitions/grh_grid_block_equiv}{Bijection for the block indices of a grid node}) applies the iterated disjoint-union bijection (\grhKB{definitions/grh_equiv_sum}{Chosen bijection for iterated disjoint unions}) twice with count zero. The first application sends the label of $y$ to $\operatorname{inl}(\beta_D(y))$, and the second sends it to $\operatorname{inl}(\operatorname{inl}(\beta_D(y)))$.
+
+Thus the grid parameter uses its base-block value $2l_v^{\mathrm{row}}(n_y)$, where $l_v^{\mathrm{row}}$ is the integer row parameter (\grhKB{definitions/grh_row_parameter}{Row parameter at an infinite place}) in Definition~\ref{grh:appendix:grh_param_w}. The offset is used only in the absent $j$-blocks. Because the flag is false and $(i+j)\bmod2=0$, the false-branch correction is zero. Evaluating the two defining expressions pointwise now gives
+\begin{grhdisplay}
+l^{0}_{\mathrm{false},0,0}(v)(y)
+=2l^{\mathrm{row}}_v(n_y)
+=\operatorname{param\,W}_D(v)(y)=l_y
+\qquad(y\in I_Y).
+\end{grhdisplay}
+The grid sign formula (\grhKB{definitions/grh_grid_signs}{Signs at a grid node}) reads the same double-left label and, at $o=j=0$, gives $\epsilon^{0}_{\mathrm{false},0,0}(y)=(-1)^{\max(n_y+1-k,0)}$. The definition of the chosen row space (Definition~\ref{grh:appendix:grh_space_y}) gives $\epsilon_{Y_0}(y)=\epsilon^{0}_{\mathrm{false},0,0}(y)$, so this sign is the one used in constructing $p$ above.
+
+Apply the \grhKB{assets/grh_has_gap_grid_param}{grid gap theorem} with the parameter record $P$, admissible datum $D$, its infinite place $v\in\Phi$, the Boolean flag $\mathrm{false}$, and natural-number coordinates $i=j=0$ and offset $o=0$. The offset condition $o=0$ or $i=0$ holds. By the pointwise parameter and sign identities and $|I_Y|=R$, its conclusion says that $l$ is injective, $l_y+R-1$ is even for every $y\in I_Y$, and $|l_y-l_{y'}|\ge 2h_D$ for distinct signs. Since $500R^3+10R^5\le 500R^3+A\le h_D$, these three properties give the large-gap condition (Definition~\ref{grh:main:8:30e5e7dc6775}) at both $A$ and $10R^5$.
+
+Apply the \grhKB{assets/grh_abs_grid_param_le}{uniform grid-parameter bound} to the same $P,D,v$, the false grid with offset zero, and coordinates $i=j=0$. The coordinate bounds $i,j\le m$ hold because $m$ is a natural number. The pointwise identity above then gives $|l_y|\le\lceil20b\rceil_+$ for every $y\in I_Y$, where $\lceil\cdot\rceil_+$ is the natural-number ceiling. Since $b\ge1$, we have $\lceil20b\rceil_+\le20b+1\le21b=e^{\ell_b+\log21}$. We also have $3a\ge a\ge e^{\ell_b+\xi}$ and $\log21<\xi$. Comparing these upper and lower logarithmic bounds by Lemma~\ref{grh:appendix:grh_nat_le_of_has_log_bound} gives $\lceil20b\rceil_+\le3a=L$. Hence $|l_i|\le L$ for every row index.
+
+Take the singleton family $w(*)=\kappa_{D,v}$ with row set $I_H$ and determinant exponent zero. The column multiplicity formula (\grhKB{definitions/grh_data_kappa}{Number of columns of a given height at an infinite place}, Section~\ref{app:deeper:6}) gives $a_v:=\kappa_{D,v}(1)\in\{0,a\}$ and $\kappa_{D,v}(h)=0$ for $1<h<k$. Choose a bijection $q:I_H\to\operatorname{Fin}(k)$. Since $k\ge2$, the diagram weight $\sum_{q(i)<h<k}\kappa_{D,v}(h)$ is $a_v\mathbf1_{q(i)=0}$. The compact doubled parameter (\grhKB{definitions/grh_hc_parameter}{Integer Harish--Chandra parameter in rank $N$}) of Section~\ref{app:deeper:3} therefore has values $u_i=2a_v\mathbf1_{q(i)=0}+k-1-2q(i)$, with signs all positive. These values are strictly decreasing with $q(i)$, because $a_v\ge0$, so $u$ is injective and $q(i)$ is its decreasing position. Let $i_0=q^{-1}(0)$, defined because $k>0$.
+
+The all-positive lowest-$K$-type formula (\grhKB{assets/grh_lowest_k_type_eq}{lowest-$K$-type formula for the all-positive compact parameter}) applies to the singleton, finite $I_H$, exponent zero, and the displayed values at the positions $q(i)$. It gives $\Lambda'_i=a_v\mathbf1_{i=i_0}$. Each $u_i+k-1$ is even and the opposite-sign gap requirement is vacuous, so $u$ has both gap zero and large gap at $A$. Also $|u_i|\le2a_v+k-1\le3a=L$ since $k\le e^{5\xi+3}<e^{\ell_b+\xi}\le a$.
+
+Here $B_0=w_0(v)$ denotes the stage-zero weight at $v$ from Definition~\ref{grh:main:2:2a7502c7156b}. Chapter~2 uses $B_0$ for the auxiliary modulus, and Chapters~5--7 use it for the congruence budget. The \grhKB{assets/grh_exists_is_steep}{simultaneous steep ordering} applies to $P,D$ with the flag $\mathrm{false}$. At the place $v\in\Phi$, its parameter and signs are $l$ and $\epsilon_{Y_0}$ by the pointwise identities above, and its scale is $w_0(v)=B_0$. The first summand is $X_{\mathrm z}=\operatorname{Fin}(k-1)$ because the stage-zero rank is $k$, and the second has size $2\varrho+2$ because the flag is false. Its lowest $K$-type uses the full signed root count in the halved term and the same-sign signed root count in the subtracted term, as in Definition~\ref{grh:appendix:grh_lowest_k_type}. The lemma gives sign $+1$ and weight zero on the first summand, and alternating signs and strictly decreasing weights in $[-3B_0,-B_0]$ on the second. This is steepness at $B_0$ relative to the supplied bijection.
+
+For $P,D,v$, the stage-weight bounds (\grhKB{assets/grh_has_log_bound_weights}{logarithmic lower bound for the nominal weight and bounds for the stage weight}) give $e^{\ell_b-\xi_1}\le B_0$ by applying item 3 at $j=0$ with the nominal lower exponent from item 1. Item 2 gives $B_0\le e^{\ell_b+2}$. Thus $B_0\ge1$, and
+\begin{grhdisplay}
+3B_0+a_v\le b(3e^2+e^{\xi+1})\le b e^{\xi+3}\le b^2\le2b^2.
+\end{grhdisplay}
+
+We also have $8n_0\le8R\le b$. Let $X_{\mathrm z}$ be the zero-weight index set in the steep ordering, $I_{\mathrm{Bessel}}$ the full Bessel index set, and $I_H$ the compact index set of cardinality $k$. Write $\varrho$ for the number of hyperbolic pairs. The steep ordering gives a bijection $\varphi:X_{\mathrm z}\sqcup\operatorname{Fin}(2\varrho+2)\simeq I_{\mathrm{Bessel}}$. Taking cardinalities gives $|X_{\mathrm z}|+2\varrho+2=R=k+2\varrho+1$, so $|X_{\mathrm z}\sqcup\{*\}|=k$. Choose a bijection to $I_H$ and compose it with the transposition of the image of $*$ and $i_0$ if they differ. This gives $\tau:X_{\mathrm z}\sqcup\{*\}\simeq I_H$ with $\tau(*)=i_0$, so $\Lambda'_i=a_v\mathbf 1_{i=\tau(*)}$.
+
+Apply the bounded two-factor Bessel conjugation result (Theorem~\ref{grh:main:8:e6f21f8d3906}) to the data shape with the fixed sign frame $p$, the finite set $X_{\mathrm z}$ and bijections $\varphi,\tau$ above, the parameter $l$ steep at $B_0$ relative to $\varphi$, and the all-positive parameter $u$ with $\Lambda'_i=a_v\mathbf 1_{i=\tau(*)}$. Here $a_v$ is a natural number, $B_0\ge1$, $3B_0+a_v\le2b^2$, and $8(\varrho+1)\le8R\le b$. The theorem gives a point $x_{\mathrm{peak}}\in G_1$ with $\operatorname{bessel\,size}(x_{\mathrm{peak}})\le b^{5n_0}$ and the two-factor condition for the conjugated Bessel graph homomorphism $j_{x_{\mathrm{peak}}}$ (Definition~\ref{grh:main:8:6d7ed759783d}), using the restriction of $\tau$ to $X_{\mathrm z}$ and the simple-root phase specified there.
+
+Give the Bessel graph (Definition~\ref{grh:main:8:b91a5005d1e8}) $S$ the subspace topology from $G_1\times H_{\mathrm{cpt}}$, with both factors carrying their matrix topology, and equip it with the Borel $\sigma$-algebra of that topology. By Proposition~\ref{grh:main:8:065dee5bb135}, $S$ is a closed subgroup and the graph measure $\nu$ is right invariant and finite on compact sets. For each fixed $t\in S$, left and right multiplication by $t$ in the ambient product are continuous, since matrix multiplication is continuous in each factor. The subgroup property gives $ts,st\in S$ for all $s\in S$. Thus the restrictions $s\mapsto ts$ and $s\mapsto st$ are continuous as maps $S\to S$ with the subspace topology. Their inverse images of open subsets of $S$ are open in $S$, so both are Borel measurable.
+
+For the two-factor Laplace lower bound (Theorem~\ref{grh:main:8:638525b3c5b0}), take $n_1=I_Y=I_{\mathrm{Bessel}}$, $n_2=I_H$, $B=B_0$, $h=A=R^7$, $L=3a$, and $\beta=b^3$. The index sets are finite with $N_1=R>0$ and $N_2=k>0$, and $X_{\mathrm z}$ is finite by the steep bijection $\varphi$ into the finite index set $I_{\mathrm{Bessel}}$. Both $h$ and $L$ are natural numbers. The estimates above give $B_0\ge1$, the large-gap condition at $A$ for both $l$ and $u$, the componentwise bounds $|l_i|,|u_j|\le L$, $\beta\ge10^{12}$, and $10^{30}((R+k)^2\log\beta)^3\le A$. Since $k\le R$, each of $R,k,L$ is at most $e^{\ell_b+\xi+4}$, so $R+k+L\le e^{\ell_b+\xi+6}\le\beta$.
+
+With the fixed framed shape and the point $x_{\mathrm{peak}}\in G_1$, the first component of $j_{x_{\mathrm{peak}}}$ is proper by Lemma~\ref{grh:main:8:ef0caea7d237}, and the second component is continuous as the second coordinate projection in Definition~\ref{grh:main:8:6d7ed759783d}. The second component sends $(s_1,s_2)$ to $s_2\in H_{\mathrm{cpt}}=U(I_H)$, so it has operator norm $1\le\beta+1$ everywhere on $S$, in particular on $\|j_{x_{\mathrm{peak}},1}(s)-I\|_{\mathrm{op}}\le1$. This verifies the hypotheses of the Laplace bound for the graph measure $\nu$ and the two-factor data from Theorem~\ref{grh:main:8:e6f21f8d3906}.
+
+Take $I=I_{I_H,w}$ to be the Weyl index set for the singleton family (see Section~\ref{app:deeper:2}). The Weyl index definition (\grhKB{definitions/grh_weyl_index_fam}{Families of chosen standard tableaux}) uses one fixed choice of standard tableaux for the triple $(I_H,k,w(*))$. The Gram matrix, the Schur matrices, the evaluation vectors and the type predicate all use this triple, so their coordinates have the same indices. The chosen set is finite. Choose a bijection $e:I_H\to\operatorname{Fin}(k)$. Its permutation array has entries $\mathbf 1_{e(j)=m'}$ in row $(*,j)$ and column $m'\in\mathbb N$ (Appendix~\ref{app:deeper:2}, \grhKB{definitions/grh_perm_array}{permutation array}). Evaluating the Weyl basis polynomials at this array gives a vector of squared Weyl Gram norm one by the \grhKB{assets/grh_weyl_norm_sq_weyl_eval_perm_array}{norm identity for a permutation array}. If $I$ were empty, this squared norm would be zero. Thus $I$ is nonempty.
+
+Write $S(h)=S_w(*\mapsto h)$ for $h\in H_{\mathrm{cpt}}=U(I_H)$. The complex Weyl Gram matrix $G$ (the complexification of the matrix in Definition~\ref{grh:appendix:grh_to_poly}) is positive definite (Appendix~\ref{app:deeper:3}, \grhKB{assets/grh_weyl_gram_pos_def}{positive definiteness of the complex Weyl Gram matrix}), so there is an invertible matrix $M$ with $G=M^*M$. The equal-rank Weyl Gram identity for Schur matrices (\grhKB{assets/grh_schur_conj_transpose_weyl_gram_schur}{Weyl Gram identity for rectangular Schur matrices} on the singleton with both row sets equal to $I_H$) has an empty range $k<h'<k$ for its vanishing hypothesis and exponent zero. With both inputs equal to $h$, it gives $S(h)^*GS(h)=G$, since $h^*h$ is the identity and the \grhKB{definitions/grh_schur_2}{Schur matrix} of the identity tuple is the identity. Thus $\rho(h)=MS(h)M^{-1}$ is unitary.
+
+To show continuity, use the \grhKB{assets/grh_is_std_tableau_set_epsilon}{standard tableau spanning result} for the fixed triple $(I_H,k,w(*))$. The chosen tableaux form a standard tableau set (\grhKB{definitions/grh_is_std_tableau_set}{Standard tableau sets}). Their minor products $b_i(Y)$, $i\in I$, form a basis of the complex span $\mathcal V$ of the minor products of all fillings of that shape (\grhKB{definitions/grh_nabla_basis}{Blockwise product of tableau minors} and \grhKB{definitions/grh_tableau_poly}{Tableau polynomial associated with a row map}). Thus the fixed coefficient map $L_{\mathrm{tab}}:\mathbb C^I\to\mathcal V$, $c\mapsto\sum_{j\in I}c_j b_j(Y)$, is an isomorphism.
+
+For a matrix $h$ on $I_H$, use the row substitution $Y_{r,c}\mapsto\sum_{t\in I_H} h_{rt}Y_{t,c}$ (Definition~\ref{grh:appendix:grh_row_subst}). If a height-$q$ minor has ordered rows $r_1,\ldots,r_q$, its substituted value is, by multilinearity,
+\begin{grhdisplay}
+\det\!\big((hY)_{r_a,c}\big)_{\substack{1\le a\le q\\0\le c<q}}
+=
+\sum_{t_1,\ldots,t_q\in I_H}
+\left(\prod_{a=1}^{q}h_{r_a t_a}\right)
+\det\!\big(Y_{t_a,c}\big)_{\substack{1\le a\le q\\0\le c<q}}.
+\end{grhdisplay}
+
+The case $q=0$ gives the constant $1$. Expanding the product over the columns of a filling changes only its row entries and preserves the column heights and multiplicities. Hence $b_i(hY)\in\mathcal V$ for all $h$ and $i$.
+
+Both row sets equal $I_H$, so the Schur determinant exponent is zero. The section in the definition of the \grhKB{definitions/grh_schur_2}{Schur matrix} takes $b_i(hY)$ to its unique preimage under $L_{\mathrm{tab}}$. Thus $S(h)_{ij}=(L_{\mathrm{tab}}^{-1}b_i(hY))_j$.
+
+Use the ambient finite-dimensional space of homogeneous polynomials of degree $\sum_{q<k}q\,w(*)(q)$ in the variables $Y_{r,c}$ with $r\in I_H$ and $0\le c<k$. In its monomial coordinates the expansion above has coefficients polynomial in the entries of $h$. Each coordinate of $L_{\mathrm{tab}}^{-1}$ is a fixed linear functional on $\mathcal V$ and extends linearly to this ambient space. Applying it therefore gives a polynomial in the entries of $h$. Thus $S$ is continuous on $U(I_H)$, and conjugation by the fixed $M$ makes $\rho$ continuous. The zero-twist Weyl multiplication law (\grhKB{definitions/grh_weyl_rep}{Weyl representation}) then makes $\rho$ a continuous unitary representation.
+
+For each $j\in I_H$, let $p_u(j)=\#\{j':u_{j'}>u_j\}$. Injectivity of $u$ makes $p_u$ a bijection onto $\operatorname{Fin}(k)$. For $m'\in\mathbb N$ set $Z_{(*,j),m'}=\mathbf 1_{p_u(j)=m'}$. Evaluating the Weyl basis polynomials at $Z$ gives the highest evaluation vector $v^+_{w,u}$ of Definition~\ref{grh:appendix:grh_highest_vector}. This vector is fixed by coordinatewise complex conjugation. Take $\zeta=Mv^+_{w,u}$ as the vector for the Bessel function existence result. With the Euclidean inner product conjugate-linear in its first argument, the identity $M^*M=G$ gives
+\begin{grhdisplay}
+\langle\zeta,\rho(h)\zeta\rangle=(v^+_{w,u})^*GS(h)v^+_{w,u}=(v^+_{w,u})^{\mathsf T}GS(h)v^+_{w,u}.
+\end{grhdisplay}
+
+The last expression is the bilinear Weyl Gram coefficient for the row ordering $p_u$ and determinant twist zero, so the representation matrix is $S(h)$. The \grhKB{assets/grh_weyl_rep_coeff_eq_prod_weight_minors}{Weyl coefficient formula at a permutation array} expresses this coefficient as a product of weighted minors. For the singleton family this is the weighted principal-minor function of Definition~\ref{grh:main:8:4457aceee49e} with weight coordinates $\sum_{p_u(j)<s<k}w(*)(s)$. The coefficient formula applies with the singleton place set, finite $I_H$, the bijection $p_u$, determinant exponent zero and $h\in U(I_H)\subset\operatorname{GL}_{I_H}(\mathbb C)$. The denominators of the principal-minor function are $1$ or $\det h\ne0$. Its weights are exactly $\Lambda'$ by the compact calculation above. Since all signs of $u$ are positive, every $h\in H_{\mathrm{cpt}}$ belongs to the maximal compact subgroup of Definition~\ref{grh:main:8:19bc87138745} for those signs. Applying Lemma~\ref{grh:appendix:grh_ds_coeff_of_mem_max_compact_u} with the gap condition at zero gives
+\begin{grhdisplay}
+\langle\zeta,\rho(h)\zeta\rangle=m_{\Lambda^\prime}(h)=\psi_u(h)\qquad(h\in H_{\mathrm{cpt}}).
+\end{grhdisplay}
+
+At the identity all principal minors and the full determinant are $1$, so this identity gives $\|\zeta\|^2=(v^+_{w,u})^*Gv^+_{w,u}=1$. The transported evaluation vector thus has unit norm, including when $a_v=0$, in which case the weighted-minor function is identically $1$ on $H_{\mathrm{cpt}}$.
+
+Apply the Bessel function existence result (Theorem~\ref{grh:main:8:94eb6fbce1df}) with the large gap for $l$, the scale $\beta=b^3\ge16$, the coefficient realized by $\rho$ and $\zeta$, and the graph-integral inequality from Theorem~\ref{grh:main:8:638525b3c5b0} with factor $\beta^{20(R+k)^2}$. Here the framed shape, $x_{\mathrm{peak}}$, simple-root phase and $j_{x_{\mathrm{peak}}}$ are those of the two-factor comparison, $I$ is finite, $\rho$ is continuous unitary, and $\zeta\in\mathbb C^I$ realizes $\psi_u(h)$ for every $h$ with $u$ all positive. The theorem's exponent $d_0=20(R+k)^2$ is a natural number. The resulting Bessel function has a peak at $x_{\mathrm{peak}}$ with parameter $b^{n_{\mathrm{peak}}}$, where
+\begin{grhdisplay}
+n_{\mathrm{peak}}=3\bigl(8R^2+1+20(R+k)^2\bigr).
+\end{grhdisplay}
+
+The construction of a cut pair from a Bessel peak (\grhKB{assets/grh_gap_exists_cut_is_cut_pair}{a peaked Bessel function yields a cut pair}) uses the same frame, finite $I$, homomorphism $\rho$, parameter $l$ of large gap at $A$ with $|l_i|\le L$, and peak at $x_{\mathrm{peak}}$ with constant $b^{n_{\mathrm{peak}}}$. Its rank and frame length are $R$ and $n_0$, and $\operatorname{bessel\,size}(x_{\mathrm{peak}})\le b^{5n_0}$. The place count $f$ is positive because $v$ is an infinite place. The scale bounds give $b\ge2000$ and $R+L+1\le b^4$, and we also have
+\begin{grhdisplay}
+n_{\mathrm{peak}}+99R^2\le366R^2\le R^3,\qquad
+3R^3{f}\le3R^3e^{12\xi}\le R^7=A.
+\end{grhdisplay}
+
+For the first chain, $k\le R$ gives $n_{\mathrm{peak}}\le267R^2$, and $R\ge e^{5\xi}>366$. The second uses $R^4\ge e^{20\xi}\ge3e^{12\xi}$. The cut construction therefore gives continuous functions $F,V:G_1\to\mathbb C^I$, with $F$ full and $V$ cut, satisfying the cut-pair conditions and $F*(d_l\psi_l^p)=F$, where $d_l$ is the formal degree of $l$ and $\psi_l^p$ is its framed coefficient.
+
+Since $I_Y$ is finite nonempty, the large gap at $A$ for $l$ and the signs $\varepsilon$ gives $d_l>0$ (\grhKB{assets/grh_formal_degree_pos}{positivity of the formal degree for a large-gap parameter}). At $10R^5$ the large-gap condition gives injectivity, parity, and $|l_i/2-l_j/2|\ge500R^3+10R^5$ for opposite signs. This permits the formal-degree part of the Harish--Chandra formula (Appendix~\ref{app:deeper:10}, \grhKB{assets/grh_harish_chandra_degree_and_orbital}{Harish--Chandra's formal degree formula}), which gives $d_l=\mathsf d(l)$, where $\mathsf d$ denotes the \grhKB{definitions/grh_weyl_dimension_poly}{Weyl Dimension Polynomial}.
+
+The cut-pair conditions (Definition~\ref{grh:main:8:d5473503970e}) show that $F$ is integrable for the Bessel quotient measure $\mu_{\mathrm q}$ of Definition~\ref{grh:main:8:622563357a2a} and that the extended integral of its squared norm is $|I|$. The measure $d\dot g_{\mathfrak s}$ of the cited result is this Bessel quotient measure (\grhKB{definitions/grh_bessel_quot_measure}{Cutoff-weighted measure for the Bessel left quotient}), using the selected cutoff for the left $\mathsf U$ action and the compact-dual Haar measure (\grhKB{definitions/grh_haar_u}{Cayley-chart measure on the unitary group of a Hermitian involution}) $\mu_{J_1}$ (Part~II, Notation). The full map is Bessel for $\rho$ and satisfies $F*(d_l\psi_l^p)=F$ with the same $A,L,l,p$. The reciprocal $d_l^{-1}$ is defined since $d_l>0$. The \grhKB{assets/grh_gap_has_schur_bound_of_convolve_eq}{Schur bound for a convolution-reproduced Bessel function} therefore gives bounds for the iterated Bessel derivatives with constant $\operatorname{of\,real}(d_l^{-1})|I|$ at every real scale $Q\ge b^5$. Its threshold satisfies
+\begin{grhdisplay}
+(R+1)^4(L+R+1+2n_0^2)\le e^{\ell_b+21\xi+22}\le b^5.
+\end{grhdisplay}
+
+Here $R+1\le e^{5\xi+4}$ and each of the four terms in parentheses is at most $e^{\ell_b+\xi+4}$.
+
+% Schur integral bound
+The Schur-bound definition (\grhKB{definitions/grh_has_schur_bound}{Schur bounds for a family of Bessel functions indexed by words}) gives continuous Bessel maps $V_w$ with $V_{[]}=F$, indexed by finite words of pairs in $I_{\mathrm{Bessel}}\times I_{\mathrm{Bessel}}$. For the derivative law in the Notation section of Part~II, when a matrix curve $y(t)$ in $G_1$ has derivative $y(t)X$, the derivative of $V_w(y(t))$ is $\sum_{a,j}X_{aj} V_{(a,j)w}(y(t))$, with $(a,j)$ prepended. For words of length at most $2n_0^2$, the Schur-bound scale factor is $Q$ raised to twice the word length. The empty word $[]$ has length $|[]|=0$ and indexes $F$ itself, so the scale factor is $Q^{2|[]|}=1$. Thus $F$ satisfies the Schur integral bound (Definition~\ref{grh:main:8:622563357a2a}) needed for the band-limit theorem with $C_{\mathrm S}=\operatorname{of\,real}(d_l^{-1})|I|$.
+
+The band-limit theorem (\grhKB{assets/grh_has_band_limits_of_is_cut_bessel}{band limits for a cut Bessel function under a Schur bound}) also requires the cut-pair conditions and the real-place numerical conditions in Definitions~\ref{grh:main:8:d5473503970e} and~\ref{grh:main:8:08205c22d54a}.
+
+% Cut-pair conditions
+The cut construction supplies the cut-pair conditions for this shape, $\rho$, $b$ and $f$. In the band-limit theorem its full map is our $F$ and its cut map is our $V$. The real-place numerical conditions follow from the next estimates.
+
+% Real-place estimates
+Take $\rho_0=b^{6n_0+2}$ and $s_0=k-3n_0-2$, using natural-number subtraction. Since $8R\le b$ and $b\ge2$, we have $8R\le\rho_0$. The remaining estimates are
+\begin{grhdisplay}
+3n_0+2+10^9n_0^3\le e^{3\xi/2+31}<k,\qquad
+n_0^7\le e^{7\xi/2+21}\le k,\qquad
+\varrho\ge e^{\xi/2-4}\ge10^8.
+\end{grhdisplay}
+
+The strict comparison in the first chain follows from $3\xi/2+31<5\xi-2$ and $e^{5\xi-2}\le k$. Thus $k>3n_0+2$, so the chosen $s_0$ satisfies $k=s_0+3n_0+2$. The same chain then gives $10^9n_0^3<s_0$.
+
+It remains to show $d_l\Theta_{\mathfrak s}\le b^{4R^2}$, where $\Theta_{\mathfrak s}$ is the archimedean band constant (Definition~\ref{grh:main:8:7d16e96045ac}). The numerator of $\mathsf d(l)$ contains one factor $(l_i-l_j)/2$ for each ordered pair $(i,j)\in I_Y\times I_Y$ with $l_j<l_i$, where $I_Y$ is the row basis index set of Definition~\ref{grh:appendix:grh_row_index}. Injectivity of $l$ gives exactly one such ordering for each unordered pair of distinct indices. There are therefore $\binom R2=R(R-1)/2$ factors, and each is at most $L$ by the component bound on $l$. The denominator $\prod_{j=0}^{R-1}j!$ is at least $1$, so $d_l\le L^{R(R-1)/2}$. Here $R$ is the cardinality of the full matrix index set, and $|I|$ in the Schur bound counts the standard tableau indices on the compact row set $I_H$ for the singleton weight family.
+
+% Band-limit construction
+By the formula for the band constant (Definition~\ref{grh:main:8:7d16e96045ac}),
+\begin{grhdisplay}
+\Theta_{\mathfrak s}=\pi^{(2\varrho+1)k}\prod_{j=k}^{R-1}\frac{j!}{2\pi^{j+1}}.
+\end{grhdisplay}
+
+The indices are $k,k+1,\ldots,R-1$, so the product has $R-k=2\varrho+1$ factors. Each denominator is at least $1$, and $j!\le R^R$ for each index in the product. There are at most $R$ factors and $(2\varrho+1)k\le R^2$, so $\Theta_{\mathfrak s}\le R^{R^2}\pi^{R^2}\le b^{2R^2}$. Using $L\le b^3$ gives $d_l\Theta_{\mathfrak s}\le b^{3R(R-1)/2+2R^2}\le b^{4R^2}$.
+
+The set $I$ is nonempty, $d_l>0$, the pair satisfies the cut Bessel condition, and $F$ satisfies the Schur integral bound (Definition~\ref{grh:main:8:622563357a2a}) with constant $\operatorname{of\,real}(d_l^{-1})|I|$. The band-limit theorem (\grhKB{assets/grh_has_band_limits_of_is_cut_bessel}{band limits for a cut Bessel function under a Schur bound}) gives a family $J$ satisfying the band-limit conditions (Definitions~\ref{grh:main:8:b7b342ddb6d9} and~\ref{grh:main:8:8c016aab18a9}) at scale $b$ for the cut function $V$ and degree $d_l$. The rank and frame length $r,N$ of the cited result are $R,n_0$ here, and its real-place parameters $s,\rho$ are $s_0,\rho_0$. Its head and frequency weights in Definition~\ref{grh:main:8:b7b342ddb6d9} therefore use exponents $n_0^6$ and $k-n_0^7$, with $k-n_0^7\ge0$ as required for ordinary subtraction. Its bottom bound uses $b\ge2$ and $d_l>0$.
+
+In Definition~\ref{grh:main:8:b7b342ddb6d9}, $J_0,\dots,J_{\varrho}$ are the complex-valued kernels from the bottom level through level $\varrho$. Their arguments $p,q$ are sequences of nonzero complex numbers. Earlier in this chapter $p$ denoted the unitary sign frame (Definition~\ref{grh:main:8:b1c087c5c6f3}). For a complex frequency $\xi_{\mathrm F}$, $\mathcal B(\xi_{\mathrm F})$ denotes the frequency weight. In Chapters~1 and~2, $\mathcal B$ denotes the covolume error budget (Definition~\ref{grh:main:2:882f9a383666}).
+
+% Terminal correlation and assembly
+For the terminal kernel $J_{n_0}$, the library's subgroup fixing the hyperbolic pairs is $H_\varrho$ by Lemma~\ref{grh:main:8:56530119d298}, applied to the mutually orthogonal blocks of $J_1$. Since the last frame vector is $z$, its condition $h(z,\sigma z)=p_\varrho$ is the last diagonal entry of the frame Gram matrix in Definition~\ref{grh:main:8:8c016aab18a9}. The condition $q_\varrho=p_\varrho$ uses the same two unit sequences. By Lemma~\ref{grh:main:8:8400e903b9b5}, the scaled Weyl element for those nonzero entries acts by $e_{a+1}\mapsto p_a e^*_{a+1}$ and $e^*_{a+1}\mapsto\overline{p_a}^{-1}e_{a+1}$, as in the cited formula. The volume $V(j)$ of the cited result is $\operatorname{vol\,U}(j)$ by the product formula, so its open-cell constant is $c_{G,\mathfrak s}$ of Definition~\ref{grh:main:8:ca92b821fee8}. The volumes are positive since each factor has positive numerator and factorial denominator. In the library's formula for $C_\sigma(p)_{ij}$ the cut map is $V$, the translating element is $w_p\sigma$, the measure is $\mu_{J_1}$, and the normalization and powers are those of the normalized Bessel correlation tensor (Definition~\ref{grh:main:8:d8e83b4998cc}). In particular $\sqrt{\max(|p_\varrho|^2-1,0)}$ is the real square root of Definition~\ref{grh:main:8:d8e83b4998cc}, and the denominator $|I|$ is positive. Both inner products are conjugate-linear in the first coordinate.
+
+Take $I_B=I$ as the coordinate set of the Bessel system $B$, with full and cut functions $W_{\text{uncut}}=F$ and $W_{\mathrm{cut}}=V$, degree $\deg B=d_l$, and representation $\rho$. If $C$ commutes with every $\rho(h)$, then $M^{-1}CM$ commutes with every $S(h)$ because $\rho(h)=MS(h)M^{-1}$. By the \grhKB{assets/grh_scalar_of_commute_schur}{Schur commutant lemma for unitary matrices}, $M^{-1}CM$ is a scalar matrix, so $C$ is scalar as well. For irreducibility of the general linear Schur modules and for Schur's lemma, see~\cite[Theorem~6.3(4) and Lemma~1.7]{fulton_harris_representation_theory}. This gives the scalar-commutant condition.
+
+The remaining axioms follow from positivity of the degree, the cut pair, the Schur bounds for the iterated derivatives at every real $Q\ge b^5$, the inequality $8R\le b$, and the family $J$ supplied by the band-limit theorem. The stored forms are $J_{B,i}=J_i$ and satisfy the band-limit conditions at scale $b$ for $W_{\mathrm{cut}}$ and $d_l$. The Weyl formula gives $\deg B=\mathsf d(l)$, as required for the specified discrete-series type.
+
+For Schur equivariance, take the fixed matrices $A_{\mathrm{eq}}=M^*$ and $A'_{\mathrm{eq}}=(M^*)^{-1}$, so $A_{\mathrm{eq}}A'_{\mathrm{eq}}=A'_{\mathrm{eq}}A_{\mathrm{eq}}=I_I$. The Weyl Gram adjointness identity over the characteristic-zero integral domain $\mathbb C$, with singleton place set, row set $I_H$, weight family $w$ and matrix $h$ (\grhKB{assets/grh_weyl_gram_mul_schur}{adjointness of Schur matrices for the Weyl Gram form}) gives $GS(h)=S(h^{\mathsf T})^{\mathsf T}G$. Since $G=M^*M$, we obtain
+\begin{grhdisplay}
+A_{\mathrm{eq}}\rho(h)=GS(h)M^{-1}=S(h^{\mathsf T})^{\mathsf T}A_{\mathrm{eq}}.
+\end{grhdisplay}
+
+For every $h\in H_{\mathrm{cpt}}=U(I_H)$, let $\iota_{\mathfrak s,1}(h)$ be the middle-unitary embedding of Definition~\ref{grh:appendix:grh_to_bessel_h} at form parameter $1$. This is the residual unitary embedding into $G_1$. It acts by $h$ on $X_0$ and fixes the hyperbolic basis vectors and $z$. Applying the compact covariance of $F$ to $\iota_{\mathfrak s,1}(h)y$ gives, for every $h\in H_{\mathrm{cpt}}$ and $y\in G_1$,
+\begin{grhdisplay}
+A_{\mathrm{eq}} F\bigl(\iota_{\mathfrak s,1}(h)y\bigr)
+=A_{\mathrm{eq}}\rho(h)F(y)
+=S(h^{\mathsf T})^{\mathsf T}A_{\mathrm{eq}} F(y).
+\end{grhdisplay}
+
+Since $F=W_{\text{uncut}}$ and $S$ is the \grhKB{definitions/grh_schur_2}{Schur matrix} for $w$, the same matrices $A_{\mathrm{eq}},A'_{\mathrm{eq}}$ give the required equivariance of $W_{\text{uncut}}$ for all $h,y$.
+
+With $p$ again denoting the chosen unitary sign frame, let $l=\operatorname{param\,W}_D(v)$ be the doubled row parameter of Definition~\ref{grh:appendix:grh_param_w} and set $z_l(\gamma)=d_l\psi_l^p(\gamma)$ for $\gamma\in G_1$. The idempotent-kernel theorem for a framed coefficient (\grhKB{assets/grh_is_idempotent_kernel_psi_in_frame}{idempotence of the framed discrete-series kernel}) applies on the nonempty row basis index set $I_Y$ of cardinality $R$, under the large-gap condition at $A=R^7$. The condition requires that $l$ is injective, that $l_i+R-1$ is even for every $i$, and that
+\begin{grhdisplay}
+|l_i-l_j|\ge 2(500R^3+R^7)
+\qquad\text{whenever }\varepsilon_i\ne\varepsilon_j.
+\end{grhdisplay}
+
+The sign frame underlying the chosen unitary frame $\mathcal F_{Y_0,D}$ has invertible matrix $p$ with $p^*J_1p=J_\varepsilon$, where $J_1$ is a Hermitian involution.
+
+On $G_1=U(J_1)$ the kernel identity uses the compact-dual Haar measure $\mu_{J_1}$. The formal degree and the discrete-series kernel on $G_\varepsilon=U(J_\varepsilon)$ use the corresponding measure $\mu_\varepsilon=\mu_{J_\varepsilon}$. For either form $J$, this measure is the Cayley pushforward of Lebesgue measure on real $R\times R$ coordinate matrices $X$ with density $\max\{0,D_J(X)/\operatorname{vol\,U}(R)\}$ on the locus where the Cayley denominator is invertible. Here $D_J(X)=\bigl(\lvert\det J\rvert\,\lvert\det C_J(X)\rvert^2\bigr)^{-R}$, where $C_J(X)=I-\tfrac12J^{-1}\operatorname{sk}(X)$ is the Cayley denominator. The skew-Hermitian matrix $\operatorname{sk}(X)$ has entries $\operatorname{sk}(X)_{jj}=iX_{jj}$ and $\operatorname{sk}(X)_{jj'}=((1+i)X_{jj'}-(1-i)X_{j'j})/\sqrt{2}$ for $j\ne j'$. The Cayley chart sends $X$ to $2C_J(X)^{-1}-I$ where the denominator is invertible and to $-I$ where it is singular. Set $D_J(X)=0$ when $C_J(X)$ is singular. The normalizing volume is $\operatorname{vol\,U}(R)=\prod_{j=0}^{R-1}2\pi^{j+1}/j!$.
+
+Both $J_1$ and $J_\varepsilon$ are Hermitian involutions. The isomorphism $\gamma\mapsto p^{-1}\gamma p$ is bijective with inverse $x\mapsto pxp^{-1}$. In the measure-change lemma the left and right matrices are $p^{-1}$ and $p$, both invertible, and the scalar is $1\ne0$. This isomorphism pushes $\mu_{J_1}$ forward to $\mu_\varepsilon$ by the \grhKB{assets/grh_measure_preserving_haar_u}{Cayley measure change of frame}, since $p^*J_1p=J_\varepsilon$. As $p$ is unitary, conjugation by $p^{-1}$ preserves the Frobenius inner product on skew-Hermitian matrices. In the real Cayley coordinates this linear map still has absolute determinant one, since the coordinate identification is a real-linear isomorphism. The Cayley denominators and Gram matrices are conjugate under this change of coordinates, so their determinant moduli and the normalization volume agree.
+
+Since $d_l>0$ and the formal degree has value zero when the integral is zero or the integrand nonintegrable, its defining integral is finite and nonzero. With these measures the formal degree and the discrete-series kernel are
+\begin{grhdisplay}
+d_l=\left(\int_{G_\varepsilon}|\psi_l(g)|^2\,d\mu_\varepsilon(g)\right)^{-1},\qquad
+{\operatorname{discrete\,series\,kernel}_{l}}(g)=d_l\overline{\psi_l(g)}.
+\end{grhdisplay}
+
+The parameter-negation identity applies to $l$ on the finite signed set $I_Y$ with gap $500R^3+A$. Negating $l$ preserves injectivity, parity, and each absolute gap. The \grhKB{assets/grh_ds_coeff_neg}{parameter-negation identity for the Flensted--Jensen coefficient} gives $\psi_{-l}=\overline{\psi_l}$ on $G_\varepsilon$. The squared-modulus integrands therefore agree and $d_{-l}=d_l$. Thus $z_l=\operatorname{discrete\,series\,kernel}_{-l}\circ\operatorname{frame\,map}_p$. The framed idempotent-kernel theorem applied above gives integrability of $z_l$ for $\mu_{J_1}$ and its conjugate symmetry
+\begin{grhdisplay}
+z_l(\gamma^{-1})=\overline{z_l(\gamma)}={\operatorname{discrete\,series\,kernel}_{l}}({\operatorname{frame\,map}_{p}}(\gamma)),
+\end{grhdisplay}
+
+The last equality uses that $d_l$ is real. By right convolution (Definition~\ref{grh:main:8:b87f1b3be769}), substitute this inversion identity into $F*z_l=F$ from the cut construction. For fixed $y$, boundedness and measurability of $F$, integrability of $z_l$, and the inversion identity ensure that the convolution integrand is integrable. Coordinate projection therefore commutes with integration. The measure-preserving frame isomorphism then gives the change of variables $x=\operatorname{frame\,map}_p(\gamma)$ with the measures specified above.
+
+\begin{grhdisplay}
+\begin{aligned}
+F(y)_i
+ &=\int_{G_1} z_l(\gamma^{-1})F(y\gamma)_i\,d\mu_{J_1}(\gamma)\\
+ &=\int_{G_\varepsilon}{\operatorname{discrete\,series\,kernel}_{l}}(x)\,F\bigl(y{\operatorname{frame\,map}_{p}}^{-1}(x)\bigr)_i\,d\mu_\varepsilon(x).
+\end{aligned}
+\end{grhdisplay}
+
+Since $F=W_{\text{uncut}}$, this is the required discrete-series kernel fixed-point identity. Together with the degree equality and Schur equivariance, it shows that $B$ is a Bessel system of shape $\mathfrak s_D$ at scale $b_D$ and place count $f_D$, of the specified discrete-series type for the signs of $Y_0$, the chosen frame $\mathcal F_{Y_0,D}$, the doubled row parameter $l$, and the Schur weight $\kappa_{D,v}$ from the same datum and place. This completes the proof of Theorem~\ref{grh:main:8:90feb6adae2e}.\qed
+
+\begin{definition}[Schur integral bound \grhLean{\texttt{Schur\allowbreak{}Le}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L52-L55}]\label{grh:main:8:622563357a2a}
+Let $\mu_{\mathrm q}$ be the Bessel quotient measure on $G_1$ used to integrate over $\mathsf U\backslash G_1$, where $\mathsf U$ is the Bessel unipotent subgroup. A map $F:G_1\to\mathbb C^I$ for a finite coordinate set $I$ satisfies the Schur integral bound with constant $C_{\mathrm S}\in[0,\infty]$ if, for every complex-valued $\phi$ integrable with respect to Haar volume $\mu_{J_1}$ on $G_1$ (see Theorem~\ref{grh:appendix:grh_exists_is_bessel_function}),
+
+\begin{grhdisplay}
+\int_{G_1}^-\left\|\int_{G_1}\phi(y)F(\gamma y)\,d\mu_{J_1}(y)\right\|_{\mathrm{ext}}^2\,d\mu_{\mathrm q}(\gamma)
+\le C_{\mathrm S}\int_{G_1}^-|\phi(y)|_{\mathrm{ext}}^2\,d\mu_{J_1}(y).
+\end{grhdisplay}
+
+The inner integral is the Bochner integral, with value zero for a nonintegrable integrand. The outer integrals take extended nonnegative values, and the right-hand side may be infinite. The subscript $\mathrm{ext}$ indicates that the Euclidean norm on vectors and the modulus on complex scalars are viewed in $[0,\infty]$.
+\end{definition}
+
+\begin{definition}[Full and cut Bessel pair conditions \grhLean{\texttt{Is\allowbreak{}Cut\allowbreak{}Pair}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L82-L96}\grhLean{\texttt{In\allowbreak{}Cut}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L31-L33}]\label{grh:main:8:d5473503970e}
+Fix the shape, a finite coordinate set $I$, a real scale $b$, a natural number $f$, and a homomorphism $\rho:H_{\mathrm{cpt}}\to U(I)$. Let $F,V:G_1\to\mathbb C^I$ be the full and cut maps, respectively. The cutoff region is $\mathcal C_b=\{y\in G_1:\operatorname{bessel\,size}(y)\le b^{6n_0+2}\}$. Both maps are continuous Bessel functions for $\rho$. The full map $F$ is integrable for $\mu_{\mathrm q}$, and $V(y)\ne0$ implies $y\in\mathcal C_b$. The maps satisfy
+
+\begin{grhdisplay}
+\begin{aligned}
+\int_{G_1}^-\|F(y)\|_{\mathrm{ext}}^2\,d\mu_{\mathrm q}(y)&=|I|,\\
+\int_{G_1}^-\|V(y)\|_{\mathrm{ext}}^2\,d\mu_{\mathrm q}(y)&\le |I|,\\
+\int_{G_1}^-\|V(y)-F(y)\|_{\mathrm{ext}}^2\,d\mu_{\mathrm q}(y)&\le{\operatorname{of\,real}}((b^{-1})^{5R^2})^2|I|.
+\end{aligned}
+\end{grhdisplay}
+
+Here $\operatorname{of\,real}$ embeds the nonnegative part of a real number in the extended nonnegative reals, and $b^{-1}=0$ at $b=0$. The conditions also require a measurable function $A_0:G_1\to[0,\infty]$ invariant under left translation by $\mathsf U$ and a finite measure $m$ on $G_1$. Set $a_{\mathrm{cut}}(y)=1$ when $F(y)=V(y)$ and $a_{\mathrm{cut}}(y)=\operatorname{of\,real}(b^{3R^3f})$ otherwise. For each side $t$, let $F_t$ denote its map, either $F$ or $V$. For every $y\in G_1$, both sides satisfy
+
+\begin{grhdisplay}
+a_{\mathrm{cut}}(y)\|F_t(y)\|_{\mathrm{ext}}\le A_0(y)\le m\{g\in G_1:yg\in\mathcal C_b\},
+\qquad m(G_1)\int_{G_1}^-A_0(y)\,d\mu_{\mathrm q}(y)\le{\operatorname{of\,real}}(b^{2R^3})|I|.
+\end{grhdisplay}
+\end{definition}
+
+\begin{definition}[Real-place numerical conditions for a cut Bessel pair \grhLean{\texttt{Real\allowbreak{}Place\allowbreak{}Sizes}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/RealPlace/ComplexGauge.lean}{L15-L25}\grhLean{\texttt{Is\allowbreak{}Cut\allowbreak{}Bessel}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/RealPlace/ComplexShells.lean}{L16-L18}]\label{grh:main:8:08205c22d54a}
+Fix the shape and the parameters $b,\rho_0\in\mathbb R$ and $s_0\in\mathbb N$. The real-place numerical conditions require $\rho_0=b^{6n_0+2}$, $8R\le\rho_0$, $k=s_0+3n_0+2$, $10^9n_0^3<s_0$, $n_0^7\le k$, $10^8\le\varrho$, and $2\le b$. For a finite coordinate set $I$, a natural number $f$, a homomorphism $\rho:H_{\mathrm{cpt}}\to U(I)$, and continuous maps $F,V:G_1\to\mathbb C^I$, the cut Bessel condition consists of these numerical conditions together with the full and cut Bessel pair conditions at $b,f,\rho$, with $F$ full and $V$ cut.
+\end{definition}
+
+\begin{definition}[Archimedean band constant \grhLean{\texttt{Shape.\allowbreak{}band\allowbreak{}Const}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L22-L24}]\label{grh:main:8:7d16e96045ac}
+The archimedean band constant is the compact unitary volume ratio $\operatorname{vol\,U}(k)/\operatorname{vol\,U}(R)$ times $\pi^{(2\varrho+1)k}$ (see Definition~\ref{grh:main:8:ca92b821fee8}). Expanding the ratio using the unit-radius sphere densities gives
+
+\begin{grhdisplay}
+{\Theta_{\mathfrak s}}
+=\pi^{(2\varrho+1)k}\prod_{j=k}^{R-1}\frac{j!}{2\pi^{j+1}}.
+\end{grhdisplay}
+\end{definition}
+
+\begin{definition}[Sieve and Fourier conditions at the degree of the constructed system \grhLean{\texttt{Has\allowbreak{}Band\allowbreak{}Limits}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L71-L77}]\label{grh:main:8:b7b342ddb6d9}
+For each $i\in\mathbb N$ and $p,q:\mathbb N\to\mathbb C^\times$, $J_i(p,q)$ is complex. The band-limit conditions require these forms to constitute a sieve system over $\mathbb C$ of depth $\varrho$, as in Definition~\ref{grh:main:4:0eae66f306f2}. Use $\operatorname{unit}(c)=c$ for $c\ne0$ and $\operatorname{unit}(0)=1$. Represent the coordinate $p_i$ by its complex inverse $p_i^{-1}$ and use the additive character $\operatorname{wave}$ of Definition~\ref{grh:appendix:grh_wave}, with $\operatorname{wave}(0)=1$. Let $\mathcal D_j(r)=r^j\min(1,r)^6$. The head and frequency weights are, respectively,
+
+\begin{grhdisplay}
+\Lambda^{\infty}_{n_0^6}(i,p)=\prod_{\ell=0}^{i-1}\mathcal D_{n_0^6}(|p_0\cdots p_\ell|^{-1}),\qquad
+\mathcal B(\xi_{\mathrm F})={\Theta_{\mathfrak s}}\,b^{2000n_0^9}\mathcal D_{k-n_0^7}(|\xi_{\mathrm F}|^{-1}).
+\end{grhdisplay}
+
+The empty product is $1$, and $|\xi_{\mathrm F}|^{-1}$ is zero at $\xi_{\mathrm F}=0$. The exponent $k-n_0^7$ uses natural-number subtraction, so its value is $\max(k-n_0^7,0)$ and agrees with ordinary subtraction when $n_0^7\le k$. For every $i\le\varrho$, all $p,q:\mathbb N\to\mathbb C^\times$, and all $\xi_{\mathrm F}\in\mathbb C$, the function
+
+\begin{grhdisplay}
+c\longmapsto\operatorname{wave}(\xi_{\mathrm F} c)J_{i+1}(p[i\leftarrow \operatorname{unit}(c)],q[i\leftarrow \operatorname{unit}(c)])
+\end{grhdisplay}
+
+is integrable with respect to volume measure on the complex plane. At $\xi_{\mathrm F}=0$ its integral equals $J_i(p,q)$. At $\xi_{\mathrm F}\ne0$ the absolute value of its integral is at most $\mathcal B(\xi_{\mathrm F})\Lambda^{\infty}_{n_0^6}(i,p)\Lambda^{\infty}_{n_0^6}(i,q)$. For $i<\varrho$ and all $p,q$ with $\xi_{\mathrm F}=p_i^{-1}-q_i^{-1}\ne0$, $|J_{i+1}(p,\allowbreak{}q)|\le\mathcal B(\xi_{\mathrm F})\Lambda^{\infty}_{n_0^6}(i+1,p)\Lambda^{\infty}_{n_0^6}(i+1,q)$. For all $p,q$, the bottom form satisfies $|J_0(p,q)|\le (1+b^{-10})/d_l$, with the reciprocal and division taken to be zero at a zero denominator. The form $J_{n_0}$ is jointly continuous. For every finite family of sequences $(p^{(a)})_a$ sharing the same value at coordinate $\varrho$, the matrix $(J_{n_0}(p^{(a)},p^{(a')}))_{a,a'}$ is positive semidefinite.
+\end{definition}
+
+\begin{lemma}[The subgroup fixing the hyperbolic basis \grhLean{\texttt{Shape.\allowbreak{}Form.\allowbreak{}GT}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean}{L64-L66}]\label{grh:main:8:56530119d298}
+In the row basis of Definition~\ref{grh:appendix:grh_row_index} (see also Section~\ref{app:deeper:2}), the Hermitian form $h$ pairs $e_j$ and $e_j^*$ with value $1$ on each hyperbolic plane, restricts to the identity form on $X_0$, and satisfies $h(z,z)=-1$. The hyperbolic planes, $X_0$, and $\mathbb Cz$ are mutually orthogonal. The subgroup $H_{\varrho}\subseteq G_1$ fixing every $e_j$ and $e_j^*$ for $1\le j\le\varrho$ is the embedded unitary group of the form $\operatorname{diag}(I_k,-1)$ on $X_0\oplus\mathbb Cz$. When $\varrho=0$, this subgroup is all of $G_1$.
+\end{lemma}
+
+\begin{proof}
+The sum of the hyperbolic planes is nondegenerate, so its pointwise stabilizer preserves its orthogonal complement $X_0\oplus\mathbb Cz$. Conversely, every isometry of the complement extends by the identity on the hyperbolic planes. When there are no hyperbolic planes, the complement is the entire space.
+\end{proof}
+
+\begin{lemma}[Action of the scaled Weyl element \grhLean{\texttt{weyl\allowbreak{}Elem}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean}{L52-L54}]\label{grh:main:8:8400e903b9b5}
+For $p:\mathbb N\to\mathbb C^\times$, let $w_p$ be the scaled Weyl element on the first $\varrho$ hyperbolic pairs. It fixes $X_0$ and $z$ and acts on each hyperbolic pair by
+
+\begin{grhdisplay}
+w_p e_{a+1}=p_a e_{a+1}^*,\qquad
+w_p e_{a+1}^*=\overline{p_a}^{-1}e_{a+1}
+\qquad(0\le a<\varrho).
+\end{grhdisplay}
+
+It belongs to $G_1$ and is the identity when $\varrho=0$.
+\end{lemma}
+
+\begin{proof}
+On each hyperbolic pair, both images are isotropic and their pairing is unchanged because $\overline{p_a}\,\overline{p_a}^{-1}=1$. The map preserves the mutually orthogonal summands (Lemma~\ref{grh:main:8:56530119d298}) and fixes the middle block, so it preserves $h$. When $\varrho=0$, the middle block is the whole space.
+\end{proof}
+
+\begin{definition}[Archimedean open-cell constant \grhLean{\texttt{Shape.\allowbreak{}open\allowbreak{}Cell\allowbreak{}Const}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L16-L18}]\label{grh:main:8:ca92b821fee8}
+The compact unitary volume normalization is $\operatorname{vol\,U}(m)=\prod_{j=0}^{m-1}2\pi^{j+1}/j!$, with empty product $1$. Since the distinguished element $k_0\in I_H$ (see Section~\ref{app:deeper:2}) ensures $k\ge1$, the sphere density at unit radius in real dimension $2k$ is $2\pi^k/(k-1)!$. The open-cell constant is
+
+\begin{grhdisplay}
+c_{G,\mathfrak s}
+=\frac{{\operatorname{vol\,U}}(k)}{{\operatorname{vol\,U}}(R)}\,\frac{2\pi^k}{(k-1)!}.
+\end{grhdisplay}
+\end{definition}
+
+\begin{definition}[Normalized Bessel correlation tensor \grhLean{\texttt{norm\allowbreak{}Correlation}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L64-L69}]\label{grh:main:8:d8e83b4998cc}
+For $\gamma\in G_1$, a finite coordinate set $I$, a map $V:G_1\to\mathbb C^I$, and $p:\mathbb N\to\mathbb C^\times$, set $g=w_p\gamma$. The terminal identity below uses $\gamma=\sigma\in H_{\varrho}$. The raw correlation at $g$ has $(i,j)$ coordinate $\int_{G_1}V(y)_i\overline{V(g^{-1}y)_j}\,d\mu_{J_1}(y)$ for $i,j\in I$. Here $\mu_{J_1}$ is the compact-dual Haar measure for the Gram matrix $J_1$ of $h$. The corresponding coordinate of $\mathcal C_{\mathfrak s,I}(\gamma,V,p)$ is
+
+\begin{grhdisplay}
+\frac{\sqrt{c_{G,\mathfrak s}}\,\bigl(\sqrt{|p_{\varrho}|^2-1}\bigr)^{k-1}}{|I|}
+\left(\prod_{a=0}^{\varrho-1}|p_a|^{k+1+2(\varrho-a-1)}\right)
+\int_{G_1} V(y)_i\,\overline{V(g^{-1}y)_j}\,d\mu_{J_1}(y).
+\end{grhdisplay}
+
+The square roots are real and give zero on negative inputs. A zeroth power is $1$, including at base zero. The coordinate integrals are Bochner integrals, with value zero for a nonintegrable integrand. Real division by $|I|$ gives zero when $|I|=0$. For empty $I$, the tensor is the unique vector indexed by $I\times I$.
+\end{definition}
+
+The band-limit condition below pairs two such tensors using the Euclidean inner product. In the ordered Bessel frame $(f_0,\ldots,f_{\varrho})$ of Definition~\ref{grh:appendix:grh_bessel_frame}, write $Z_{\mathfrak s}(\sigma)$ for the matrix with $(i,j)$ entry $h(f_i,\sigma f_j)$. Its top index is $\varrho$, the position of $z$.
+
+
+\begin{definition}[Terminal correlation identity for the constructed cut function \grhLean{\texttt{Has\allowbreak{}Band\allowbreak{}Limits}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/BesselSystem.lean}{L71-L77}\grhLean{\texttt{real\allowbreak{}Frame\allowbreak{}Gram}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Bessel/UnipotentCoords.lean}{L62-L64}]\label{grh:main:8:8c016aab18a9}
+For every $\sigma\in H_{\varrho}$ and all $p,q:\mathbb N\to\mathbb C^\times$, suppose the top diagonal entry of the frame Gram matrix satisfies $Z_{\mathfrak s}(\sigma)_{\mathrm{top},\allowbreak{}\mathrm{top}}=h(z,\allowbreak{}\sigma z)=p_{\varrho}$ as complex numbers and $q_{\varrho}=p_{\varrho}$ as units. The band-limit conditions then require
+
+\begin{grhdisplay}
+J_{n_0}(p,q)=\langle{\mathcal C_{\mathfrak s,I}}(\sigma,V,p),{\mathcal C_{\mathfrak s,I}}(\sigma,V,q)\rangle_{\mathbb C},
+\end{grhdisplay}
+
+where the Euclidean inner product on $\mathbb C^{I\times I}$ is conjugate-linear in its first argument.
+\end{definition}
+
+\begin{remark}[Where the Bessel subgroup trace bound is used]\label{grh:main:8:trace_bound_use_pointer}
+The Bessel subgroup trace bound for a central projector (Lemma~\ref{grh:appendix:grh_re_trace_bessel_s_le}) is applied in Chapter~4, in the trace estimate of the proof of Lemma~\ref{grh:main:4:4e9b780583b5}.
+\end{remark}
+
+
+% grh-chapter-fig:begin
+\begin{figure}[H]
+\centering
+\grhFit{\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  node distance=5mm,
+  stmt/.style={
+    draw=blue!45!black!70, fill=blue!3!white, rounded corners=2pt,
+    line width=0.6pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  ext/.style={
+    draw=black!55, fill=black!3!white, densely dashed, rounded corners=2pt,
+    line width=0.55pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  main/.style={
+    draw=blue!65!black, fill=blue!10!white, rounded corners=2.5pt,
+    line width=0.85pt, align=center, inner xsep=5pt, inner ysep=5pt
+  },
+  dep/.style={->, line width=0.65pt, draw=black!70}
+]
+\node[stmt, text width=2.7cm] (l86) at (1.5, 4.3) {Lem.~\ref{grh:main:8:efbd9e68e267}\\{\scriptsize Minor formula}};
+\node[stmt, text width=2.7cm] (l88) at (4.6, 4.3) {Lem.~\ref{grh:main:8:7ed7519506c7}\\{\scriptsize Threshold ids.}};
+\node[ext, text width=2.9cm] (aball) at (7.9, 4.3) {App.~A~\ref{grh:appendix:grh_measure_ball_le_integral_ds_coeff}\\{\scriptsize Ball norm.\ bound}};
+\node[stmt, text width=2.8cm] (p816) at (11.5, 4.3) {Prop.~\ref{grh:main:8:065dee5bb135}\\{\scriptsize Bessel graph}};
+\node[stmt, text width=2.9cm] (l89) at (3.0, 2.2) {Lem.~\ref{grh:main:8:ccae019b2236}\\{\scriptsize Minor decay on $K$}};
+\node[stmt, text width=2.6cm] (l822) at (13.3, 2.2) {Lem.~\ref{grh:main:8:ef0caea7d237}\\{\scriptsize Properness}};
+\node[ext, text width=3.1cm] (ads) at (9.6, 2.2) {App.~A~\ref{grh:appendix:grh_ds_coeff_of_mem_max_compact_u}, \ref{grh:appendix:grh_highest_vector}\\{\scriptsize DS coeff.\ \& hw vec.}};
+\node[main, text width=4.6cm] (t812) at (4.1, 0.0) {Thm.~\ref{grh:main:8:b150d0766d24}\\{\scriptsize Gaussian shape near identity}};
+\node[main, text width=4.6cm] (t829) at (11.0, 0.0) {Thm.~\ref{grh:main:8:90feb6adae2e}\\{\scriptsize Prescribed local Bessel system}};
+\draw[dep] (l86.south) -- (l89.north west);
+\draw[dep] (l88.south) -- (l89.north east);
+\draw[dep] ([xshift=-1.0cm]l86.south) |- (t812.west);
+\draw[dep] ([xshift=0.6cm]l88.south) -- ([xshift=0.6cm]l88.south |- t812.north);
+\draw[dep] (l89.south) -- ([xshift=-0.7cm]t812.north);
+\draw[dep] (aball.south) -- ([xshift=1.4cm]t812.north);
+\draw[dep] (p816.south) -- (l822.north);
+\draw[dep] (p816.south) -- ([xshift=0.6cm]t829.north);
+\draw[dep] (ads.south) -- ([xshift=-0.8cm]t829.north);
+\end{tikzpicture}}
+\caption{Cited dependencies in Sections~8.1--8.5 of Chapter~8. Dashed boxes mark inputs proved in Appendix~A. The intermediate results proved in Appendix~A (Lemma~\ref{grh:appendix:grh_gap_exists_near_one} and Theorems~\ref{grh:appendix:grh_gap_laplace_method}, \ref{grh:appendix:grh_gap_exists_is_two_factor_bessel_pair_hom}, and~\ref{grh:appendix:grh_exists_is_bessel_function}) bridge Theorem~\ref{grh:main:8:b150d0766d24} and Proposition~\ref{grh:main:8:065dee5bb135} to Theorem~\ref{grh:main:8:90feb6adae2e}, as summarized in Section~\ref{sec:completion-main-theorems}.}
+\label{fig:ch8-deps}
+\end{figure}
+\FloatBarrier
+% grh-chapter-fig:end
+
+\subsection{Completion of the proof of the main theorems}\label{sec:completion-main-theorems}
+
+With the construction of the prescribed local Bessel systems in Theorem~\ref{grh:main:8:90feb6adae2e}, every structural input invoked by the top-level reduction of Chapter~1 is now proved. The proofs of the following Part~I statements are given in Appendix~A (items~\ref{grh:appendix:grh_exists_is_marked}--\ref{grh:appendix:grh_exists_is_bessel_function}) rather than in the chapters: the local gauge and marking inputs of Section~3.4 (Lemmas~\ref{grh:main:3:9b1dff0879d1}, \ref{grh:main:3:b3b9dc8743f4}, \ref{grh:main:3:3fcfb34d4516}, \ref{grh:main:3:52071ef68dbf}, \ref{grh:main:3:85c54d5ed725}, \ref{grh:main:3:1fb090a516e6} and~\ref{grh:main:3:ade8f064587a}, and the bound for a single marking operator used in the proof of Lemma~\ref{grh:main:3:807f1badd5e0}); the one-twist input of Chapter~7 (Lemma~\ref{grh:main:7:43094ef55f24}); and Lemma~\ref{grh:main:8:7e61238bebe6} and Theorems~\ref{grh:main:8:638525b3c5b0}, \ref{grh:main:8:e6f21f8d3906} and~\ref{grh:main:8:94eb6fbce1df} of Chapter~8. The classical zeta identities of Lemma~\ref{grh:main:1:fe378017973b} are not proved here, and the deeper dependencies are listed in Appendix~B; their statements and proofs are in the companion knowledge base. We collect the five inputs in the order of Chapter~1.
+
+\begin{enumerate}
+\item \emph{Admissible data at large scale.} For every arithmetic parameter record $P$ and every $\varepsilon\in(0,1/100)$, Theorem~\ref{grh:main:2:090005bd5914} of Chapter~2 supplies an admissible datum $D$ at every sufficiently large scale $x$ with $\log\log b_D=\varepsilon\log x$, $\log x_{1,D}=x^{\varepsilon/6}\ge(10^6\log x)^2$, and $|\mathcal T_D|\ge\operatorname{tower\,degree}(s_D)/\log b_D$. This supplies the data required by Proposition~\ref{grh:main:1:9135b7d5f6cd}.
+
+\item \emph{Short integral generators and index bound.} Lemma~\ref{grh:main:3:4603e0c07d44} of Chapter~3 establishes Lemma~\ref{grh:main:1:4603e0c07d44}, giving a common positive rational scaling $q$ under which the short everywhere integral ramified columns span the ramified column space, and for every finite set $T$ of translates every family of rows drawn from the images under $B_s$, $s\in T$, of the everywhere integral ramified columns has index at most $|T|d_V\mathcal B$ (where $\mathcal B$ again denotes the covolume error budget of Definition~\ref{grh:main:2:882f9a383666}, distinct from the frequency weight $\mathcal B(\xi_{\mathrm F})$ of Section~8.5).
+
+\item \emph{Spanning by few projected Poincaré translates.} Theorem~\ref{grh:main:8:90feb6adae2e} of this chapter---built on the Gaussian shape of the discrete-series coefficient near the identity (Theorem~\ref{grh:main:8:b150d0766d24}) and the two-factor Laplace lower bound (Theorem~\ref{grh:main:8:638525b3c5b0})---supplies the local Bessel systems that make the filling attached to $D$ admissible in Lemma~\ref{grh:main:4:d4f45b77171d} of Chapter~4. Proposition~\ref{grh:main:4:4efc58b8af75} therefore establishes Lemma~\ref{grh:main:1:35f2bb383fbc}. With item~2, this gives Corollary~\ref{grh:main:1:d6fa711673d1}, proved in Chapter~1 from Lemmas~\ref{grh:main:1:4603e0c07d44} and~\ref{grh:main:1:35f2bb383fbc}: the upper bound on the covolume of a nearly spanning family of rows.
+
+\item \emph{Volume-ratio height bounds and the covolume lower bound.} Lemma~\ref{grh:main:6:57619639d252} of Chapter~6, proved from comparison forms built with the complementary-rank exchange theorem (Theorem~\ref{grh:main:6:6bca5f6736c2}) and explicit kernel matching (Theorem~\ref{grh:main:6:fc865a1a08a3}), supplies the height bound for each single-lift volume ratio. Combined with the row-volume factorization of Lemma~\ref{grh:appendix:grh_volume_iota_eq_prod_lift_volume} (Lemma~\ref{grh:main:1:b626f7d95405}), it gives the height bound for the reciprocal squared row-volume ratio (Lemma~\ref{grh:main:5:3f43bc69c21a}). Chapter~5 proves the height bound for the forward ratio separately (Lemma~\ref{grh:main:5:7acf3e79fc93}); the two lemmas together establish Lemma~\ref{grh:main:1:737e5440c4fb}. Chapter~5 then uses the fact that height bounds for the constant family one are nonnegative (Lemma~\ref{grh:main:5:5703923238fe}, a consequence of the product formula) to prove Theorem~\ref{grh:main:5:2c23ab402db2}, establishing Lemma~\ref{grh:main:1:2c23ab402db2} (the lower bound on the covolume).
+
+\item \emph{Fit families of $m$-fold twists.} Theorem~\ref{grh:main:7:5e8002213af7} of Chapter~7, proved from the existence of one twist for a finite family of rows (Lemma~\ref{grh:main:7:43094ef55f24}, proved in Appendix~A), the single-prime denominator bound (Theorem~\ref{grh:main:7:46c1ad3c8cd3}) and the summed local budget estimate (Lemma~\ref{grh:main:7:e3034287756b}), establishes Lemma~\ref{grh:main:1:5e8002213af7}.
+\end{enumerate}
+
+Here $R$ denotes the total remainder of Definition~\ref{grh:main:3:24806d5bac2c}, written $\mathrm{rem}$ in Chapter~5. Comparing the upper and lower covolume bounds in Proposition~\ref{grh:main:1:65d07715ddf2} yields the total remainder bound $mR\le(\log b)^2\mathcal B$ for every admissible datum. Moving the second scale $x_1$ via Lemma~\ref{grh:main:1:d623f6212a34} (proved from Theorem~\ref{grh:appendix:grh_exists_window_sub_mul_le} and Lemma~\ref{grh:appendix:grh_is_polar_prime_error} of Appendix~A) and the prime-sum identity (Lemma~\ref{grh:appendix:grh_remainder_eq}) yields the eventual one-sided bound $R_{p,M}(x)\le x^{8\varepsilon-1/2}$ of Proposition~\ref{grh:main:1:9135b7d5f6cd}. Applying the one-sided nonvanishing criterion (Lemma~\ref{grh:main:1:ae12d0c36fa5}, proved in Appendix~A as Lemma~\ref{grh:appendix:grh_entire_l_ne_zero_of_prime_error_le}) completes the proof of Theorem~\ref{grh:main:1:2257fd56cc55} (nonvanishing of Dirichlet $L$-functions to the right of the critical line). Finally, zero reflection (Lemma~\ref{grh:appendix:grh_l_function_one_sub_eq_zero}) and the zeta identities (Lemma~\ref{grh:main:1:fe378017973b}) complete the proofs of Corollary~\ref{grh:main:1:bbe8fe05e39d} (the generalized Riemann hypothesis for general and primitive Dirichlet characters) and Theorem~\ref{grh:main:1:b395d12f1383} (the Riemann hypothesis).
+
+\appendix
+
+\clearpage
+

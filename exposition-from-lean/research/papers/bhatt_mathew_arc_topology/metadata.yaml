@@ -1,0 +1,29 @@
+{
+  "slug": "bhatt_mathew_arc_topology",
+  "title": "The arc-topology",
+  "authors": "Bhargav Bhatt and Akhil Mathew",
+  "source_url": "https://arxiv.org/pdf/1807.04725v4",
+  "markdown": "paper.md",
+  "extraction": {
+    "method": "embedded-text targeted paraphrase",
+    "generated_at": "2026-11-30T08:36:14.174906+00:00",
+    "reviewed": false,
+    "scope": "Partial working representation of the named locations only; all other pages or sections omitted. Original source authoritative.",
+    "limitations": [
+      "Not a full transcription. Mathematical statements are own-word paraphrases; no extraction accuracy or approval verdict is implied."
+    ],
+    "source_sha256": "4cdf5593067a425ca0aebc969d34efa4ef296cde613c3d9a6c671db65b9b6620",
+    "pdf_pages": 64,
+    "inspected_text_pages": [
+      2,
+      3,
+      4,
+      23,
+      37,
+      38
+    ]
+  },
+  "version": "arXiv:1807.04725v4, 14 December 2020",
+  "year": 2020,
+  "source_pdf_local": "research-local/raw_papers/bhatt_mathew_arc_topology.pdf"
+}

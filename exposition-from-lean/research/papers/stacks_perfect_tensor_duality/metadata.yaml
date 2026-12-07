@@ -1,0 +1,17 @@
+{
+  "slug": "stacks_perfect_tensor_duality",
+  "title": "The Stacks Project: perfect tensor duality",
+  "authors": "The Stacks Project Authors",
+  "source_url": "https://stacks.math.columbia.edu/tag/0A9T",
+  "markdown": "paper.md",
+  "extraction": {
+    "method": "HTML targeted own-word mathematical paraphrase",
+    "generated_at": "2026-11-30T09:29:50.475722+00:00",
+    "reviewed": false,
+    "scope": "Only explicitly marked locations are represented; not a complete transcription.",
+    "limitations": [
+      "Unrepresented pages and proofs omitted; mathematical extraction and visual inspection do not constitute researcher review or approval.",
+      "HTML-native source; no PDF or PDF checksum claimed."
+    ]
+  }
+}

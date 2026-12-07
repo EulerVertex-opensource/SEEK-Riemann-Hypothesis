@@ -1,0 +1,30 @@
+slug: adriazola2026
+title: The Alpöge–Claude Argument for the Riemann Hypothesis
+authors:
+  - Jimmie Adriazola
+date: 2026-11-26
+note: "Conditional reconstruction of the argument of Levent Alpöge with Claude. Working manuscript, 117 pages."
+source_url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/1cc63e998d2fbed1a835f7ecdc5cb8258d588523/canonical
+source_repository:
+  url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction
+  commit: 1cc63e998d2fbed1a835f7ecdc5cb8258d588523
+  folder: canonical
+  entry: canonical/main.tex
+  version_identification: >-
+    The repository holds several manuscript versions (canonical/, manuscript/, JustRH/, plus
+    audit and archive documents). canonical/main.pdf at commit 1cc63e9 (2026-11-26) has the same
+    SHA-256 as the local PDF; canonical/ is unchanged from that commit to the repository HEAD
+    checked (c062bca, 2026-11-28). manuscript/ ("The Alpöge Proof of the Riemann Hypothesis",
+    undated) and JustRH/ ("On Alpöge's Proof of the Riemann Hypothesis", November 27, 2026)
+    are different versions and were not used.
+source_pdf_local: research-local/raw_papers/20261126.pdf
+markdown: paper.md
+extraction:
+  method: latex-source
+  generated_at: 2026-11-28T00:00:00Z
+  source_sha256: "c0f7134dd26ab5a74cedb43ecc16bce8c65b6907b1af881c5cf5ece1e2d5a405"
+  reviewed: false
+  limitations:
+    - paper.md is the TeX source concatenated in \input order; only sectioning commands were rewritten as Markdown headings.
+    - Page markers are placed at headings only, located automatically by matching heading text in the PDF text layer; a few headings have no marker.
+    - \ref and \eqref are left unresolved in paper.md; use the PDF for printed numbers.

@@ -1,0 +1,30 @@
+{
+  "slug": "milne_etale_cohomology_2013",
+  "title": "Lectures on Étale Cohomology",
+  "authors": "James S. Milne",
+  "source_url": "https://www.jmilne.org/math/CourseNotes/LEC.pdf",
+  "markdown": "paper.md",
+  "extraction": {
+    "method": "embedded-text targeted paraphrase",
+    "generated_at": "2026-11-30T08:36:14.174906+00:00",
+    "reviewed": false,
+    "scope": "Partial working representation of the named locations only; all other pages or sections omitted. Original source authoritative.",
+    "limitations": [
+      "Not a full transcription. Mathematical statements are own-word paraphrases; no extraction accuracy or approval verdict is implied."
+    ],
+    "source_sha256": "ac4f122f371d38a44c58c296b7dbf88081d89d2de2334070bff3606771c01077",
+    "pdf_pages": 202,
+    "inspected_text_pages": [
+      4,
+      83,
+      105,
+      123,
+      124,
+      125
+    ]
+  },
+  "version": "Version 2.21, 22 March 2013",
+  "source_role": "Author exposition of classical results, not original discovery paper",
+  "year": 2013,
+  "source_pdf_local": "research-local/raw_papers/milne_etale_cohomology_2013.pdf"
+}

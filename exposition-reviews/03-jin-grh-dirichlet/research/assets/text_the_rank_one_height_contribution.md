@@ -1,0 +1,1133 @@
+---
+type: proposition
+title: "The rank-one height contribution"
+status: draft
+source:
+  kind: "original"
+  location: "sections/rank-one-values.tex, lines 1-1114 (running text of the manuscript)"
+depends_on: ["cm_nonsplit_formal_parameter", "cm_theta_integral_algebra", "coupling_of_the_places", "denominator_on_original_level", "existence_of_comparison_data", "family_of_short_lifts", "lower_bound_for_covolume", "simultaneous_regular_twists", "text_characters_of_the_norm_one_torus", "text_conjugating_the_theta_derivatives", "text_hermitian_spaces_and_levels", "text_integral_comparisons_on_the_definite_spaces", "text_integral_comparisons_on_the_definite_spaces_3", "text_products_the_vacuum_and_finite_derivatives", "text_the_lifts_at_finite_level", "text_the_norm_at_the_principal_level", "text_the_norm_at_the_principal_level_5", "text_the_period_of_the_standard_theta_functions", "text_weights_and_measures", "the_comparison_forms", "twist_for_strict_selmer_conditions"]
+uses_definitions: ["def_angular_character_upsilon", "def_auxiliary_pairs_and_cuts", "def_class_sum_products_and_integral_lattice", "def_comparison_scales", "def_cyclotomic_field_and_place_sets", "def_definite_weights", "def_denominator_constants", "def_finite_ideles_a_f_and_u_j", "def_level_primes_g0_g1_and_pi_g", "def_main_term_and_error_allowance", "def_modulus_prime_and_quadratic_character", "def_nominal_order_and_labels", "def_pairs_and_rank_one_cuts", "def_place_set_b", "def_prime_power_sum_p", "def_residue_characters_and_lift_characters", "def_split_tests", "def_weights_and_harish_chandra_parameters"]
+tags: ["grh-manuscript", "sec-rank-one-values"]
+---
+
+The assertions established in this passage of the running text (`sections/rank-one-values.tex, lines 1-1114 (running text of the manuscript)`, under the heading “The rank-one height contribution”). The passage is transcribed verbatim under Proof; below, verbatim, is each paragraph of it that another part of the manuscript cites by label.
+
+Cited as a whole: `sec:rank-one-height`.
+
+## Proof
+
+*Transcribed verbatim: sections/rank-one-values.tex, lines 1-1114 (running text of the manuscript).*
+
+\subsection{The rank-one height contribution}
+\label{sec:rank-one-height}
+
+Let \(S_g\) be the chosen places over \(g\). For a character \(\nu\)
+of \(U(1)\), a positive integer \(h'\), and a sign \(\epsilon\), put
+\[
+\rho_{\nu,h',\epsilon}(\eta)=
+\frac{|L^{S_g\cup Q(\eta)}(h',(\nu\eta^\epsilon)^{-1})|}
+{|L^{S_g}(h',\nu^{-1})|}.
+\]
+Here the Euler factors at a set of places are omitted in the
+norm-one Hecke \(L\)-function. The three pairs for step \(j\) are
+\[
+\begin{array}{c|c|c|c}
+&\nu & z &\epsilon\\ \hline
+0&\mu_j^0\upsilon_1^{\,j+(t-11m-1)/2}&(k+7m)/2&1\\
++&\upsilon_1^{-m}\chi_g^{j}&m&1\\
+-&\upsilon_1^{-m/2}\chi_g^{-j}&m/2&-1 .
+\end{array}
+\]
+The base character is \(\mu_j^0=\mu^\flat
+(\upsilon_1^{-h}\chi_g)^j\) from Section~\ref{sec:hermitian-spaces}.
+The exponents in the table are integral since \(t\) is odd and
+\(k,m\) are even. The Hecke product \(\Gamma_j(\eta)\) is the product
+over these three pairs of
+\[
+\left(\prod_{w\in S_g\cup Q(\eta)}\operatorname{N}w\right)^{z^2}
+\prod_{h'=1}^z |L^{S_g\cup Q(\eta)}(h',(\nu\eta^\epsilon)^{-1})|^2.
+\]
+The ratio \(\Gamma_j(\eta)/\Gamma_j(1)\) is
+\((\operatorname{N}Q(\eta))^{\sum z^2}\) times the product of
+the corresponding \(\rho_{\nu,h',\epsilon}(\eta)^2\).
+
+For the first pair and \(7m/2<h'\le(k+7m)/2\), the relevant
+rank-one lift \(F_\eta\) on the definite group of rank \(2h'\)
+is the lift of the trivial character of \(U(1)\). Its jet degree
+at \(v\) is
+\[
+d_v=w_j(v)-j-(t-11m-1)/2-h'.
+\]
+Let \(F_\eta\) be this lift with the common vacuum and jet
+scalings of Sections~\ref{sec:theta-period}--\ref{sec:standard-theta-products}. This
+is \(\widetilde\Xi_{P,\eta}\) of
+Section~\ref{sec:fit-euler-insertion} with
+\(P=(\nu_{j,0},h')\). In \eqref{eq:fit-rank-one-exact-norm}
+the two quotient volumes, \(\zeta_{E^+}(2h')\), the marked
+factor, the Fischer hook, the Weyl dimension and the
+scale are all independent of \(\eta\). The indicated
+norm is the receiver Weyl class-sum norm. Taking the
+ratio gives
+\begin{equation}\label{eq:rank-one-lvalue}
+\rho_{\nu_{j,0},h',1}(\eta)
+=\frac{\|F_\eta\|^2}{\|F_1\|^2}
+(\operatorname{N}Q(\eta))^{1-2h'} .
+\end{equation}
+For the ramified entries of the same three products use
+Proposition~\ref{prop:fit-twists}, with sign \(-1\) on
+the row of length \(m/2\) and sign \(1\) on the other
+two. The \(z^2\) conductor exponents in the three
+\(\Pi\)-products all use the actual common support
+\(Q_\iota\) of \(\eta=\vartheta_\iota^j\), so these
+powers are \(\ell\)-adic units. Hence these value
+bounds apply to the same
+\(\Gamma_j(\eta)/\Gamma_j(1)=|\gamma_\eta|^2\),
+where \(\gamma_\eta=\overline{\kappa_1/\kappa_\eta}\)
+is the scalar of Theorem~\ref{thm:actual-comparison-forms}.
+
+To specify the required comparison precisely, put
+\(N_g=|\operatorname{Cl}_{S_g}(U(1))|\), the size of the
+rank-one class set at principal level, and put
+\[
+F_\ell^0=\sum_{v\in\Phi}P_\ell(w(v),v).
+\]
+The lower bound for
+one derivative in the rank-\(12\) kernel and its comparison with
+\(F_\eta\) supply a nonzero \(p_0\in\C\), independent of the
+embedding, with \(|\sigma p_0|\le e^{B_0}\) for all \(\sigma\).
+They give test forms \(\Xi_\phi\), for each embedding
+\(\phi\colon \C\hookrightarrow\C_\ell\), satisfying
+\begin{equation}\label{eq:rank-one-depth-test}
+|\phi(p_0)|_\ell\ell^{-F_\ell^0}
+\le
+\left|\phi\left(
+\frac{N_g^2\langle\Xi_\phi,F_\eta\rangle}
+{\rho_2(\eta)}\right)\right|_\ell .
+\end{equation}
+Here \(\eta=\vartheta_\iota^j\), and \(\rho_2\) is the ratio
+for the rank-four weight-zero lift with residue character
+\(\omega\) at the chosen places.
+We construct \(\Xi_\phi\) in the original receiver lattice at every
+embedding over \(\ell\). At each split \(w\) in \eqref{eq:fit-split-test}
+it is orthogonal to \(\im e\cap\ker H_w(s_w)\cap\ker\theta_\eta\),
+where \(e\) is the rank-one marked idempotent and \(\theta_\eta\)
+is descent to all forms on \(U(I_1)\). An unnormalized sum of
+translates then gives \eqref{eq:fit-split-test} with \(Z=\C F_\eta\).
+
+The occurrence of the same \(p_0\) in all these inequalities is
+essential. The coefficient used in the rank-\(12\) kernel is a
+Taylor coefficient of degree \(d_v\) at each \(v\), multiplied by
+\(\prod_v d_v!\) in the same period scale as the lift. Its lower bound
+is measured against a scalar \(t_0\ne0\) of conjugate size at most
+\(\exp(fmb/k)\). To choose the common scalar put
+\(c=\lceil60b/k\rceil\) and
+\[
+D_v=\prod_{i=1}^c(\max(d_v-c,0)+i)^2 .
+\]
+Let \(T_0\) be a nonzero value of the scaled vacuum of
+rank \(12\), with real coordinates zero. The Gaussian
+is one there and the finite vacuum is nonzero.
+Take \(t_0=g^{24f}T_0\prod_v D_v\).
+The product of the normalized CM theta values in
+Section~\ref{sec:arch-theta-conjugates} bounds
+\(\log|\sigma(T_0)|\) by \(C_d(12N_1+1)^2\).
+The logarithm of the product of the \(D_v\) is bounded by
+\(2fc\log(1+\max_v d_v+c)\). Since \(d_v=O(b)\) and
+\(\log b=o(m)\), these bounds and the marked-prime size
+give \(\log|\sigma(t_0)|\le fmb/k\) for large \(x\).
+
+Let \(\mathcal A=R[[\phi]]\) be the integral formal
+functions of the CM curve, written in its logarithm
+coordinate. At a nonsplit prime \(p\) use the parameter \(\varpi\)
+of Lemma~\ref{lem:cm-nonsplit-parameter}, with
+\(v_p(\varpi)=\rho_p\). For \(n\ge0\), denote by \(C_n\)
+the maximum of \(|n![X^n]G|_p\) over \(G\in\mathcal A\),
+divided by \(p^{(\rho_p-1/(p-1))n}\). The maximum exists.
+Only the powers \(\phi^i\) with \(0\le i\le n\) can contribute
+in degree \(n\), and the coefficient of an integral combination
+is at most the maximum of the individual coefficients.
+The integral formal addition law puts \(G(X+Y)\) in
+\(R[[\phi(X),\phi(Y)]]\). Taking the coefficient of \(X^nY^{n'}\)
+and multiplying by \(n!n'!\) gives \(C_{n+n'}\le C_n C_{n'}\).
+If some \(C_n<1\) for \(n>0\), then \(C_j\to0\), by writing
+\(j\) as a multiple of \(n\) plus a bounded remainder.
+In the construction of the parameter,
+\(S(X)=T(\varpi X)/\varpi\) with \(T\in\mathcal A\).
+Legendre's factorial identity gives
+\(|[X^j]S|_p\le p^{\rho_p}C_j\). The reduction \(\overline S\)
+would be a polynomial. But \(\overline S-\overline S^{p^e}=X\)
+by \eqref{eq:cm-parameter-congruence}, which is impossible
+for a polynomial. Thus for every \(n\) an integral formal
+function has \(n\)-th derivative of absolute value at least
+\(p^{(\rho_p-1/(p-1))n}\).
+At a split prime put \(\rho_p=1/(p-1)\).
+The two idempotents of \(\OO_K\otimes\Z_p\)
+extend to the \(p\)-power torsion of the good model.
+The factor with zero tangent space is étale, and
+the Weil pairing identifies the other with its
+Cartier dual. Over the completed unramified extension
+the étale factor is constant, so the connected formal
+group is multiplicative. In the logarithm coordinate
+its multiplicative parameter is \(\exp(uX)-1\) with
+\(u\) a unit, since both parameters have unit linear
+term in the integral formal coordinate. Its \(n\)-th
+derivative has absolute value one for \(n\ge1\);
+use the constant function for \(n=0\).
+
+\paragraph{Selection of Frobenius pairs.}
+Put \(n_\sigma=d_\sigma\), \(w_H=a/x\), \(w_L=a/x_1\),
+and \(F_\sigma=P_p(w(\sigma),\sigma)\).
+The degrees satisfy \(w(\sigma)\le n_\sigma\le
+w(\sigma)+x^{42}\le2b\). Write
+\(T_j\sigma=[-p^j]\sigma\). We choose \(y_\sigma\ge0\)
+and, whenever \(y_\sigma>0\), an odd integer \(i_\sigma\)
+at an inert \(p\) so that
+\begin{equation}\label{eq:rank-one-pair-capacity}
+p^{i_\tau}y_\tau+
+\sum_{T_{i_\sigma}\sigma=\tau}y_\sigma\le n_\tau.
+\end{equation}
+At every used target \(T_{i_\sigma}\sigma\), a
+partner \(T_j\tau\) with \(y_\tau>0\) and \(j\)
+odd cannot have \(j<i_\sigma\).
+
+For \(p>k\), the nonsplit prime is inert for large
+\(x\). Use \(i_\sigma=1\), put \(m_\sigma=(n_\sigma-c)_+\),
+and take
+\[
+y_\sigma=\min\{n_{T_1\sigma},\lfloor m_\sigma/p\rfloor\}.
+\]
+The integer \(c=\lceil60b/k\rceil\) is at least
+\(x^{42}\), and \(\lfloor m_\sigma/p\rfloor\le c\).
+Thus each source with \(n_\sigma\ge c\) leaves room
+for the incoming contribution. At \(n_\sigma<c\)
+there is no outgoing contribution and the incoming
+one is capped at \(n_\sigma\). This proves
+\eqref{eq:rank-one-pair-capacity}. The product of
+\(c\) consecutive positive integers defining
+\(\sqrt{D_\sigma}\) is divisible by \(c!\), by the
+integer binomial coefficient. When \(n_\sigma\ge c\)
+we have
+\[
+v_p(n_\sigma!)\le
+\lfloor m_\sigma/p\rfloor+v_p(D_\sigma)
+\]
+by splitting off the last \(c\) factors and using
+\(v_p(m_\sigma!)=\lfloor m_\sigma/p\rfloor+
+v_p(\lfloor m_\sigma/p\rfloor!)\).
+The same bound holds at \(n_\sigma<c\) since then
+\(n_\sigma!\mid c!\). As
+\(m_\sigma\le w(\sigma)\), subtraction of \(y_\sigma\)
+gives
+\begin{equation}\label{eq:rank-one-pair-large}
+v_p(n_\sigma!)-y_\sigma
+\le F_\sigma+v_p(D_\sigma).
+\end{equation}
+
+For \(p\le k\), write \(T=[-p]\) if \(p\) is inert.
+Join \(\sigma\) to \(T^j\sigma\) when both places
+are in \(B\), \(j<s\), and \(j\) is positive and odd.
+There is at most one outgoing edge at each place, at
+most one incoming edge, and no two consecutive
+edges. To see this, the order of \(T\bmod 2^s\)
+is greater than \(2s\). In fact, for odd \(p\) and
+\(1\le h\le2s\), the valuation of \((-p)^h-1\)
+at \(2\) is at most that of \(p^2-1\) plus
+\(\log_2(2s)\), by factoring an odd power and then
+iterating the squaring identity. Thus divisibility
+by \(2^s\) would give
+\(2^s\le (p^2-1)2s\), contrary to \(p\le k=O(x^5)\)
+and \(2^s\ge x^{11}\). Two outgoing edges of
+different lengths, two incoming edges read backwards
+from the common target, or two consecutive edges
+give the triple in \eqref{eq:three-place}. In the last
+case the exponents are the first length and the sum
+of the two lengths. The resulting order bound
+would contradict the one just proved. At the
+ramified prime \(d\) there is no pair of thick
+places at a positive exponent, since \(d^2\equiv1\bmod q_0\)
+and neither power residue \(1,d\) is \(-1\bmod q_0\).
+
+Take \(i_\sigma\) to be the length of the unique
+outgoing edge and \(y_\sigma=\lfloor n_\sigma/
+p^{i_\sigma}\rfloor\). Set \(y_\sigma=0\) in the
+absence of an edge. An incoming contribution is at
+most \(2b/p\), which is smaller than \(w_H\);
+its target has no outgoing edge. This proves
+\eqref{eq:rank-one-pair-capacity} and the no-shorter-partner
+property in this case.
+For an exponent \(e<s\), the difference between
+\(n_\sigma/p^e\) and
+\((w(\sigma)/p^e-w(T_e\sigma))_+\), after subtracting
+\(y_\sigma\) at the chosen edge, is at most \(2w_L+1\).
+For a thin source it is bounded by \(n_\sigma/p^e\),
+for a thin target by \(x^{42}+w_L\), and for a pair
+of thick places by the error of the floor function.
+The scale bounds give \(2w_L+1\le c/(2p\,2^e)\).
+For \(e\ge s\) one may bound the difference directly
+by \(n_\sigma/p^e\le c/(2p\,2^e)\), using
+\(p\ge13\), \(4^s\ge k\), and \(n_\sigma\le2b\).
+Summing the resulting geometric bound and using
+\[
+\frac{1-\chi_d(p)}2
+\sum_{\substack{e\ge1\\ e\ {\rm odd}\ {\rm or}\ p=d}}p^{-e}
+=\frac1{p-1}-\rho_p
+\]
+gives
+\((1/(p-1)-\rho_p)n_\sigma-y_\sigma\le F_\sigma+c/p\).
+Finally \(v_p(D_\sigma)\ge2\lfloor c/p\rfloor\)
+and \(c/p\ge4b_2+2\) throughout \(p\le k\). Hence
+\begin{equation}\label{eq:rank-one-pair-small}
+\left(\frac1{p-1}-\rho_p\right)n_\sigma+4b_2-y_\sigma
+\le F_\sigma+v_p(D_\sigma).
+\end{equation}
+
+\paragraph{Products of theta coefficients.}
+Use the \(I\)-lattice and the blocks of
+Section~\ref{sec:standard-theta-products}. Their
+diagonal weights are \(N_1\) for the block of all
+powers of \(\zeta\) taken once, and \(C_\ell\) for
+the block at each \(\ell\mid N_1\). Put \(C=\sum_{\ell\mid N_1}C_\ell\)
+and \(R_0=3\sum_v d_v\). For each \(p\mid N_1\) all
+terms in \(C\bmod p\) vanish except \(C_p\equiv m_p\),
+so \(\gcd(N_1,C)=1\). The size of \(g\) gives
+\(g-R_0(N_1+C)\ge(N_1-1)(C-1)\), since \(C\)
+is bounded by a fixed polynomial in \(N_1,d\),
+\(R_0\le6fb\), and \(g\ge b^{20}\).
+Every integer at least \((N_1-1)(C-1)\) is
+of the form \(A_1N_1+A_2C\) with \(A_1,A_2\ge0\).
+Indeed choose \(0\le A_2<N_1\) for the residue modulo
+\(N_1\); the remaining multiple of \(N_1\) is
+strictly greater than \(-N_1\).
+Take \(R_0+A_1\) copies of the powers block and
+\(R_0+A_2\) copies of each \(\ell\)-block.
+The frame has weight \(g\) and each indexed row
+has multiplicity \(c_i\ge R_0\).
+
+At a given finite embedding, the coefficients
+\(\iota(s_1\overline{v(w_i)})\) are integral by
+the choice of \(I\). Their unit condition is the
+same at all \(v\) for the following selected rows.
+If \(\alpha\) is a unit at the induced places, take
+\(w_i=1\). Otherwise \(p\mid N_1\), and all the
+weight embeddings lie over the \(K\)-place where
+\(C_0\) is a nonunit. Use \(j=0,k=1,i=0\) in
+the \(p\)-block, giving \(t_0'(1-\eta_p)/p^{v_p(N_1)}\).
+Here \(t_0'\) is a unit and the valuation of the
+cyclotomic different cancels that of
+\((1-\eta_p)/p^{v_p(N_1)}\). The norm of \(s_1\)
+is the norm of that different at these embeddings,
+so this row has unit coefficients at all \(v\).
+Write the linear forms
+as \(L_i=\sum_v L_{iv}X_v\), with
+\(L_{iv}=\iota(s_1\overline{v(w_i)})\), and put
+\(\Theta=\prod_i\theta(L_i)^{c_i}\).
+Let \(M(\alpha)\) be the maximum norm of the coefficient
+at \(\alpha\) of \(\Theta\prod_i\phi(L_i)^{e_i}\),
+where \(\sum_i e_i\le|\alpha|\).
+Only these powers can contribute at \(\alpha\). Therefore
+the coefficient of any integral series in the
+\(\phi(L_i)\), multiplied by \(\Theta\), is bounded
+by \(M(\alpha)\).
+
+For \(\Theta^{-1}\), choose \(a_1,\ldots,a_4\in\Z_p\)
+with \(\sum a_j^2=-2\), by integer four-square
+representations and compactness. The functions
+\(\exp(a_j^2 L(z)-L(a_jz))\) are formal integral
+units, where \(\theta=\exp(-L)\), by
+\eqref{eq:cm-translate-integrality} and coefficientwise
+continuity from integral \(a_j\). Their product is
+\(\theta(z)^2\prod_j\theta(a_jz)\). Thus the inverse
+\(\Theta^{-1}\) factors as an integral formal unit in
+the \(\phi(L_i)\), times \(\Theta(X)\), times the four
+series \(\Theta(a_j X)\).
+The non-Archimedean triangle inequality for convolution
+now bounds any coefficient at \(\alpha\) of
+\(\Theta^{-1}\) by the product of five \(M(\alpha_j)\)
+for some splitting \(\sum_j\alpha_j=\alpha\).
+Likewise the coefficients of an integral series in the
+\(\phi(L_i)\) admit a six-part bound, by multiplying
+and cancelling \(\Theta\) and \(\Theta^{-1}\).
+
+At nonsplit \(p\), set
+\[
+\tau_v=\sum_{T_{i_\sigma}\sigma=v} y_\sigma,\qquad
+(\mathbf b_{\mathrm{jet}})_v=p^{i_v}y_v+\tau_v ,
+\]
+with the first term interpreted as zero when \(y_v=0\).
+Use \(F(X)=\Theta(\varpi X)\). If any \(y_v>0\), the
+prime is inert and
+\(F=\exp(\kappa\Psi)V\) with \(V\) an integral unit
+series and \(v_p(\kappa)=1/(p-1)-1\), by the normal
+form and Lemma~\ref{lem:coupling}. Apply \(\tau_v\)
+derivatives in the variable \(X_v\) at every \(v\).
+At each derivative, if the previous expression after
+removal of the scalar powers is \(QF\), divide the
+new one by \(\kappa\). The polynomial-series factor
+changes to
+\[
+(\partial_v\Psi) Q+\kappa^{-1}
+\bigl(\partial_v Q+Q\,\partial_v V/V\bigr).
+\]
+Because \(p\ge13\), \(\kappa^{-1}\) reduces to zero.
+Give the active variables, those with \(y_\sigma>0\),
+weight one, and the other variables weight
+\(p^{\max i_\sigma}\), with the maximum taken over
+active variables. For each derivative prescribed by
+\((\sigma,i_\sigma)\), the reduction of its first
+factor has unique lowest term of exponent
+\(p^{i_\sigma}\) on \(X_\sigma\) and unit coefficient.
+Indeed the other active partners have strictly larger
+odd exponents, and the weights exclude the inactive
+variables. Hence the resulting \(Q\) has a unit
+coefficient at \(\mathbf b_{\mathrm{jet}}-\tau\). If all \(y_v=0\), use
+\(\tau=\mathbf b_{\mathrm{jet}}=0\) and \(Q=1\).
+
+Since \(Q=(QF)F^{-1}\), there are \(\beta,\gamma\)
+with \(\beta+\gamma=\mathbf b_{\mathrm{jet}}-\tau\) for which the product
+of the two corresponding coefficient norms is
+at least one. The differential identity yields
+\[
+|[X^{\beta+\tau}]F|_p\,|[X^\gamma]F^{-1}|_p
+\ge |\kappa|_p^{|\tau|}
+\prod_v \frac{|\beta_v!|_p}{|(\beta_v+\tau_v)!|_p}
+\ge p^{(1-1/(p-1))|\tau|+\sum_v v_p(\tau_v!)} .
+\]
+Here the formula at \(\tau=0\) uses no \(\kappa\);
+the last inequality uses the integral binomial
+coefficients. Undoing the scaling contributes
+\(p^{\rho_p |\mathbf b_{\mathrm{jet}}|}\). The one-factor bound for
+\(\Theta\) and the five-factor bound for
+\(\Theta^{-1}\) give six \(M\) factors with total
+multidegree \(\mathbf b_{\mathrm{jet}}\) and at least that product norm.
+
+For any vector of residual degrees \(u\), substitute
+the one-variable derivative witness of order \(|u|\)
+on the frame row of unit coefficients. The
+multinomial coefficient gives the exact norm factor
+\(\left|\frac{(|u|)!}{\prod_v u_v!}\right|_p\). The six-part
+bound for this integral formal function gives a
+product at least
+\[
+p^{(\rho_p-1/(p-1))|u|+\sum_v v_p(u_v!)} .
+\]
+At a split prime take \(u=n\) and append six
+constant terms. At a nonsplit \(p\le k\) take
+\(u=n-\mathbf b_{\mathrm{jet}}\), permitted by \eqref{eq:rank-one-pair-capacity}.
+Legendre's formula for the factorials at \(\tau_v\)
+and \(u_v\) loses at most \(2b_2\) at each
+argument, since \(u_v,\tau_v\le2b\) and
+\(2+\log_2(2b)\le2b_2\).
+The combined exponent is at least
+\(|\tau|+\rho_p|n|-4fb_2\).
+By \eqref{eq:rank-one-pair-small} and
+\(v_p(n_v!)\le n_v/(p-1)\) this is at least
+\(\sum_v(v_p(n_v!)-F_v-v_p(D_v))\).
+
+At a nonsplit \(p>k\), which is inert, use instead
+the integral left inverse of the frame matrix at the
+residual degrees. The entries
+\(R_{vi}=c_i\iota(\bar s_1\,v(w_i))\) are integral,
+and the frame identity gives
+\(RL=\iota(s_1\bar s_1 g)I\), a unit scalar
+since \(p\nmid gN_1\). As \(\phi'(0)=1\),
+combining the \(\phi(L_i)\) by this left inverse
+gives a series with linear part \(X_v\) for each \(v\).
+Their product in the residual degrees has specified
+lowest monomial of coefficient one. The six-part
+bound gives product at least one for those degrees.
+The first six parts have exponent at least
+\(|\tau|\) since \(|\mathbf b_{\mathrm{jet}}|=(p+1)|\tau|\).
+Now \eqref{eq:rank-one-pair-large} gives the same
+bound as above. In all cases the product of twelve
+chosen \(M(\alpha_j)\), with \(\sum_j\alpha_j=n\),
+is at least
+\begin{equation}\label{eq:rank-one-twelve-norm}
+p^{-F_p^0-\sum_v v_p(D_v)+\sum_v v_p(d_v!)}.
+\end{equation}
+
+\paragraph{The indicator coefficient.}
+For each of the twelve factors choose powers \(e_{ij}\)
+realizing \(M(\alpha_j)\) and use the section
+\(\theta^{\,c_i-3e_{ij}}(\phi\theta^3)^{e_{ij}}\)
+at frame row \(i\), column \(j\). It is entire of
+degree \(c_i\), since \(3e_{ij}\le c_i\). The lattices
+and theta group construction of Section~\ref{sec:standard-theta-products}
+apply to these sections, with \(\overline{\pi_g}\)
+in place of the scalar lattice scale. In each row
+the argument before jet rescaling is
+\(\Omega_0\sum_v\overline{v(w_i)}X_{v,j}/
+(A_*\overline{\pi_g})\). The frame identity gives the
+real Hermitian multiplier since
+\(\pi_g\overline{\pi_g}=g\), and the trace pairing
+puts the lattice shifts of this argument in
+\(\Lambda\). Thus the product is the theta function
+of a finite vector \(F^\sharp\). Its translated values
+have norm at most one at every finite embedding, by
+the integral torsion bound for monomial sections.
+At the scale \(\overline{\pi_g}c_{\rm jet}\) the
+jet arguments are \(L_i(X_{\cdot,j})\).
+The coefficient \(\lambda(F^\sharp)\) of
+\(\gamma_{v,j}=(\alpha_j)_v\) is a product of the
+twelve coefficients, since the column variables are
+disjoint. In particular \(\sum_j\gamma_{v,j}=d_v\).
+
+For the finite average write
+\(\Gamma=\{\xi\in E^{12}:\alpha^{-1}\xi\text{ is finite integral}\}\).
+In the archimedean coordinates of
+Sections~\ref{sec:theta-period}--\ref{sec:standard-theta-products}, put
+\[
+\iota_\infty(\xi)=A_*\bigl(v(\xi_c)\bigr)_{v\in\Phi,\,1\le c\le12},
+\qquad \mathcal L=-\iota_\infty(\overline{\pi_g}\Gamma).
+\]
+Self-duality of the finite trace pairing gives for each
+dual-lattice translation representative the finite
+integrality condition \(\pi_g\alpha^{-1}\xi\) integral.
+It also gives \(g\mathcal L^\vee\subseteq\mathcal L\).
+The finite orthogonality calculation uses
+\(\mathcal L^\vee/g\mathcal L^\vee\) of order
+\(g^{24f}\), since the real lattice has rank \(24f\).
+Apply the coefficient functional \(\lambda\) to the
+vacuum translates in that identity, evaluate at the
+finite point defining \(T_0\), and multiply by
+\(\kappa_0^{12}\). Each translated value of \(F^\sharp\)
+has norm at most one. The multiplicity on the
+coefficient side is the dimension of the finite theta
+space, an integer. The allowed translations of the
+vacuum are sums of indicators at the modulus
+\((\overline{\pi_g})\), with unit phase factors, by
+the finite additive-character expansion. Hence
+\[
+|\iota(g^{24f}T_0\lambda(F^\sharp))|_p
+\le
+\max_{x_0}|\iota(\kappa_0^{12}\lambda(\mathbf1_{x_0}))|_p ,
+\]
+where the indicators are read as finite vacuum data
+on all residue columns at this modulus. Multiplying
+by \(\prod_v d_v!\) and using
+\eqref{eq:rank-one-twelve-norm} gives the same
+nonzero scalar \(t_0\) at every embedding, with
+loss \(p^{-F_p^0}\).
+For the Weyl pairing the monomial with index
+\(\gamma\) has multiplier
+\(\prod_v d_v!/\prod_{v,j}\gamma_{v,j}!\),
+since the jet pairing itself contributes
+\(\prod_{v,j}\gamma_{v,j}!\).
+
+\paragraph{Construction of the tests.}
+Let \(n=2h'\) and \(d_*=\sum_v d_v\). Write \(K_\eta(u)\) for the
+unscaled receiver kernel form at the finite source point \(u\),
+whose source and receiver splitting characters are \(1\) and
+\(b_\eta=\nu_{j,0}\eta\upsilon_1^{h'}\). Scalar products are linear
+in the second argument. With \(u\) ranging over the fixed marked
+classes of \(U(I_1)\), the normalizations of
+Section~\ref{sec:fit-euler-insertion} give
+\[
+F_\eta=\kappa_0^{\,n}(\bar\pi_g c_{\rm jet})^{d_*}
+\sum_{[u]} K_\eta(u),\qquad
+(\theta_\eta Y)(u)=\langle K_\eta(u),Y\rangle .
+\]
+The receiver datum in the class sum is the chosen column indicator
+at \(S_g\) and the residue character of \(\eta\) on the designated
+coordinate at \(Q(\eta)\), extended by zero on nonunits.
+Expanding the latter in source translates gives the expression with
+first coordinate equal to one at \(Q(\eta)\) used above.
+Each \(K_\eta(u)\) depends only on the marked source class.
+At a marked place a principal-level unit fixes the column and residue
+character. At a twist place the determinant datum cancels the inverse
+source character of a source unit. Elsewhere the finite vacuum is
+invariant. The theta identity gives rational source invariance, with
+the degree \(d_v\) canceling the real character at each \(v\).
+
+Split \(I_n\) into the standard blocks of ranks \(12,4,4,n-20\).
+Denote the three auxiliary blocks by \(2,3,4\), and their ranks
+by \(n_2,n_3,n_4\). Give block \(2\) the splitting character
+\(b_2=\chi_g\eta\). The other two blocks will have weight-zero
+splitting characters \(\psi_3,\psi_4\) from the character group
+\(\mathcal X_g\) of the fixed marked class group of \(U(I_1)\).
+For each auxiliary block of rank \(2z\), the preceding construction
+at zero jet degree uses \(\nu=\lambda\upsilon_1^{-z}\) before the
+rank shift for a weight-zero splitting character \(\lambda\). Let \(F_i\)
+be the scaled zero-degree lift on block \(i\), \(K_i(u)\) its
+unscaled kernel, and put
+\[
+A_i=\frac{M_g D_i^2}{q_i^{\,n_i-1}}\|F_i\|^2,\qquad
+q_2=\operatorname{N}Q(\eta),\quad q_3=q_4=1.
+\]
+Here \(D_i\) is \(D_P\) for that block from
+Section~\ref{sec:fit-euler-insertion}. Write \(A_2(1)\) for
+the value of the same block before twisting by \(\eta\).
+The exact norm formula gives \(A_2/A_2(1)=\rho_2(\eta)\).
+
+Use the finite point \(x_0\) and the multi-index \(\gamma\) obtained
+from the coefficient bound above. Thus
+\(\sum_a\gamma_{v,a}=d_v\) for each \(v\). For a character
+\(\psi\in\mathcal X_g\), let \(J_{\gamma,\psi}(u)\) be the
+unscaled rank-\(12\) kernel with monomial \(X^\gamma\),
+marked indicator \(\mathbf1_{x_0}\), vacuum away from the
+marked places, and splitting characters \(1\) and
+\(b_\eta/(b_2\psi)\). Put
+\[
+B_\gamma=\frac{\prod_v d_v!}{\prod_{v,a}\gamma_{v,a}!},\qquad
+C_\gamma(u)=
+\kappa_0^{12}(\bar\pi_g c_{\rm jet})^{d_*}
+B_\gamma J_{\gamma,1}(u).
+\]
+The coefficient of \(X^\gamma\) is the Fock pairing with
+\(X^\gamma/\prod_{v,a}\gamma_{v,a}!\). Hence the preceding
+coefficient bound is
+\(|\phi(C_\gamma(1))|_\ell\ge|\phi(t_0)|_\ell\ell^{-F_\ell^0}\).
+Changing the splitting character on the second member by
+\(\psi^{-1}\) multiplies the kernel by \(\psi(u)\), since the
+source determinant occurs inversely. In particular
+\(J_{\gamma,\psi}(u)=\psi(u)J_{\gamma,1}(u)\).
+
+For the fixed class representatives \(u\), take a translate
+\(z\) so that the representative of the identity class is
+sent to \(1\). Finite Fourier inversion at that class writes
+\(C_\gamma(1)\) as the sum over \(\psi\in\mathcal X_g\) of
+\[
+\frac1{N_g}\sum_{[u]}\psi(uz)C_\gamma(uz).
+\]
+By the nonarchimedean triangle inequality some summand has at least
+the required \(\ell\)-adic absolute value. Choose a nonzero \(V_0\)
+satisfying
+\[
+V_0^{|\mathcal X_g|}
+=\left(\prod_{\chi\in\mathcal X_g} A_3(\chi)\right)
+\left(\prod_{\chi\in\mathcal X_g} A_4(\chi)\right).
+\]
+The values in these products are nonzero by the exact norm
+formula. Since \(\chi\mapsto\psi\chi^{-1}\) permutes
+\(\mathcal X_g\), there are \(\psi_3\psi_4=\psi\)
+with \(|\phi(A_3(\psi_3)A_4(\psi_4))|_\ell
+\ge|\phi(V_0)|_\ell\). Use these two characters in blocks
+\(3,4\), and write \(A_3,A_4\) for the resulting values. The
+splitting characters in the four blocks multiply to
+\[
+(b_\eta/(b_2\psi))\,b_2\,\psi_3\,\psi_4=b_\eta .
+\]
+In particular, the first, third and fourth factors are
+unramified at \(Q(\eta)\), and the second factor accounts
+for the whole residue character there. Only the first factor
+has a nonzero archimedean jet degree.
+
+Let \(e_i\) be the designated basis column of block \(i\), and
+let \(e_*\) be the original designated column of \(I_n\).
+Choose an integral compact element \(A\), supported on the
+marked and twist pairs, as follows. At each marked place its
+reduction sends \(e_*\) to the column
+\((x_0,e_2,e_3,e_4)^{\mathsf t}\) assembled from the four
+blocks. This is a nonzero column and extends to a residue
+basis. At a twist place take a permutation with
+\(A^{\mathsf t}e_2=e_*\), where \(e_2\) is embedded in the
+full frame. Thus \(e_*^{\mathsf t}A^{-1}\) reads the designated
+row of block \(2\). At conjugate places
+take the dual matrices. These choices implement the required
+column at the marked places and the required row at the twist
+places on the original receiver level.
+
+In the Weyl lattice of \(I_n\), let \(v_\gamma\) be the
+coefficient functional for \(X^\gamma\) in the first twelve
+coordinates, in the one-row weights \((d_v)_v\).
+Concretely its coordinates are the coefficients of this
+monomial in the integral basis polynomials. The Fischer
+matrix in a monomial basis is diagonal with entries
+\(\prod_{v,a}\beta_{v,a}!\) on \(X^\beta\); its product
+with the Weyl matrix is the hook number
+\(\prod_v d_v!\). Thus the oscillator polynomial of
+\(v_\gamma\) is \(B_\gamma X^\gamma\). The functional is
+integral and is fixed by any matrix fixing the first
+twelve coordinate columns, since restriction of a
+polynomial to those coordinates is unchanged.
+
+For
+\(h=(1,h_2,h_3,h_4)\) in the four blocks, let
+\(\delta_{hA}(v_\gamma)\) be the point form at \(hA\)
+on the original \(I_n\) level, characterized by
+\[
+\langle\delta_{hA}(v_\gamma),Y\rangle
+=\langle v_\gamma,Y(hA)\rangle_{\rm Weyl}.
+\]
+This point form is supported on the class of \(hA\), with value
+the sum of the stabilizer translates of \(v_\gamma\) with the level
+character. It is the adjoint of evaluation with the class-sum
+stabilizer weight. For block \(i\) let \(a_i(h_i)\) be its class stabilizer
+order. Define
+\[
+\Xi_\phi=
+\sum_{[h_2],[h_3],[h_4]}
+\left(\prod_{i=2}^{4}
+\frac{M_gD_i^2q_i^{\,1-n_i}}{a_i(h_i)}F_i(h_i)\right)
+\delta_{hA}(v_\gamma),
+\]
+where the classes are at the respective original receiver
+levels of the three auxiliary blocks. Choose the three
+sets of representatives integral above \(\ell\). The point
+forms then have integral Weyl values at every embedding above
+\(\ell\). In the chart of \(hA\), their nonzero values are
+sums of integral matrix translates with finite-order
+multipliers, since \(A\) is integral and \(v_\gamma\) is
+integral. Each \(M_g/a_i(h_i)\) is an integer. Indeed reduction
+on the finite class stabilizer is injective at the marked
+principal kernel, by Section~\ref{sec:hermitian-spaces},
+and its finite group order divides \(M_g\). The estimates
+for the individual scaled point kernels in
+Section~\ref{sec:fit-euler-insertion} show that \(D_iF_i(h_i)\)
+is integral at every such embedding. Finally \(\ell\nmid q_i\).
+The resulting sum is integral at every embedding above
+\(\ell\), even though the choice of \(x_0,\gamma,\psi_3,\psi_4\)
+used \(\phi\).
+
+The oscillator on the four blocks factors as the product of their
+oscillators. At each marked place the transported indicator fixes the
+four specified columns. At a twist place the integral unit \(A\)
+substitutes \(A^{-1}T\) with no absolute-value factor, and
+\(e_*^{\mathsf t}A^{-1}T=e_2^{\mathsf t}T\). Thus the determinant
+character is read on block \(2\), and the other blocks are vacuum.
+With polynomial \(B_\gamma X^\gamma\), the point-form pairing against
+\(K_\eta(u)\) is \(B_\gamma J_{\gamma,\psi}(u)\) times the three
+zero-degree block kernels at \((u,h_i)\).
+
+For each block the sum of its kernel forms over the marked
+source classes is \(\kappa_0^{-n_i}F_i\). In fact the pairing
+\(\langle F_i,K_i(u)\rangle\) is independent of \(u\).
+The simultaneous scalar action of the same \(z\) on source
+and receiver leaves all column variables unchanged and
+multiplies the Weil action by \(b_i(z)^{-1}\), where \(b_i\)
+is the receiver splitting character. If \(R_z\) denotes
+right translation by the scalar \(zI_{n_i}\), this gives
+\[
+K_i(uz)=(b_i(z)R_z)^{-1}K_i(u).
+\]
+Here \(b_i(z)R_z\) is unitary, and the unweighted source class
+sum is invariant under it. Since the source stabilizers
+at the marked principal level are trivial, it follows
+that \(\langle F_i,K_i(u)\rangle
+=\kappa_0^{-n_i}\|F_i\|^2/N_g\).
+Taking the three class sums in the definition of \(\Xi_\phi\),
+with conjugation of their scalar coefficients in the first
+argument, now gives
+\[
+N_g^3\kappa_0^{\,n-12}\langle\Xi_\phi,K_\eta(u)\rangle
+= B_\gamma\,A_2A_3A_4\,J_{\gamma,\psi}(u).
+\]
+The source class sum for \(F_\eta\) can use \(uz\) in place
+of \(u\). Multiplying by the scale of \(F_\eta\) and using
+\(A_2=\rho_2(\eta)A_2(1)\) therefore gives
+\[
+\frac{N_g^2\langle\Xi_\phi,F_\eta\rangle}{\rho_2(\eta)}
+= A_2(1)A_3A_4\,\frac1{N_g}
+\sum_{[u]}\psi(uz)C_\gamma(uz).
+\]
+This proves \eqref{eq:rank-one-depth-test} with
+\(p_0=t_0A_2(1)V_0\), independent of \(\phi\).
+For every auxiliary untwisted value and every complex
+embedding, the logarithm of its absolute value is \(O_{q_0,d}(x^{60})\).
+Indeed, write the marked indicators by finite additive Fourier
+inversion on the integral vacuum and apply
+\eqref{eq:conjugate-vacuum-bound} with zero jet degree. Sum
+using the class-count estimate of Section~\ref{sec:short-comparison}.
+The finite Fourier coefficients have total absolute value
+one, the class weights are at most one, and
+\(\log(M_gD_i^2)\) is polynomially bounded by the same
+estimate. Upon conjugation the squared norm is the class
+sum pairing of the two independently conjugated factors,
+both with this bound. By the definition of \(V_0\),
+\[
+\log|\sigma(p_0)|\le fmb/k+O_{q_0,d}(x^{60})\le B_0
+\]
+for large \(x\), since \(m^2\le4x\), \(a\ge xb\), and
+\(B_0=fa(\log b)^3/(mk)\) grows faster than any fixed
+power of \(x\).
+
+\paragraph{Split-place orthogonality.}
+Fix \(w\) in \eqref{eq:fit-split-test} and take
+\(Y\in\im e\cap\ker H_w(s_w)\cap\ker\theta_\eta\).
+The original finite datum gives zero descent for every conjugate
+coordinate of \(Y\). At a fixed source point, replacing \(b_\eta\)
+by \(1\) multiplies the descent by a nonzero scalar. The compact
+real receiver integral selects the one-row type of degree \(d_v\)
+at each \(v\), whose oscillator polynomials are spanned by
+translates of \(X_{v,1}^{d_v}\). Weyl covariance moves the compact
+translation to the conjugate coefficient, so every pairing vanishes
+by \(\theta_\eta Y(u)=0\) for all \(u\).
+At a marked place the rank-one reflection sum, on
+\(\im e\), is a multiple of
+\(\sum_{a\in\F_w^\times}\omega_w^j(a)^{-1}=0\).
+Indeed the rank-one label \(X-1\) is the trivial
+representation for the first-block action twisted by
+\(\omega_w^j\), and \(1+ul\) ranges over the invertible
+scalars when \(l\ne0\). The claimed zero also holds
+after applying reflection sums at other marked factors.
+At each twist place the actual residue character
+\(\eta_w\) is nontrivial. The finite extension of the
+descent and the adjoining of planes in
+Section~\ref{sec:comparison-rallis} thus apply.
+Use source rank \(1\), receiver rank \(n\), and \(20\)
+planes. The bound \(n>45=2+2\cdot20+3\) holds in the
+stated range for large \(x\). The split parameter has
+\(|s_w|=q^{3/2-n}\) and the original source splitting
+character is \(1\), so the spherical transfer uses the
+same vacuum and specialization. Accordingly the
+descents of each conjugate coordinate to
+\(I_1\oplus\mathbb H^{20}\) vanish for data vacuum
+off the prescribed places.
+
+In \(\langle\Xi_\phi,Y\rangle\) fix the classes in blocks
+\(2,3\), and expand \(F_4(h_4)\) as its source class sum
+of the flat kernel \(K_4(u,h_4)\). We show that the class
+sum over \(h_4\) of
+\(K_4(u,h_4)\overline{\langle v_\gamma,Y(hA)\rangle_{\rm Weyl}}\)
+is zero for each \(u\). This is the conjugate of the
+relevant sum in the pairing, apart from the fixed
+scalar factors. On the full receiver multiply the
+conjugate coefficient of \(Y(\,\cdot\, A)\) by a theta
+kernel from \(I_1\), formed from the block-\(4\) kernel
+and a kernel on the first twenty coordinates with
+inverse splitting character \(\psi_4^{-1}\).
+The product uses receiver splitting character \(1\).
+The finite datum on the first twenty coordinates is
+vacuum, and there is a choice of its real vector for
+which the kernel is nonzero at the fixed pair
+\((u,(1,h_2,h_3))\). The moved finite vacuum is a nonzero Schwartz
+function. Additive approximation gives a rational point in its
+nonzero set, and the rational points in its finite support form
+a discrete lattice at infinity. A real Schwartz vector at the moved arguments
+can isolate that point. The block-\(4\) polynomial is constant and
+\(v_\gamma\) is fixed by the real block action. The restriction
+is therefore the displayed period integrand times a nonzero scalar.
+
+Multiplying the theta kernels identifies a descent of this product
+to \(\mathbb H^{20}\) with a descent of the conjugate coefficient of
+\(Y\) to \(I_1\oplus\mathbb H^{20}\). The translate \(A\) moves to
+the finite tests and is supported only at marked and twist places.
+The frame-period argument of Section~\ref{sec:comparison-rallis}
+now gives vanishing of the complementary period over \(U(I_{n-20})\).
+Compactness of the definite quotients and the Schwartz bounds justify
+the products and integrations.
+
+The period equals the class sum at the block-\(4\) level times
+its volume. At a marked place that level fixes \(e_4\), hence fixes
+the combined marked column in the original frame after conjugation
+by \(A\). At a twist place block \(4\) is vacuum and its action fixes
+the designated row of block \(2\) exactly. The conjugated action lies
+in the original parabolic level with character one. Elsewhere the
+data are vacuum and the levels maximal. The integrand is invariant
+under the class-sum subgroup, so division by its positive volume
+gives zero and proves the \(\ker\theta_\eta\) orthogonality.
+
+\paragraph{Passage to the original denominator test.}
+On the full receiver put \(\mathcal T(z)=b_\eta(z)R_z\).
+As for the zero-degree blocks, \(\mathcal T(z)\) is
+unitary, \(\mathcal T(z)^{-1}K_\eta(u)=K_\eta(uz)\), and
+\(\mathcal T(z)F_\eta=F_\eta\). Choose the marked
+source representatives \(z\) integral above \(\ell\).
+The scalar \(b_\eta(z)\) is a unit at every embedding
+over \(\ell\): raising \(z\) to the order of its marked
+class leaves a rational norm-one point times a compact
+unit. The rational point is a unit above \(\ell\)
+because \(z\) is, so its archimedean values raised to
+the defining integral weights are units at every
+embedding above \(\ell\). The character of the compact
+unit has finite order. The corresponding central
+translations preserve the Weyl lattices.
+
+Let \(A_\eta'=\sum_{[z]}\mathcal T(z)^{-1}\).
+The central operators commute with \(e\) and with
+the split Hecke polynomials. If
+\(Y\in\im e\cap\ker H_w(s_w)\cap(\C F_\eta)^\perp\), then
+\[
+\left(\theta_\eta (A_\eta')^*Y\right)(u)
+=\sum_{[z]}\langle K_\eta(uz),Y\rangle
+=\left\langle\sum_{[z]}K_\eta(z),Y\right\rangle=0,
+\]
+where translation permutes the marked source classes.
+Thus \(A_\eta'\Xi_{\iota\circ c}\) satisfies
+\eqref{eq:fit-split-test}. It is integral at \(\iota\),
+and its projection onto \(\C F_\eta\) is
+\(N_g\operatorname{pr}_{\C F_\eta}\Xi_{\iota\circ c}\).
+Apply Proposition~\ref{prop:original-level-denominator}
+with left vector \(\Xi_{\iota}\), right vector
+\(A_\eta'\Xi_{\iota\circ c}\), and
+\(d_Z=r_{\rm in}=1\). This bounds the pairing with the
+factor \(N_g\) between the two unaveraged tests by
+\(\exp(B_\ell\log\ell)\) at \(\iota\).
+
+Apply \eqref{eq:rank-one-depth-test} at \(\iota\) and at
+\(\iota\circ c\), and apply this pairing bound to the two resulting
+vectors. Since the projection to the line has matrix
+\(F_\eta F_\eta^*/\|F_\eta\|^2\), the product of the local lower
+bounds gives
+\[
+\left|\iota\left(
+p_0\overline{p_0}\frac{\rho_2(\eta)^2}{N_g^3\|F_\eta\|^2}
+\right)\right|_\ell
+\le \exp\{(B_\ell+2F_\ell^0)\log\ell\}.
+\]
+The two tests are integral at both embeddings. The conjugation
+of the coefficient in the left test supplies the second integral
+structure in the pairing. The height of
+\(\rho_2(\eta)^2/(N_g^3\|F_\eta\|^2)\) is at most
+\(3B_0+\sum_v P(w(v),v)\): use \(p_0\overline{p_0}\) as witness,
+\(\sum_\ell B_\ell\log\ell\le B_0\), and
+\(2\sum_\ell F_\ell^0\log\ell=\sum_v P(w(v),v)\).
+
+\paragraph{The conjugates of the untwisted norm.}
+Fix a half-rank \(h'\ge2\) and put \(n=2h'\). In this
+paragraph \(P=(\nu,h')\) is untwisted, \(d_v=c_P(v)-h'\),
+\(b_P=\sum_v d_v\), and \(F_P=\widetilde\Xi_{P,1}\).
+The marked set \(S_g=\mathcal M\) and the rank determine
+both finite levels. The source level is principal at the
+marked places, and the receiver level fixes \(e_1\) modulo
+each marked place. By the definitions in
+Section~\ref{sec:fit-euler-insertion}, the finite datum
+\(\varphi_{\mathcal M}\) is the standard vacuum with the split
+Schrödinger factor
+\(\Psi(X)=\prod_{w\in\mathcal M}1_{X_w\in e_1+\mathfrak p_w\OO_w^n}\).
+The source and receiver class weights are the reciprocals of
+the corresponding stabilizer orders. In particular the levels,
+these weights and the finite datum are independent of \(\nu\)
+and of the jet degrees.
+
+Let \(\sigma\) fix \(K\), put \(\sigma'=c\sigma c\) for
+complex conjugation \(c\), and let \(p\) be the permutation
+of \(\Phi\) given by \(p(v)=\sigma\circ v\). The identity
+\(c(v(x))=v(\bar x)\) gives
+\(\sigma'\circ v=\sigma\circ v\) on \(E\).
+For a finite point \(u\) of \(U(1)\), read \(\nu(u)\) with
+infinite component equal to one. In the finite source class
+group, a power \(u^N\) has a representative \(a_f k\)
+with \(a\in E^\times\), \(a\bar a=1\), and \(k\) in the principal level.
+Thus \(\nu(u)^N=\prod_v v(a)^{c_P(v)}\).
+The absolute value of every \(\sigma(v(a))\) is one,
+because \(a\bar a=1\). Hence
+\[
+|\sigma(\nu(u))|=1,\qquad
+\sigma'(\nu(u))=\overline{\sigma(\nu(u)^{-1})}
+=\sigma(\nu(u)).
+\]
+The same equality holds for the tame values on residue
+units. Define \(\nu^\sigma\) by this finite part and
+the archimedean character with weights
+\(-c_P(p^{-1}(v))\). Its value on each rational norm-one
+point is one, by applying \(\sigma\) to the relation
+between the old finite and archimedean parts on that point.
+Its finite part has the same unramified places and the
+conjugated tame characters. Thus both \(\sigma\) and
+\(\sigma'\) give the same pair \(P^\sigma=(\nu^\sigma,h')\)
+on the same finite levels. Let \(\Xi^\sigma=\Xi_{P^\sigma,1}\),
+and let \(P_p\) reindex the Weyl coordinates by sending the
+factor at \(v\) to the factor at \(p(v)\).
+
+For \(\tau\in\{\sigma,\sigma'\}\), use the map \(L_\tau\) and
+scale \(t_\tau\) from Appendix~\ref{sec:arch-theta-conjugates}
+on \(\operatorname{Hom}(I_1,I_n)\).
+Write \(b_\tau=z_\tau a_\tau\), where \(z_\tau\bar z_\tau=1\)
+and \(a_\tau\in\widehat{\OO}_E^\times\).
+Choose \(a_{\tau,w}=1\) at each \(w\in\mathcal M\) and
+\(a_{\tau,\bar w}=(b_\tau\bar b_\tau)_{\bar w}\) at its
+conjugate. This is possible because the marked places
+are disjoint from their conjugates. At the other places
+use the unit norm decomposition of that appendix. Then
+\[
+L_\tau\varphi_{\mathcal M}
+=l_\tau\,\omega(z_\tau I_n)\varphi_{\mathcal M},
+\qquad l_\tau\ne0 .
+\]
+Indeed, on the integral box at the marked places expand
+the indicator of \(e_1\) modulo the marked primes by
+finite additive Fourier inversion. A character of the
+box modulo these primes has the form
+\(\psi_0(\bar y\cdot X)\) for \(y\) supported at their
+conjugates, where \(\psi_0\) is the finite additive
+character of conductor \(\widehat{\OO}_E\) in the
+integral lattice coordinates. Its
+factor in the expansion names \(\rho_f(y)\) on the
+vacuum. After applying \(L_\tau\) and moving
+\(\omega(z_\tau I_n)\) outside, the new operator is
+\(\rho_f(a_\tau y)\). Since \(a_{\tau,w}=1\) at the
+marked places, its phase on the box is
+\(\psi_0(b_\tau\bar b_\tau\,\bar y\cdot X)
+=\tau(\psi_0(\bar y\cdot X))\).
+The Fourier coefficients are conjugated by the same
+\(\tau\). Their sum reconstructs the original zero-one
+indicator. This gives the displayed identity with the
+vacuum scalar \(l_\tau\), which depends only on the rank,
+the marked set and \(\tau\).
+
+Write \(R_{\tau,q}(M)=\tau(\Delta_q(M))/\Delta_q(M)\) for
+the ratio of finite Weil multipliers in rank \(q\).
+The relation of Appendix~\ref{sec:arch-theta-conjugates}
+and \(L_\tau\ne0\) give
+\(R_{\tau,n}(MM')=R_{\tau,n}(M)R_{\tau,n}(M')\) by applying
+the relation twice and using the representation law for
+\(\omega\). For a finite norm-one scalar \(u\), choose the idele \(a\)
+with \(a\widehat{\OO}_E=\widehat{\OO}_E\cap
+u^{-1}\widehat{\OO}_E\). The ideals of \(ua\) and \(\bar a\)
+are equal. In fact their
+valuations at \(w\) are both \(\max(0,v_w(u))\).
+The multiplier formula there therefore gives
+\(\overline{\Delta_1(u)}=\upsilon_1(u)\Delta_1(u)\),
+using the finite-unit invariance of \(\chi_f\) and
+the norm-one condition on \(u\). As
+\(\Delta_1(u)\overline{\Delta_1(u)}\) is a rational
+lattice index, this also gives
+\[
+R_{\tau,1}(u^{-1})^2
+=\frac{\tau(\upsilon_1(u))}{\upsilon_1(u)} .
+\]
+For finite source and receiver points \(u,h\), put
+\(A(u,h)=hu^{-1}\). The lattice intersection defining
+the multiplier of \(A(u,1)\) is a product of \(n\)
+rank-one intersections. Thus
+\[
+R_{\tau,n}(A(u,1))=R_{\tau,1}(u^{-1})^n.
+\]
+For \(\beta=\nu\upsilon_1^{h'}\) and
+\(\beta^\sigma=\nu^\sigma\upsilon_1^{h'}\), this gives
+\[
+\tau(\beta(u)^{-1})R_{\tau,n}(A(u,1))
+= \tau(\nu(u))^{-1}\tau(\upsilon_1(u))^{-h'}
+\left(\frac{\tau(\upsilon_1(u))}{\upsilon_1(u)}
+\right)^{h'}
+=\beta^\sigma(u)^{-1}.
+\]
+
+The unscaled lift applies the Weyl jet to the source
+class sum with terms
+\[
+\beta(u)^{-1}\,\omega(A(u,h))\varphi_{\mathcal M}.
+\]
+The jet functional has rational coefficients in
+the Taylor series, with multidegree \((d_v)_v\).
+Indeed its coordinate polynomials are the entries of
+the one-row Schur matrix evaluated on the column
+variables, and each Taylor coefficient is multiplied
+by its multi-index factorial. The change of jet scale
+therefore contributes \(t_\tau^{b_P}\) after the
+reindexing \(P_p\).
+By the finite identities just proved, the conjugated
+summand uses
+\(\omega(A(u,h))\omega(z_\tau I_n)
+=\omega(A(uz_\tau^{-1},h))\).
+Changing \(u\) to \(uz_\tau^{-1}\) permutes the
+source classes with their weights, since \(U(1)\) is
+abelian and this translation preserves their stabilizers.
+The splitting factor then satisfies
+\(\beta^\sigma(u)^{-1}
+=\beta^\sigma(z_\tau)^{-1}
+\beta^\sigma(uz_\tau^{-1})^{-1}\).
+Thus the identity on the full source sums, at every
+finite receiver point \(h\), is
+\[
+P_p\,\tau\big((c_{\rm jet}^{b_P}\Xi_{P,1})(h)\big)
+= \lambda_\tau(P)R_{\tau,n}(h)\Xi^\sigma(h),\qquad
+\lambda_\tau(P)=t_\tau^{b_P}l_\tau\beta^\sigma(z_\tau)^{-1}.
+\]
+
+Let \(G_{\mathbf d}\) denote the rational Weyl Gram
+matrix for these weights. The permutation \(P_p\)
+carries it to the Gram matrix for \(\Xi^\sigma\),
+since the latter is the tensor product of the same
+local Weyl Gram matrices in permuted order. For
+\(U_P=c_{\rm jet}^{b_P}\Xi_{P,1}\), the conjugated norm
+is the mixed receiver class sum
+\[
+\sigma(\|U_P\|^2)=
+\sum_{[h]}\frac{1}{a_{[h]}}\,
+\overline{\sigma'(U_P(h))}^{\,T}
+G_{\mathbf d}\,\sigma(U_P(h)).
+\]
+Here \(a_{[h]}\) is the receiver class stabilizer
+order. The two Weil factors cancel at each \(h\):
+\[
+R_{\sigma,n}(h)\overline{R_{\sigma',n}(h)}
+=\frac{\sigma(\Delta_n(h)\overline{\Delta_n(h)})}
+{\Delta_n(h)\overline{\Delta_n(h)}}=1 .
+\]
+The class sum is therefore
+\[
+\overline{\lambda_{\sigma'}(P)}\lambda_\sigma(P)\|\Xi^\sigma\|^2.
+\]
+Using \(F_P=\kappa_0^n\bar\pi_g^{\,b_P}U_P\),
+\(\pi_g\bar\pi_g=g\), and \(|t_\tau|^2=\Omega^{-1}\), we obtain
+\[
+|\sigma(\|F_P\|^2)|
+= |\sigma((\kappa_0\bar\kappa_0)^n)|\,
+|l_{\sigma'}l_\sigma|\,(g/\Omega)^{b_P}
+\|\Xi^\sigma\|^2 .
+\]
+
+Apply \eqref{eq:fit-rank-one-exact-norm} to
+\(\Xi^\sigma\) with empty twist modulus. This
+calculation uses the same marked indicator also
+when the tame character on a marked place is
+trivial, since the local source subgroup reduces
+to one there. The quotient volumes, the zeta
+factor and the marked factors in that formula
+depend only on the common rank and marked set.
+The hook product is \(\prod_v d_v!\). With
+\(d_c=\prod_v\binom{n+d_v-1}{d_v}\) the resulting identity is
+\[
+\log|\sigma(\|F_P\|^2)|
+= C_{\sigma,n}+\sum_v J(d_v)
++\log d_c+\log L^{\mathcal M}(h',(\nu^\sigma)^{-1}),
+\]
+with \(C_{\sigma,n}\) common to all these pairs.
+The \(L\)-value is positive by the Euler factors in
+Section~\ref{sec:fit-euler-insertion}. At every prime
+of \(E\) a present Euler factor contributes to the
+logarithm an absolute value bounded by
+\(-\log(1-(\operatorname{N}w)^{-h'})\le 2(\operatorname{N}w)^{-2}\).
+Summing over primes gives at most \(4f\), since
+\([E:\Q]=2f\) and \(\sum_{p\ {\rm prime}}p^{-2}<1\).
+Thus \(R_{\sigma,P}=\log d_c+\log L^{\mathcal M}
+(h',(\nu^\sigma)^{-1})\) is at least \(-4f\), and is at
+most \(4f\) when \(d_v=0\) for all \(v\).
+
+For the flat pair \(P^{\rm flat}=(\upsilon_1^{-h'},h')\)
+keep the same marked levels and use \(F_{\rm flat}=
+\widetilde\Xi_{P^{\rm flat},1}\).
+The finite integral estimate for the actual class
+pairings in Section~\ref{sec:fit-euler-insertion}
+gives \(M_g g^{8fh'}\|F_{\rm flat}\|^2\) integral at
+every finite embedding. Indeed, \(q_I=1\), \(b_P=0\)
+and the Fourier denominator \(D_P\) is \(g^{4fh'}\).
+The exact norm formula makes this value nonzero.
+For the original \(F_1\) take the height witness
+\[
+Z=\frac{M_g g^{8fh'}\|F_{\rm flat}\|^2}{\|F_1\|^2}.
+\]
+At each finite embedding,
+\(|\iota(Z\|F_1\|^2)|_\ell\le1\).
+At complex embeddings the common constant cancels
+between the two log-norm formulas, giving
+\[
+\log|\sigma(Z)|
+\le \log M_g+f(8h'\log g+8)-\sum_v J(d_v)
+\le B_0-\sum_v J(w_0(v)).
+\]
+Indeed \(d_v-w_0(v)=j(h-1)-(t-11m-1)/2-h'\ge0\)
+in the stated range, \(g>\Omega\) for large \(x\)
+and \(J\) is then increasing. The remaining cost
+is polynomially bounded in \(x\) by
+\(\log M_g\le f(rt_{\max})^2\log g\) and the
+parameter bounds, whereas \(B_0=\calB/(mk)\)
+grows faster than any power of \(x\).
+Since \(Z\) is real, \(\sigma(Z)=(\sigma c)(Z)\);
+this proves the same bound when \(\sigma\) induces
+the nontrivial automorphism of \(K\). Thus
+\(\operatorname{ht}(\|F_1\|^2)\le B_0-\sum_v J(w_0(v))\).
+
+The ramified ratio \(\rho_2(\eta)^{-1}\) has height at most
+\(x^{999}\). Thus \eqref{eq:rank-one-lvalue}, multiplicativity of
+the height bound, \(x^{999}\le B_0\), and
+\(|N_g|_\ell\le1\) give
+\[
+\operatorname{ht}\bigl(\rho_{\nu,h',1}(\vartheta_\iota^j)^{-1}\bigr)
+\le 6B_0-\mathfrak U .
+\]
+There are \(k/2\) such ratios in the first product. The remaining
+\(7m/2+m+m/2=5m\) are the ramified comparisons, of inverse height
+at most \(x^{999}\) each. Squaring the product and discarding
+the unit conductor factors gives \eqref{eq:scalar-height-one}.

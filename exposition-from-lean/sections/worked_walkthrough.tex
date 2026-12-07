@@ -1,0 +1,226 @@
+\clearpage
+\section*{A worked walkthrough: following one scale through the proof}\label{sec:worked-walkthrough}
+\addcontentsline{toc}{section}{A worked walkthrough: following one scale through the proof}
+
+This section complements the Overview of the proof by tracing how the scales, exponents, and inequalities of Part~I fit together on a concrete arithmetic choice. It introduces no new results or proof steps: every displayed relation in Part~2 cites the numbered statement in Part~I or Appendix~A from which it is taken, using that statement's constants and symbols, and any relation that records only an order of magnitude is marked explicitly as asymptotic.
+
+Why is there no literal small-integer example of an admissible datum? Definition~\ref{grh:main:2:cec3a9b89b2e} requires the logarithmic scales $X=\log x$, $X_1=\log x_1$, and $B=\log b$ to satisfy $10^{12}c\le\log B$, $100\log B\le X$, $10^6X\le X_1$, $10^6X_1\le B$, and $6\log X_1\le\log B$, together with level primes $g_0,g_1\in[b^{10},b^{11}]$. Since $c\ge 6$ (Definition~\ref{grh:main:2:b08674f32529} and the proof of Proposition~\ref{grh:main:1:65d07715ddf2}), one already has $B\ge\exp(6\cdot 10^{12})$, so no small integers satisfy the admissibility inequalities. Instead, Part~1 gives a heuristic finite-dimensional model of the covolume comparison, Part~2 fixes the minimal arithmetic parameter record for $\zeta(s)$ and tracks every quantity symbolically at a large scale $x$, and Part~3 records how four structural choices of Part~I are used in the argument.
+
+Following Chapter~1, we write $d_P$ for the quadratic prime parameter (denoted $d$ in Chapter~2) and reserve $d=\dim_{\mathbb C}\mathcal R_D$ for the dimension of the good row space (Definition~\ref{grh:main:4:84cd3a807d2d}).
+
+\subsection*{Part 1: The covolume comparison in a heuristic model}
+
+The finite-dimensional inner-product model below is a heuristic analogy meant to illustrate how the covolume comparison cancels the main height $H$ and isolates the total remainder $R$; it does not assert any upper bound beyond what Part~I proves.
+
+In Chapters~1 and~3--7, the argument compares an upper bound and a lower bound for the squared covolume of a linearly independent family of $n$ rows in the $d$-dimensional good row space $\mathcal R_D$, with $n$ close to $d$. As a heuristic picture, think of $n$ linearly independent vectors $v_1,\ldots,v_n$ in a $d$-dimensional Hermitian inner product space, modeling the untwisted theta lifts $\Theta_1 y_1,\ldots,\Theta_1 y_n$ of a basis of a large subspace of $\mathcal R_D$.
+
+\paragraph{The upper bound and where $-mR$ enters.}
+In the actual proof, the vectors $y_i$ are built by applying rationally rescaled projected Poincaré maps $B_{s_{\mathsf G}}=qP_{s_{\mathsf G}}^{\mathrm{proj}}$ (with $s_{\mathsf G}$ in the translation group $\mathsf G$ of Definition~\ref{grh:main:1:97f039f05615}) to short everywhere integral ramified columns (Lemma~\ref{grh:main:1:4603e0c07d44}). The term $-mR$ does not come from the rational factor $q$: it enters directly through the archimedean height per row $h_0\le H-mR+\mathcal B$ (Lemma~\ref{grh:main:3:f67d922d5196}). Before rescaling, the archimedean size bound for the seesaw chain includes the additional term $+2\sum_{p\in\mathcal P_{\mathrm{ns}}}\operatorname{gain}(p)\log p$, where $\mathcal P_{\mathrm{ns}}$ is the set of primes $p<\lceil x_1\rceil$ with $\chi_K(p)\ne1$, $\chi_K$ is the Legendre character modulo $d_P$, and $\operatorname{gain}(p)$ is the local divisibility gain (Lemma~\ref{grh:main:3:25fcdcbd1640}, Definitions~\ref{grh:main:3:c60fa6075ca3} and~\ref{grh:main:3:b2b09a84fd56}). At a small nonsplit prime $p$, write $A_p(y,\tau)$ for the local divisibility request at trial weight $y$ and infinite place $\tau$. Then
+\begin{grhdisplay}
+\begin{aligned}
+A_p(y,\tau)&=\frac{1-\chi_K(p)}{2}\sum_{\substack{\nu\in\mathbb N,\ \nu\ge1\\ \nu\text{ odd or }p=d_P}}
+\max\!\left(\frac{y}{p^\nu}-w^{\mathrm{nom}}(\iota_s(-p^\nu)\tau),0\right),\\
+\operatorname{gain}(p)&=m\left(\sum_{\tau\in\mathrm{Tops}} A_p(a,\tau)+k\sum_{\tau\in\Phi} A_p(w^{\mathrm{nom}}(\tau),\tau)\right).
+\end{aligned}
+\end{grhdisplay}
+Here $m$ is the lift count, $k$ is the column rank, $a$ is the rounded weight scale, and $\mathrm{Tops}$ consists of the places in the identity class modulo the base modulus $N_0$ within the set $\Phi$ of infinite places. The nominal weight $w^{\mathrm{nom}}$ is $a/x$ on the thick-place set $\mathcal T$ and $a/x_1$ elsewhere. For an integer $u$, $\iota_s(u)$ is the infinite place labeled by $u\bmod N_1(s)$ when that class is a unit and the identity place otherwise, where $N_1(s)$ is the cyclotomic order at tower stage $s$. The same gain enters the $p$-adic divisibility bound for the chain. Multiplying by a single positive rational $q$ (Lemma~\ref{grh:main:3:24fd765b470e}) cancels this divisibility gain against its archimedean counterpart up to an error of $2\mathcal B$ (via Lemma~\ref{grh:main:3:f8f8e88fa166}), while the resulting row family has finite-place index at most $\delta$ in the sense of Definition~\ref{grh:main:1:1b9301672132}.
+
+In the heuristic model, after this rescaling each vector $v_i$ satisfies $\|v_i\|^2\le\exp(h_{\mathrm{cov}})$ with $h_{\mathrm{cov}}=H-mR+L_0$ (modeled on Lemma~\ref{grh:main:1:4603e0c07d44}). By Hadamard's inequality for the Gram determinant, the squared covolume of $(v_1,\ldots,v_n)$ is at most the product of the squared norms:
+\begin{grhdisplay}
+\bigl|\det\bigl(\langle v_i,v_j\rangle\bigr)_{1\le i,j\le n}\bigr|
+\le\prod_{i=1}^{n}\|v_i\|^2
+\le\exp(nh_{\mathrm{cov}}),
+\qquad
+h_{\mathrm{cov}}=H-mR+L_0
+\qquad
+\text{(heuristic model of Corollary~\ref{grh:main:1:d6fa711673d1}).}
+\end{grhdisplay}
+
+\paragraph{The lower bound and why only $H$ appears.}
+On the row side, one compares the untwisted row volume $Z_1$ against twisted row volumes $Z_\vartheta$ over a family of $m$-fold twists $\vartheta$. Extending the $n$ vectors to a full basis of the $d$-dimensional space and combining the archimedean covolume bound $V=nh_{\mathrm{cov}}$ with the $p$-adic index bound $\delta$ controls the forward ratio $Z_\vartheta/Z_1$ by $V+2\delta+db$ (modeled on Lemma~\ref{grh:main:1:737e5440c4fb}). In the opposite direction, the row volume factors across the $m$ theta-lift stages (Lemma~\ref{grh:main:1:b626f7d95405}), and Lemma~\ref{grh:main:6:57619639d252} bounds the height of each stage's reciprocal ratio $\lambda_j(1)/\lambda_j(\vartheta)$ ($1\le j\le m$, Definition~\ref{grh:main:3:8b65edd98fc9}) by $dk(LB_0-\operatorname{dir\,cost})$, with $L=\log b$ and $B_0=\mathcal B/(mk)$. This bound involves the level-zero jet sizes and the prime sums at nominal weights (Definition~\ref{grh:main:3:283eebb0b611}), not the prime sums at $a$ over $\mathrm{Tops}$ that define $R$ (Definition~\ref{grh:main:3:24806d5bac2c}). Summing over the $m$ stages gives $d(L_0-H)$, since $mkB_0=\mathcal B$ and $mk\,\operatorname{dir\,cost}=H$, with no $R$ term (proof of Lemma~\ref{grh:main:5:3f43bc69c21a}).
+
+Applying the product formula to the constant product $(Z_\vartheta/Z_1)^2\cdot(Z_1^2/Z_\vartheta^2)=1$ (modeled on Lemma~\ref{grh:main:5:50f14e6b6adf} and Lemma~\ref{grh:main:5:5703923238fe}) forces the combined height bound to be nonnegative, giving the heuristic lower bound
+\begin{grhdisplay}
+d(H-3L_0)\le V+2\delta
+\qquad
+\text{(heuristic model of Lemma~\ref{grh:main:1:2c23ab402db2}).}
+\end{grhdisplay}
+
+\paragraph{Cancellation of $H$.}
+Substituting $V=nh_{\mathrm{cov}}=dh_{\mathrm{cov}}+(d-n)(-h_{\mathrm{cov}})$ and $h_{\mathrm{cov}}=H-mR+L_0$ into the heuristic lower bound gives
+\begin{grhdisplay}
+d(H-3L_0)\le d(H-mR+L_0)+(d-n)(-h_{\mathrm{cov}})+2\delta.
+\end{grhdisplay}
+Dividing by $d>0$ cancels the main height $H$ identically and rearranges to
+\begin{grhdisplay}
+mR\le 4L_0+\frac{d-n}{d}(-h_{\mathrm{cov}})+\frac{2\delta}{d}
+\qquad
+\text{(heuristic rearrangement).}
+\end{grhdisplay}
+In Part~I the three terms on the right are controlled as follows: the dimension shortfall satisfies $(d-n)/d\le 4/b^2$ while $-h_{\mathrm{cov}}\le b^2x^{99}$ (Corollary~\ref{grh:main:1:d6fa711673d1}, proof of Proposition~\ref{grh:main:1:65d07715ddf2}); $4L_0+2\delta/d\le\bigl(4\log b+10\log(1+b^2)\bigr)\mathcal B$; and dividing the resulting bound $mR\le(\log b)^2\mathcal B$ by $maq_{\mathrm{thick}}$, with $m\ge\sqrt x$, gives the final estimate (proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}).
+
+\subsection*{Part 2: Tracking every scale for $\zeta(s)$}
+
+We now pass from the heuristic model to the exact statements of Part~I, fixing the minimal arithmetic parameter record covering the Riemann zeta function.
+
+\paragraph{Minimal arithmetic parameter record.}
+By Lemma~\ref{grh:main:1:fe378017973b}(5), $\zeta(s)$ is the Dirichlet $L$-function of the trivial character modulo $q=1$. In the proof of Theorem~\ref{grh:main:1:2257fd56cc55}, lifting this character to modulus $M=18480q$ gives the minimal modulus
+\begin{grhdisplay}
+N_0=M=18480=2^4\cdot 3\cdot 5\cdot 7\cdot 11,
+\qquad
+\varphi(18480)=3840
+\qquad
+\text{(Theorem~\ref{grh:main:1:2257fd56cc55}, Definition~\ref{grh:main:2:903dc5354af4}).}
+\end{grhdisplay}
+A parameter record $P=(N_0,d_P)$ in Definition~\ref{grh:main:2:903dc5354af4} requires $d_P$ prime, $N_0\mid 2(d_P+1)$, and $N_0\nmid d_P+1$, which is equivalent to $d_P\equiv N_0/2-1=9239\pmod{18480}$ (see the remark following Definition~\ref{grh:main:2:903dc5354af4}). The least prime in this residue class is $d_P=9239$ itself: $9239$ is prime, $2(9239+1)=18480$, $18480\nmid 9240$, and $9239\equiv 7\pmod 8$. Furthermore, $(d_P+1)/4=2310=2\cdot 3\cdot 5\cdot 7\cdot 11$, so every prime $p\in\{2,3,5,7,11\}$ divides $(d_P+1)/4$ (Lemma~\ref{grh:main:2:f65222459c10}), satisfies $\chi_K(p)=1$ (Lemma~\ref{grh:main:2:055fbb622977}), and splits in $K=\mathbb Q(i\sqrt{9239})$ (Proposition~\ref{grh:main:2:4c019244e542}); consequently every prime with $\chi_K(p)\ne 1$ satisfies $p\ge 13$ (Corollary~\ref{grh:main:2:e880dc96477c}). Note that Lemma~\ref{grh:main:1:ae12d0c36fa5} and Theorem~\ref{grh:main:1:2257fd56cc55} require Proposition~\ref{grh:main:1:9135b7d5f6cd} for all primes $p\equiv 9239\pmod{18480}$; we fix $d_P=9239$ as the concrete representative to track the scales.
+
+Fix $\varepsilon=10^{-3}$, which satisfies $0<\varepsilon/6$ and $\varepsilon<1/100$ (Theorem~\ref{grh:main:2:090005bd5914}, Proposition~\ref{grh:main:1:9135b7d5f6cd}). Let $x\gg 1$ be sufficiently large in the sense of Theorem~\ref{grh:main:2:090005bd5914} and Proposition~\ref{grh:main:1:9135b7d5f6cd}, and set $X=\log x$ and $t=10^6\log x=10^6X$.
+
+\paragraph{Scale and parameter summary.}
+The table below records each quantity of the admissible datum $D$ supplied by Theorem~\ref{grh:main:2:090005bd5914}, separating the exact relations proved in Part~I from the resulting asymptotic orders of magnitude as $x\to\infty$ with $\varepsilon=10^{-3}$ fixed.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Exact relation and Part~I source} & \textbf{Size for $\varepsilon=10^{-3}$ (exact where $=$ is written; $\asymp$, $\sim$ as $x\to\infty$)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Quantity} & \textbf{Exact relation and Part~I source} & \textbf{Size for $\varepsilon=10^{-3}$ (exact where $=$ is written; $\asymp$, $\sim$ as $x\to\infty$)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$N_0,d_P$ &
+  $N_0=18480$, $d_P=9239$; $N_0\mid 2(d_P+1)$, $N_0\nmid d_P+1$ (Def.~\ref{grh:main:2:903dc5354af4}). &
+  Fixed; $\varphi(N_0)=3840$. \\ \addlinespace[3pt]
+$X,B,b$ &
+  $X=\log x$, $B=\log b=x^\varepsilon$, $b=\exp(B)$ (Def.~\ref{grh:main:2:cec3a9b89b2e}, Thm.~\ref{grh:main:2:090005bd5914}). &
+  $B=x^{10^{-3}}$, $b=\exp(x^{10^{-3}})$. \\ \addlinespace[3pt]
+$X_1,x_1$ &
+  Initially $X_1=\log x_1=x^{\varepsilon/6}\ge t^2$ with $t=10^6X$ (Thm.~\ref{grh:main:2:090005bd5914}); later replaced by $u\in[t,t^2]$ (Lem.~\ref{grh:main:1:d623f6212a34}, Prop.~\ref{grh:main:1:9135b7d5f6cd}). &
+  Initially $X_1=x^{10^{-3}/6}$; after adjustment, $10^6\log x\le\log x_1\le 10^{12}(\log x)^2$. \\ \addlinespace[3pt]
+$m$ &
+  $m=2^{e+1}$ for some $e\in\mathbb N$, with $\sqrt x\le m\le 2\sqrt x$ (Def.~\ref{grh:main:2:cec3a9b89b2e}). &
+  $m\asymp x^{1/2}$ (in particular $m\ge\sqrt x$). \\ \addlinespace[3pt]
+$r,k$ &
+  $r=3^{e'+1}$ for some $e'\in\mathbb N$, with $x^5\le r\le 3x^5$ (Def.~\ref{grh:main:2:cec3a9b89b2e}); $k=(r+1)\dotminus m=r+1-m$ (Def.~\ref{grh:main:2:9bfad140ffaa}). &
+  $r\asymp x^5$, $k\sim r\asymp x^5$. \\ \addlinespace[3pt]
+$s,A_s$ &
+  $s=22(e+1)\le 32X$; $A_s=3^{\lfloor\log_3 s\rfloor+5}$ with $81s<A_s\le 243s$ for $s\ge 1$ (Def.~\ref{grh:main:2:79bf0972bc10}, Def.~\ref{grh:main:2:cec3a9b89b2e}). &
+  $s=\frac{11}{\log 2}X+O(1)\approx 15.87\,X$, $A_s\asymp X$. \\ \addlinespace[3pt]
+$q_{\mathrm{top}},f$ &
+  $q_{\mathrm{top}}=|\mathrm{Tops}|=A_s2^s$ (Def.~\ref{grh:main:2:79bf0972bc10}, Def.~\ref{grh:main:2:52c63e52ad03}, Lem.~\ref{grh:appendix:grh_card_place_class_eq}); $f=|\Phi|=\varphi(N_0)q_{\mathrm{top}}$ (Prop.~\ref{grh:main:1:9135b7d5f6cd}). &
+  Since $2^s=m^{22}\asymp x^{11}$, $q_{\mathrm{top}}\asymp x^{11}\log x$ and $f=3840\,q_{\mathrm{top}}\asymp x^{11}\log x$. \\ \addlinespace[3pt]
+$q_{\mathrm{thick}}$ &
+  $q_{\mathrm{thick}}=|\mathcal T|\ge q_{\mathrm{top}}/\log b$ (Thm.~\ref{grh:main:2:090005bd5914}, Prop.~\ref{grh:main:1:9135b7d5f6cd}). &
+  At least $q_{\mathrm{top}}x^{-10^{-3}}$; $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}\le x^{10^{-3}}$. \\ \addlinespace[3pt]
+$g_0,g_1$ &
+  Distinct primes with $b^{10}\le g_i\le b^{11}$ and $M_\omega(s)^2\mid g_i-1$ (Def.~\ref{grh:main:2:cec3a9b89b2e}). &
+  $\log g_i\in[10x^{10^{-3}},11x^{10^{-3}}]$. \\ \addlinespace[3pt]
+$a$ &
+  $a=\operatorname{round\,up}_D(xb)=N_1\lceil xb/N_1\rceil_{\mathbb N}$ with $N_1=N_0A_s2^s$ (Def.~\ref{grh:main:2:b3a038ed6e1a}). &
+  $a\sim xb$ (since $N_1\asymp x^{11}\log x\ll b$). \\ \addlinespace[3pt]
+$\mathcal B,L_0$ &
+  $\mathcal B=fa(\log b)^3$ (Def.~\ref{grh:main:2:882f9a383666}); $L_0=\mathcal B\log b=fa(\log b)^4$ (Ch.~1, Section~1.2). &
+  $\mathcal B\asymp fxb\,x^{3\cdot 10^{-3}}$, $L_0\asymp fxb\,x^{4\cdot 10^{-3}}$. \\
+\end{longtable}
+
+\paragraph{Step 1: The five scale inequalities.}
+By Definition~\ref{grh:main:2:cec3a9b89b2e} (and Theorem~\ref{grh:main:2:090005bd5914}), the three logarithmic scales $X=\log x$, $X_1=\log x_1$, and $B=\log b$ satisfy
+\begin{grhdisplay}
+10^{12}c\le\log B,\qquad
+100\log B\le X,\qquad
+10^6X\le X_1,\qquad
+10^6X_1\le B,\qquad
+6\log X_1\le\log B
+\qquad
+\text{(Definition~\ref{grh:main:2:cec3a9b89b2e}).}
+\end{grhdisplay}
+As noted in the proof of Proposition~\ref{grh:main:1:65d07715ddf2}, the parameter constant satisfies $c\ge 6$, so the first four inequalities immediately force $X=\log x\ge 6\cdot 10^{14}>0$, $L=\log b=B\ge 10^{12}\log x\ge 25$, and $b=e^B\ge x^{10^{12}}$. For the datum of Theorem~\ref{grh:main:2:090005bd5914} one has in addition $\log b=x^{\varepsilon}=x^{10^{-3}}$, so $b=\exp(x^{10^{-3}})$, which exceeds every fixed power of $x$ once $x$ is large enough.
+
+\paragraph{Step 2: Upper bound on the covolume (Chapters~3 and~4).}
+By Lemma~\ref{grh:main:3:f67d922d5196}, the height per row satisfies $h_0\le H-mR+\mathcal B$. Choosing the positive rational $q$ via Lemma~\ref{grh:main:3:24fd765b470e} cancels the prime-gain sum $2\sum_{p\in\mathcal P_{\mathrm{ns}}}\operatorname{gain}(p)\log p$ in Lemma~\ref{grh:main:3:25fcdcbd1640} up to $2\mathcal B$ (via Lemma~\ref{grh:main:3:f8f8e88fa166}) and yields Lemma~\ref{grh:main:1:4603e0c07d44} (proved as Lemma~\ref{grh:main:3:4603e0c07d44}): with $h_{\mathrm{cov}}=H-mR+L_0$, the short columns $\phi\in\mathcal C_{\mathrm{ram},\mathrm{int}}$ satisfying $\|\Theta_1 B_s\phi\|_\sigma^2\le\exp(h_{\mathrm{cov}})$ for every translate $s\in\mathsf G$ and every $\sigma\in\operatorname{Aut}(\mathbb C)$ span $V^{\mathrm{ram}}$, while for every finite subset $T\subseteq\mathsf G$, every finitely indexed family of rows drawn from $\bigcup_{s\in T}B_s(\mathcal C_{\mathrm{ram},\mathrm{int}})$ has index at most $|T|d_V\mathcal B$. By Lemma~\ref{grh:main:1:35f2bb383fbc} (proved in Chapter~4 as Proposition~\ref{grh:main:4:4efc58b8af75}), some finite set $T\subseteq\mathsf G$ with $|T|d_V\le 5d\log(1+b^2)$ has the property that the images of the maps $P_s^{\mathrm{proj}}$, $s\in T$, span a subspace of dimension at least $(1-4/b^2)d$. Combining these two inputs, Corollary~\ref{grh:main:1:d6fa711673d1} produces a linearly independent family $y=(y_1,\ldots,y_n)$ of rows satisfying
+\begin{grhdisplay}
+(1-4/b^2)d\le n\le d,\qquad
+\delta=|T|d_V\mathcal B\le 5d\log(1+b^2)\mathcal B,\qquad
+\operatorname{covol}_\sigma(\Theta_1 y)\le\exp(nh_{\mathrm{cov}})
+\qquad
+\text{(Corollary~\ref{grh:main:1:d6fa711673d1}),}
+\end{grhdisplay}
+for every $\sigma\in\operatorname{Aut}(\mathbb C)$, where $\operatorname{covol}_\sigma$ denotes the squared covolume of Definition~\ref{grh:main:1:0c945b0fe1d2} (the notation of Lemma~\ref{grh:main:5:7acf3e79fc93}) and $h_{\mathrm{cov}}=H-mR+L_0$ (Lemma~\ref{grh:main:1:4603e0c07d44}).
+
+\paragraph{Step 3: Lower bound on the covolume (Chapters~5, 6, and~7).}
+Theorem~\ref{grh:main:7:5e8002213af7} ($=$ Lemma~\ref{grh:main:1:5e8002213af7}) supplies a fit family $(\vartheta_{\ell,\iota})_{(\ell,\iota)\in\mathcal I}$ of $m$-fold twists (Definition~\ref{grh:main:1:0620b1ccdc19}), where $\mathcal I$ consists of pairs $(\ell,\iota)$ with $\ell$ prime and $\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$ a field isomorphism (Definition~\ref{grh:appendix:grh_prime_padic_iso}). For $V=nh_{\mathrm{cov}}$, Lemma~\ref{grh:main:1:737e5440c4fb} (proved as Lemmas~\ref{grh:main:5:7acf3e79fc93} and~\ref{grh:main:5:3f43bc69c21a}, using the factorization Lemma~\ref{grh:main:1:b626f7d95405} and the single-layer height bound Lemma~\ref{grh:main:6:57619639d252}) gives the height bound $V+2\delta+db$ for $(Z_{\vartheta_{\ell,\iota}}/Z_1)$ and the height bound $2d(2L_0-H)$ for $(Z_1^2/Z_{\vartheta_{\ell,\iota}}^2)$. Applying the product formula to $(Z_{\vartheta_{\ell,\iota}}/Z_1)^2\cdot(Z_1^2/Z_{\vartheta_{\ell,\iota}}^2)=1$ gives $0\le 2(V+2\delta+db)+2d(2L_0-H)$ (proof of Lemma~\ref{grh:main:1:2c23ab402db2}); since $db\le dL_0$, Lemma~\ref{grh:main:1:2c23ab402db2} (proved in full as Theorem~\ref{grh:main:5:2c23ab402db2}) yields
+\begin{grhdisplay}
+d(H-3L_0)\le V+2\delta
+\qquad
+\text{(Lemma~\ref{grh:main:1:2c23ab402db2}, Theorem~\ref{grh:main:5:2c23ab402db2}).}
+\end{grhdisplay}
+
+\paragraph{Step 4: Cancelling $H$ and bounding $mR$.}
+Apply Lemma~\ref{grh:main:1:2c23ab402db2} to the family of Corollary~\ref{grh:main:1:d6fa711673d1} with $V=nh_{\mathrm{cov}}$ and $h_{\mathrm{cov}}=H-mR+L_0$. Lemma~\ref{grh:appendix:grh_abs_main_height_add_remainder_le} gives $|H|+m|R|\le b^2x^{99}$, and since $L_0>0$ this implies $-h_{\mathrm{cov}}\le b^2x^{99}$. Substituting $0\le d-n\le 4d/b^2$ and $\delta\le 5d\log(1+b^2)\mathcal B$ yields the chain of inequalities in the proof of Proposition~\ref{grh:main:1:65d07715ddf2}:
+\begin{grhdisplay}
+\begin{aligned}
+d(H-3L_0) &\le nh_{\mathrm{cov}}+2\delta = dh_{\mathrm{cov}}+(d-n)(-h_{\mathrm{cov}})+2\delta \\
+          &\le d\bigl(H-mR+L_0+4x^{99}+10\log(1+b^2)\mathcal B\bigr)
+\end{aligned}
+\qquad
+\text{(proof of Proposition~\ref{grh:main:1:65d07715ddf2}).}
+\end{grhdisplay}
+Because $d>0$ (Lemma~\ref{grh:main:1:35f2bb383fbc}), dividing by $d$ cancels $H$ completely and leaves
+\begin{grhdisplay}
+mR\le 4L_0+4x^{99}+10\log(1+b^2)\mathcal B\le(\log b)^2\mathcal B=fa(\log b)^5
+\qquad
+\text{(Proposition~\ref{grh:main:1:65d07715ddf2}, Definition~\ref{grh:main:2:882f9a383666}).}
+\end{grhdisplay}
+The error terms are compared with $\mathcal B$ as follows. If $-h_{\mathrm{cov}}\ge0$, then $(d-n)(-h_{\mathrm{cov}})/d\le(4/b^2)(b^2x^{99})=4x^{99}$; if $-h_{\mathrm{cov}}<0$, this term is nonpositive. Since $a\ge xb$, $f\ge1$, and $b\ge x^{10^{12}}$, one has $x^{99}/\mathcal B\le x^{98}/(bL^3)\le L^{-3}$. Also $\log(1+b^2)\le 2L+\log 2$ and $4L_0=4L\mathcal B$. Dividing $4L_0+4x^{99}+10\log(1+b^2)\mathcal B$ by $\mathcal B$ therefore gives at most $24L+10\log 2+4L^{-3}<24L+14\le L^2$, since $L=\log b\ge25$ (proof of Proposition~\ref{grh:main:1:65d07715ddf2}).
+
+\paragraph{Step 5: Moving the second scale $x_1$ and closing the exponent.}
+For the prime-sum remainders, use $p=d_P$ and $M=N_0$. Put $t=10^6\log x$ and $c_{\mathrm{win}}=q_{\mathrm{top}}/q_{\mathrm{thick}}$. By Theorem~\ref{grh:main:2:090005bd5914}, $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b>0$, so $0\le c_{\mathrm{win}}\le\log b=x^\varepsilon\le x^{10^6}=e^t$ (proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}). Lemma~\ref{grh:main:1:d623f6212a34} therefore produces $u\in[t,t^2]$ such that
+\begin{grhdisplay}
+R_{p,M}(e^u)-c_{\mathrm{win}}R_{p,1}(e^u)\le e^{-t}=x^{-10^6}
+\qquad
+\text{(Lemma~\ref{grh:main:1:d623f6212a34}, Proposition~\ref{grh:main:1:9135b7d5f6cd}).}
+\end{grhdisplay}
+Because the datum from Theorem~\ref{grh:main:2:090005bd5914} initially satisfies $\log x_1=x^{\varepsilon/6}\ge t^2$, replacing $x_1$ by $e^u$ preserves all three second-scale constraints ($10^6\log x\le u\le x^{\varepsilon/6}\le(\log b)/10^6$ and $6\log u\le\log\log b$, where $x^{\varepsilon/6}$ is the original value of $\log x_1$) while leaving $x,b,a,f,m,\mathrm{Tops},\mathcal T$, and $c_{\mathrm{win}}$ unchanged (proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}). At this adjusted second scale, the prime-sum identity gives
+\begin{grhdisplay}
+R_{p,M}(x)=\frac{R}{aq_{\mathrm{thick}}}+R_{p,M}(x_1)-c_{\mathrm{win}}R_{p,1}(x_1)
+\qquad
+\text{(Lemma~\ref{grh:appendix:grh_remainder_eq}, Proposition~\ref{grh:main:1:9135b7d5f6cd}).}
+\end{grhdisplay}
+Substituting $mR\le fa(\log b)^5$ (Proposition~\ref{grh:main:1:65d07715ddf2}) and the window inequality yields
+\begin{grhdisplay}
+R_{p,M}(x)
+\le\frac{fa(\log b)^5}{maq_{\mathrm{thick}}}+x^{-10^6}
+\le\varphi(M)\frac{(\log b)^6}{\sqrt x}+x^{-10^6}
+=\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}
+\qquad
+\text{(proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}).}
+\end{grhdisplay}
+Every large auxiliary parameter cancels in the first term: $a$ cancels identically; $f=\varphi(M)q_{\mathrm{top}}$ cancels $q_{\mathrm{top}}$ against $q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b$ at the cost of one additional factor of $\log b$ (raising $(\log b)^5$ to $(\log b)^6=x^{6\varepsilon}$); and $m\ge\sqrt x$ supplies the saving $x^{-1/2}$.
+
+For our concrete choice $M=18480$ ($\varphi(M)=3840$), $p=9239$, and $\varepsilon=10^{-3}$, the bound reads
+\begin{grhdisplay}
+R_{9239,18480}(x)\le 3840\,x^{-0.494}+x^{-10^6}\le x^{-0.492}=x^{8\varepsilon-1/2}
+\qquad
+\text{(Proposition~\ref{grh:main:1:9135b7d5f6cd}),}
+\end{grhdisplay}
+for all sufficiently large $x$, since dividing by $x^{8\varepsilon-1/2}$ leaves $3840\,x^{-0.002}+x^{-(10^6-0.492)}$, which is at most $1$ for large $x$. Because Proposition~\ref{grh:main:1:9135b7d5f6cd} holds for every prime $p\equiv 9239\pmod{18480}$, Lemma~\ref{grh:main:1:ae12d0c36fa5} with $\beta=1/2+8\varepsilon=0.508$ gives $\widetilde L(\chi,s)\ne0$ for every character $\chi$ modulo $18480$ and every $s$ with $\Re s>0.508$; for the principal character, the change-of-modulus step in the proof of Theorem~\ref{grh:main:1:2257fd56cc55} turns this into $\zeta(s)\ne0$ for $\Re s>0.508$, $s\ne1$. Letting $\varepsilon\to 0^+$ (specifically taking $\varepsilon=(\min(\Re\rho,1)-1/2)/51$ for any putative zero $\rho$ with $\Re\rho>1/2$ in Theorem~\ref{grh:main:1:2257fd56cc55}) rules out all zeros with $\Re s>1/2$ and $s\ne 1$, and reflection via Lemma~\ref{grh:main:1:fe378017973b} yields Theorem~\ref{grh:main:1:b395d12f1383}.
+
+\subsection*{Part 3: How each design choice is used}
+
+The scale calculation above shows where four structural features of Part~I enter the proof. The paper proves that these choices suffice; it does not claim that they are the only possible ones.
+
+\begin{enumerate}
+\item \emph{Why $18480\mid N_0$ and $p\equiv M/2-1\pmod M$?}
+Because $18480=2^4\cdot 3\cdot 5\cdot 7\cdot 11$, the divisibility conditions $16\mid N_0\mid 2(d_P+1)$ give $8\mid d_P+1$, that is, $d_P\equiv 7\pmod 8$ (remark following Definition~\ref{grh:main:2:903dc5354af4}). The divisibility $8\mid d_P+1$ is used in the proof of Lemma~\ref{grh:main:2:f65222459c10} for the prime $2$, and the congruence $p\equiv7\pmod8$ is a hypothesis of the pole and nonvanishing lemmas (Lemma~\ref{grh:appendix:grh_is_polar_prime_error}, Lemma~\ref{grh:main:1:ae12d0c36fa5}). Since $2,3\mid N_0$, every prime $\ell$ dividing $N_1(s)=N_0A_s2^s$ divides $N_0$, hence divides $(d_P+1)/4$ (Lemma~\ref{grh:main:2:f65222459c10}); each such prime $\ell$ satisfies $\chi_K(\ell)=1$ and splits in $K$ (Lemma~\ref{grh:main:2:055fbb622977}, Proposition~\ref{grh:main:2:4c019244e542}), so $\gcd(N_1(s),d_P)=1$ (Lemma~\ref{grh:main:2:59eaad3d54d6}). Because also $5,7,11\mid N_0$, every prime $\ell$ with $\chi_K(\ell)\ne1$ satisfies $\ell\ge13$ (Corollary~\ref{grh:main:2:e880dc96477c}). Choosing the residue class $M/2-1\pmod M$ ensures $(M/2-1)^2\equiv 1\pmod M$, so the class is automatically invertible and every prime in it is coprime to $M$ (Theorem~\ref{grh:main:1:2257fd56cc55}).
+
+\item \emph{Why two scales $x\ll x_1\ll b$ and a thick-place set $\mathcal T$?}
+The nominal weights $w^{\mathrm{nom}}(\sigma)$ take two values: $a/x$ for $\sigma\in\mathcal T$ and $a/x_1$ for $\sigma\notin\mathcal T$ (Definition~\ref{grh:main:2:2a7502c7156b}). In the weighted prime-power sum $S(y,\sigma)$ (Definition~\ref{grh:main:2:9da2878e233d}), this two-level profile creates cutoffs at both $x$ and $x_1$, producing the decomposition $R/(aq_{\mathrm{thick}})=R_{p,M}(x)-R_{p,M}(x_1)+c_{\mathrm{win}}R_{p,1}(x_1)$ (Lemma~\ref{grh:appendix:grh_remainder_eq}). Because the admissibility inequalities leave room to replace $x_1$ by $e^u$ for any $u\in[t,t^2]$ without changing $x,b,a,f,m,\mathrm{Tops},\mathcal T$, or $c_{\mathrm{win}}$, Lemma~\ref{grh:main:1:d623f6212a34} supplies a second scale at which $R_{p,M}(x_1)-c_{\mathrm{win}}R_{p,1}(x_1)\le x^{-10^6}$ (proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}). At the same time, the Behrend-type construction of $\mathcal T$ (Lemma~\ref{grh:main:2:bf914704d13b}, Theorem~\ref{grh:main:2:090005bd5914}) enforces the three-term avoidance condition of Definition~\ref{grh:main:2:cec3a9b89b2e} while losing at most a factor of $\log b$ in cardinality ($q_{\mathrm{thick}}\ge q_{\mathrm{top}}/\log b$), which costs one extra factor $\log b=x^{\varepsilon}$ in the final bound, that is, $\varepsilon$ in the exponent.
+
+\item \emph{Why $m\ge\sqrt x$, and why is $r$ of size $x^5$?}
+Proposition~\ref{grh:main:1:65d07715ddf2} bounds $mR$ rather than $R$. In the proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}, the lower bound $m\ge\sqrt x$ (Definition~\ref{grh:main:2:cec3a9b89b2e}) is the source of the factor $x^{-1/2}$, while $f/q_{\mathrm{thick}}\le\varphi(M)\log b$ and $(\log b)^5$ contribute $\varphi(M)x^{6\varepsilon}$; the resulting exponent $6\varepsilon-1/2$ tends to $-1/2$ as $\varepsilon\to0^+$, which is what Theorem~\ref{grh:main:1:2257fd56cc55} uses. On the other side, Definition~\ref{grh:main:2:cec3a9b89b2e} takes $x^5\le r\le3x^5$, so $m<r$ and the column rank $k=r+1-m$ satisfies $k\ge2$ (Definition~\ref{grh:main:2:9bfad140ffaa}). The proof of Lemma~\ref{grh:main:6:57619639d252} uses $100m+9<k$ and $r/2\le k\le r$, together with the bounds on $r$, to absorb the terms $3drB_0+d(10mx^{999}+6kB_0)$ into $dkLB_0$, where $B_0=\mathcal B/(mk)$ is the congruence budget; Lemma~\ref{grh:main:5:1f46df4610eb} uses the same bounds to obtain $mk_0>0$ and the numerical inequalities of Chapter~5.
+
+\item \emph{Why a fit family of twists rather than a single twist?}
+The lower bound (Lemma~\ref{grh:main:1:2c23ab402db2}) applies the product formula to the $\mathcal I$-indexed families $(Z_{\vartheta_{\ell,\iota}}/Z_1)$ and $(Z_1^2/Z_{\vartheta_{\ell,\iota}}^2)$ of Lemma~\ref{grh:main:1:737e5440c4fb}, whose height bounds are proved for fit families. Condition~(1) of Definition~\ref{grh:main:1:0620b1ccdc19} requires, for every $(\ell,\iota)\in\mathcal I$, that $\ell$ be coprime to the level norm of $\vartheta_{\ell,\iota}$; a twist whose level norm exceeds $1$ violates this condition at every prime dividing its level norm. Chapter~7 therefore chooses an $m$-fold twist for each prime $\ell$ and each isomorphism $\iota$ (Theorem~\ref{grh:main:7:5e8002213af7}). At each lift stage, there is a family of real parameters $\gamma_\ell$ indexed by primes, with sum at most the congruence budget $B_0$ over every finite set of primes. For each prime $\ell$, both determinantal denominator bounds at that stage hold with parameter $\gamma_\ell$ for every isomorphism over that prime (Definition~\ref{grh:main:1:0620b1ccdc19}(2)). For each lift index $j\in\{1,\ldots,m\}$, each ramified bounded-weight pair $p$ (whose local tame character is nontrivial exactly at the chosen places), and each sign, the family $(R_p(\vartheta_{\ell,\iota}^{\,j},\pm1)^{-1})_{(\ell,\iota)\in\mathcal I}$ of reciprocal ratios of partial $L$-value norms has height at most $x^{999}$, where $\vartheta_{\ell,\iota}^{\,j}$ denotes the $j$-th power twist (Definition~\ref{grh:main:1:0620b1ccdc19}(3)).
+\end{enumerate}

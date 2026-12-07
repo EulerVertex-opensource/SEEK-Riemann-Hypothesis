@@ -1,0 +1,894 @@
+---
+type: proposition
+title: "Lower bound for the covolume"
+status: draft
+source:
+  kind: "original"
+  location: "sections/opening.tex, lines 363-372 (\\label{prop:long})"
+depends_on: ["archimedean_convolution", "auxiliary_lift_at_original_level", "classwise_match_of_comparison_forms", "column_test_to_locally_constant_tests", "complementary_blocks_over_residue_ring", "determinant_matching", "determination_by_unimodular_coefficients", "equal_rank_period_constant", "finite_place_bound_on_original_lattice", "normalized_exchange", "simultaneous_regular_twists", "text_characters_of_the_norm_one_torus", "text_hermitian_spaces_and_levels", "text_the_dimension_comparison_at_the_principal_level", "text_the_exchange_above_the_given_spaces", "text_the_lifts_at_finite_level", "text_the_norm_at_the_principal_level", "text_the_norm_at_the_principal_level_5", "text_the_two_projections_in_the_period_identity", "text_weights_and_measures", "the_comparison_forms"]
+uses_definitions: ["conv_joint_statements_on_one_datum", "def_angular_character_upsilon", "def_automorphic_data", "def_auxiliary_pairs_and_cuts", "def_class_sum_products_and_integral_lattice", "def_comparison_scales", "def_conjugate_squared_covolume", "def_denominator_constants", "def_final_level_on_y_m", "def_finite_ideles_a_f_and_u_j", "def_haar_measures_on_unitary_groups", "def_hermitian_spaces_x_j_y_j", "def_index_of_a_tuple", "def_main_term_and_error_allowance", "def_mean_and_constant_c_q", "def_principal_level_k_g", "def_residue_characters_and_lift_characters", "def_self_dual_lattices_on_y_j", "def_twist_and_composite_lift", "def_weights_and_harish_chandra_parameters"]
+tags: ["grh-manuscript", "sec-opening"]
+manuscript_label: "prop:long"
+---
+
+\label{prop:long}
+For the same data,
+let \(y_1,\ldots,y_n\) be independent in
+\(W\), with \(n\ge(1-4/b^2)D\) and index at most \(\delta\).
+If \(\mathcal V_\sigma(y)\le e^{V_{\mathrm{up}}}\) for every \(\sigma\),
+then
+\begin{equation}\label{eq:long}
+D(H-3\mathcal B_{\mathrm{cov}})\le V_{\mathrm{up}}+2\delta .
+\end{equation}
+
+## Proof
+
+*Transcribed from the manuscript text that proves this result (sections/volumes.tex lines 1-770); the manuscript has no proof environment for it.*
+
+\section{Heights and the lower covolume comparison}
+\label{sec:lower-volume}
+
+Write \(B_0=\calB/(mk)\) and \(\mathfrak U=H/(mk)\). The prime
+on a finite absolute value below is part of the index \(\iota\),
+which runs through all pairs of a prime \(\ell\) and a field
+isomorphism \(\C\simeq\overline{\Q}_\ell\). Such isomorphisms
+extend any prescribed embedding of a number field. Indeed, both
+fields are algebraically closed of cardinality \(2^{\aleph_0}\).
+Over a countable subfield their transcendence degrees both equal
+\(2^{\aleph_0}\), so a prescribed isomorphism of countable subfields
+extends by choosing transcendence bases and then algebraic closures.
+
+\subsection{A product formula for varying twists}
+
+For a family \(F=(F_\iota)_\iota\), write \(\operatorname{ht}(F)\le C\)
+if there are \(z\in\C^\times\), \(A\in\R\), and real \(E_\ell\),
+independent of the embedding at \(\ell\), such that
+\begin{equation}\label{eq:family-height}
+|\sigma z|\le e^A,\qquad
+|\iota(zF_\iota)|_\ell\le e^{E_\ell},\qquad
+A+\sum_{\ell<X} E_\ell\le C
+\end{equation}
+for every \(\sigma\in\operatorname{Aut}(\C)\), every \(\iota\), and
+all sufficiently large \(X\), respectively. In the sum, \(\ell\)
+runs over primes. Multiplying witnesses proves additivity of the
+upper bounds under products. The same witnesses apply after replacing
+\(F_\iota\) by a quantity of smaller absolute value at \(\iota\).
+In particular an integral power of the conductor norm of a twist
+prime to \(\ell\) can be inserted into \(F_\iota\) at no cost.
+
+If \(\operatorname{ht}(1)\le C\), the witness \(z\) is algebraic.
+Otherwise \(\Q(z)\) could be embedded in \(\overline{\Q}_2\) with
+\(z\) mapping to a transcendental number of arbitrarily large
+\(2\)-adic norm. Such numbers exist in \(\Q_2\), since every open
+ball in \(\Q_2\) is uncountable. Extending this embedding to an
+isomorphism contradicts the bound at \(2\). Put \(K_z=\Q(z)\).
+The logarithm of \(|\operatorname{N}_{K_z/\Q}z|\), divided by
+\([K_z:\Q]\), is at most \(A\) by extending the complex embeddings
+of \(K_z\). The logarithm of the same norm in \(|\cdot|_\ell\),
+divided by \([K_z:\Q]\), is at most \(E_\ell\) by extending the
+embeddings into \(\overline{\Q}_\ell\). For \(X\) past the prime
+divisors of the numerator and denominator of the rational norm,
+the sum of these logarithms is zero. Thus \(C\ge0\).
+
+\subsection{The auxiliary theta lifts}
+
+Let \(u_{\eta,j}\) be the adjoint theta lift of step \(j\) on the
+good forms of the auxiliary rank-\(r\) group at that step, with
+character \(\eta\). Its domain has dimension \(D\). Write
+\(Z_{\eta,j}=\operatorname{im}u_{\eta,j}\) in the auxiliary
+definite form space. Here \(\eta=\vartheta^j\) carries the level
+of the original conductor of \(\vartheta\). Use the class-sum
+products on the definite receivers and the Petersson products
+on the source spaces. Put
+\[
+\lambda_j(\vartheta)=\det(u_{\vartheta^j,j}^*u_{\vartheta^j,j}),
+\qquad \mathfrak z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta).
+\]
+These are squared volumes.
+
+For a fixed \(j\), write \(u_\eta=u_{\eta,j}\), \(Z_\eta=Z_{\eta,j}\).
+
+
+> [Text of `sections/comparison-rallis.tex` input here in the manuscript: the separate node `text_the_norm_at_the_principal_level`.]
+
+
+> [Lemma \ref{lem:comparison-rallis-injective} (“[The auxiliary lift at its original level](./auxiliary_lift_at_original_level.md)”) is stated and proved here in the manuscript; it is the separate node `auxiliary_lift_at_original_level`.]
+
+
+> [Text of `sections/comparison-rallis.tex` input here in the manuscript: the separate node `text_the_norm_at_the_principal_level_2`.]
+
+
+> [Text of `sections/comparison-rallis.tex` input here in the manuscript: the separate node `text_the_norm_at_the_principal_level_3`.]
+
+
+> [Corollary \ref{lem:comparison-rallis-real-convolution} (“[An archimedean convolution (corollary)](./archimedean_convolution.md)”) is stated and proved here in the manuscript; it is the separate node `archimedean_convolution`.]
+
+
+> [Text of `sections/comparison-rallis.tex` input here in the manuscript: the separate node `text_the_norm_at_the_principal_level_4`.]
+
+
+> [Text of `sections/comparison-rallis.tex` input here in the manuscript: the separate node `text_the_norm_at_the_principal_level_5`.]
+
+
+> [Text of `sections/rank-one-values.tex` input here in the manuscript: the separate node `text_the_rank_one_height_contribution`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels`.]
+
+
+> [Lemma \ref{lem:exchange-finite-partners} (“[Complementary blocks over the residue ring](./complementary_blocks_over_residue_ring.md)”) is stated and proved here in the manuscript; it is the separate node `complementary_blocks_over_residue_ring`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_2`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_3`.]
+
+
+> [Lemma \ref{lem:exchange-column-tests} (“[Passing from one column test to locally constant tests](./column_test_to_locally_constant_tests.md)”) is stated and proved here in the manuscript; it is the separate node `column_test_to_locally_constant_tests`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_4`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_5`.]
+
+
+> [Text of `sections/comparison-coefficients.tex` input here in the manuscript: the separate node `text_determination_by_the_unimodular_coefficients`.]
+
+
+> [Lemma \ref{lem:exchange-fourier-determination} (“Determination by the unimodular coefficients”) is stated and proved here in the manuscript; it is the separate node `determination_by_unimodular_coefficients`.]
+
+
+> [Text of `sections/comparison-coefficients.tex` input here in the manuscript: the separate node `text_determination_by_the_unimodular_coefficients_2`.]
+
+
+> [Text of `sections/comparison-coefficients.tex` input here in the manuscript: the separate node `text_determination_by_the_unimodular_coefficients_3`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_6`.]
+
+
+> [Text of `sections/comparison-exchange-top.tex` input here in the manuscript: the separate node `text_the_exchange_above_the_given_spaces`.]
+
+
+> [Text of `sections/comparison-exchange-tower.tex` input here in the manuscript: the separate node `text_the_constant_term_for_one_plane`.]
+
+
+> [Text of `sections/comparison-exchange-global.tex` input here in the manuscript: the separate node `text_the_equal_rank_period_and_the_exchange_constant`.]
+
+
+> [Lemma \ref{lem:exchange-equal-rank-constant} (“[Constancy of the equal-rank period](./equal_rank_period_constant.md)”) is stated and proved here in the manuscript; it is the separate node `equal_rank_period_constant`.]
+
+
+> [Text of `sections/comparison-exchange-global.tex` input here in the manuscript: the separate node `text_the_equal_rank_period_and_the_exchange_constant_2`.]
+
+
+> [Text of `sections/comparison-exchange-global.tex` input here in the manuscript: the separate node `text_the_equal_rank_period_and_the_exchange_constant_3`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_7`.]
+
+
+> [Theorem \ref{thm:comparison-normalized-exchange} (“[Normalized exchange](./normalized_exchange.md)”) is stated and proved here in the manuscript; it is the separate node `normalized_exchange`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_8`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_residue_measures_in_the_comparison_of_theta_kernels_9`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_the_determinant_polynomials_in_the_exchange`.]
+
+
+> [Proposition \ref{thm:comparison-theta-exchange} (“[Determinant matching](./determinant_matching.md)”) is stated and proved here in the manuscript; it is the separate node `determinant_matching`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_the_determinant_polynomials_in_the_exchange_2`.]
+
+
+> [Text of `sections/comparison-exchange.tex` input here in the manuscript: the separate node `text_the_determinant_polynomials_in_the_exchange_3`.]
+
+
+> [Text of `sections/comparison-forms.tex` input here in the manuscript: the separate node `text_the_integral_comparison_forms`.]
+
+
+> [Lemma \ref{lem:comparison-classwise-match} (“[Classwise matching of the comparison forms](./classwise_match_of_comparison_forms.md)”) is stated and proved here in the manuscript; it is the separate node `classwise_match_of_comparison_forms`.]
+
+
+> [Text of `sections/comparison-forms.tex` input here in the manuscript: the separate node `text_the_integral_comparison_forms_2`.]
+
+
+> [Text of `sections/comparison-forms.tex` input here in the manuscript: the separate node `text_the_integral_comparison_forms_3`.]
+
+
+> [Theorem \ref{thm:actual-comparison-forms} (“[The comparison forms](./the_comparison_forms.md)”) is stated and proved here in the manuscript; it is the separate node `the_comparison_forms`.]
+
+
+> [Text of `sections/comparison-forms.tex` input here in the manuscript: the separate node `text_the_integral_comparison_forms_4`.]
+
+
+> [Text of `sections/comparison-forms.tex` input here in the manuscript: the separate node `text_the_integral_comparison_forms_5`.]
+
+
+\subsection{The finite-place determinant of the comparison form}
+\label{sec:actual-finite-gram}
+
+Theorem~\ref{thm:actual-comparison-forms} gives
+\(A=u_1^*B_1\), \(\gamma_1=1\), and
+\(\gamma_\eta=\overline{\kappa_1/\kappa_\eta}\) with
+\(|\gamma_\eta|^2=\Gamma_j(\eta)/\Gamma_j(1)\), with the same
+class products and the same hook integer \(h=h_j\) for
+every \(\eta\).
+Put
+\[
+C_\eta=h\,\operatorname{pr}_{Z_\eta}B_\eta B_\eta^*|_{Z_\eta},
+\qquad c_\eta=\det C_\eta .
+\]
+
+
+> [Proposition \ref{prop:actual-finite-gram} (“[The finite-place bound on the original lattice](./finite_place_bound_on_original_lattice.md)”) is stated and proved here in the manuscript; it is the separate node `finite_place_bound_on_original_lattice`.]
+
+
+
+\subsection{The determinant of a single lift}
+
+For the family in Proposition~\ref{prop:fit-twists}, the value
+comparisons of Section~\ref{sec:rank-one-height} bound
+the height of the inverse squared scalar ratio by
+\begin{equation}\label{eq:scalar-height-one}
+10m x^{999}+k(6B_0-\mathfrak U).
+\end{equation}
+At the trivial twist Theorem~\ref{thm:actual-comparison-forms}
+gives
+\begin{equation}\label{eq:comparison-arch-table}
+h\|B_1\zeta\|_\sigma^2\le e^{2rB_0}\|\zeta\|_\sigma^2 .
+\end{equation}
+
+For the archimedean estimate it matters that complex conjugation
+need not commute with \(\sigma\). Put \(\sigma'=c\sigma c\), where
+\(c\) denotes complex conjugation. For the class-sum product,
+\[
+|\sigma\langle v,w\rangle|\le\|v\|_{\sigma'}\|w\|_\sigma.
+\]
+This is Cauchy--Schwarz on the finite class values because the
+Weyl Gram matrix and the class weights are rational.
+
+Projection onto \(Z_1\) decreases \(\|\cdot\|_\sigma\) on tested
+vectors. To verify this, choose a split unramified place \(w\) off the
+level, put \(T=H_w(s_w)\), and let \(P\) be the good idempotent on the
+auxiliary definite forms. The lift has \(Z_1\subset\im P\cap\ker T\).
+The conjugated class products preserve the self-adjointness of \(P\).
+The adjoint of \(T\) in the \(\sigma\)-conjugated product is the Hecke
+operator at \(\bar w\) with parameter
+\(\sigma^{-1}(\overline{\sigma(s_w)})\). This follows by inverting
+the translating element in the finite convolution and conjugating
+its coefficient. The two operators commute in the unramified
+Hecke algebra, so \(T\) is normal for this product. Consequently
+\(\ker P+\im T\) is orthogonal to \(Z_1\) also for the conjugated
+product. At \(\sigma=1\) the test condition is exactly membership
+in \(Z_1+(\ker P+\im T)\), by taking orthogonal complements.
+The \(Z_1\)-component of a tested vector is thus its orthogonal
+projection for every conjugated norm.
+
+Take \(C_1 z=\alpha z\) with \(z\ne0\), and put \(\zeta=B_1^*z\).
+It is nonzero. Choose \(\xi\) in the table coordinates with
+\(\sigma'\xi=\sigma\zeta\). Applying \(\sigma\) to
+\(\langle B_1\xi,C_1z\rangle=\alpha\langle \xi,\zeta\rangle\)
+gives
+\[
+|\sigma(\alpha)|\|\zeta\|_\sigma^2
+\le h\|B_1\xi\|_{\sigma'}\|
+\operatorname{pr}_{Z_1}B_1\zeta\|_\sigma
+\le e^{2rB_0}\|\zeta\|_\sigma^2 .
+\]
+Taking the product over the eigenvalues with multiplicity yields
+\(|\sigma(c_1)|\le e^{2DrB_0}\). The determinant identity of
+Section~\ref{sec:denominators} becomes
+\[
+\lambda_j(\vartheta)c_{\vartheta^j}
+=h^D|\gamma_{\vartheta^j}|^{2D}\det(AA^*).
+\]
+In particular all the determinants occurring in the ratios are
+nonzero. Use \(c_1\) as the witness for \(c_{\vartheta_\iota^j}/c_1\).
+By \eqref{eq:comparison-gram-finite} and
+\(\sum_\ell B_\ell\log\ell\le B_0\), its height is at most \(3DrB_0\).
+Dividing the two determinant identities and adding the bound
+\eqref{eq:scalar-height-one} \(D\) times gives
+\begin{equation}\label{eq:single-volume-height}
+\operatorname{ht}\left(\frac{\lambda_j(1)}{\lambda_j(\vartheta_\iota)}\right)
+\le Dk(B_0\log b-\mathfrak U).
+\end{equation}
+Indeed \(3rB_0+10m x^{999}+6kB_0\le k B_0\log b\) for large \(x\).
+Here \(r/k=1+o(1)\), \(x^{1001}=o(B_0)\), and \(\log b\) tends to infinity.
+
+\subsection{The weighted theta triangle}
+\label{sec:weighted-triangle}
+
+In a row of the triangle the group at depth \(n\) has rank
+\(r+nt\). Number the initial coordinates by their order in
+the parameter of \(Y_0\). On an inherited coordinate with
+number \(a+k-1\), starting at zero and with \(a\) truncated
+below by zero, the sign in row \(i\) at depth \(n\) is
+\((-1)^{i+a+\min((a-i)_+,n)}\). The added blocks have
+positive signs. At depth zero changing rows negates all
+the signs. The inherited doubled parameters are those of
+\(Y_0\) less \(n\bmod2\), and the \(l\)-th added block
+has entries
+\[
+t-1-2(w_{i+l}(v)+u)-(n\bmod2),\qquad 0\le u<t .
+\]
+These are the parameters of Section~\ref{sec:hermitian-spaces}
+applied from row \(i\). From depth \(n\) to \(n+1\) the
+inherited signs change exactly for \(a>i+n\). Subtracting
+the two Weil weights centers the inherited entries at
+\(\pm 2(\lambda_v+w_{i+n+1}(v))\). The parity correction
+cancels because \(r+nt\) has opposite parity to \(n\).
+The expression \(\lambda_v+w_{i+n+1}(v)\) is positive
+for \(a\le i+n\) and negative for \(a>i+n\), and its
+absolute value exceeds \(t/2\). The old added blocks
+have unchanged signs and their centered parameters have
+absolute value greater than \(t\), by the gap between
+successive \(w_j\). The new block is \(t-1-2u\).
+These are exactly the joint harmonic conditions of
+Section~\ref{sec:seesaw-projections}. For the crossing
+descent between \((i,n+1)\) and \((i+1,n)\), use the
+inverse character times \(\upsilon_1^{r'}\) in rank
+\(r'\) and the conjugate types. The inherited entries
+are centered at \(\mp 2(\lambda_v+w_{i+1}(v))\).
+The signs are opposite for \(a\le i\), and equal for
+\(a\ge i+1\). Block \(l\) in the latter row matches
+block \(l+1\) in the former, leaving the negative of
+the centered consecutive block as required.
+
+Write \(a_{i,n}\) for the lift with the inclusion matrix
+as its residue datum, and put \(w_n=|\mathrm{GL}_{r+nt}(R)|\),
+where \(R\) is the residue ring at the marked and twisting
+places. Let \(\epsilon_R\) be the residue of the chosen
+norm-minus-one finite unit. For \(d_{i,0}\) replace the
+inclusion indicator \(\Psi\) by a scalar times
+\(X\mapsto\overline{\Psi(\epsilon_R^{-1}X)}\).
+This scalar is fixed by the identity
+\[
+\langle z,a_{i,0}j_i x\rangle
+=\langle d_{i,0}z,j_{i+1}x\rangle ,
+\]
+where \(j_i\) passes \(i\) times to the opposite space.
+Indeed pull back the integral on the opposite group by the
+norm-minus-one frame. Conjugating its kernel conjugates
+the residue values and changes both splitting weights to
+their opposites with the vacuum shifts. Its phase has
+absolute value one, independent of the modulus. The two
+joint harmonics for this pair differ after projection onto
+the edge types by a fixed scalar. Multiplication of the
+inclusion datum by the conjugate real scalar and the
+phase gives the displayed identity by Fubini.
+
+For the passage to the next crossing put \(s=r+nt\). With
+row sizes \((s+t,t)\) and column sizes \((s,t)\), replace the
+datum \(p\) for \(d_{i,n}\) by
+\[
+p^+\begin{pmatrix}Y&C\\D_{21}&B\end{pmatrix}
+=|R|^{-(s+t)t}\,p(-Y)\mathbf1_{D_{21}=0,\,B=1}.
+\]
+The unrestricted \((s+t)\)-by-\(t\) block \(C\) has
+\(|R|^{(s+t)t}\) choices. This defines the datum of \(d_{i,n+1}\).
+The two middle groups have ranks \(s+2t,s\), and the sum of
+the two corner ranks is \(2(s+t)\). Their negative indices
+add to the same number as those of the corners. To check
+this on inherited coordinates, the two sign multisets agree
+separately for \(a\le i+n+1\). For \(a>i+n+1\)
+each has one sign of each kind. All other coordinates are
+positive. The two splitting characters on the corners
+multiply to \(\nu^{-1}\upsilon_1^{s+t}\) with
+\[
+\nu=(\upsilon_1^{-h}\chi_g\vartheta)^{-(n+1)} .
+\]
+Here \(\chi_g\) is the weight-zero character in the definition
+of the \(\mu_j^0\). This follows by dividing
+\(\mu_{i+n+2}^0\vartheta^{i+n+2}\) by
+\(\mu_{i+1}^0\vartheta^{i+1}\). If the two ranks in the
+product are \(r',r''\), their parity is the same, so
+\(\lfloor r'/2\rfloor+\lceil r''/2\rceil=s+t\).
+The weight of \(\nu\) is \((n+1)h\), which exceeds
+\(s+t\). The two middle ranks differ by \(2t\).
+Nontriviality of the marked character and of the powers
+at the exact twist support gives the tame character
+required by Theorem~\ref{thm:comparison-normalized-exchange}.
+
+We describe the square comparison in the Petersson
+pairing, including the Fourier comparison used for its
+adjoint. First pair the two corner forms with the
+projected kernel at their joint harmonic. By adjunction
+and absolute integration, the two residues with left
+inverse are tested by the two complementary column
+blocks of Lemma~\ref{lem:exchange-finite-partners}. The
+large kernel on the sum of the corner spaces is the
+product of the two kernels into the large middle
+space. For a general real vector supplied by the
+exchange, approximate it in weighted Schwartz seminorms
+by finite sums of products of polynomial vectors.
+Projection to the two edge types on a polynomial
+vector is real convolution of the fixed edge lift, by the
+local theta correspondence and the coefficient projections
+in Section~\ref{sec:seesaw-projections}. The Cartan calculation
+of Section~\ref{sec:comparison-rallis} gives nonzero projected
+harmonics on both edges. Their real translates generate the corresponding
+pair of discrete series. On a finite compact type, the
+matrix coefficients of the real translates span its dual
+by irreducibility. Integration on small neighborhoods of
+the translates gives compactly supported convolutions
+with the same spanning property. In the
+Petersson product the two real convolutions can be
+moved to one side. On the multiplicity space of the
+lowest vectors they act by one scalar, by Schur
+orthogonality at the real places. This scalar is
+independent of the finite residue datum and the twist.
+The products of rapid corner forms dominate the
+polynomial growth of the combined kernel, as in
+Section~\ref{sec:exchange-top}. The corresponding
+Petersson integrals are continuous for these seminorms.
+Thus the limit also gives one constant, since all the
+pairings form one line of scalar multiples of the fixed
+pairing. If the fixed pairing is zero for a test, all
+the approximating pairings for that test are zero.
+
+Apply this calculation to the square with middle ranks
+\(s+2t,s\). If \(c_{i,n}\) is the scalar of the normalized
+exchange and \(k'_{i,n}\) is the just described fixed
+real scalar, the small-side period is \(k'_{i,n}/c_{i,n}\)
+times the large-side period. To count the finite sums,
+first fix the free block \(Y\). On the small side the
+bases of the complementary blocks range over
+\(\mathrm{GL}_{s}(R)\) on the small side and
+\(\mathrm{GL}_{s+2t}(R)\) on the large side. The large
+side also has the free block \(C\), which is averaged by
+\(|R|^{-(s+t)t}\) in \(p^+\). For each such basis the
+determinant factor in the partner identity cancels that
+of its kernel. In blocks of rows \((s+t,s,t)\) the small
+matrix before a change of basis is \((Y,1_s,0)^{\mathsf t}\).
+In those columns the large matrix that annihilates it has
+upper row block \((1_{s+t},-Y,C)\) and lower row block
+\((0,0,1_t)\). This gives the \(p(-Y)\) and free \(C\)
+in the two weighted sums.
+These sums therefore give the operator identity
+\[
+w_n a_{i+1,n}d_{i,n}
+=\frac{k'_{i,n}}{c_{i,n}}\,
+w_{n+2}d_{i,n+1}a_{i,n+1}.
+\]
+
+For the adjoint identity transpose the two crossings.
+For a block of size \(u\)-by-\(v\), conjugation and
+reversal of the pair replaces a datum \(F\) by
+\[
+\widehat{\bar F}(X)=\sum_Y\overline{F(Y)}
+\psi(\tr(XY)).
+\]
+In the kernel the multiplier, denoted \(f_{u,v}\), is
+the coefficient of this unnormalized Fourier sum in
+the self-dual measure. The source point translates by
+the modulus flip scalar. The sign on each transposed
+real variable is minus the product of its two coordinate signs.
+The change of Schrödinger coordinates and its inverse
+give the ordinary additive Fourier transform. On the
+residue data, Plancherel gives
+\(|f_{u,v}|^2=|R|^{-uv}\). This includes the real and finite frame
+phases in \(f_{u,v}\). The point translations on the
+adjoining inclusion cancel in its matrix argument. We retain the
+determinant phase in the pairing.
+
+After reversal the two middle ranks in the exchange
+are equal, so its scalar has constant absolute value,
+by \(\Pi_S(\nu,0)=1\). The remaining finite multiplier
+is
+\[
+f_G=|R|^{-(s+t)t}
+\overline{\sum_{B\in M_t(R)}
+\chi_0(\det B)\psi(\tr B)},
+\]
+where \(\chi_0\) is the tame character of the square.
+Indeed the Fourier sum in the unrestricted block of
+\(p^+\) is zero off its annihilator and gives
+\(|R|^{(s+t)t}\) on it, canceling the coefficient of \(p^+\).
+In dual block order the remaining value is
+\(\widehat{\bar p}(-X_{11})\psi(\tr X_{22})\).
+In the
+lower right block the determinant Gauss sum vanishes
+on singular indices. On the invertible indices its
+value is its value at \(1\) times the inverse
+determinant character. Substitution of these two
+sums in the partner relation leaves the displayed
+multiplier, with \(|R|^{(s+t)t}\) the size of the
+remaining matrix block. By the Gauss sum computation
+over the factors of \(R\),
+\(|f_G|^2=|R|^{-t(2s+t)}\).
+For \(x=a_{i,n+1}^*z\) this calculation, followed by
+undoing the reversal of the smaller crossing, gives
+\[
+\langle d_{i,n}x,y\rangle
+=k''_{i,n}\langle d_{i,n+1}z,a_{i+1,n}y\rangle .
+\]
+Write \(f_{\mathrm s}=f_{s,s+t}\) and
+\(f_{\mathrm l}=f_{s+t,s+2t}\).
+Let \(\rho_{\mathrm s}\) be the fixed real convolution scalar
+of the reversed small crossing, and \(\rho_{\mathrm l}\) that
+of the original large crossing. In the small interchange
+start with the translate of \(y\) by the inverse flip scalar.
+Conjugation then contributes
+\(f_{\mathrm s}\overline{\rho_{\mathrm s}}\).
+
+The equal-rank square and finite sum contribute
+\(f_G k_{\mathrm e}/c_{\mathrm e}\), where
+\(k_{\mathrm e}/c_{\mathrm e}\) is the square scalar.
+Undoing the large reversal contributes
+\(\rho_{\mathrm l}/f_{\mathrm l}\).
+Commuting the translate through \(a_{i+1,n}\) leaves
+the same central element in the receiving rank, with
+the unitary determinant phase \(\epsilon\) of the edge.
+Thus
+\[
+k''_{i,n}=
+\overline{\rho_{\mathrm s}}\rho_{\mathrm l}\epsilon
+\frac{k_{\mathrm e}}{c_{\mathrm e}}\,
+f_G\frac{f_{\mathrm s}}{f_{\mathrm l}} .
+\]
+In its squared modulus the finite exponent of \(|R|\)
+is \(-t(2s+t)-s(s+t)+(s+t)(s+2t)=t^2\).
+This leaves \((\operatorname N Q)^{-t^2}\) in the
+inverse squared ratio relative to the trivial twist.
+
+The ordinary square has scalar \(c_{i,n}/k'_{i,n}\)
+when solved in the other direction, with
+\(|c_{i,n}|^2=C\Pi_S(\nu,t)\). Its inverse squared
+ratio has height at most \(2t x^{999}\) on the
+simultaneously chosen family. Indeed the conductor
+power is a unit and the other factors are the squares
+of the \(t\) ratios of values for this character and the
+power \(\vartheta^{n+1}\). The height bound for each
+ratio is \(x^{999}\) by
+Proposition~\ref{prop:fit-twists}. For the adjoint
+square the corresponding height is zero. The resulting
+identities can be used before dividing by a scalar:
+any zero real projection in the ordinary comparison
+would force the left side of its pairing to vanish.
+On the weighted row this is impossible for a nonzero
+input, since descent to the first Gram form is
+injective.
+
+\subsection{Passing from single lifts to the chain}
+
+The comparison of the chain with the single lifts is
+\begin{equation}\label{eq:chain-volume-factor}
+\mathfrak z(\vartheta)=|c(\vartheta)|^D
+\prod_{j=1}^m\lambda_j(\vartheta),\qquad
+\operatorname{ht}\bigl(|c(\vartheta_\iota)/c(1)|^{-2}\bigr)
+\le 2m^2t\,x^{999}.
+\end{equation}
+Let \(U_{i,n}\) be the composite of the first \(n\) arrows in
+row \(i\), starting with the opposite-space isometry \(j_i\) and
+multiplying the arrow at depth \(q\) by \(w_q\).
+At depth zero \(j_i\) identifies the full space of the initial real
+type with its counterpart in row \(i\). Set \(L_i=a_{i,0}j_i\).
+For \(x\in W\) we show \(d_{i,0}L_i x\in j_{i+1}W\).
+
+Put \(v=j_{i+1}^{-1}d_{i,0}L_i x\). The first-arrow adjunction of
+Section~\ref{sec:weighted-triangle} gives
+\[
+\langle v,y\rangle=\langle L_i x,L_i y\rangle
+\]
+for every form \(y\) of the initial real type at any finite level.
+The identification preserves Petersson measure, and pulling back
+the conjugated residue datum and real scalar gives the kernel of
+\(d_{i,0}\). We may interchange the two quotient integrals for the
+unweighted kernel because the projected forms are rapidly decreasing
+and the kernel has the polynomial bound on Siegel sets of
+Section~\ref{sec:seesaw-projections}.
+
+Write \(K=K(g)\) for the original principal level. At a selected
+finite place, extend the reduction of \(k\in K\) by the identity on
+the complementary \(t\) coordinates to obtain \(\widetilde k\).
+The inclusion \(I\) is fixed by \(X\mapsto\widetilde k Xk^{-1}\)
+since \(\widetilde k I=Ik\). Off the selected places the source
+compact group preserves the vacuum line. Thus \(L_iR(k)y\) is a
+receiver right translate of \(L_i y\) times a unitary scalar independent
+of \(y\). Since \(R(k)x=x\), Petersson invariance gives
+\[
+\langle v,R(k)y\rangle
+=\langle L_iR(k)x,L_iR(k)y\rangle
+=\langle L_i x,L_i y\rangle
+=\langle v,y\rangle .
+\]
+Hence \(v\) is fixed by \(K\).
+
+Put \(R=\OO_E/(\mathcal M Q(\vartheta))\), with \(\mathcal M\) the
+product of the marked primes. The left inverse of the inclusion
+forces the supporting translating matrices at these places to be
+integral and congruent to the identity. The inclusion residue class
+has mass \(|R|^{-r(r+t)}\) and the congruence group mass \(w_0^{-1}\).
+The graph calculation \eqref{eq:rallis-comparison-doubling}, with
+the opposite signs transported by \(j_i\), gives on the full \(K\)-fixed
+space
+\[
+w_0\langle L_i x,L_i y\rangle
+= C_i |R|^{-r(r+t)}
+\sum_{\gamma}\rho_{i,\vartheta}(\gamma)
+\langle x,R(\gamma)y\rangle ,
+\qquad x,y\in V.
+\]
+The sum runs over cosets of the subgroup integral off the marked
+and twist places and their conjugates, with representatives equal
+to the identity there. The coefficient \(\rho_{i,\vartheta}(\gamma)\)
+is the product of the remaining vacuum coefficients. The constant
+\(C_i>0\) is independent of \(\vartheta\) and includes the receiver
+quotient volume and the real integral. The latter is positive by
+the compact averaging and Cartan calculation of
+Section~\ref{sec:comparison-rallis} for the receiver's signature.
+
+The first receiver may be noncompact. Its Witt index is at most
+\((r+t)/2\), so its rank minus that index exceeds \(r\).
+The doubled source is in the convergent Siegel--Weil range
+\(r+t>2r\) \cite[Theorem~2.1(1)]{LiuArithmeticTheta}.
+Fix finite source representatives at level \(K\). With fixed finite
+support and invariance subgroup, map a Schwartz vector in the doubled
+Schr\"odinger model to its rational theta summands on a measurable
+section of the receiver quotient. This map has values in
+\(L^1(\ell^1)\) by \cite[\S51, Proposition~8]{WeilSiegel}, using the
+nonnegative Schwartz majorant in
+Corollary~\ref{lem:comparison-rallis-real-convolution}. The graph is
+closed because convergence in \(L^1(\ell^1)\) gives an almost-everywhere
+convergent subsequence and Schwartz convergence gives pointwise
+convergence of every summand. The closed graph theorem bounds the
+absolute integral by a Schwartz seminorm whose growth under source
+translation is polynomial. Rapid decrease of the two source forms
+absorbs this growth. The unfolding majorant of
+\eqref{eq:rallis-comparison-doubling} applies, and the inclusion datum
+excludes nongraph terms. Partitioning into the stated cosets yields
+the absolutely convergent series.
+
+For injectivity, the mixed tests at finite sets away from the modulus
+retain the integrand on the integral subgroup and vanish outside it.
+If \(L_i x=0\), all such mixed pairings vanish. By absolute
+integrability, exhausting the places leaves the integral on the
+subgroup integral at all of them. The selected finite coefficient
+contributes the stated nonzero mass since \(x\) is fixed by \(K\).
+Schur orthogonality at infinity gives a strictly positive multiple
+of \(\|x\|^2_{\mathrm{Pet}}\), so \(x=0\).
+
+For the compression of \(R(\gamma)\) to \(V\), put
+\(H_\gamma=K\cap\gamma K\gamma^{-1}\). On \(K\)-fixed vectors
+the operator
+\[
+T_\gamma=\frac1{[K:H_\gamma]}
+\sum_{k\in K/H_\gamma}R(k\gamma k^{-1})
+\]
+is the probability average of \(R(k\gamma)\) over \(K\). Replacing
+\(k\) by \(kh\), \(h\in H_\gamma\), leaves the summands unchanged on
+\(K\)-fixed vectors. The average lands in \(V\) and has the original
+matrix coefficient there. It commutes with \(e_0\) since \(\gamma\)
+is the identity at the marked places and the marked finite group
+lifts normalize \(K\) and preserve its probability measure.
+The Gram operator is an entrywise limit on the finite-dimensional
+space \(V\), so it too commutes with \(e_0\). Thus its pairing with
+\(x\in W\) puts \(v\) in \(W\).
+
+Define \(S_i\) on \(W\) by
+\[
+w_0\langle L_i x,L_i y\rangle=\langle x,S_i y\rangle.
+\]
+It is positive definite by the first-arrow injectivity.
+Since \(v\in W\), the adjunction now identifies
+\(v=S_i x/w_0\), and
+\[
+d_{i,0}a_{i,0}j_i x=j_{i+1}S_i x/w_0.
+\]
+With \(b_{i,n}\) and \(k_{i,n}\) the scalars supplied by the
+weighted square and adjoint identities after \(n\) steps, those
+identities give
+\[
+\begin{split}
+d_{i,n}U_{i,n+1}x
+&=\frac{w_1\overline{b_{i,n}}}{w_{n+1}}\,U_{i+1,n}S_i x,\\
+\langle z,a_{i,n}U_{i,n}y\rangle
+&=k_{i,n}\langle d_{i,n}z,U_{i+1,n}y\rangle.
+\end{split}
+\]
+At \(n=0\) take both scalars to be one. For the first
+identity at \(n>0\), multiply the ordinary square at
+\(n-1\) by \(w_n\) and apply it to \(U_{i,n}x\).
+The preceding first identity turns its left side
+into a nonzero multiple of \(U_{i+1,n}S_i x\) for
+\(x\ne0\), by injectivity of the shorter chain and
+the first-arrow Gram. It follows both that the square
+scalar is nonzero and that the chain of length
+\(n+1\) is injective. Solving for the right side
+multiplies \(\overline{b_{i,n-1}}\) by \(c_{i,n-1}/k'_{i,n-1}\).
+For the second identity put \(x=a_{i,n}^*z\) in
+its length-\(n\) predecessor and apply the adjoint
+square at \(n-1\). This multiplies \(k_{i,n-1}\)
+by \(k''_{i,n-1}\).
+Applying the second identity with \(z=U_{i,n+1}x\) and then the
+first gives
+\[
+\langle U_{i,n+1}x,U_{i,n+1}y\rangle
+=\frac{w_nw_1}{w_{n+1}}\,
+k_{i,n}b_{i,n}\,\langle U_{i+1,n}S_i x,U_{i+1,n}y\rangle.
+\]
+Each \(S_i\) is self-adjoint. Iterating, the weights
+telescope to \(w_0w_1^m/w_m\). The scalar and operator
+left in the original pairing are
+\[
+\prod_{i=0}^{m-1}k_{i,m-1-i}b_{i,m-1-i},
+\qquad S_0\cdots S_{m-1}.
+\]
+
+Compare with Lemma~\ref{lem:comparison-rallis-injective} at \(j=i+1\).
+Both receivers have rank \(r+t\) and splitting character
+\(\mu^0_{i+1}\vartheta^{i+1}\upsilon_1^{(r+t)/2}\), with the same
+support and denominator \(|R|^{r(r+t)}\). The norm-minus-one
+identification on the source preserves the vacuum coefficient and
+principal level. After removing \(C_i\) and
+\(A_{i+1}\delta_{\vartheta^{i+1}}\), truncate the two Gram series on the
+same finite set of representatives \(\gamma\) and compress each
+translation as above. The groups, levels, and measures agree on the
+support. The two resulting convolutions and their powers have equal
+traces on the good spaces by Section~\ref{sec:principal-traces}.
+Newton's identities in dimension \(D\) give equal determinants.
+Pass to the entrywise limits and restore the scalars to obtain
+\[
+\det S_i=
+\left(\frac{C_i}{A_{i+1}\delta_{\vartheta^{i+1}}}\right)^D
+\lambda_{i+1}(\vartheta).
+\]
+
+On row \(0\), the factors \(w_q=\vol(K_q(\vartheta))^{-1}\) give
+the weighted composite the normalization of
+Section~\ref{sec:hermitian-spaces}.
+Write \(d_{\rm Weyl}\) for the dimension of the final Weyl
+representation and \(J_m\) for the final level. By
+Section~\ref{sec:hermitian-spaces}, the class-sum Gram form of
+the weighted composite is \(d_{\rm Weyl}[K_0:J_m]\) times its
+scalar Petersson Gram form. This uses the quotient mass
+\(1/([K_0:J_m]|\operatorname{Aut}_{J_m}|)\) of each \(J_m\)-class.
+At marked places \(J_m\) has identity reduction. At a twist
+place it reduces to block upper triangular matrices with
+diagonal block sizes \(r,t,\ldots,t\). Their order over \(k_w\)
+is
+\[
+|\mathrm{GL}_r(k_w)|\,|\mathrm{GL}_t(k_w)|^m
+(Nw)^{p_m},\qquad p_m=mrt+\tbinom{m}{2}t^2 .
+\]
+Indeed, the diagonal blocks are independently invertible
+and the off-diagonal blocks have \(p_m\) free entries.
+In the auxiliary level at \(w\in Q\) the corresponding
+blocks have sizes \(r,t\), so the index there is
+\[
+\frac{|\mathrm{GL}_{r+t}(k_w)|}
+{|\mathrm{GL}_r(k_w)|\,|\mathrm{GL}_t(k_w)|(Nw)^{rt}}.
+\]
+In \eqref{eq:rallis-comparison-mass} this leaves
+\(\delta_{\eta,w}=|\mathrm{GL}_{r+t}(k_w)|/|\mathrm{GL}_t(k_w)|\).
+The marked contribution is independent of the inclusion
+and of \(j\), since all the auxiliary receiving lattices
+have the same rank and block sizes. Consequently
+\(\delta_{\vartheta^j}=\delta_\vartheta\) for \(1\le j\le m\) and
+\[
+[K_0:J_m]=
+w_0(1)\left(\frac{w_1(1)}{\delta_1}\right)^m
+(\operatorname N Q)^{-p_m}\delta_\vartheta^m
+\frac{w_m}{w_0 w_1^m},
+\]
+where \(w_i(1)\) uses the empty twist support.
+The factors \(\delta_\vartheta^m\) and \(w_m/(w_0w_1^m)\)
+cancel those in the single determinants and the weighted
+Gram form, respectively. Hence one can take
+\[
+c(\vartheta)=d_{\rm Weyl}w_0(1)
+\left(\frac{w_1(1)}{\delta_1}\right)^m
+(\operatorname N Q)^{-p_m}
+\prod_{i=0}^{m-1}\frac{C_i}{A_{i+1}}\,
+k_{i,m-1-i}b_{i,m-1-i}.
+\]
+The determinant identity gives a positive result since the
+chain and the single lifts are injective. The fixed scalars
+and the conductor power have height zero in the ratio.
+The square identities
+bound the height of the inverse squared ratio of the \(i\)-th scalar
+\(k_{i,m-1-i}b_{i,m-1-i}\) by \(2(m-1-i)t x^{999}\).
+Their sum is at most \(2m^2t x^{999}\). These identities on the
+prescribed levels give \eqref{eq:chain-volume-factor}.
+
+Squaring the ratio from \eqref{eq:chain-volume-factor}, and using
+\eqref{eq:single-volume-height} for every step of the same twist,
+gives
+\begin{equation}\label{eq:chain-inverse-height}
+\operatorname{ht}\left(\frac{\mathfrak z(1)^2}
+{\mathfrak z(\vartheta_\iota)^2}\right)
+\le 2D(2\mathcal B_{\mathrm{cov}}-H).
+\end{equation}
+In fact the single lifts contribute \(2D(\mathcal B_{\mathrm{cov}}-H)\), and the scalar
+contributes at most \(2D\mathcal B_{\mathrm{cov}}\) since \(m^2t x^{999}\le \mathcal B_{\mathrm{cov}}\).
+
+
+> [Text of `sections/completion-rows.tex` input here in the manuscript: the separate node `text_complementary_forms_at_the_principal_level`.]
+
+
+The resulting spanning set of projected forms has the following
+three properties, with the same nonzero \(d(\vartheta)\) for
+each element \(z\).
+\begin{equation}\label{eq:completion-inputs}
+\begin{aligned}
+&(d(\vartheta)/d(1))\,\Theta_\vartheta z
+\in\mathcal L_{\vartheta,\phi}
+&&\text{if }\ell\nmid\operatorname{N}Q(\vartheta),
+\quad \phi\colon \C\hookrightarrow\C_\ell,\\
+&\|\Theta_1 z\|_\sigma^2\le
+\exp(x_1^2b^2+x^{99})
+&&(\sigma\in\operatorname{Aut}(\C)),\\
+&\operatorname{ht}\bigl(|d(\vartheta_\iota)/d(1)|^{-2}\bigr)
+\le 4m^2t x^{999}.&&
+\end{aligned}
+\end{equation}
+The middle line uses the class-sum norm.
+
+\subsection{Completing the original family}
+
+Adjoin \(s=D-n\) forms \(z\) from this set to the given \(y\),
+producing a basis \(\mathbf v\) of \(W\). Let \(G_\vartheta\) be
+the Gram matrix of the lifts of this basis. Then
+\(\det G_\vartheta/\det G_1=\mathfrak z(\vartheta)/\mathfrak z(1)\).
+At every \(\sigma\), adjoining the \(s\) extra vectors to \(y\)
+increases \(\mathcal V_\sigma\) by at most the product of their
+squared lengths. This follows by orthogonal projection away from
+the span of the preceding vectors. The determinant of \(G_1\) after
+applying \(\sigma\) is a mixed Gram determinant between the
+\(\sigma'\)-conjugated and the \(\sigma\)-conjugated vectors.
+Cauchy--Schwarz in the exterior power therefore gives
+\[
+|\sigma(\det G_1)|\le
+\sqrt{\mathcal V_{\sigma'}(\mathbf v)\mathcal V_\sigma(\mathbf v)}
+\le \exp\{V_{\mathrm{up}}+s(x_1^2b^2+x^{99})\}.
+\]
+
+At \(\iota\) put \(\vartheta=\vartheta_\iota\) and
+\(d_\iota=d(\vartheta)/d(1)\). Use the index condition separately
+at \(\phi=\iota\) and \(\phi=\iota\circ c\), composed with the
+inclusion into \(\C_\ell\). Extend both recombinations of \(y\) by
+the diagonal matrix \(d_\iota I_s\) on the complementary forms.
+The two families so obtained are integral at their respective
+embeddings. Use the same class representatives, integral above
+\(\ell\), in both tests. Their mixed Gram entries are integral
+at \(\iota\) by the rational integral Weyl pairing and the
+triviality of the final class stabilizers. The latter follows
+from Section~\ref{sec:hermitian-spaces}, since \(J_m\) reduces
+to the identity at the marked places.
+
+Each recombination on \(y\) has determinant of size at least
+\(e^{-e_\ell}\) at its embedding. The two diagonal blocks on the
+remaining forms contribute the factor
+\(|\iota((d_\iota\overline{d_\iota})^s)|_\ell\). Taking determinants of
+the mixed pairing gives
+\[
+\left|\iota\left((d_\iota\overline{d_\iota})^s
+\det G_\vartheta\right)\right|_\ell
+\le e^{2e_\ell}.
+\]
+Thus \(\det G_1\) witnesses the height of the squared-volume ratio
+times \((d_\iota\overline{d_\iota})^s\). Removing that factor with
+\eqref{eq:completion-inputs} gives
+\[
+\operatorname{ht}\left(\frac{\mathfrak z(\vartheta_\iota)}
+{\mathfrak z(1)}\right)
+\le V_{\mathrm{up}}+2\delta+s(x_1^2b^2+x^{99}+4m^2t x^{999})
+\le V_{\mathrm{up}}+2\delta+Db.
+\]
+The last inequality uses \(s\le4D/b^2\) and
+\(x_1^2b^2+x^{99}+4m^2t x^{999}\le b^3/4\) for large \(x\).
+The two determinant bounds account for \(2\delta\).
+
+The square of this ratio times the family
+in \eqref{eq:chain-inverse-height} is \(1\). Its height is therefore
+nonnegative, giving \(D(H-2\mathcal B_{\mathrm{cov}}-b)\le V_{\mathrm{up}}+2\delta\).
+Since \(b\le \mathcal B_{\mathrm{cov}}\), this gives \eqref{eq:long} and proves
+Proposition~\ref{prop:long}.

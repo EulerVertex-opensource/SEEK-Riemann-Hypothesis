@@ -1,0 +1,454 @@
+\section{Admissible data, places, and scales}
+
+% grh-chapter-guide:begin
+\begin{grhchapterguide}[Chapter~2 guide]
+\textbf{Question.} Fix a parameter record $P=(N_0,d)$ with base modulus $N_0$ (Definition~\ref{grh:main:2:903dc5354af4}) and imaginary quadratic field $K=\mathbb Q(i\sqrt d)$. At tower stage $s$, write $N_1(s)$ for the cyclotomic order (Definition~\ref{grh:main:2:79bf0972bc10}). Why do its prime divisors split in $K$? For fixed $0<\varepsilon<1/100$ and every sufficiently large real $x$, how do we construct admissible data with scale $b$ satisfying $\log b=x^\varepsilon$ and at least $q_{\mathrm{top}}/\log b$ thick places? Here $q_{\mathrm{top}}$ counts the infinite places of the coefficient field whose class modulo $N_0$ is $1$ (Definition~\ref{grh:main:2:52c63e52ad03}). This count equals the tower degree at the stage of the datum (Lemma~\ref{grh:appendix:grh_card_place_class_eq}).
+
+\textbf{What this chapter proves.} Every prime dividing $N_1(s)$ splits in $K$ (Proposition~\ref{grh:main:2:4c019244e542}). Write $\chi_K$ for the quadratic Dirichlet character of $K$ modulo $d$. Every prime $p$ with $\chi_K(p)\ne1$ satisfies $p\ge13$ (Corollary~\ref{grh:main:2:e880dc96477c}). Theorem~\ref{grh:main:2:090005bd5914} constructs the admissible data with $\log\log b=\varepsilon\log x$ and the stated lower bound on the number of thick places.
+
+\textbf{Place in the global proof.} \emph{Upstream:} Prime-window theorem in arithmetic progressions (Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}, Appendix~A). \emph{Downstream:} Definitions~\ref{grh:main:2:903dc5354af4} and~\ref{grh:main:2:cec3a9b89b2e} are shared by Chapters~1 and~3--8; Theorem~\ref{grh:main:2:090005bd5914} feeds Proposition~\ref{grh:main:1:9135b7d5f6cd} in Chapter~1.
+\end{grhchapterguide}
+% grh-chapter-guide:end
+
+This chapter constructs the data on which the whole argument runs. Its main result, Theorem~\ref{grh:main:2:090005bd5914}, says that for each admissible $\varepsilon$ every sufficiently large real number $x$ is the scale of an admissible datum, with $\log\log b=\varepsilon\log x$. Chapter~1 uses it in the proof of Proposition~\ref{grh:main:1:9135b7d5f6cd}.
+
+The first four sections fix the parameters, define the tower and its moduli, define admissible data, and define the quantities derived from them. The fifth collects the inputs of the construction, and the last proves the theorem.
+
+In that proof, the prime window theorem (Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}) supplies candidate level primes and primes in the prescribed logarithmic windows. Lemma~\ref{grh:main:2:97a4865db7f0} gives a principal cross-product of prime ideals above two distinct candidate primes. Lemma~\ref{grh:appendix:grh_abs_norm_span_eq_mul_star} identifies the norm of a generator with the absolute norm of that ideal, which is the product of the two candidate primes by multiplicativity~\cite[{Ch.~I, \S6, following (6.1), p.~35}]{neukirch_algebraic_number_theory} and the residue norm criterion (Lemma~\ref{grh:appendix:grh_q_eq_iff_legendre_sym_ne_neg_one}). Lemma~\ref{grh:main:2:bf914704d13b} gives the Behrend set used to construct the thick places.
+
+\subsection{Fixed parameters}
+
+A parameter record fixes the imaginary quadratic field $K$ and the constants used throughout. Throughout this chapter, $d$ denotes the quadratic prime (written $d_P$ in Chapter~1, where $d=\dim_{\mathbb C}\mathcal R_D$; Definition~\ref{grh:main:4:84cd3a807d2d}), and the auxiliary modulus $B_0=N_0d$ used in proofs below is local to this chapter (distinct from the congruence budget $B_0$ of Chapters~1 and~5--7).
+
+\begin{definition}[Fixed arithmetic parameters \grhLean{\texttt{Parameters}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L21-L28}\grhLean{\texttt{Parameters.\allowbreak{}N\textsubscript{0}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L24-L24}\grhLean{\texttt{Parameters.\allowbreak{}d}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L24-L24}]\label{grh:main:2:903dc5354af4}
+A parameter record $P$ consists of two natural numbers $N_0,d$ satisfying four conditions.
+
+\begin{grhdisplay}
+18480\mid N_0,\qquad d\text{ is prime},\qquad N_0\mid 2(d+1),\qquad N_0\nmid d+1.
+\end{grhdisplay}
+
+\end{definition}
+
+Since $N_0$ divides the positive integer $2(d+1)$, we have $N_0>0$. The factorization $18480=2^4\cdot3\cdot5\cdot7\cdot11$ gives $N_0\ge18480$ and shows that $N_0$ is even. With $N_0=2q$, the last two divisibility conditions are equivalent to requiring that $q\mid d+1$ and that the quotient $(d+1)/q$ be odd. Equivalently, $d\equiv q-1\pmod{N_0}$. Since $16\mid N_0\mid 2(d+1)$, we have $8\mid d+1$ and hence $d\equiv7\pmod8$. This congruence and primality give the condition in Definition~\ref{grh:appendix:grh_prime_seven_mod_eight}. Finally, $2(d+1)\ge N_0\ge18480$, so $d>64$.
+
+Write $K=\mathbb Q(i\sqrt d)\subset\mathbb C$, and let $\mathcal O_K$ be its ring of integers. Let $\chi_K$ be the integer-valued quadratic Dirichlet character modulo $d$ defined in Definition~\ref{grh:appendix:grh_chi_k_2}. For each natural number $\nu$, Lemma~\ref{grh:appendix:grh_chi_k_eq_legendre_sym} gives $\chi_K(\nu)=(\nu/d)$, with the character evaluated on the residue class of $\nu$ modulo $d$ and the Legendre symbol evaluated on the integer $\nu$.
+
+Let $C_{\mathrm{CS}}(d)$ be the Chowla–Selberg constant at $d$ defined in Definition~\ref{grh:appendix:grh_chowla_selberg_const}. It is the Euler–Mascheroni constant minus the real part of the logarithmic derivative at $1$ of the entire Dirichlet $L$-function of the quadratic twist by $d$ of the trivial character modulo $1$. The quotient in the logarithmic derivative is defined to be zero if its denominator is zero.
+
+For this $P$, the \grhKB{assets/grh_exists_is_jet_conjugate_generator}{theorem on uniform vacuum bounds and a generator with conjugate jets} gives a natural-number witness before the tower stage $s\in\mathbb N$ varies. Fix one such witness by classical choice and write $C_P$ for it viewed as a real number. Write $\Phi_{N_0}(T)$ for the $N_0$-th cyclotomic polynomial.
+
+\begin{definition}[Fixed real parameter constant \grhLean{\texttt{Parameters.\allowbreak{}c}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L12-L17}]\label{grh:main:2:b08674f32529}
+Define the real constant $c$ by
+
+\begin{grhdisplay}
+c=C_P+(2d+6)+\left(N_0+|C_{\mathrm{CS}}(d)|+\sum_{\substack{\xi\in\mathbb C\\\xi\text{ has multiplicative order }N_0}}\bigl|\log |\Phi_{N_0}'(\xi)|\bigr|\right).
+\end{grhdisplay}
+
+\end{definition}
+
+Throughout, $\log$ denotes the natural logarithm on positive numbers, with $\log 0=0$ and $\log(-u)=\log u$ for $u>0$. 
+
+We check that every derivative value in the sum defining this constant is nonzero. Let $P=(N_0,d)$ be a fixed parameter record and let $\xi\in\mathbb C$ have multiplicative order $N_0$. By Definition~\ref{grh:main:2:903dc5354af4}, $d$ is prime and $N_0\mid 2(d+1)$. As noted above, since $2(d+1)>0$, we have $N_0>0$. Thus $\xi$ is a primitive $N_0$-th root of unity in $\mathbb C$, with $\xi^{N_0}=1$ and $\xi^k\ne 1$ for $1\le k<N_0$.
+
+Recall that $\Phi_{N_0}(T)$ denotes the $N_0$-th cyclotomic polynomial. Since $N_0>0$, the roots of $\Phi_{N_0}(T)$ over $\mathbb C$ are the primitive $N_0$-th roots of unity, and $\Phi_{N_0}(T)$ divides $T^{N_0}-1$ in $\mathbb C[T]$~\cite[{Ch.~VI, \S3, pp.~277,~279}]{lang_algebra}. In particular, $\Phi_{N_0}(\xi)=0$.
+
+Since $N_0>0$ and $\operatorname{char}(\mathbb C)=0$, we have $N_0\ne 0$ in $\mathbb C$. The formal derivative $(T^{N_0}-1)'=N_0 T^{N_0-1}$ satisfies the following identity in $\mathbb C[T]$.
+
+\begin{grhdisplay}
+(-1)(T^{N_0}-1)+N_0^{-1}T\cdot(N_0 T^{N_0-1})=1.
+\end{grhdisplay}
+
+Thus $T^{N_0}-1$ and its derivative have no common roots in $\mathbb C$, so $T^{N_0}-1$ is separable. Because $\Phi_{N_0}(T)$ divides $T^{N_0}-1$ in $\mathbb C[T]$, every root of $\Phi_{N_0}$ in $\mathbb C$ is simple. Indeed, if $\alpha\in\mathbb C$ were a multiple root of $\Phi_{N_0}$, then $(T-\alpha)^2$ would divide $\Phi_{N_0}(T)$ and hence $T^{N_0}-1$. This would make $\alpha$ a common root of $T^{N_0}-1$ and $N_0 T^{N_0-1}$, contradicting the displayed identity.
+
+Applying this to the root $\xi$ of $\Phi_{N_0}$, we see that $\xi$ is simple. Thus $\Phi_{N_0}(T)=(T-\xi)R(T)$ for some $R\in\mathbb C[T]$ with $R(\xi)\ne 0$. Differentiating gives $\Phi'_{N_0}(T)=R(T)+(T-\xi)R'(T)$, so $\Phi'_{N_0}(\xi)=R(\xi)\ne 0$. Consequently, $|\Phi'_{N_0}(\xi)|>0$ at every root in the sum. The existence proof uses $c$ as a fixed real constant determined by $P$.
+
+\subsection{Tower degrees, moduli, and splitting}
+
+Each datum works at a stage $s$ of a cyclotomic tower. This section defines the tower degree and the moduli at each stage and shows how the primes dividing the cyclotomic order split in $K$.
+
+\begin{definition}[Relative cyclotomic tower degree and moduli \grhLean{\texttt{tower\allowbreak{}Deg}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L39-L41}\grhLean{\texttt{Parameters.\allowbreak{}N\textsubscript{1}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L43-L44}]\label{grh:main:2:79bf0972bc10}
+For $s\in\mathbb N$, let $\ell_s=\lfloor\log_3s\rfloor$ if $s\ge1$ and $\ell_0=0$. The tower degree and the moduli at stage $s$ are given by
+
+\begin{grhdisplay}
+A_s=3^{\ell_s+5},\qquad {\operatorname{tower\,degree}}(s)=A_s2^s,\qquad N_1(s)=N_0A_s2^s,\qquad M_\omega(s)=(N_0d)^{s+6}.
+\end{grhdisplay}
+
+\end{definition}
+
+For $s\ge1$, the inequalities $3^{\ell_s}\le s<3^{\ell_s+1}$ give $81s<A_s\le243s$. At $s=0$ we have $A_0=243$.
+
+The first lemma below is used in the existence proof at the end of the chapter. The second is used both for the quadratic character at the primes dividing the cyclotomic order and for their splitting in the quadratic field.
+
+\begin{lemma}[Divisibility of the residue character modulus \grhLean{\texttt{Parameters.\allowbreak{}N\textsubscript{1}\_\allowbreak{}mul\_\allowbreak{}d\_\allowbreak{}dvd\_\allowbreak{}M\_\allowbreak{}omega}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L70-L72}]\label{grh:main:2:8c3e5f83c4c9}
+For every parameter record $P$ and every $s\in\mathbb N$, we have $N_1(s)d\mid M_\omega(s)$.
+\end{lemma}
+
+\begin{proof}
+Set $B_0=N_0d$. Since $\ell_s\le s$, we have $A_s2^s=3^{\ell_s+5}2^s\mid6^{s+5}$. As $6\mid B_0$ (Definition~\ref{grh:main:2:903dc5354af4}), it follows that $N_1(s)d=B_0A_s2^s\mid B_0^{s+6}=M_\omega(s)$ (Definition~\ref{grh:main:2:79bf0972bc10}).
+\end{proof}
+
+\begin{lemma}[Prime divisors of the norm of the distinguished quadratic integer \grhLean{\texttt{Parameters.\allowbreak{}dvd\_\allowbreak{}norm\_\allowbreak{}c\textsubscript{0}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L46-L50}]\label{grh:main:2:f65222459c10}
+For every parameter record $P$ and all natural numbers $p,s$, if $p$ is prime and $p\mid N_1(s)$, then $p\mid\lfloor(d+1)/4\rfloor$. Since $4\mid d+1$, this natural-number quotient equals the norm of $c_0=(1+\sqrt{-d})/2$.
+\end{lemma}
+
+\begin{proof}
+By the factorization of $N_1(s)$ (Definition~\ref{grh:main:2:79bf0972bc10}), the prime $p$ divides $N_0$, $3^{\ell_s+5}$, or $2^s$. In the second case $p=3$, and in the third case $p=2$. Both $2$ and $3$ divide $N_0$ (Definition~\ref{grh:main:2:903dc5354af4}), so in every case $p\mid N_0\mid 2(d+1)=8((d+1)/4)$. If $p\mid8$, then $p=2$, and $8\mid d+1$ gives $p\mid(d+1)/4$. If $p$ divides the other factor, it divides the required quotient. Multiplying the quadratic integer by its conjugate gives $c_0\overline{c_0}=(d+1)/4$.
+\end{proof}
+
+\begin{lemma}[Quadratic character at primes dividing the cyclotomic order \grhLean{\texttt{Parameters.\allowbreak{}chi\allowbreak{}K\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}dvd}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L54-L58}]\label{grh:main:2:055fbb622977}
+For every parameter record $P$ and all natural numbers $p,s$, if $p$ is prime and $p\mid N_1(s)$, then $\chi_K(p)=1$.
+\end{lemma}
+
+\begin{proof}
+By the preceding norm divisibility lemma (Lemma~\ref{grh:main:2:f65222459c10}), $4p\mid d+1$, so reducing $d$ modulo $4p$ gives $4p-1$. By Lemma~\ref{grh:appendix:grh_chi_k_eq_legendre_sym}, the quadratic character $\chi_K(p)$ equals the Legendre symbol $(p/d)$. Since $d$ is an odd prime, the latter equals the Jacobi symbol $J(p\mid d)$, with the numerator before the bar. The positive odd denominator $d$ may be reduced modulo $4p$. For the prime numerator $p$, this follows from Jacobi reciprocity and numerator reduction when $p$ is odd and from the supplementary law for two when $p=2$~\cite[Propositions~5.2.1(a) and~5.2.2(b),(c)]{ireland_classical_introduction}. The new denominator $4p-1$ is also positive and odd. Since $4$ is a square coprime to $4p-1$, we have $J(4\mid4p-1)=1$. Multiplicativity followed by reduction of the numerator~\cite[Proposition~5.2.1(a),(b)]{ireland_classical_introduction} gives
+
+\begin{grhdisplay}
+\chi_K(p)=J(p\mid d)=J(p\mid4p-1)=J(4p\mid4p-1)=J(1\mid4p-1)=1.
+\end{grhdisplay}
+
+\end{proof}
+
+For each prime $p$, write $\mathbb F_p=\mathbb Z/p\mathbb Z$ for the finite field of $p$ elements.
+
+\begin{proposition}[Splitting of primes dividing the cyclotomic order]\label{grh:main:2:4c019244e542}
+For every parameter record $P$ and every $s\in\mathbb N$, each natural-number prime $p$ dividing $N_1(s)$ splits in $K$.
+\end{proposition}
+
+\begin{proof}
+The integral generator formula for the quadratic field~\cite[{Ch.~I, \S2, Ex.~4, p.~15}]{neukirch_algebraic_number_theory} gives $\mathcal O_K=\mathbb Z[c_0]$. The minimal polynomial of $c_0$ is $T^2-T+(d+1)/4$, so $\mathcal O_K/(p)$ is the quotient of $\mathbb F_p[T]$ by this polynomial reduced modulo $p$. By the norm divisibility lemma (Lemma~\ref{grh:main:2:f65222459c10}), the reduced polynomial is $T(T-1)$. Its roots $0$ and $1$ are distinct in every $\mathbb F_p$. The Chinese remainder theorem~\cite[{Ch.~II, \S2, Corollary~2.2}]{lang_algebra} gives $\mathcal O_K/(p)\cong\mathbb F_p\times\mathbb F_p$, so $(p)$ is the product of two distinct prime ideals with residue field $\mathbb F_p$.
+\end{proof}
+
+The character evaluation at the primes dividing the cyclotomic order has two further consequences.
+
+\begin{lemma}[Coprimality of the cyclotomic order and $d$ \grhLean{\texttt{Parameters.\allowbreak{}coprime\_\allowbreak{}N\textsubscript{1}\_\allowbreak{}d}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L74-L75}]\label{grh:main:2:59eaad3d54d6}
+For every parameter record $P$ and every $s\in\mathbb N$, we have $\gcd(N_1(s),d)=1$.
+\end{lemma}
+
+\begin{proof}
+If $d\mid N_1(s)$, the character evaluation at primes dividing $N_1(s)$ (Lemma~\ref{grh:main:2:055fbb622977}) gives $\chi_K(d)=1$, whereas by Lemma~\ref{grh:appendix:grh_chi_k_eq_legendre_sym} the character value equals the Legendre symbol $(d/d)$, which is zero. Thus $d\nmid N_1(s)$, and the primality of $d$ gives the claimed coprimality.
+\end{proof}
+
+\begin{corollary}[Lower bound for a prime with quadratic character value different from one \grhLean{\texttt{Parameters.\allowbreak{}thirteen\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}chi\allowbreak{}K\_\allowbreak{}ne\_\allowbreak{}one}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L60-L61}]\label{grh:main:2:e880dc96477c}
+For every parameter record $P$ and every natural-number prime $p$, if $\chi_K(p)\ne1$, then $13\le p$.
+\end{corollary}
+
+\begin{proof}
+A prime $p<13$ is one of $2,3,5,7,11$. Each divides $18480$ and hence divides $N_0$ (Definition~\ref{grh:main:2:903dc5354af4}) and $N_1(0)$ (Definition~\ref{grh:main:2:79bf0972bc10}). The character evaluation at primes dividing $N_1(0)$ (Lemma~\ref{grh:main:2:055fbb622977}) gives $\chi_K(p)=1$ in every case, proving the contrapositive.
+\end{proof}
+
+\subsection{Fields of admissible data}
+
+An admissible datum collects the scales, the stage, the two level primes with a norm witness, and the set of thick places, subject to the inequalities below. For the cyclotomic identification of infinite places used below, see the proof of Lemma~\ref{grh:appendix:grh_card_infinite_place_e}. Definitions~\ref{grh:appendix:grh_parameters_place_class} and~\ref{grh:appendix:grh_place_of_int} give the reduction maps and the integer labels, respectively.
+
+\begin{definition}[Infinite-place classes and integer labels \grhLean{\texttt{Parameters.\allowbreak{}place\allowbreak{}Class}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L137-L139}\grhLean{\texttt{Parameters.\allowbreak{}place\allowbreak{}Of\allowbreak{}Int}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L133-L135}]\label{grh:main:2:30cbd540f994}
+For $s\in\mathbb N$, put $E_s=K(\zeta_{N_1(s)})$, where $\zeta_{N_1(s)}$ is a primitive $N_1(s)$-th root of unity, and let $\Phi_s^{\mathrm{places}}$ be the set of infinite places of $E_s$. For each $s$, choose a $K$-embedding $E_s\hookrightarrow\mathbb C$. This embedding transports the abelian group structure of $\operatorname{Gal}(E_s/K)$ to $\Phi_s^{\mathrm{places}}$. The cyclotomic character identifies this group of infinite places with $(\mathbb Z/N_1(s)\mathbb Z)^\times$.
+
+For each natural divisor $q\mid N_1(s)$, write $[\sigma]_q$ for the image of $\sigma\in\Phi_s^{\mathrm{places}}$ under the reduction homomorphism to $(\mathbb Z/q\mathbb Z)^\times$. For $\nu\in\mathbb Z$, write $\iota_s(\nu)$ for the place labeled by the residue class of $\nu$ modulo $N_1(s)$ if $\gcd(\nu,N_1(s))=1$. Otherwise, $\iota_s(\nu)$ is the identity place.
+\end{definition}
+
+\begin{definition}[Admissible data \grhLean{\texttt{Data}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L19-L45}]\label{grh:main:2:cec3a9b89b2e}
+For fixed parameters $P$, an admissible datum $D$ consists of real numbers $X,B,X_1$, natural numbers $s,m,r$, a finite set of thick places $\mathcal T\subseteq\Phi_s^{\mathrm{places}}$, a function $g\colon\operatorname{Fin}(2)\to\mathbb N$, and an element $\pi_G\in\mathcal O_K$. Write $x=e^X$, $b=e^B$, $x_1=e^{X_1}$, and $g_i=g(i)$ for $i\in\{0,1\}$. The datum includes proofs of the following conditions.
+
+\begin{grhlist}
+\item The logarithmic scales satisfy
+\end{grhlist}
+
+\begin{grhdisplay}
+  10^{12}c\le\log B,\qquad 100\log B\le X,\qquad 10^6X\le X_1,\qquad 10^6X_1\le B,\qquad 6\log X_1\le\log B.
+\end{grhdisplay}
+
+\begin{grhlist}
+\item The integers $s,m,r$, viewed as real numbers in the inequalities, satisfy
+\end{grhlist}
+
+\begin{grhdisplay}
+  s\le32X,\qquad \sqrt x\le m\le2\sqrt x,\qquad x^5\le r\le3x^5.
+\end{grhdisplay}
+
+  There exists $e\in\mathbb N$ such that $m=2^{e+1}$ and $s=22(e+1)$, and there exists $e'\in\mathbb N$ such that $r=3^{e'+1}$.
+
+\begin{grhlist}
+\item For every $q\in\mathbb N$ dividing both $N_1(s)$ and $N_0A_s$, every $\sigma\in\mathcal T$ satisfies $[\sigma]_q=-1$. The three-term condition uses the homomorphism $\operatorname{place\,class}_{P,s,2^{s+1}}(\sigma)=[\sigma]_{2^{s+1}}$, defined since $2^{s+1}\mid N_1(s)$. For all natural numbers $i,j$ with $0<i<j\le324s$ and all $\sigma,\tau,\rho\in\mathcal T$, the following implication holds
+\end{grhlist}
+
+\begin{grhdisplay}
+  \operatorname{place\,class}_{P,s,2^{s+1}}(\tau\sigma^{-1})^j=\operatorname{place\,class}_{P,s,2^{s+1}}(\rho\sigma^{-1})^i\quad\Longrightarrow\quad\operatorname{place\,class}_{P,s,2^{s+1}}(\tau\sigma^{-1})=1.
+\end{grhdisplay}
+
+\begin{grhlist}
+\item For each $i\in\{0,1\}$, the level prime $g_i$ satisfies
+\end{grhlist}
+
+\begin{grhdisplay}
+  g_i\text{ is prime},\qquad g_i\equiv1\pmod{N_1(s)d},\qquad M_\omega(s)^2\mid g_i-1,\qquad b^{10}\le g_i\le b^{11}.
+\end{grhdisplay}
+
+  The subtraction in $g_i-1$ is in the natural numbers and is exact since $g_i\ge2$. The function $g$ is injective, equivalently $g_0\ne g_1$. In $\mathcal O_K$ we require $\pi_G\overline{\pi_G}=g_0g_1$, with the natural numbers on the right embedded into $\mathcal O_K$ and the overbar denoting complex conjugation.
+
+\begin{grhlist}
+\item For every real $U\in[100B,2^s]$, there exists a natural-number prime $p$ such that
+\end{grhlist}
+
+\begin{grhdisplay}
+  p\equiv1\pmod{M_\omega(s)^2},\qquad \log p\in[U,U+\sqrt B].
+\end{grhdisplay}
+
+  Both intervals include their endpoints. The real square root has value zero on negative inputs.
+
+\end{definition}
+
+Fix a parameter record $P$ as in Definition~\ref{grh:main:2:903dc5354af4} and an arbitrary admissible datum $D$ for $P$ as in Definition~\ref{grh:main:2:cec3a9b89b2e}. Write $X,B,X_1\in\mathbb R$ and $s,m,r\in\mathbb N$ for its scale and integer components, and set $x=\exp(X)$. The next paragraphs derive elementary consequences of the conditions in the definition that are used below.
+
+The power conditions in Definition~\ref{grh:main:2:cec3a9b89b2e} give $e,e'\in\mathbb N$ such that $m=2^{e+1}$, $s=22(e+1)$, and $r=3^{e'+1}$. Since $e+1\ge1$, we have $22\le s$. The inequality $s\le32X$, with $s$ viewed as a real number, gives $X\ge22/32=11/16$.
+
+The scale inequalities in Definition~\ref{grh:main:2:cec3a9b89b2e} now give $X_1\ge10^6X>0$ and $B\ge10^6X_1>0$. Thus $\log B$, $\log X_1$, and $\sqrt B$ have positive arguments. The logarithms are natural logarithms, as throughout this chapter. The convention that the real square root is zero on negative inputs has no effect here.
+
+The number $\exp(X/2)$ is positive and has square $\exp(X/2+X/2)=\exp(X)=x$. By uniqueness of the nonnegative real square root, $\sqrt x=\exp(X/2)>0$. Since $x^5=\exp(5X)$, we obtain
+\begin{grhdisplay}
+\frac{x^5}{\sqrt x}
+=\frac{\exp(5X)}{\exp(X/2)}
+=\exp\!\left(\frac92 X\right).
+\end{grhdisplay}
+
+Here $\frac92 X\ge99/32>0$. For $u\ge0$, the exponential series gives $\exp(u)\ge1+u$ because all terms of degree at least two are nonnegative. Therefore
+\begin{grhdisplay}
+\frac{x^5}{\sqrt x}\ge1+\frac92 X\ge1+\frac{99}{32}>2.
+\end{grhdisplay}
+
+Multiplying by $\sqrt x>0$ gives $2\sqrt x<x^5$. Combining this with $m\le2\sqrt x$ and $x^5\le r$ from Definition~\ref{grh:main:2:cec3a9b89b2e} yields
+\begin{grhdisplay}
+m\le2\sqrt x<x^5\le r.
+\end{grhdisplay}
+
+Finally, $m=2\cdot2^e$ is even, and $r=3^{e'+1}\equiv1\pmod 2$ is odd.
+
+\subsection{Derived quantities}
+
+The following quantities are determined by an admissible datum, and later chapters use them throughout. For a number field $E$, write $\operatorname{disc}(E)$ for its field discriminant and $[E:\mathbb Q]$ for its degree over $\mathbb Q$.
+
+\begin{definition}[Field invariants and top places \grhLean{\texttt{Data.\allowbreak{}f}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L71-L72}\grhLean{\texttt{Data.\allowbreak{}cyclo\allowbreak{}Conductor}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L74-L75}\grhLean{\texttt{Data.\allowbreak{}root\allowbreak{}Disc}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L77-L78}\grhLean{\texttt{Parameters.\allowbreak{}big\allowbreak{}Omega}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean}{L85-L87}\grhLean{\texttt{Data.\allowbreak{}g\allowbreak{}Prod}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L123-L124}\grhLean{\texttt{Data.\allowbreak{}tops}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L126-L127}]\label{grh:main:2:52c63e52ad03}
+Given admissible data $D$ for $P$, abbreviate $E=E_s$, $\Phi=\Phi_s^{\mathrm{places}}$, and $N_1=N_1(s)$. Let $f=|\Phi|$ be the number of infinite places, and let $N_1d$ be the natural-number cyclotomic conductor bound. The root discriminant of $E$ is $\operatorname{rd}_E=|\operatorname{disc}(E)|^{1/[E:\mathbb Q]}$. The archimedean constant is $\Omega_{\mathrm{arch}}(P,\allowbreak{}s)=e^{C_{\mathrm{CS}}(d)}(2\pi/\operatorname{rd}_E)$. The level product is the positive natural number $g_0g_1$. The top places form the finite set $\mathrm{Tops}=\{\tau\in\Phi:[\tau]_{N_0}=1\}$.
+\end{definition}
+
+\begin{definition}[Gaps and stage ranks \grhLean{\texttt{Data.\allowbreak{}h\textsubscript{2}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L90-L92}\grhLean{\texttt{Data.\allowbreak{}reduced\allowbreak{}Half\allowbreak{}Gap}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L97-L98}\grhLean{\texttt{Data.\allowbreak{}n}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L115-L116}\grhLean{\texttt{Data.\allowbreak{}pos\allowbreak{}Rank}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L118-L119}]\label{grh:main:2:9bfad140ffaa}
+Write $u\mathbin{\dot-}v=\max\{u-v,0\}$ for truncated subtraction on $\mathbb N$. Define $k,t$, the half-gap $h_2$, the gap $h$, and the reduced half-gap $h_{\mathrm{red}}$ by
+
+\begin{grhdisplay}
+k=(r+1)\mathbin{\dot-}m,\qquad t=5r,\qquad h_2=r^8,\qquad h=2h_2,\qquad h_{\mathrm{red}}=h_2\mathbin{\dot-}\left\lfloor\frac{t+1}{2}\right\rfloor.
+\end{grhdisplay}
+
+For $j\in\mathbb N$, the stage rank is $n_j=k+j(t+1)$ and the positive rank is $\max\{k+j-1,0\}=(k+j)\mathbin{\dot-}1$. Since $m<r$, we have $k=r+1-m\ge2$. Thus the definitions of $k$ and the positive rank can use ordinary subtraction.
+\end{definition}
+
+\begin{definition}[Rounding and base weights \grhLean{\texttt{Data.\allowbreak{}round\allowbreak{}Up}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L87-L88}\grhLean{\texttt{Data.\allowbreak{}b\textsubscript{1}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L103-L105}\grhLean{\texttt{Data.\allowbreak{}b\textsubscript{2}}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L107-L109}]\label{grh:main:2:b3a038ed6e1a}
+For $y\in\mathbb R$, let $\lceil y\rceil_{\mathbb N}=\max\{0,\allowbreak{}\lceil y\rceil\}$. The rounding function, the natural number $a$, and the natural-number base weights $b_1,b_2$ are given by
+
+\begin{grhdisplay}
+{\operatorname{round\,up}_D}(y)=N_1\left\lceil\frac{y}{N_1}\right\rceil_{\mathbb N},\qquad a={\operatorname{round\,up}_D}(xb),\qquad b_1={\operatorname{round\,up}_D}(a/x),\qquad b_2={\operatorname{round\,up}_D}(a/x_1).
+\end{grhdisplay}
+
+Since $N_1>0$, $\operatorname{round\,up}_D(y)$ is the least nonnegative multiple of $N_1$ that is at least $y$. Its value is zero for $y\le0$.
+\end{definition}
+
+The stage weights below use the base weights, and the nominal weights use the ratios before rounding.
+
+
+\begin{definition}[Stage and nominal weights \grhLean{\texttt{Data.\allowbreak{}w}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L129-L131}\grhLean{\texttt{Data.\allowbreak{}nominal\allowbreak{}Weight}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L133-L134}]\label{grh:main:2:2a7502c7156b}
+For $j\in\mathbb N$ and $\sigma\in\Phi$, define the natural-number stage weight $w_j(\sigma)$ and the real-valued nominal weight $w^{\mathrm{nom}}(\sigma)$ by
+
+\begin{grhdisplay}
+w_j(\sigma)=jh+h_2+\begin{cases} b_1,&\sigma\in\mathcal T,\\ b_2,&\sigma\notin\mathcal T,\end{cases}\qquad
+w^{\mathrm{nom}}(\sigma)=\begin{cases} a/x,&\sigma\in\mathcal T,\\ a/x_1,&\sigma\notin\mathcal T.\end{cases}
+\end{grhdisplay}
+
+\end{definition}
+
+Let $\Lambda$ be the von Mangoldt function. For a natural modulus $M$, the residue-class weight $\lambda_{d,M}$ of Definition~\ref{grh:appendix:grh_lambda_class} assigns the weight $\Lambda(\nu)(1-\chi_K(\nu))$ to a natural number $\nu$ when $\nu\equiv1\pmod M$, and zero otherwise. Congruence modulo zero means equality.
+
+\begin{definition}[Weighted prime-power sum \grhLean{\texttt{Data.\allowbreak{}prime\allowbreak{}Sum}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L136-L139}]\label{grh:main:2:9da2878e233d}
+For $y\in\mathbb R$ and $\sigma\in\Phi$, the real-valued weighted prime-power sum uses modulus $1$ in the residue-class weight and is given by
+
+\begin{grhdisplay}
+S(y,\sigma)=\sum_{\nu=1}^{a}\Lambda(\nu)(1-\chi_K(\nu))\max\!\left(\frac{y}{\nu}-w^{\mathrm{nom}}\bigl(\iota_s(-\nu)\sigma\bigr),0\right).
+\end{grhdisplay}
+
+The sum runs over natural numbers in the closed interval $[1,a]$. The negative label $-\nu$ is taken in $\mathbb Z$, and the quotient $y/\nu$ is real.
+\end{definition}
+
+The direction cost evaluates this sum at the nominal weight of each infinite place.
+
+
+\begin{definition}[Error budget, jet size, and direction cost \grhLean{\texttt{Data.\allowbreak{}budget}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L141-L143}\grhLean{\texttt{Data.\allowbreak{}jet\allowbreak{}Size}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L145-L147}\grhLean{\texttt{Data.\allowbreak{}dir\allowbreak{}Cost}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean}{L149-L151}]\label{grh:main:2:882f9a383666}
+The real error budget $\mathcal B_D$, the jet size $\operatorname{jet\,size}_D\colon\mathbb N\to\mathbb R$, and the cost of one direction are given by
+
+\begin{grhdisplay}
+\mathcal B_D=faB^3,\qquad \operatorname{jet\,size}_D(j)=\log(j!)-j\log\!\left(\frac{\Omega_{\mathrm{arch}}(P,\allowbreak{}s)}{g_0g_1}\right),\qquad {\operatorname{dir\,cost}}=\sum_{\sigma\in\Phi}\bigl(\operatorname{jet\,size}_D(w_0(\sigma))-S(w^{\mathrm{nom}}(\sigma),\sigma)\bigr).
+\end{grhdisplay}
+
+The budget uses the number $f$ of infinite places, the natural number $a$, and the cube of $B=\log b$. The logarithms in $\operatorname{jet\,size}_D$ use the real-logarithm convention above, and the direction cost sums over all infinite places of $E$.
+\end{definition}
+
+\subsection{Two combinatorial lemmas and the prime window input}
+
+The construction in the last section uses three inputs: a Behrend-type set for a family of three-term equations (Lemma~\ref{grh:main:2:bf914704d13b}), a principal cross-product of prime ideals (Lemma~\ref{grh:main:2:97a4865db7f0}), and the prime window theorem (Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}).
+
+\begin{lemma}[Behrend set for a family of three-term equations \grhLean{\texttt{exists\_\allowbreak{}three\_\allowbreak{}term\_\allowbreak{}free}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean}{L16-L36}]\label{grh:main:2:bf914704d13b}
+Let $G,H$ be abelian groups, let $\phi\colon G\to H$ be a group homomorphism, and let $c_*,\gamma\in G$ and $n,M,L\in\mathbb N$. Assume $0<L$ and $(LM)^n\le\operatorname{ord}(\phi(\gamma))$, where an element of infinite order is assigned order zero. Then there is a finite set $T\subseteq G$ such that every $\sigma\in T$ has the form $c_*\gamma^e$ for some $e\in\mathbb N$, and
+
+\begin{grhdisplay}
+\frac{M^n}{nM^2}\le|T|.
+\end{grhdisplay}
+
+The quotient is real and has value zero when its denominator is zero. For every pair of natural numbers $i,j$ with $0<i<j\le L$ and all $\sigma,\tau,\rho\in T$, the set also satisfies
+
+\begin{grhdisplay}
+\phi(\tau\sigma^{-1})^j=\phi(\rho\sigma^{-1})^i\quad\Longrightarrow\quad\phi(\tau\sigma^{-1})=1.
+\end{grhdisplay}
+
+\end{lemma}
+
+\begin{proof}
+If $n=0$ or $M=0$, the quotient is zero, so $T=\varnothing$ suffices. Now assume $n,M\ge1$. The grid $\{0,\ldots,M-1\}^n$ in $\mathbb R^n$ contains $M^n$ vectors. Equip $\mathbb R^n$ with the Euclidean squared norm $\|y\|^2=\sum_{\ell=0}^{n-1}y_\ell^2$. The squared norms of the grid vectors are integers between $0$ and $n(M-1)^2$, so there are at most $n(M-1)^2+1\le nM^2$ distinct squared norms. By the pigeonhole principle, some squared-norm level set $V$ has $|V|\ge M^n/(nM^2)$.
+
+Put $Q=LM$. For a digit vector $v\in\{0,\ldots,Q-1\}^n$, set $\operatorname{enc}(v)=\sum_{\ell=0}^{n-1}v_\ell Q^\ell$. Since $Q\ge M$, this definition applies to every $v\in V$. If $Q\ge2$, uniqueness of base-$Q$ expansion makes the encoding injective, and the encoded values lie in $[0,Q^n)$. If $Q=1$, the digit grid consists of the zero vector, whose encoding is $0$, so injectivity and the same upper bound hold. By the order hypothesis, these encoded values, used as exponents, lie below $\operatorname{ord}(\phi(\gamma))$, so distinct exponents give distinct powers. Consequently, $T=\{c_*\gamma^{\operatorname{enc}(v)}:v\in V\}$ has the same cardinality as $V$, since equality of two such elements would give equality of the corresponding powers in $H$ after cancellation of $\phi(c_*)$.
+
+For $0<i<j\le L$, write $j=i+a_*$ with $a_*>0$. Suppose $\sigma,\tau,\rho$ correspond to $u,v,w\in V$, respectively, and satisfy the three-term equality. Substitute the powers of $\phi(\gamma)$ and multiply both sides by $\phi(\gamma)^{j\operatorname{enc}(u)}$. The exponents then become $j\operatorname{enc}(v)$ and $i\operatorname{enc}(w)+a_*\operatorname{enc}(u)$. By linearity of the encoding formula,
+
+\begin{grhdisplay}
+\phi(\gamma)^{\operatorname{enc}(jv)}=\phi(\gamma)^{\operatorname{enc}(iw+a_*u)}.
+\end{grhdisplay}
+
+Every coordinate of $jv$ and $iw+a_*u$ is at most $j(M-1)<Q$, so both vectors lie in the digit grid and their encodings are less than $Q^n$. Injectivity of the power map and of the encoding gives $jv=iw+a_*u$. In the real vector space, expand the squared norm of $v=(iw+a_*u)/j$, using $(i+a_*)/j=1$, to obtain
+
+\begin{grhdisplay}
+\frac{i}{j}\|w\|^2+\frac{a_*}{j}\|u\|^2-\|v\|^2=\frac{ia_*}{j^2}\|w-u\|^2.
+\end{grhdisplay}
+
+The left-hand side is zero because $u,v,w$ have the same squared norm and the two coefficients sum to one. Since $ia_*>0$, the identity gives $w=u$. The vector equality then gives $v=u$, so $\tau=\sigma$ and the required image is the identity.
+\end{proof}
+
+\begin{lemma}[Principal cross-product of prime ideals \grhLean{\texttt{exists\_\allowbreak{}mul\_\allowbreak{}principal}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean}{L38-L45}]\label{grh:main:2:97a4865db7f0}
+Let $K$ be a number field of class number $h_K$. Let $I,J$ be functions from $\operatorname{Fin}(h_K+1)$ to the set of finite places of $K$, and use $I_i,J_i$ also for the corresponding nonzero prime ideals of $\mathcal O_K$. If $I_iJ_i$ is principal for every index $i$, then there are distinct indices $i,j\in\operatorname{Fin}(h_K+1)$ for which $I_iJ_j$ is principal.
+\end{lemma}
+
+\begin{proof}
+Write $[\mathfrak a]$ for the class of a nonzero ideal $\mathfrak a$ in the ideal class group of $K$. This group has $h_K$ elements~\cite[{Ch.~I, \S6, Theorem~(6.3), p.~36}]{neukirch_algebraic_number_theory}, so among the $h_K+1$ indices there are distinct $i,j$ with $[I_i]=[I_j]$. It follows that $[I_iJ_j]=[I_i][J_j]=[I_j][J_j]=1$, since $I_jJ_j$ is principal. The product $I_iJ_j$ is nonzero. A nonzero ideal represents the identity in the class group exactly when it is principal, so $I_iJ_j$ is principal.
+\end{proof}
+
+The prime window theorem, Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}, applies to fixed natural numbers $M_0,A$ with $M_0\ne0$ and $4\mid M_0$. For all sufficiently large real $W$, for every natural $k>1$ with $M_0^k\le W^A$, and for every real $U\in[W,W^A]$, there is a prime natural number $p$ with $p\equiv1\pmod{M_0^k}$ and $\log p\in[U,U+W]$. The threshold for $W$ is chosen before $k$ and $U$.
+
+\subsection{Existence of admissible data}
+
+For an admissible datum $D$, write $x_D$, $b_D$, and $x_{1,D}$ for its scales $x,b,x_1$ (Definition~\ref{grh:main:2:cec3a9b89b2e}), $s_D$ for its tower stage $s$, and $\mathcal T_D$ for its set $\mathcal T$ of thick places.
+
+\begin{theorem}[Existence of admissible data at large scale \grhLean{\texttt{exists\_\allowbreak{}data}}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean}{L47-L108}]\label{grh:main:2:090005bd5914}
+For each parameter record $P$ and each real $\varepsilon$ with $0<\varepsilon/6$ and $\varepsilon<1/100$, every sufficiently large real $x$ admits an admissible datum $D$ for $P$ satisfying
+
+\begin{grhdisplay}
+x_D=x,\qquad \log x_{1,D}=x^{\varepsilon/6},\qquad (10^6\log x)^2\le\log x_{1,D},\qquad \log(\log b_D)=\varepsilon\log x,\qquad \frac{{\operatorname{tower\,degree}}(s_D)}{\log b_D}\le|\mathcal T_D|.
+\end{grhdisplay}
+
+\end{theorem}
+
+\begin{proof}
+Fix $P$ and $\varepsilon$, write $\delta=\varepsilon/6$ and $B_0=N_0d$, and let $h_K$ be the class number of $K$. Choose $n\in\mathbb N$ with $n>\max\{6,99B_0/\delta\}$. Put $x=e^X$ and $W=e^{\delta X}$, and take the three logarithmic scale fields to be $X$, $B=W^6$, and $X_1=W$.
+
+Since $\delta>0$, for each fixed $a_0\in\mathbb N$ we have $W/X^{a_0}\to\infty$ as $X\to\infty$. We may therefore require simultaneously that $X\ge2$, that $W$ meets the threshold in Lemma~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem} for $(M_0,A)=(B_0,n)$, and that
+
+\begin{grhdisplay}
+\begin{aligned}
+W&\ge10^{12}X^2,\qquad W\ge(8019N_0+2)10368^n X^{n+1},\\
+W&\ge2h_K+10^6,\qquad W\ge e^{10^{12}c},\qquad W\ge8019\,2^n nX.
+\end{aligned}
+\end{grhdisplay}
+
+We may increase the uniform threshold for $X$ below. The modulus hypotheses $B_0>0$ and $4\mid B_0$ follow from the fixed parameters.
+
+\textbf{Integers and moduli.} Bound $\sqrt x$ by consecutive powers of $2$ and $x^5$ by consecutive powers of $3$. Choose $o,e_{\mathrm{base}\,3}\in\mathbb N$ with $2^o\le \sqrt x<2^{o+1}$ and $3^{e_{\mathrm{base}\,3}}\le x^5<3^{e_{\mathrm{base}\,3}+1}$. Set $m=2^{o+1}$, $r=3^{e_{\mathrm{base}\,3}+1}$, and $s=22(o+1)$. The strict inequalities give the required lower bounds for $m,r$. Multiplying the two non-strict inequalities by $2$ and $3$, respectively, gives the required upper bounds. The power conditions hold by construction. Taking logarithms of $2^o\le \sqrt x$ gives $s\le(11/\log 2)X+22$. Since $11/\log 2<32$, we have $s\le32X$ for all sufficiently large $X$. Also, $2^s=m^{22}>x^{11}>W$, since $\delta<1/600$ and $X>0$.
+
+Use the exponent $2(s+6)>1$ in the prime window theorem, so its modulus is $M_\omega(s)^2$. From $s\le32X$, $X\ge2$, and $\log B_0\le B_0$, we get
+
+\begin{grhdisplay}
+2(s+6)\log B_0\le70XB_0< n\delta X=n\log W.
+\end{grhdisplay}
+
+Exponentiating gives $M_\omega(s)^2\le W^n$. Since $B_0\ge2$ and $2(s+6)\ge s$, we also have $2^s\le M_\omega(s)^2\le W^n$.
+
+\textbf{The prime pair and logarithmic windows.} For each $i\in\operatorname{Fin}(h_K+1)$, put $U_i=10W^6+2iW$. Since $W\ge2h_K+10^6$, we have $2(i+1)W\le W^2$ and $U_i\ge W$. Thus $U_i+W\le10W^6+W^2\le11W^6\le W^7\le W^n$. The prime window theorem gives a prime $p_i\equiv1\pmod{M_\omega(s)^2}$ with $\log p_i\in[U_i,U_i+W]$. Consecutive windows start $2W$ apart and have length $W$, so the primes increase strictly with $i$. Also, $10W^6\le\log p_i\le11W^6$, which gives $b^{10}\le p_i\le b^{11}$ by exponentiation. Since $N_1(s)d\mid M_\omega(s)$ by Lemma~\ref{grh:main:2:8c3e5f83c4c9}, the congruence reduces modulo $N_1(s)d$.
+
+By Lemma~\ref{grh:appendix:grh_exists_nat_cast_mem}, choose a finite place $I_i$ above each $p_i$. The congruence $p_i\equiv1\pmod{N_1(s)d}$ gives residue $1$ modulo $d$, so $\chi_K(p_i)=1$. The fixed parameters give $d\equiv7\pmod8$ and hence $d\equiv3\pmod4$. Write $\mathrm N\mathfrak a=|\mathcal O_K/\mathfrak a|$ for the absolute norm of a nonzero ideal $\mathfrak a\subseteq\mathcal O_K$ (applied to a finite place via its underlying prime ideal). By the residue norm criterion in Lemma~\ref{grh:appendix:grh_q_eq_iff_legendre_sym_ne_neg_one}, we have $\mathrm N I_i=p_i$. As $p_i>1$, this rules out the inert case $\mathrm N I_i=p_i^2$ of Lemma~\ref{grh:appendix:grh_prime_inert_or_eq_mul}. The other case supplies a finite place $J_i$ with $\mathrm N I_i=\mathrm N J_i=p_i$ and $I_iJ_i=(p_i)$. By Lemma~\ref{grh:main:2:97a4865db7f0}, there are distinct indices $i,j$ and an element $\alpha\in\mathcal O_K$ with $I_iJ_j=(\alpha)$. Multiplicativity of the absolute ideal norm~\cite[{Ch.~I, \S6, following (6.1), p.~35}]{neukirch_algebraic_number_theory} and Lemma~\ref{grh:appendix:grh_abs_norm_span_eq_mul_star} give, in $\mathcal O_K$,
+
+\begin{grhdisplay}
+\alpha\overline\alpha=\mathrm N(I_iJ_j)=p_ip_j.
+\end{grhdisplay}
+
+Take $g_0=p_i$, $g_1=p_j$, and $\pi_G=\alpha$. Distinct indices give distinct primes. Their size, primality, and congruence modulo $N_1(s)d$ were shown above. Their congruence modulo $M_\omega(s)^2$ gives $M_\omega(s)^2\mid g_0-1$ and $M_\omega(s)^2\mid g_1-1$, with exact subtraction since each prime is at least $2$.
+
+For any real $U\in[100B,2^s]$, the bounds $B=W^6$, $W\ge1$, and $2^s\le W^n$ give $U\in[W,W^n]$. Apply the same prime window theorem at $U$ to obtain a prime $p$ in the required congruence class with $\log p\in[U,U+W]$. Since $W\le W^3=\sqrt B$, this verifies the prime window condition for every such $U$.
+
+\textbf{Thick places.} Put $F=N_0A_s$ and define $\operatorname{place\,class}_{P,s,2^{s+1}}(\sigma)=[\sigma]_{2^{s+1}}$. In Lemma~\ref{grh:main:2:bf914704d13b}, take $G=\Phi_s^{\mathrm{places}}$, $H=(\mathbb Z/2^{s+1}\mathbb Z)^\times$, $c_*=\iota_s(-1)$, and $\gamma=\iota_s(F+1)$. Since $2^s/W>1$ and $2^n>1$, bounding $2^s/W$ by consecutive powers of $2^n$ gives a natural number $k_*$ with
+
+\begin{grhdisplay}
+2^{nk_*}\le 2^s/W<2^{n(k_*+1)}.
+\end{grhdisplay}
+
+Take $M=2^{k_*}$ and $L=324s$ in the Behrend lemma. Since $s\ge22$, we have $L>0$. As $N_0\mid F$, the integers $F+1$ and $N_0$ are coprime. By Lemma~\ref{grh:appendix:grh_place_class_place_of_int}, the underlying residue of $\operatorname{place\,class}_{P,s,2^{s+1}}(\gamma)$ modulo $2^{s+1}$ is $F+1$. Write $o_*=\operatorname{ord}(\operatorname{place\,class}_{P,s,2^{s+1}}(\gamma))$. The target group is finite, so $o_*>0$ and $(F+1)^{o_*}\equiv1\pmod{2^{s+1}}$. Since $F+1>1$, Lemma~\ref{grh:appendix:grh_two_pow_le_of_pow_eq_one} gives $2^s\le(F+2)o_*$.
+
+The bounds $A_s\le243s\le7776X$ and $X\ge2$ give $F+2\le(8019N_0+2)X$, and $s\le32X$ gives $L\le10368X$. Hence
+
+\begin{grhdisplay}
+(F+2)(LM)^n\le (8019N_0+2)10368^nX^{n+1}2^{nk_*}\le W2^{nk_*}\le2^s.
+\end{grhdisplay}
+
+Combining this with $2^s\le(F+2)o_*$ and dividing by $F+2>0$ gives $(LM)^n\le o_*$. The Behrend lemma supplies a finite set $\mathcal T$ with the required three-term implication. For any natural $q$ dividing both $N_1(s)$ and $F$, the integers $-1$ and $F+1$ are both coprime to $N_0$, and $F+1\equiv1\pmod q$. By Lemma~\ref{grh:appendix:grh_place_class_place_of_int}, we have $[c_*]_q=-1$ and $[\gamma]_q=1$. Each $\sigma\in\mathcal T$ has the form $c_*\gamma^u$ for some $u\in\mathbb N$, so multiplicativity of reduction gives $[\sigma]_q=-1$.
+
+For the cardinality bound, $2^{nk_*}\le2^s/W\le W^{n-1}\le W^n$ gives $2^{k_*}\le W$. The other inequality in the choice of $k_*$ gives $2^{nk_*}>2^s/(2^nW)$. Substituting these bounds into the real-valued cardinality bound of the Behrend lemma gives
+
+\begin{grhdisplay}
+|\mathcal T|\ge\frac{2^{nk_*}}{n2^{2k_*}}\ge\frac{2^s}{n2^nW^3}\ge\frac{A_s2^s}{W^6}.
+\end{grhdisplay}
+
+The final inequality uses $A_s n2^n\le W^3$, which follows from $A_s\le7776X$, $W\ge8019\,2^n nX$, and $W\ge1$.
+
+\textbf{Scale and conclusion.} We have $\log B=6\log W=\varepsilon X$. Since $W\ge e^{10^{12}c}$ and $W\ge1$, we have $\log B=6\log W\ge\log W\ge10^{12}c$, which proves the first scale inequality. Also, $100\log B\le X$ because $100\varepsilon<1$ and $X>0$. The bounds $W\ge10^{12}X^2$ and $X\ge2$ give $10^6X\le W=X_1$. Since $W\ge10^6$, we have $10^6X_1\le W^6=B$. Finally, $6\log X_1=\log B$. All five scale inequalities hold, so the constructed fields form an admissible datum $D$ for $P$.
+
+By construction, $x_D=e^X=x$ and $\log x_{1,\allowbreak{}D}=W=e^{\delta X}=x^{\varepsilon/6}$. The lower bound $W\ge10^{12}X^2$ gives $(10^6\log x)^2\le\log x_{1,D}$, and $\log(\log b_D)=\log B=\varepsilon\log x$. Since the tower degree at $s_D$ is $A_s2^s$ and $\log b_D=B=W^6$, the cardinality estimate gives the required lower bound on $|\mathcal T_D|$. We chose all thresholds after fixing $P$ and $\varepsilon$ under the two stated inequalities. For every real $x$ beyond the exponential of the resulting threshold, $X=\log x$ satisfies the bounds used in the construction.
+\end{proof}
+
+% grh-chapter-fig:begin
+\begin{figure}[H]
+\centering
+\grhFit{\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  node distance=5mm,
+  stmt/.style={
+    draw=blue!45!black!70, fill=blue!3!white, rounded corners=2pt,
+    line width=0.6pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  ext/.style={
+    draw=black!55, fill=black!3!white, densely dashed, rounded corners=2pt,
+    line width=0.55pt, align=center, inner xsep=4pt, inner ysep=4pt
+  },
+  main/.style={
+    draw=blue!65!black, fill=blue!10!white, rounded corners=2.5pt,
+    line width=0.85pt, align=center, inner xsep=5pt, inner ysep=5pt
+  },
+  dep/.style={->, line width=0.65pt, draw=black!70}
+]
+\node[stmt, text width=3.1cm] (l218) at (1.7, 2.4) {Lem.~\ref{grh:main:2:bf914704d13b}\\{\scriptsize Behrend thick places}};
+\node[stmt, text width=3.1cm] (l219) at (5.3, 2.4) {Lem.~\ref{grh:main:2:97a4865db7f0}\\{\scriptsize Class-group norm witness}};
+\node[ext, text width=3.2cm] (apw) at (9.0, 2.4) {App.~A~\ref{grh:appendix:grh_exists_prime_mod_eq_one_log_mem}\\{\scriptsize Prime window theorem}};
+\node[ext, text width=3.1cm] (anrm) at (12.6, 2.4) {App.~A~\ref{grh:appendix:grh_exists_nat_cast_mem}, \ref{grh:appendix:grh_abs_norm_span_eq_mul_star}\\{\scriptsize Ideal places \& norm}};
+\node[main, text width=6.4cm] (t220) at (7.15, 0.2) {Thm.~\ref{grh:main:2:090005bd5914}\\{\scriptsize Existence of admissible data at large scale}};
+\draw[dep] (l218.south) -- ([xshift=-2.2cm]t220.north);
+\draw[dep] (l219.south) -- ([xshift=-0.8cm]t220.north);
+\draw[dep] (apw.south) -- ([xshift=0.8cm]t220.north);
+\draw[dep] (anrm.south) -- ([xshift=2.2cm]t220.north);
+\end{tikzpicture}}
+\caption{Cited dependencies feeding Theorem~\ref{grh:main:2:090005bd5914} in Chapter~2. Dashed boxes mark inputs proved in Appendix~A.}
+\label{fig:ch2-deps}
+\end{figure}
+\FloatBarrier
+% grh-chapter-fig:end
+\clearpage% the next chapter starts on a new page, so this chapter's figure and Source row stay in it

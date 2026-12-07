@@ -1,0 +1,27 @@
+{
+  "slug": "nayak_sastry_duality_transitivity_ii",
+  "title": "Grothendieck Duality and Transitivity II: Traces and Residues via Verdier's isomorphism",
+  "authors": "Suresh Nayak and Pramathanath Sastry",
+  "source_url": "https://arxiv.org/pdf/1903.01783v2",
+  "markdown": "paper.md",
+  "source_pdf_local": "research-local/raw_papers/nayak_sastry_duality_transitivity_ii.pdf",
+  "year": 2019,
+  "arxiv_version": "1903.01783v2",
+  "extraction": {
+    "method": "embedded-text with targeted own-word mathematical paraphrase",
+    "generated_at": "2026-11-30T09:29:50.475722+00:00",
+    "reviewed": false,
+    "scope": "Only explicitly marked locations are represented; not a complete transcription.",
+    "limitations": [
+      "Unrepresented pages and proofs omitted; mathematical extraction and visual inspection do not constitute researcher review or approval."
+    ],
+    "source_sha256": "711ad94aacb59fd806bb348cffe9c3304c2b76a82dad851e0280a959414b1374",
+    "visual_pages": [
+      11,
+      12,
+      13,
+      34,
+      35
+    ]
+  }
+}
